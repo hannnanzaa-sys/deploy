@@ -889,10 +889,16 @@ mbt.onclick=()=>{
   else{au.pause();mon=false;mbt.classList.remove('on');mbt.textContent='♫ Enable music'}
 };
 
-// unlock on first user gesture (browsers require this for autoplay)
-function unlockAudio(){tryPlay();document.removeEventListener('click',unlockAudio);document.removeEventListener('touchstart',unlockAudio)}
-document.addEventListener('click',unlockAudio,{passive:true});
-document.addEventListener('touchstart',unlockAudio,{passive:true});
+// unlock on first user gesture — tap, click, scroll, or keypress
+function unlockAudio(){
+  tryPlay();
+  ['click','touchstart','touchend','scroll','keydown'].forEach(ev=>
+    document.removeEventListener(ev,unlockAudio)
+  );
+}
+['click','touchstart','touchend','scroll','keydown'].forEach(ev=>
+  document.addEventListener(ev,unlockAudio,{passive:true,once:true})
+);
 
 /* ══ VIOLENCE DISTRICT COVER — auto fetch via proxy ══
    Tries /api/thumbnail first (server-side Roblox proxy, no CORS).
