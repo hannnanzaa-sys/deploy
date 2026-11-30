@@ -490,22 +490,33 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
   .bub{max-width:92%}
 }
 @media(max-width:600px){
-  .hero{padding-block:40px 60px}
-  .hero h1{font-size:clamp(38px,11vw,56px);letter-spacing:-.04em;line-height:.92}
-  .hero-sub{font-size:14px}
-  .hero-actions .btn{padding:11px 16px;font-size:11px}
-  .hero-meta{gap:12px 18px}
+  .hero{padding-block:36px 56px;min-height:auto}
+  .hero h1{
+    font-size:min(11.5vw,52px);
+    letter-spacing:-.03em;line-height:.93;
+    margin-bottom:18px;
+    overflow:hidden;word-break:break-word;
+  }
+  .hero-eyebrow{font-size:8px;margin-bottom:14px}
+  .hero-sub{font-size:13px;margin-bottom:24px;line-height:1.75}
+  .hero-actions{gap:8px;margin-bottom:28px}
+  .hero-actions .btn{padding:10px 15px;font-size:11px;letter-spacing:.03em}
+  .hero-meta{gap:10px 16px;padding-top:16px}
+  .hero-meta-item{font-size:8px}
+  .scroll-hint{display:none}
   .tiles{grid-template-columns:1fr}
   .lbadge{display:none}
-  .st{font-size:clamp(32px,8vw,48px)}
-  .ftitle{font-size:clamp(32px,8vw,52px)}
-  .fbody{padding:22px}
-  .nl{font-size:19px}
-  .mbt{font-size:11px;padding:9px 14px}
+  .st{font-size:min(9vw,42px)}
+  .ftitle{font-size:min(9vw,44px)}
+  .fbody{padding:20px}
+  .nl{font-size:18px}
+  .mbt{font-size:11px;padding:9px 14px;right:12px;bottom:12px}
+  .logo-mark{width:30px;height:30px}
+  .logo-text{font-size:14px}
 }
-@media(max-width:380px){
-  .hero h1{font-size:36px}
-  .hero-actions{flex-direction:column}
+@media(max-width:400px){
+  .hero h1{font-size:10.5vw}
+  .hero-actions{flex-direction:column;align-items:flex-start}
   .hero-actions .btn{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){
@@ -552,6 +563,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
         <button class="btn" data-page="about">About HANX ↗</button>
         <button class="btn" data-page="community">Ask AI ↗</button>
       </div>
+
       <div class="hero-meta">
         <div class="hero-meta-item"><b>01</b>FEATURED PROJECT</div>
         <div class="hero-meta-item"><b>ROBLOX</b>LUAU</div>
@@ -865,40 +877,39 @@ async function doSend(){
 form.addEventListener('submit',e=>{e.preventDefault();doSend()});
 document.querySelectorAll('.qchip').forEach(b=>b.addEventListener('click',()=>{inp.value=b.dataset.q;doSend()}));
 
-/* ══ MUSIC — fixed autoplay ══
-   Browsers block autoplay with sound until the user interacts.
-   We set the src, wait for canplaythrough, then attempt play.
-   First interaction (any click/touch anywhere) also triggers a play attempt.
-*/
+/* ══ MUSIC ══ */
 const mbt=document.getElementById('mbt'),au=document.getElementById('audio');
-let mon=false,audioReady=false;
+let mon=false,unlocked=false;
 
-function tryPlay(){
-  if(!audioReady)return;
-  au.play().then(()=>{mon=true;mbt.classList.add('on');mbt.textContent='♫ Playing — pause'}).catch(()=>{});
+au.src='assets/music.mp3';
+au.volume=0.35;
+au.loop=true;
+au.preload='auto';
+
+function playMusic(){
+  au.play().then(()=>{
+    mon=true;
+    mbt.classList.add('on');
+    mbt.textContent='♫ Playing — pause';
+  }).catch(()=>{});
 }
 
-au.addEventListener('canplaythrough',()=>{audioReady=true;tryPlay()},{once:true});
-au.addEventListener('error',()=>{mbt.textContent='♫ music.mp3 not found'});
-au.src='assets/music.mp3'; // triggers load
-
-// manual toggle
+// manual button
 mbt.onclick=()=>{
-  if(!audioReady){mbt.textContent='♫ Loading…';return}
-  if(!mon){tryPlay()}
+  if(!mon){playMusic()}
   else{au.pause();mon=false;mbt.classList.remove('on');mbt.textContent='♫ Enable music'}
 };
 
-// unlock on first user gesture — tap, click, scroll, or keypress
-function unlockAudio(){
-  tryPlay();
-  ['click','touchstart','touchend','scroll','keydown'].forEach(ev=>
-    document.removeEventListener(ev,unlockAudio)
-  );
+// auto-play on first gesture — runs once
+function firstGesture(){
+  if(unlocked)return;
+  unlocked=true;
+  playMusic();
 }
-['click','touchstart','touchend','scroll','keydown'].forEach(ev=>
-  document.addEventListener(ev,unlockAudio,{passive:true,once:true})
-);
+document.addEventListener('touchstart',firstGesture,{passive:true,once:true});
+document.addEventListener('touchend',firstGesture,{passive:true,once:true});
+document.addEventListener('click',firstGesture,{passive:true,once:true});
+document.addEventListener('scroll',firstGesture,{passive:true,once:true});
 
 /* ══ VIOLENCE DISTRICT COVER — auto fetch via proxy ══
    Tries /api/thumbnail first (server-side Roblox proxy, no CORS).
