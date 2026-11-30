@@ -33,7 +33,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--fg);
+  margin:0;background:var(--bg);color:var(--fg);isolation:isolate;
   font-family:var(--B);font-size:15px;line-height:1.65;
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
   padding-left:max(0px,env(safe-area-inset-left,0px));
@@ -44,10 +44,10 @@ button{font-family:var(--B);cursor:pointer;border:none;background:none}
 img{max-width:100%;display:block}
 
 /* ── cinematic video background ── */
-.bg-video-wrap{position:fixed;inset:0;z-index:-5;overflow:hidden;background:#05030b;pointer-events:none}
+.bg-video-wrap{position:fixed;inset:0;z-index:0;overflow:hidden;background:#120824;pointer-events:none}
 .bg-video-wrap video{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.34;filter:brightness(.62) saturate(.78);}
-.bg-shade{position:fixed;inset:0;z-index:-4;pointer-events:none;background:linear-gradient(90deg,rgba(5,3,11,.88),rgba(5,3,11,.54) 55%,rgba(5,3,11,.72)),linear-gradient(0deg,rgba(5,3,11,.72),transparent 55%,rgba(5,3,11,.35));}
-#c{position:fixed;inset:0;z-index:-3;pointer-events:none}
+.bg-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,3,11,.88),rgba(5,3,11,.54) 55%,rgba(5,3,11,.72)),linear-gradient(0deg,rgba(5,3,11,.72),transparent 55%,rgba(5,3,11,.35));}
+#c{position:fixed;inset:0;z-index:2;pointer-events:none}
 
 /* ── grain ── */
 body::after{
@@ -65,13 +65,13 @@ body::after{
 
 /* ════ TOPBAR ════ */
 #bar{
-  position:sticky;top:env(safe-area-inset-top,0px);z-index:100;
+  position:sticky;z-index:10;top:env(safe-area-inset-top,0px);z-index:100;
   backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
   background:rgba(5,3,11,.75);border-bottom:1px solid var(--b);transition:border-color .4s;
 }
 #bar.on{border-color:rgba(168,85,247,.28)}
 #bar .w{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-family:var(--F);font-weight:700;font-size:17px;letter-spacing:.18em}
+.logo{font-family:var(--F);font-weight:700;font-size:17px;letter-spacing:.18em}.brand-img{width:150px;height:auto;max-height:46px;object-fit:contain}.logo img{display:block}
 .logo em{font-style:normal;background:linear-gradient(110deg,var(--puhi),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nr{display:flex;align-items:center;gap:18px}
 .lbadge{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.2em;color:var(--fgm);font-family:var(--F)}
@@ -369,6 +369,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
   .bub{max-width:92%}
 }
 @media(max-width:540px){
+  .brand-img{width:125px;max-height:40px}
   .lbadge{display:none}
   .hero h1{letter-spacing:-.05em}
   .nl{font-size:20px}
@@ -390,7 +391,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 <!-- TOPBAR -->
 <div id="bar">
   <div class="w">
-    <div class="logo">HANX <em>HUB</em></div>
+    <div class="logo"><img src="assets/logo.png" alt="HANX HUB logo" class="brand-img"></div>
     <div class="nr">
       <div class="lbadge"><div class="ldot"></div>OFFICIAL · DIGITAL PROJECTS</div>
       <button class="hbtn" id="hamb" aria-label="Menu">
@@ -400,7 +401,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
   </div>
 </div>
 
-<main>
+<main style="position:relative;z-index:3">
 
 <!-- ═══ HOME ═══ -->
 <section class="view active" id="home">
@@ -447,7 +448,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
         </div>
       </div>
       <div class="fart">
-        <img id="vdCover" src="assets/violence-district.jpg" alt="Violence District game cover" loading="lazy">
+        <img id="vdCover" src="assets/violence-district.jpg" alt="Violence District game cover" loading="eager">
         <div class="cover-glass"></div>
         <div class="oring"></div><div class="oring"></div><div class="oring"></div>
         <div class="atitle">VIOLENCE<br>DISTRICT<small>HANX HUB · SCRIPT</small></div>
@@ -570,7 +571,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 <div class="veil" id="veil"></div>
 <nav class="drawer" id="drawer">
   <div class="dhead">
-    <div class="logo">HANX <em>HUB</em></div>
+    <div class="logo"><img src="assets/logo.png" alt="HANX HUB logo" class="brand-img"></div>
     <button class="xbtn" id="xbtn">Close ×</button>
   </div>
   <a class="nl" href="#" data-page="home">Home <em>01 ↗</em></a>
@@ -720,22 +721,7 @@ const startMusicOnce=()=>{if(mon)return;au.play().then(()=>{mon=true;mbt.classLi
 ['pointerdown','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,startMusicOnce,{once:true,passive:true}));
 </script>
 
-<script>
-(async()=>{
-  const cover=document.getElementById('vdCover');
-  if(!cover)return;
-  try{
-    const response=await fetch('https://thumbnails.roblox.com/v1/games/icons?universeIds=6739698191&size=512x512&format=Png&isCircular=false');
-    if(!response.ok)throw new Error('thumbnail unavailable');
-    const data=await response.json();
-    const image=data?.data?.[0]?.imageUrl;
-    if(image)cover.src=image;
-  }catch(e){
-    cover.alt='Violence District cover unavailable';
-    cover.style.display='none';
-  }
-})();
-</script>
+
 
 </body>
 </html>
