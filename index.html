@@ -66,29 +66,35 @@
     }
 
     .bg-video-media {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: translate3d(calc(var(--px, 0px) * 0.2), calc(var(--py, 0px) * 0.2), 0) scale(1.02);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      min-width: 100%;
+      min-height: 100%;
       object-fit: cover;
-      opacity: 0.92;
-      filter: saturate(1.15) contrast(1.05) brightness(0.92);
-      transition: transform 0.2s ease-out;
+      opacity: 1;
+      z-index: 1;
+      filter: saturate(1.18) contrast(1.05) brightness(0.95);
+      pointer-events: none;
     }
 
     #galaxyCanvas {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       display: block;
-      opacity: 0.45;
+      opacity: 0.28;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .nebula-layer {
-      position: absolute;
+      position: fixed;
       inset: -14%;
+      z-index: 2;
       background:
         radial-gradient(ellipse 70% 50% at 22% 28%, rgba(56, 189, 248, 0.16), transparent 62%),
         radial-gradient(ellipse 65% 55% at 78% 36%, rgba(167, 139, 250, 0.16), transparent 64%),
@@ -100,8 +106,9 @@
 
     /* Transparent overlay so video & galaxy remain clearly visible across all sections */
     .transparent-overlay {
-      position: absolute;
+      position: fixed;
       inset: 0;
+      z-index: 3;
       background:
         linear-gradient(
           180deg,
@@ -914,13 +921,15 @@
     <video
       id="bgVideo"
       class="bg-video-media"
-      src="assets/background.mp4"
       autoplay
       muted
       loop
       playsinline
       preload="auto"
-    ></video>
+    >
+      <source src="assets/background.mp4" type="video/mp4" />
+      <source src="/assets/background.mp4" type="video/mp4" />
+    </video>
     <canvas id="galaxyCanvas"></canvas>
     <div class="nebula-layer"></div>
     <div class="transparent-overlay"></div>
@@ -1034,8 +1043,12 @@
           <!-- MUSIC PLAYER DECK WITH /assets/violence-district.jpg & /assets/music.mp3 -->
           <div class="music-deck" id="music-player">
             <div class="music-top-row">
-              <div class="music-cover-box">
-                <img src="assets/violence-district.jpg" alt="HANX HUB Music Cover" class="music-cover-img" />
+              <div class="music-cover-box" style="display: grid; place-items: center; background: linear-gradient(145deg, rgba(16, 28, 56, 0.92), rgba(28, 18, 54, 0.92));" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
               </div>
               <div class="music-track-info">
                 <div class="music-status-badge">
@@ -1319,10 +1332,22 @@
     function playBackgroundVideo() {
       if (!bgVideo) return;
       bgVideo.muted = true;
+      bgVideo.defaultMuted = true;
       bgVideo.playsInline = true;
-      if (bgVideo.paused) {
-        bgVideo.play().catch(() => {});
+      bgVideo.setAttribute("playsinline", "");
+      bgVideo.setAttribute("webkit-playsinline", "");
+      if (bgVideo.readyState === 0) {
+        bgVideo.load();
       }
+      const p = bgVideo.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    }
+
+    if (bgVideo) {
+      bgVideo.addEventListener("canplay", playBackgroundVideo, { once: true });
+      bgVideo.addEventListener("loadeddata", playBackgroundVideo, { once: true });
     }
 
     playBackgroundVideo();
