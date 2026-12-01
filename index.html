@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HANX HUB</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#090512;--bg2:#0d071c;--surf:#120a26;--surf2:#1a0f36;
+  --b:rgba(168,85,247,.20);--bhi:rgba(192,132,252,.48);
+  --fg:#f4f0fc;--fg2:#bfb4dc;--fgm:#8476a8;--fgd:#4a3f6b;
+  --pu:#6b21a8;--puhi:#c084fc;--pulo:#4c1d95;--gold:#e6be63;--gold2:#f2d799;
+  --F:'Space Grotesk',sans-serif;--B:'DM Sans',sans-serif;--M:'DM Mono',monospace;
+  --e:cubic-bezier(.22,1,.36,1);--es:cubic-bezier(.34,1.35,.64,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--B);
+  font-size:15px;line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer;border:none;background:none}
+
+.bg-media-wrap{position:fixed;inset:0;z-index:-5;pointer-events:none;overflow:hidden}
+#bgVideo{
+  width:100%;height:100%;object-fit:cover;
+  opacity:.24;filter:saturate(1.15) contrast(1.05) brightness(.68);
+  transform:scale(1.02);
+}
+.bg-vignette{
+  position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background:
+    radial-gradient(circle at 55% 15%, rgba(107,33,168,.22), transparent 56%),
+    radial-gradient(circle at 85% 82%, rgba(76,29,149,.20), transparent 52%),
+    linear-gradient(180deg, rgba(9,5,18,.84) 0%, rgba(9,5,18,.68) 55%, rgba(9,5,18,.98) 100%);
+}
+#c{position:fixed;inset:0;z-index:-3;pointer-events:none}
+.aurora{
+  position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(107,33,168,.24), transparent 46%),
+    radial-gradient(circle at 80% 76%, rgba(76,29,149,.22), transparent 48%);
+  filter:blur(56px);
+  animation:auroraShift 22s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{
+  0%{transform:translate3d(-1.5%,-1.5%,0) scale(1)}
+  100%{transform:translate3d(1.5%,2%,0) scale(1.04)}
+}
+#cg{
+  position:fixed;pointer-events:none;z-index:1;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,132,252,.09),transparent 68%);
+  transform:translate(-50%,-50%);display:none;
+}
+@media(pointer:fine){#cg{display:block}}
+
+.w{width:min(1120px,100%);margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+@media(max-width:420px){.w{padding-inline:16px}}
+
+#bar{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
+  background:rgba(9,5,18,.90);
+  border-bottom:1px solid rgba(192,132,252,.15);
+  transition:border-color .35s var(--e),background .35s var(--e);
+}
+#bar.on{border-color:rgba(192,132,252,.28);background:rgba(9,5,18,.96);box-shadow:0 8px 28px rgba(4,2,12,.45)}
+#bar .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:8px}
+
+.logo{
+  font-family:var(--F);font-weight:700;font-size:15px;letter-spacing:.18em;
+  cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;
+}
+.brand-mark{
+  width:28px;height:28px;border-radius:9px;object-fit:cover;
+  border:1px solid rgba(192,132,252,.32);
+}
+.logo em{
+  font-style:normal;
+  background:linear-gradient(115deg,#ffffff 0%,var(--puhi) 65%,var(--gold2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.nr{display:flex;align-items:center;gap:8px}
+.lang-btn{
+  font-family:var(--F);font-size:10px;font-weight:600;letter-spacing:.12em;
+  color:var(--fg2);padding:7px 11px;border-radius:10px;
+  border:1px solid rgba(192,132,252,.22);background:rgba(255,255,255,.03);
+  transition:border-color .28s var(--e),background .28s var(--e),color .28s var(--e);
+}
+.lang-btn:hover{border-color:var(--puhi);color:#fff;background:rgba(107,33,168,.18)}
+
+.hbtn{
+  width:40px;height:40px;border-radius:12px;
+  border:1px solid rgba(192,132,252,.22);background:rgba(255,255,255,.03);
+  display:grid;place-items:center;
+  transition:border-color .3s var(--e),background .3s var(--e),transform .3s var(--e);
+}
+.hbtn:hover{border-color:var(--puhi);background:rgba(107,33,168,.2)}
+.hbtn:active{transform:scale(.95)}
+.hlines{position:relative;width:17px;height:11px}
+.hlines span{
+  position:absolute;left:0;right:0;height:1.5px;
+  background:var(--fg);border-radius:2px;
+  transition:transform .42s var(--es),top .42s var(--es),opacity .25s ease,right .42s var(--es);
+  transform-origin:center;
+}
+.hlines span:nth-child(1){top:0}
+.hlines span:nth-child(2){top:4.75px;right:2px}
+.hlines span:nth-child(3){top:9.5px}
+.hbtn.open .hlines span:nth-child(1){top:4.75px;transform:rotate(45deg)}
+.hbtn.open .hlines span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hbtn.open .hlines span:nth-child(3){top:4.75px;transform:rotate(-45deg);right:0}
+
+.view{display:none}
+.view.active{display:block;animation:viewSmooth .48s var(--e) both}
+@keyframes viewSmooth{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+
+.hero-stagger{
+  opacity:0;transform:translateY(14px);
+  transition:opacity .7s var(--e),transform .7s var(--e);
+}
+.hero-stagger.in{opacity:1;transform:none}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:13px;
+  border:1px solid rgba(192,132,252,.22);
+  background:rgba(22,13,44,.75);
+  color:var(--fg);font-family:var(--F);font-size:12.5px;font-weight:500;letter-spacing:.03em;
+  transition:transform .32s var(--e),border-color .32s var(--e),background .32s var(--e),box-shadow .32s var(--e);
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--puhi);box-shadow:0 10px 24px rgba(76,29,149,.28)}
+.btn.p{
+  background:linear-gradient(135deg,#7e22ce 0%,#6b21a8 55%,#4c1d95 100%);
+  border-color:rgba(216,180,254,.38);
+  box-shadow:0 8px 24px rgba(107,33,168,.36);
+}
+.btn.p:hover{background:linear-gradient(135deg,#9333ea 0%,#7e22ce 55%,#5b21b6 100%)}
+.btn:active{transform:scale(.98)}
+
+.sl{font-family:var(--F);font-size:10px;letter-spacing:.2em;color:var(--puhi);margin-bottom:8px;text-transform:uppercase}
+.st{font-family:var(--F);font-size:clamp(30px,5vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin-bottom:10px}
+.ss{color:var(--fg2);font-size:14px;line-height:1.72;max-width:500px;font-weight:400}
+.sec{padding-block:clamp(34px,6vw,68px)}
+
+.hero{
+  min-height:calc(100svh - 105px);
+  display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px;
+  padding-top:clamp(24px,4vw,48px);
+  padding-bottom:clamp(36px,5.5vw,64px);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--F);font-size:10.5px;letter-spacing:.18em;color:var(--puhi);
+  margin-bottom:14px;text-transform:uppercase;
+}
+.hero-tag::before{content:'';width:18px;height:1px;background:var(--puhi)}
+.hero h1{
+  font-family:var(--F);font-size:clamp(38px,6.2vw,68px);
+  font-weight:700;line-height:1.02;letter-spacing:-.04em;margin-bottom:16px;
+}
+.gr{
+  background:linear-gradient(120deg,#ffffff 10%,var(--puhi) 70%,var(--gold2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-desc{
+  color:var(--fg2);font-size:15px;line-height:1.75;max-width:460px;margin-bottom:24px;font-weight:400;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+
+.hero-summary{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid rgba(192,132,252,.20);border-radius:16px;overflow:hidden;
+  background:linear-gradient(155deg,rgba(24,14,50,.86),rgba(11,6,24,.94));
+}
+.hs-cell{padding:13px 15px;border-right:1px solid rgba(192,132,252,.12)}
+.hs-cell:last-child{border-right:none}
+.hs-val{font-family:var(--F);font-size:15px;font-weight:600;color:var(--fg)}
+.hs-lbl{font-family:var(--F);font-size:9px;letter-spacing:.14em;color:var(--fgm);margin-top:3px}
+
+.hero-stage{
+  position:relative;border:1px solid rgba(192,132,252,.25);border-radius:24px;
+  padding:15px;
+  background:linear-gradient(165deg,rgba(24,14,50,.92),rgba(10,6,22,.97));
+  display:flex;flex-direction:column;gap:12px;overflow:hidden;
+  box-shadow:0 22px 60px rgba(4,2,12,.72);
+  transition:transform .45s var(--e),border-color .45s var(--e);
+}
+.hero-stage:hover{border-color:rgba(192,132,252,.42);transform:translateY(-3px)}
+
+.thumb-frame{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(192,132,252,.2);
+  background:linear-gradient(145deg,#180b33,#0a0517);
+}
+.thumb-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:contrast(1.06) saturate(1.14);
+  transition:transform .75s var(--e);
+}
+.hero-stage:hover .thumb-img{transform:scale(1.03)}
+.thumb-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,5,18,.04) 0%,rgba(9,5,18,.18) 55%,rgba(9,5,18,.92) 100%);
+}
+.thumb-badge{
+  position:absolute;top:10px;left:10px;z-index:2;
+  font-family:var(--F);font-size:8.5px;letter-spacing:.16em;color:var(--gold2);
+  background:rgba(9,5,18,.78);border:1px solid rgba(230,190,99,.3);
+  padding:4px 10px;border-radius:999px;
+}
+.thumb-title-bar{position:absolute;left:14px;right:14px;bottom:11px;z-index:2}
+.thumb-game{font-family:var(--F);font-size:15px;font-weight:600;color:#fff}
+.thumb-sub{font-size:11px;color:var(--fg2)}
+
+.sonic-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 13px;border-radius:14px;
+  border:1px solid rgba(192,132,252,.16);background:rgba(255,255,255,.025);
+}
+.mini-orb{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%,#e9d5ff,#7e22ce 60%,#4c1d95 100%);
+  display:grid;place-items:center;font-family:var(--F);font-weight:700;font-size:11px;color:#fff;
+}
+.eq-bars{display:flex;align-items:flex-end;gap:3px;height:20px}
+.eq-bars span{
+  width:3px;height:5px;border-radius:99px;
+  background:linear-gradient(to top,#4c1d95,var(--puhi));
+  transition:height .14s ease;
+}
+
+.search-box{position:relative;margin-top:18px;max-width:440px}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--fgm);pointer-events:none}
+.search-input{
+  width:100%;padding:11px 36px 11px 40px;border-radius:13px;
+  border:1px solid rgba(192,132,252,.22);background:rgba(18,10,38,.88);
+  color:var(--fg);font-size:13.5px;outline:none;transition:border-color .25s var(--e);
+}
+.search-input::placeholder{color:var(--fgm)}
+.search-input:focus{border-color:var(--puhi)}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--fgm);font-size:12px;padding:4px 7px;display:none}
+.search-clear.show{display:block}
+.search-empty{display:none;margin-top:20px;padding:22px;border-radius:16px;border:1px dashed rgba(192,132,252,.22);color:var(--fgm);font-size:13px;text-align:center}
+.search-empty.show{display:block}
+
+.fcard{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  border:1px solid rgba(192,132,252,.22);border-radius:22px;overflow:hidden;
+  background:linear-gradient(155deg,var(--surf),var(--bg2));
+  transition:transform .38s var(--e),border-color .38s var(--e);
+  margin-top:20px;
+}
+.fcard:hover{border-color:rgba(192,132,252,.42);transform:translateY(-2px)}
+.fbody{padding:clamp(20px,3.8vw,36px)}
+.fbadge{display:inline-block;border:1px solid rgba(230,190,99,.28);color:var(--gold2);border-radius:100px;padding:4px 11px;font-size:9px;letter-spacing:.15em;font-family:var(--F);margin-bottom:12px;background:rgba(230,190,99,.06)}
+.ftitle{font-family:var(--F);font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin-bottom:10px}
+.fdesc{color:var(--fg2);font-size:14px;line-height:1.72;margin-bottom:18px}
+.sblock{border:1px solid rgba(192,132,252,.2);border-radius:14px;background:rgba(6,3,14,.75);overflow:hidden;margin-top:16px}
+.stop{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.06);font-size:9px;letter-spacing:.14em;color:var(--fg2);font-family:var(--F)}
+.scode{padding:12px 13px;font-family:var(--M);font-size:11px;line-height:1.6;color:var(--puhi);white-space:pre-wrap;word-break:break-all;margin:0}
+.cbtn{font-size:9px;letter-spacing:.1em;font-family:var(--F);color:var(--fg);background:rgba(107,33,168,.28);border:1px solid rgba(192,132,252,.28);border-radius:7px;padding:4px 10px;transition:.25s var(--e)}
+.cbtn:hover{border-color:var(--puhi);background:rgba(107,33,168,.42)}
+
+.fart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:220px;background:linear-gradient(145deg,#180b33,#0a0517)}
+.fart-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.96;filter:contrast(1.06) saturate(1.14);transition:transform .75s var(--e)}
+.fcard:hover .fart-bg-img{transform:scale(1.03)}
+.fart-scrim{position:relative;z-index:2;padding:18px 20px;background:linear-gradient(to top,rgba(9,5,18,.94) 15%,rgba(9,5,18,.22) 75%,transparent)}
+.atitle{font-family:var(--F);font-size:20px;font-weight:600;line-height:1.15}
+.atitle small{display:block;font-size:8.5px;letter-spacing:.18em;color:var(--puhi);margin-top:4px;font-weight:500}
+
+.tiles,.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tile,.ecard{
+  border:1px solid rgba(192,132,252,.18);border-radius:18px;padding:20px;
+  background:linear-gradient(155deg,rgba(22,12,46,.88),rgba(10,6,22,.95));
+  transition:transform .35s var(--e),border-color .35s var(--e);
+}
+.tile:hover,.ecard:hover{transform:translateY(-2px);border-color:rgba(192,132,252,.4)}
+.tnum,.elbl{font-family:var(--F);font-size:9px;letter-spacing:.16em;color:var(--puhi);margin-bottom:8px}
+.tile h3,.ecard h3{font-family:var(--F);font-size:16px;font-weight:600;margin-bottom:6px}
+.tile p,.ecard p{font-size:13px;line-height:1.68;color:var(--fg2)}
+.etag{
+  display:inline-block;margin-top:10px;font-family:var(--F);font-size:9px;letter-spacing:.12em;
+  color:var(--gold2);background:rgba(230,190,99,.08);border:1px solid rgba(230,190,99,.24);
+  padding:3px 9px;border-radius:999px;
+}
+
+.agrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.acard,.scard{border:1px solid rgba(192,132,252,.18);border-radius:18px;padding:20px;background:linear-gradient(155deg,rgba(22,12,46,.88),rgba(10,6,22,.95));transition:transform .35s var(--e),border-color .35s var(--e);position:relative}
+.acard:hover,.scard:hover{border-color:rgba(192,132,252,.4);transform:translateY(-2px)}
+.albl{font-size:9px;letter-spacing:.18em;color:var(--puhi);font-family:var(--F);margin-bottom:8px}
+.acard h3,.sname{font-family:var(--F);font-size:18px;font-weight:600;margin-bottom:6px}
+.acard p{color:var(--fg2);font-size:13px;line-height:1.7}
+.shandle{color:var(--fgm);font-size:12px}
+.sarr{position:absolute;top:18px;right:18px;font-size:15px;color:var(--fgm);transition:.28s var(--e)}
+.scard:hover .sarr{color:var(--puhi);transform:translate(2px,-2px)}
+
+#community.view.active{display:flex;flex-direction:column}
+.chat-shell{display:flex;flex-direction:column;height:calc(100svh - 60px);position:relative;overflow:hidden}
+.chat-topbar{
+  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px max(20px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid rgba(192,132,252,.16);background:rgba(13,7,28,.92);
+}
+.cav{
+  width:36px;height:36px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,#7e22ce,#4c1d95);
+  border:1px solid rgba(192,132,252,.35);
+  display:grid;place-items:center;font-family:var(--F);font-size:14px;font-weight:700;color:#fff;
+}
+.cname{font-family:var(--F);font-size:13.5px;font-weight:600}
+.csub{font-size:11px;color:var(--fgm)}
+.chat-actions{display:flex;align-items:center;gap:8px}
+.cpill{
+  display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.14em;font-family:var(--F);
+  border:1px solid rgba(192,132,252,.26);color:var(--puhi);padding:5px 10px;border-radius:100px;
+  background:rgba(107,33,168,.14);
+}
+.cpill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--puhi)}
+.reset-btn{
+  font-family:var(--F);font-size:10px;letter-spacing:.08em;font-weight:500;
+  padding:6px 11px;border-radius:10px;border:1px solid var(--b);
+  background:rgba(255,255,255,.03);color:var(--fg2);transition:.25s var(--e);
+}
+.reset-btn:hover{border-color:var(--puhi);color:var(--fg)}
+
+.chat-log{
+  flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;
+  padding:18px max(20px,env(safe-area-inset-left,0px));scroll-behavior:smooth;
+}
+.bub{max-width:82%;padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.bub.bot{align-self:flex-start;background:rgba(22,13,46,.9);border:1px solid rgba(192,132,252,.18);color:var(--fg);border-bottom-left-radius:4px}
+.bub.user{align-self:flex-end;background:linear-gradient(135deg,#7e22ce,#581c87);border:1px solid rgba(192,132,252,.3);color:#fff;border-bottom-right-radius:4px}
+.bub.err{background:rgba(90,14,26,.7);border-color:rgba(248,113,113,.35);color:#fecaca}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.qchip{font-family:var(--F);font-size:11px;border:1px solid rgba(192,132,252,.22);background:rgba(107,33,168,.12);color:var(--fg2);border-radius:100px;padding:6px 12px;transition:.25s var(--e)}
+.qchip:hover{background:rgba(107,33,168,.24);border-color:var(--puhi);color:#fff}
+.tdots{display:flex;align-items:center;gap:5px;padding:3px 2px}
+.tdots span{width:6px;height:6px;border-radius:50%;background:var(--puhi);opacity:.45;animation:td 1.3s ease-in-out infinite}
+.tdots span:nth-child(2){animation-delay:.18s}
+.tdots span:nth-child(3){animation-delay:.36s}
+@keyframes td{0%,80%,100%{transform:scale(1);opacity:.45}40%{transform:scale(1.25);opacity:1}}
+
+.chat-bar{
+  flex-shrink:0;padding:12px max(16px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-bottom,0px));
+  background:rgba(9,5,18,.94);border-top:1px solid rgba(192,132,252,.15);
+}
+.chat-form{display:flex;gap:8px;align-items:flex-end}
+.cinput{
+  flex:1;min-width:0;resize:none;overflow:hidden;background:rgba(255,255,255,.04);
+  border:1px solid var(--b);color:var(--fg);padding:11px 14px;border-radius:14px;
+  font-size:14px;line-height:1.5;outline:none;transition:.25s var(--e);min-height:44px;max-height:120px;
+}
+.cinput::placeholder{color:var(--fgm)}
+.cinput:focus{border-color:var(--puhi)}
+.csend{
+  flex-shrink:0;width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,#7e22ce,#581c87);border:1px solid rgba(192,132,252,.32);
+  color:#fff;font-size:16px;display:grid;place-items:center;transition:.28s var(--e);
+}
+.csend:hover{transform:translateY(-1px);background:linear-gradient(135deg,#9333ea,#6b21a8)}
+.csend:disabled{opacity:.4;cursor:wait}
+.cnote{text-align:center;color:var(--fgm);font-size:10px;padding-top:6px;font-family:var(--F);letter-spacing:.05em}
+
+.supcard{
+  margin-top:24px;border:1px solid rgba(192,132,252,.22);border-radius:22px;
+  padding:clamp(22px,4vw,36px);
+  background:radial-gradient(ellipse at 85% 15%,rgba(107,33,168,.24),transparent 65%),var(--surf);
+}
+.supcard h3{font-family:var(--F);font-size:22px;font-weight:600;margin-bottom:8px}
+.supcard p{color:var(--fg2);font-size:14px;line-height:1.72;max-width:460px;margin-bottom:18px}
+
+footer{border-top:1px solid rgba(192,132,252,.12);padding-block:18px 40px}
+footer .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fc{font-size:11px;color:var(--fgm);font-family:var(--F);letter-spacing:.06em}
+
+.veil{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(4,2,10,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .38s var(--e);
+}
+.veil.on{opacity:1;pointer-events:auto}
+
+.drawer{
+  position:fixed;z-index:310;
+  top:max(10px,env(safe-area-inset-top,0px));
+  right:max(10px,env(safe-area-inset-right,0px));
+  bottom:max(10px,env(safe-area-inset-bottom,0px));
+  width:min(336px,calc(100vw - 20px));
+  border-radius:24px;
+  background:linear-gradient(165deg,rgba(18,10,38,.97),rgba(8,4,18,.99));
+  border:1px solid rgba(192,132,252,.24);
+  box-shadow:0 24px 64px rgba(3,1,10,.82);
+  transform:translate3d(calc(100% + 24px),0,0) scale(.98);
+  opacity:0;
+  transition:transform .46s var(--e),opacity .36s var(--e);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.drawer.on{transform:translate3d(0,0,0) scale(1);opacity:1}
+
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid rgba(192,132,252,.12)}
+.d-logo{font-family:var(--F);font-weight:700;font-size:14.5px;letter-spacing:.18em;display:flex;align-items:center;gap:9px}
+.d-logo em{font-style:normal;background:linear-gradient(115deg,#ffffff,var(--puhi),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.d-close{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--fg2);border:1px solid rgba(192,132,252,.18);background:rgba(255,255,255,.03);transition:.28s var(--e)}
+.d-close:hover{border-color:var(--puhi);color:#fff;background:rgba(107,33,168,.2)}
+
+.d-nav{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.nl{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 13px;border-radius:15px;border:1px solid transparent;
+  font-family:var(--F);font-size:15px;font-weight:500;color:var(--fg2);
+  opacity:0;transform:translateX(14px);
+  transition:transform .34s var(--e),background .25s var(--e),color .25s var(--e),border-color .25s var(--e),opacity .36s var(--e);
+}
+.drawer.on .nl{opacity:1;transform:translateX(0)}
+.drawer.on .nl:nth-child(1){transition-delay:.04s}
+.drawer.on .nl:nth-child(2){transition-delay:.07s}
+.drawer.on .nl:nth-child(3){transition-delay:.10s}
+.drawer.on .nl:nth-child(4){transition-delay:.13s}
+.drawer.on .nl:nth-child(5){transition-delay:.16s}
+.drawer.on .nl:nth-child(6){transition-delay:.19s}
+.drawer.on .nl:nth-child(7){transition-delay:.22s}
+
+.nl-left{display:flex;align-items:center;gap:11px}
+.nl-ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
+  background:rgba(107,33,168,.12);border:1px solid rgba(192,132,252,.16);color:var(--puhi);transition:.28s var(--e);
+}
+.nl-ico svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nl-right{display:flex;align-items:center;gap:8px}
+.nl-tag{font-family:var(--F);font-size:8.5px;letter-spacing:.12em;padding:3px 8px;border-radius:999px;border:1px solid rgba(192,132,252,.16);background:rgba(255,255,255,.02);color:var(--fgm);transition:.25s var(--e)}
+.nl-arr{font-size:13px;color:var(--fgd);transition:transform .25s var(--e),color .25s var(--e)}
+
+.nl:hover,.nl.cur{color:#fff;background:rgba(107,33,168,.2);border-color:rgba(192,132,252,.3)}
+.nl:hover .nl-ico,.nl.cur .nl-ico{background:var(--pu);border-color:var(--puhi);color:#fff}
+.nl:hover .nl-tag,.nl.cur .nl-tag{border-color:rgba(192,132,252,.35);color:var(--puhi)}
+.nl:hover .nl-arr,.nl.cur .nl-arr{color:var(--puhi);transform:translateX(2px)}
+
+.d-foot{padding:13px 16px 16px;border-top:1px solid rgba(192,132,252,.12);background:rgba(0,0,0,.2)}
+.d-socials{display:flex;gap:8px;margin-bottom:10px}
+.d-soc{flex:1;height:38px;border-radius:11px;border:1px solid rgba(192,132,252,.18);background:rgba(255,255,255,.03);display:grid;place-items:center;color:var(--fg2);transition:.28s var(--e)}
+.d-soc svg{width:15px;height:15px;fill:currentColor;display:block}
+.d-soc:hover{border-color:var(--puhi);color:#fff;background:rgba(107,33,168,.2)}
+.d-copy{font-family:var(--F);font-size:9px;letter-spacing:.14em;color:var(--fgm);text-align:center}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.05s}
+.rv[data-d="2"]{transition-delay:.10s}
+.rv[data-d="3"]{transition-delay:.15s}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:24px;padding-bottom:42px;gap:24px}
+  .fcard{grid-template-columns:1fr}
+  .fart{order:-1;min-height:200px}
+  .tiles,.egrid,.agrid,.sgrid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .hero h1{font-size:clamp(34px,9.8vw,46px)}
+  .hero-summary{grid-template-columns:1fr}
+  .hs-cell{border-right:none;border-bottom:1px solid rgba(192,132,252,.12)}
+  .hs-cell:last-child{border-bottom:none}
+  .bub{max-width:92%}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-media-wrap">
+  <video id="bgVideo" autoplay loop muted playsinline preload="auto">
+    <source src="assets/background.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="bg-vignette"></div>
+<canvas id="c"></canvas>
+<div class="aurora"></div>
+<div id="cg"></div>
+
+<div id="bar">
+  <div class="w">
+    <div class="logo" id="logoHome">
+      <img class="brand-mark" src="assets/logo.png" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
+      <span>HANX <em>HUB</em></span>
+    </div>
+    <div class="nr">
+      <button class="lang-btn" id="langBtn" type="button" title="Switch Language">ID ⇄ EN</button>
+      <button class="hbtn" id="hamb" aria-label="Menu">
+        <div class="hlines"><span></span><span></span><span></span></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="view active" id="home">
+  <div class="w">
+    <div class="hero">
+      <div>
+        <div class="hero-tag hero-stagger" id="heroTag">HANX HUB</div>
+        <h1 class="hero-stagger" id="heroH1">Kenalan dengan<br><span class="gr">HANX HUB.</span></h1>
+        <p class="hero-desc hero-stagger" id="heroDesc">Ruang script Luau dan eksperimen Roblox yang dirawat secara rutin dengan antarmuka ringkas, stabil, dan gratis untuk komunitas.</p>
+
+        <div class="hero-cta hero-stagger">
+          <button class="btn p" data-page="projects" id="ctaProjects">Jelajahi Projects</button>
+          <button class="btn" data-page="executor" id="ctaExecutor">Panduan Executor</button>
+          <button class="btn" data-page="about" id="ctaAbout">Tentang HANX HUB</button>
+        </div>
+
+        <div class="hero-summary hero-stagger">
+          <div class="hs-cell">
+            <div class="hs-val" id="sumPlatform">Roblox Luau</div>
+            <div class="hs-lbl" id="sumPlatformLbl">FOKUS UTAMA</div>
+          </div>
+          <div class="hs-cell">
+            <div class="hs-val" id="sumRelease">V3.0.3</div>
+            <div class="hs-lbl" id="sumReleaseLbl">RILIS AKTIF</div>
+          </div>
+          <div class="hs-cell">
+            <div class="hs-val" id="sumAccess">Gratis &amp; Terbuka</div>
+            <div class="hs-lbl" id="sumAccessLbl">AKSES KOMUNITAS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage hero-stagger" id="heroStage">
+        <div class="thumb-frame">
+          <img class="thumb-img vd-artwork" src="assets/7897.jpg" alt="HANX HUB Violence District">
+          <div class="thumb-scrim"></div>
+          <div class="thumb-badge">HANX HUB</div>
+          <div class="thumb-title-bar">
+            <div class="thumb-game">HANX HUB · Violence District</div>
+            <div class="thumb-sub" id="heroThumbSub">Script modular, rapi, dan diperbarui berkala</div>
+          </div>
+        </div>
+
+        <div class="sonic-row">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="mini-orb">H</div>
+            <div>
+              <div style="font-family:var(--F);font-size:10px;letter-spacing:.14em;color:var(--puhi)" id="stageCaption">HANX AMBIENT</div>
+              <div style="font-size:11px;color:var(--fgm)" id="stageSub">Sentuh atau geser layar untuk mengaktifkan audio</div>
+            </div>
+          </div>
+          <div class="eq-bars" id="eqBars">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="projects">
+  <div class="w sec">
+    <div class="rv">
+      <div class="sl" id="projLabel">Arsip Proyek</div>
+      <h2 class="st" id="projTitle">Projects.</h2>
+      <p class="ss" id="projSub">Daftar script dan modul yang sedang dikelola oleh HANX HUB.</p>
+
+      <div class="search-box">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="projSearch" type="search" placeholder="Cari project atau modul..." autocomplete="off">
+        <button class="search-clear" id="projSearchClear" type="button" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+
+    <article class="fcard searchable rv" data-search="violence district auto parry visuals killer anti-lag roblox luau v3.0.3" data-d="1">
+      <div class="fbody">
+        <div class="fbadge">RILIS UTAMA · V3.0.3</div>
+        <h3 class="ftitle">Violence District</h3>
+        <p class="fdesc" id="vdDesc">Script utama HANX HUB dengan modul Auto Parry, Visuals, Killer, dan optimasi performa. Catatan pembaruan dibagikan di Discord resmi.</p>
+        <a class="btn p" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" id="viewUpdatesBtn">Catatan Update</a>
+        <div class="sblock">
+          <div class="stop"><span>LOADSTRING · V3.0.3</span><button class="cbtn" id="copybtn">Salin</button></div>
+          <pre class="scode" id="scriptcode">loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/203c4d/kT-594voVkniYhNU"))()</pre>
+        </div>
+      </div>
+      <div class="fart">
+        <img class="fart-bg-img vd-artwork" src="assets/7897.jpg" alt="Violence District">
+        <div class="fart-scrim">
+          <div class="atitle">Violence District<small>HANX HUB · V3.0.3</small></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="tiles">
+      <article class="tile searchable rv" data-search="violence district release v3 roblox" data-d="1">
+        <div class="tnum">MODUL · V3.0.3</div>
+        <h3>Violence District</h3>
+        <p id="tile1Desc">Script utama dengan struktur tab yang terpisah agar mudah diatur.</p>
+      </article>
+      <article class="tile searchable rv" data-search="experiments wip testing concepts lab" data-d="2">
+        <div class="tnum">UJI COBA</div>
+        <h3 id="tile2Title">Eksperimen</h3>
+        <p id="tile2Desc">Pengujian fitur baru dan penyesuaian performa sebelum rilis penuh.</p>
+      </article>
+      <article class="tile searchable rv" data-search="more projects archive coming soon releases" data-d="3">
+        <div class="tnum">ARSIP</div>
+        <h3 id="tile3Title">Rilis Berikutnya</h3>
+        <p id="tile3Desc">Proyek tambahan akan ditambahkan bertahap sesuai kebutuhan.</p>
+      </article>
+    </div>
+
+    <div class="search-empty" id="projEmpty">Tidak ada project yang cocok.</div>
+  </div>
+</section>
+
+<section class="view" id="executor">
+  <div class="w sec">
+    <div class="rv">
+      <div class="sl" id="execLabel">Kompatibilitas &amp; Panduan</div>
+      <h2 class="st" id="execTitle">Executor.</h2>
+      <p class="ss" id="execSub">Informasi executor yang umum dipakai untuk menjalankan loadstring HANX HUB di perangkat mobile maupun desktop.</p>
+    </div>
+
+    <div class="egrid">
+      <article class="ecard rv" data-d="1">
+        <div class="elbl">MOBILE · ANDROID</div>
+        <h3>Delta Executor</h3>
+        <p id="execDeltaDesc">Digunakan untuk pengujian script Luau di Android. Pastikan versi executor selalu diperbarui setelah update patch game.</p>
+        <span class="etag">ANDROID</span>
+      </article>
+      <article class="ecard rv" data-d="2">
+        <div class="elbl">DESKTOP · WINDOWS</div>
+        <h3>Solara &amp; Xeno</h3>
+        <p id="execDesktopDesc">Pilihan ringan di PC untuk menjalankan script Luau dengan dukungan fungsi dasar yang stabil.</p>
+        <span class="etag">WINDOWS</span>
+      </article>
+      <article class="ecard rv" data-d="3">
+        <div class="elbl">DESKTOP · WINDOWS</div>
+        <h3>Wave</h3>
+        <p id="execWaveDesc">Alternatif executor di Windows untuk skenario pengujian fitur dan modul yang lebih kompleks.</p>
+        <span class="etag">WINDOWS</span>
+      </article>
+    </div>
+
+    <div class="sblock rv" data-d="2" style="margin-top:20px">
+      <div class="stop">
+        <span id="execGuideTop">LANGKAH PENGGUNAAN LOADSTRING</span>
+        <button class="cbtn" id="execCopyBtn">Salin Loadstring</button>
+      </div>
+      <pre class="scode" id="execSteps">1. Buka executor yang kompatibel dan masuk ke dalam game.
+2. Salin loadstring resmi HANX HUB dari halaman Projects.
+3. Tempel ke editor executor, lalu jalankan (Execute) dan tunggu UI termuat.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="about">
+  <div class="w sec">
+    <div class="rv"><div class="sl" id="aboutLabel">Tentang Proyek</div><h2 class="st" id="aboutTitle">HANX HUB.</h2><p class="ss" id="aboutSub">Dikembangkan secara mandiri dengan fokus pada kerapihan kode dan kenyamanan pakai.</p></div>
+    <div class="agrid">
+      <article class="acard rv" data-d="1"><div class="albl">PENGEMBANGAN</div><h3 id="about1Title">Sederhana dan terstruktur.</h3><p id="about1Desc">HANX HUB disusun dengan pendekatan modular agar mudah dipelihara, mudah diperbarui, dan tidak membebani antarmuka saat digunakan.</p></article>
+      <article class="acard rv" data-d="2"><div class="albl">KOMUNITAS</div><h3 id="about2Title">Masukan pengguna.</h3><p id="about2Desc">Laporan bug, saran fitur, dan pengujian dari komunitas membantu menjaga kualitas script tetap relevan di tiap pembaruan.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="social">
+  <div class="w sec">
+    <div class="rv"><div class="sl" id="socLabel">Kanal Resmi</div><h2 class="st" id="socTitle">Social.</h2><p class="ss" id="socSub">Tautan resmi untuk informasi rilis, diskusi komunitas, dan klip.</p></div>
+    <div class="sgrid">
+      <a class="scard rv" href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" data-d="1"><span class="sarr">↗</span><div class="sname">YouTube</div><small class="shandle">@hannxhub · Video &amp; showcase</small></a>
+      <a class="scard rv" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" data-d="2"><span class="sarr">↗</span><div class="sname">Discord</div><small class="shandle">HANX HUB Official · Komunitas</small></a>
+      <a class="scard rv" href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" data-d="3"><span class="sarr">↗</span><div class="sname">TikTok</div><small class="shandle">@whoohnbro_ · Klip singkat</small></a>
+      <a class="scard rv" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" data-d="4"><span class="sarr">↗</span><div class="sname">Saweria</div><small class="shandle">Dukungan sukarela</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="community">
+  <div class="chat-shell">
+    <div class="chat-topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="cav">H</div>
+        <div>
+          <div class="cname">HANX Gemini AI</div>
+          <div class="csub" id="modelBadge">gemini-2.5-flash · HANX HUB Assistant</div>
+        </div>
+      </div>
+      <div class="chat-actions">
+        <button class="reset-btn" id="clearChatBtn" type="button">Reset Chat</button>
+        <div class="cpill" id="aiStatusPill">ONLINE</div>
+      </div>
+    </div>
+
+    <div class="chat-log" id="chatlog">
+      <div class="bub bot" id="chatWelcome">Halo. Ada yang ingin ditanyakan seputar HANX HUB, modul Violence District, atau struktur kode Luau?</div>
+      <div class="qchips" id="qchipsWrap">
+        <button class="qchip" data-q-id="f1">Fitur HANX HUB</button>
+        <button class="qchip" data-q-id="f2">Cara pakai script</button>
+        <button class="qchip" data-q-id="f3">Contoh Luau</button>
+        <button class="qchip" data-q-id="f4">Discord HANX HUB</button>
+      </div>
+    </div>
+
+    <div class="chat-bar">
+      <form class="chat-form" id="chatform">
+        <textarea class="cinput" id="chatinput" placeholder="Tulis pertanyaan…" autocomplete="off" rows="1"></textarea>
+        <button class="csend" type="submit" id="sendbt" aria-label="Send">↑</button>
+      </form>
+      <div class="cnote" id="chatNote">HANX HUB · Gemini Assistant</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="support">
+  <div class="w sec">
+    <div class="rv"><div class="sl" id="supLabel">Dukungan</div><h2 class="st" id="supTitle">Support.</h2><p class="ss" id="supSub">Dukungan bersifat sukarela dan tidak membuka akses fitur berbayar.</p></div>
+    <div class="supcard rv" data-d="1">
+      <div class="albl">SAWERIA</div>
+      <h3 id="supCardTitle">Dukung pengembangan HANX HUB.</h3>
+      <p id="supCardDesc">Jika dirasa bermanfaat, dukungan opsional dapat dikirimkan melalui Saweria untuk membantu keberlangsungan pengujian dan pembaruan.</p>
+      <a class="btn p" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" id="supBtn">Buka Saweria</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="w">
+    <span class="fc">© 2026 HANX HUB</span>
+    <span class="fc" id="footRight">Roblox · Luau</span>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<nav class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head">
+    <div class="d-logo">
+      <img class="brand-mark" src="assets/logo.png" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
+      <span>HANX <em>HUB</em></span>
+    </div>
+    <button class="d-close" id="xbtn" aria-label="Close Menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="d-nav">
+    <a class="nl cur" href="#" data-page="home">
+      <span class="nl-left">
+        <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg></span>
+        <span id="navHome">Home</span>
+      </span>
+      <span class="nl-right"><span class="nl-tag">HUB</span><span class="nl-arr">›</span></span>
+    </a>
+
+    <a class="nl" href="#" data-page="projects">
+      <span class="nl-left">
+        <span class="nl-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span id="navProjects">Projects</span>
+      </span>
+      <span class="nl-right"><span class="nl-tag">V3.0.3</span><span class="nl-arr">›</span></span>
+    </a>
+
+    <a class="nl" href="#" data-page="executor">
+      <span class="nl-left">
+        <span class="nl-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+        <span id="navExecutor">Executor</span>
+      </span>
+      <span class="nl-right"><span class="nl-tag" id="navExecTag">PANDUAN</span><span class="nl-arr">›</span></span>
+    </a>
+
+    <a class="nl" href="#" data-page="about">
+      <span class="nl-left">
+        <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span id="navAbout">About</span>
+      </span>
+      <span class="nl-right"><span class="nl-tag">INFO</span><span class="nl-arr">›</span></span>
+    </a>
+
+    <a class="nl" href="#" data-page="social">
+      <span class="nl-left">
+        <span class="nl-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <span id="navSocial">Social</span>
+      </span>
+      <span class="nl-right"><span class="nl-tag">LINKS</span><span class="nl-arr">›</span></span>
+    </a>
+
+    <a class="nl" href="#" data-page="community">
+      <span class="nl-left">
+        <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg></span>
+        <span id="navAi">AI Chat</span>
+      </span>
+      <span class="nl-right"><span class="nl-tag">GEMINI</span><span class="nl-arr">›</span></span>
+    </a>
+
+    <a class="nl" href="#" data-page="support">
+      <span class="nl-left">
+        <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span id="navSupport">Support</span>
+      </span>
+      <span class="nl-right"><span class="nl-tag" id="navSupTag">SAWERIA</span><span class="nl-arr">›</span></span>
+    </a>
+  </div>
+
+  <div class="d-foot">
+    <div class="d-socials">
+      <a class="d-soc" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </a>
+      <a class="d-soc" href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a class="d-soc" href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+    </div>
+    <div class="d-copy">© 2026 HANX HUB</div>
+  </div>
+</nav>
+
+<audio id="audio" loop preload="auto"></audio>
+
+<script>
+function detectVisitorLang(){
+  const saved = localStorage.getItem("hanx_lang");
+  if(saved === "id" || saved === "en") return saved;
+  const navLangs = [navigator.language, ...(navigator.languages || [])].filter(Boolean).map(s=>s.toLowerCase());
+  if(navLangs.some(l=>l.startsWith("id"))) return "id";
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if(["Asia/Jakarta","Asia/Makassar","Asia/Jayapura","Asia/Pontianak"].includes(tz)) return "id";
+  }catch(_){}
+  return "id";
+}
+
+const I18N = {
+  id: {
+    heroTag: "HANX HUB",
+    heroH1: 'Kenalan dengan<br><span class="gr">HANX HUB.</span>',
+    heroDesc: "Ruang script Luau dan eksperimen Roblox yang dirawat secara rutin dengan antarmuka ringkas, stabil, dan gratis untuk komunitas.",
+    ctaProjects: "Jelajahi Projects",
+    ctaExecutor: "Panduan Executor",
+    ctaAbout: "Tentang HANX HUB",
+    sumPlatform: "Roblox Luau",
+    sumPlatformLbl: "FOKUS UTAMA",
+    sumRelease: "V3.0.3",
+    sumReleaseLbl: "RILIS AKTIF",
+    sumAccess: "Gratis & Terbuka",
+    sumAccessLbl: "AKSES KOMUNITAS",
+    heroThumbSub: "Script modular, rapi, dan diperbarui berkala",
+    stageCaption: "HANX AMBIENT",
+    stageSub: "Sentuh atau geser layar untuk mengaktifkan audio",
+    projLabel: "Arsip Proyek",
+    projTitle: "Projects.",
+    projSub: "Daftar script dan modul yang sedang dikelola oleh HANX HUB.",
+    searchPh: "Cari project atau modul...",
+    searchEmpty: "Tidak ada project yang cocok.",
+    vdDesc: "Script utama HANX HUB dengan modul Auto Parry, Visuals, Killer, dan optimasi performa. Catatan pembaruan dibagikan di Discord resmi.",
+    viewUpdates: "Catatan Update",
+    copy: "Salin",
+    copied: "Tersalin",
+    copyLoadstring: "Salin Loadstring",
+    tile1Desc: "Script utama dengan struktur tab yang terpisah agar mudah diatur.",
+    tile2Title: "Eksperimen",
+    tile2Desc: "Pengujian fitur baru dan penyesuaian performa sebelum rilis penuh.",
+    tile3Title: "Rilis Berikutnya",
+    tile3Desc: "Proyek tambahan akan ditambahkan bertahap sesuai kebutuhan.",
+    execLabel: "Kompatibilitas & Panduan",
+    execTitle: "Executor.",
+    execSub: "Informasi executor yang umum dipakai untuk menjalankan loadstring HANX HUB di perangkat mobile maupun desktop.",
+    execDeltaDesc: "Digunakan untuk pengujian script Luau di Android. Pastikan versi executor selalu diperbarui setelah update patch game.",
+    execDesktopDesc: "Pilihan ringan di PC untuk menjalankan script Luau dengan dukungan fungsi dasar yang stabil.",
+    execWaveDesc: "Alternatif executor di Windows untuk skenario pengujian fitur dan modul yang lebih kompleks.",
+    execGuideTop: "LANGKAH PENGGUNAAN LOADSTRING",
+    execSteps: "1. Buka executor yang kompatibel dan masuk ke dalam game.\n2. Salin loadstring resmi HANX HUB dari halaman Projects.\n3. Tempel ke editor executor, lalu jalankan (Execute) dan tunggu UI termuat.",
+    aboutLabel: "Tentang Proyek",
+    aboutTitle: "HANX HUB.",
+    aboutSub: "Dikembangkan secara mandiri dengan fokus pada kerapihan kode dan kenyamanan pakai.",
+    about1Title: "Sederhana dan terstruktur.",
+    about1Desc: "HANX HUB disusun dengan pendekatan modular agar mudah dipelihara, mudah diperbarui, dan tidak membebani antarmuka saat digunakan.",
+    about2Title: "Masukan pengguna.",
+    about2Desc: "Laporan bug, saran fitur, dan pengujian dari komunitas membantu menjaga kualitas script tetap relevan di tiap pembaruan.",
+    socLabel: "Kanal Resmi",
+    socTitle: "Social.",
+    socSub: "Tautan resmi untuk informasi rilis, diskusi komunitas, dan klip.",
+    navHome: "Home",
+    navProjects: "Projects",
+    navExecutor: "Executor",
+    navExecTag: "PANDUAN",
+    navAbout: "About",
+    navSocial: "Social",
+    navAi: "AI Chat",
+    navSupport: "Support",
+    navSupTag: "SAWERIA",
+    chatWelcome: "Halo. Ada yang ingin ditanyakan seputar HANX HUB, modul Violence District, atau struktur kode Luau?",
+    chatPh: "Tulis pertanyaan…",
+    resetChat: "Reset Chat",
+    q1: "Fitur HANX HUB",
+    q2: "Cara pakai script",
+    q3: "Contoh Luau",
+    q4: "Discord HANX HUB",
+    ask1: "Apa saja fitur utama HANX HUB di Violence District?",
+    ask2: "Bagaimana cara menjalankan loadstring HANX HUB di executor?",
+    ask3: "Buatkan contoh struktur script Luau modular yang rapi",
+    ask4: "Link Discord resmi HANX HUB",
+    supLabel: "Dukungan",
+    supTitle: "Support.",
+    supSub: "Dukungan bersifat sukarela dan tidak membuka akses fitur berbayar.",
+    supCardTitle: "Dukung pengembangan HANX HUB.",
+    supCardDesc: "Jika dirasa bermanfaat, dukungan opsional dapat dikirimkan melalui Saweria untuk membantu keberlangsungan pengujian dan pembaruan.",
+    supBtn: "Buka Saweria",
+    footRight: "Roblox · Luau",
+    soundPlaying: "Audio aktif",
+    aiPrompt: "Kamu adalah asisten AI resmi untuk HANX HUB (proyek script Roblox Luau, khususnya Violence District V3.0.3 dengan fitur Auto Parry, Visuals, Killer, dan optimasi performa). Jawab dengan bahasa Indonesia yang jelas, tenang, dan ringkas. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
+  },
+  en: {
+    heroTag: "HANX HUB",
+    heroH1: 'Meet<br><span class="gr">HANX HUB.</span>',
+    heroDesc: "A clean Luau script and Roblox experiment hub maintained with a straightforward interface and free community access.",
+    ctaProjects: "Explore Projects",
+    ctaExecutor: "Executor Guide",
+    ctaAbout: "About HANX HUB",
+    sumPlatform: "Roblox Luau",
+    sumPlatformLbl: "PRIMARY STACK",
+    sumRelease: "V3.0.3",
+    sumReleaseLbl: "ACTIVE BUILD",
+    sumAccess: "Free Access",
+    sumAccessLbl: "COMMUNITY",
+    heroThumbSub: "Modular scripts with steady maintenance",
+    stageCaption: "HANX AMBIENT",
+    stageSub: "Tap or drag anywhere to enable audio",
+    projLabel: "Project Archive",
+    projTitle: "Projects.",
+    projSub: "Scripts and modules currently maintained under HANX HUB.",
+    searchPh: "Search projects or modules...",
+    searchEmpty: "No matching projects found.",
+    vdDesc: "Core HANX HUB release featuring Auto Parry, Visuals, Killer, and performance modules. Release notes are posted on the official Discord.",
+    viewUpdates: "Release Notes",
+    copy: "Copy",
+    copied: "Copied",
+    copyLoadstring: "Copy Loadstring",
+    tile1Desc: "Main script organized into clean tabs for straightforward navigation.",
+    tile2Title: "Experiments",
+    tile2Desc: "Feature testing and stability checks before broader rollouts.",
+    tile3Title: "Upcoming",
+    tile3Desc: "Additional releases will appear here over time.",
+    execLabel: "Compatibility & Guide",
+    execTitle: "Executor.",
+    execSub: "Common executors used to run HANX HUB loadstrings across mobile and desktop setups.",
+    execDeltaDesc: "Used for testing Luau scripts on Android. Keep the executor updated after game patches.",
+    execDesktopDesc: "Lightweight Windows options for running Luau scripts with reliable core support.",
+    execWaveDesc: "Alternative Windows executor suited for testing heavier modules and features.",
+    execGuideTop: "LOADSTRING USAGE STEPS",
+    execSteps: "1. Open a compatible executor and join the game.\n2. Copy the official HANX HUB loadstring from Projects.\n3. Paste into the executor, run it, and wait for the UI to load.",
+    aboutLabel: "About the Project",
+    aboutTitle: "HANX HUB.",
+    aboutSub: "Independently developed with a focus on clean code structure and ease of use.",
+    about1Title: "Clear and modular.",
+    about1Desc: "HANX HUB uses a modular layout so features stay organized, maintainable, and light on the interface.",
+    about2Title: "Community feedback.",
+    about2Desc: "Bug reports, suggestions, and testing from players help keep updates practical and reliable.",
+    socLabel: "Official Channels",
+    socTitle: "Social.",
+    socSub: "Official links for announcements, community discussion, and clips.",
+    navHome: "Home",
+    navProjects: "Projects",
+    navExecutor: "Executor",
+    navExecTag: "GUIDE",
+    navAbout: "About",
+    navSocial: "Social",
+    navAi: "AI Chat",
+    navSupport: "Support",
+    navSupTag: "SAWERIA",
+    chatWelcome: "Hello. Ask anything about HANX HUB, Violence District modules, or Luau code structure.",
+    chatPh: "Write a question…",
+    resetChat: "Reset Chat",
+    q1: "HANX HUB features",
+    q2: "How to run script",
+    q3: "Luau example",
+    q4: "HANX HUB Discord",
+    ask1: "What are the main features of HANX HUB in Violence District?",
+    ask2: "How do I run the HANX HUB loadstring in an executor?",
+    ask3: "Show a clean modular Luau script structure example",
+    ask4: "Official HANX HUB Discord link",
+    supLabel: "Support",
+    supTitle: "Support.",
+    supSub: "Support is optional and does not unlock paid tiers.",
+    supCardTitle: "Support HANX HUB development.",
+    supCardDesc: "If you find the project helpful, optional support can be sent via Saweria to help cover testing and updates.",
+    supBtn: "Open Saweria",
+    footRight: "Roblox · Luau",
+    soundPlaying: "Audio active",
+    aiPrompt: "You are the official assistant for HANX HUB (a Roblox Luau script project, including Violence District V3.0.3 with Auto Parry, Visuals, Killer, and performance modules). Answer clearly, calmly, and concisely in English. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
+  }
+};
+
+let currentLang = detectVisitorLang();
+
+const CHAT_CONFIG = {
+  endpoint: "/api/chat",
+  modelLabel: "gemini-2.5-flash · HANX HUB Assistant",
+  get systemPrompt(){
+    return (I18N[currentLang] || I18N.id).aiPrompt;
+  }
+};
+
+function applyLanguage(lang){
+  currentLang = (lang === "en") ? "en" : "id";
+  localStorage.setItem("hanx_lang", currentLang);
+  document.documentElement.lang = currentLang;
+  const t = I18N[currentLang];
+
+  document.getElementById("langBtn").textContent = currentLang === "id" ? "ID ⇄ EN" : "EN ⇄ ID";
+  document.getElementById("heroTag").textContent = t.heroTag;
+  document.getElementById("heroH1").innerHTML = t.heroH1;
+  document.getElementById("heroDesc").textContent = t.heroDesc;
+  document.getElementById("ctaProjects").textContent = t.ctaProjects;
+  document.getElementById("ctaExecutor").textContent = t.ctaExecutor;
+  document.getElementById("ctaAbout").textContent = t.ctaAbout;
+  document.getElementById("sumPlatform").textContent = t.sumPlatform;
+  document.getElementById("sumPlatformLbl").textContent = t.sumPlatformLbl;
+  document.getElementById("sumRelease").textContent = t.sumRelease;
+  document.getElementById("sumReleaseLbl").textContent = t.sumReleaseLbl;
+  document.getElementById("sumAccess").textContent = t.sumAccess;
+  document.getElementById("sumAccessLbl").textContent = t.sumAccessLbl;
+  document.getElementById("heroThumbSub").textContent = t.heroThumbSub;
+  document.getElementById("stageCaption").textContent = t.stageCaption;
+  document.getElementById("stageSub").textContent = mon ? t.soundPlaying : t.stageSub;
+
+  document.getElementById("projLabel").textContent = t.projLabel;
+  document.getElementById("projTitle").textContent = t.projTitle;
+  document.getElementById("projSub").textContent = t.projSub;
+  document.getElementById("projSearch").placeholder = t.searchPh;
+  document.getElementById("projEmpty").textContent = t.searchEmpty;
+  document.getElementById("vdDesc").textContent = t.vdDesc;
+  document.getElementById("viewUpdatesBtn").textContent = t.viewUpdates;
+  document.getElementById("copybtn").textContent = t.copy;
+  document.getElementById("tile1Desc").textContent = t.tile1Desc;
+  document.getElementById("tile2Title").textContent = t.tile2Title;
+  document.getElementById("tile2Desc").textContent = t.tile2Desc;
+  document.getElementById("tile3Title").textContent = t.tile3Title;
+  document.getElementById("tile3Desc").textContent = t.tile3Desc;
+
+  document.getElementById("execLabel").textContent = t.execLabel;
+  document.getElementById("execTitle").textContent = t.execTitle;
+  document.getElementById("execSub").textContent = t.execSub;
+  document.getElementById("execDeltaDesc").textContent = t.execDeltaDesc;
+  document.getElementById("execDesktopDesc").textContent = t.execDesktopDesc;
+  document.getElementById("execWaveDesc").textContent = t.execWaveDesc;
+  document.getElementById("execGuideTop").textContent = t.execGuideTop;
+  document.getElementById("execSteps").textContent = t.execSteps;
+  document.getElementById("execCopyBtn").textContent = t.copyLoadstring;
+
+  document.getElementById("aboutLabel").textContent = t.aboutLabel;
+  document.getElementById("aboutTitle").textContent = t.aboutTitle;
+  document.getElementById("aboutSub").textContent = t.aboutSub;
+  document.getElementById("about1Title").textContent = t.about1Title;
+  document.getElementById("about1Desc").textContent = t.about1Desc;
+  document.getElementById("about2Title").textContent = t.about2Title;
+  document.getElementById("about2Desc").textContent = t.about2Desc;
+
+  document.getElementById("socLabel").textContent = t.socLabel;
+  document.getElementById("socTitle").textContent = t.socTitle;
+  document.getElementById("socSub").textContent = t.socSub;
+
+  document.getElementById("navHome").textContent = t.navHome;
+  document.getElementById("navProjects").textContent = t.navProjects;
+  document.getElementById("navExecutor").textContent = t.navExecutor;
+  document.getElementById("navExecTag").textContent = t.navExecTag;
+  document.getElementById("navAbout").textContent = t.navAbout;
+  document.getElementById("navSocial").textContent = t.navSocial;
+  document.getElementById("navAi").textContent = t.navAi;
+  document.getElementById("navSupport").textContent = t.navSupport;
+  document.getElementById("navSupTag").textContent = t.navSupTag;
+
+  document.getElementById("clearChatBtn").textContent = t.resetChat;
+  document.getElementById("chatinput").placeholder = t.chatPh;
+  document.getElementById("supLabel").textContent = t.supLabel;
+  document.getElementById("supTitle").textContent = t.supTitle;
+  document.getElementById("supSub").textContent = t.supSub;
+  document.getElementById("supCardTitle").textContent = t.supCardTitle;
+  document.getElementById("supCardDesc").textContent = t.supCardDesc;
+  document.getElementById("supBtn").textContent = t.supBtn;
+  document.getElementById("footRight").textContent = t.footRight;
+
+  const welcomeEl = document.getElementById("chatWelcome");
+  if(welcomeEl) welcomeEl.textContent = t.chatWelcome;
+
+  const chips = document.querySelectorAll("#qchipsWrap .qchip");
+  const chipData = [
+    [t.q1, t.ask1],
+    [t.q2, t.ask2],
+    [t.q3, t.ask3],
+    [t.q4, t.ask4]
+  ];
+  chips.forEach((btn, idx)=>{
+    if(chipData[idx]){
+      btn.textContent = chipData[idx][0];
+      btn.dataset.q = chipData[idx][1];
+    }
+  });
+}
+
+document.getElementById("langBtn").addEventListener("click", ()=>{
+  applyLanguage(currentLang === "id" ? "en" : "id");
+});
+
+window.addEventListener("DOMContentLoaded", ()=>{
+  applyLanguage(currentLang);
+  document.querySelectorAll(".hero-stagger").forEach((el, idx)=>{
+    setTimeout(()=>el.classList.add("in"), 70 + idx * 75);
+  });
+});
+
+let audioEnergy = 0;
+(function(){
+  const cv = document.getElementById('c'), cx = cv.getContext('2d');
+  let W, H, mouse = {x:.5, y:.5};
+  const orbs = [
+    {x:.68,y:.18,r:.38,c:'rgba(107,33,168,.20)',dx:.00005,dy:.00004},
+    {x:.18,y:.76,r:.34,c:'rgba(76,29,149,.18)',dx:-.00004,dy:.00003}
+  ];
+  const N = 56;
+  const pts = Array.from({length:N}, ()=>({
+    x:Math.random(), y:Math.random(), z:Math.random(),
+    vx:(Math.random()-.5)*.00016, vy:(Math.random()-.5)*.00014, vz:(Math.random()-.5)*.0003,
+    phase:Math.random()*Math.PI*2, base:Math.random()*.35+.12,
+    hue:Math.round(Math.random()*35+268), sx:0, sy:0
+  }));
+  function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', e=>{ mouse.x = e.clientX/W; mouse.y = e.clientY/H; }, {passive:true});
+
+  let t = 0;
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    const boost = 1 + audioEnergy * 0.25;
+    orbs.forEach(o=>{
+      o.x += o.dx * boost; o.y += o.dy * boost;
+      if(o.x<-.4)o.x=1.4; if(o.x>1.4)o.x=-.4;
+      if(o.y<-.4)o.y=1.4; if(o.y>1.4)o.y=-.4;
+      const mx = o.x + (mouse.x-.5)*.04, my = o.y + (mouse.y-.5)*.03;
+      const rad = o.r * Math.min(W,H);
+      const g = cx.createRadialGradient(mx*W,my*H,0,mx*W,my*H,rad);
+      g.addColorStop(0,o.c); g.addColorStop(1,'transparent');
+      cx.fillStyle = g; cx.fillRect(0,0,W,H);
+    });
+    t += .0035 + audioEnergy * .003;
+    pts.forEach(p=>{
+      p.x += p.vx * boost; p.y += p.vy * boost; p.z += p.vz;
+      if(p.x<0)p.x=1; if(p.x>1)p.x=0;
+      if(p.y<0)p.y=1; if(p.y>1)p.y=0;
+      if(p.z<0)p.z=1; if(p.z>1)p.z=0;
+      p.sx = (p.x + (mouse.x-.5)*.04*(1+p.z*.6))*W;
+      p.sy = (p.y + (mouse.y-.5)*.03*(1+p.z*.6))*H;
+      const r = (.4 + p.z*1.7) * (.78 + .22*Math.sin(t*1.2+p.phase));
+      const op = Math.min(1, p.base * (.4+p.z*.6) * (.65+.35*Math.sin(t+p.phase)));
+      cx.beginPath(); cx.arc(p.sx,p.sy,Math.max(.5,r),0,Math.PI*2);
+      cx.fillStyle = `hsla(${p.hue},75%,72%,${op})`;
+      cx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+const cg = document.getElementById('cg');
+let cgx = 0, cgy = 0;
+window.addEventListener('pointermove', e=>{
+  cgx += (e.clientX-cgx)*.14; cgy += (e.clientY-cgy)*.14;
+  cg.style.left = cgx+'px'; cg.style.top = cgy+'px';
+}, {passive:true});
+window.addEventListener('scroll', ()=>document.getElementById('bar').classList.toggle('on', scrollY>20), {passive:true});
+
+const PAGES = ['home','projects','executor','about','social','community','support'];
+const drawer = document.getElementById('drawer'), veil = document.getElementById('veil'), hamb = document.getElementById('hamb');
+
+function openD(){
+  drawer.classList.add('on'); veil.classList.add('on'); hamb.classList.add('open');
+  drawer.setAttribute('aria-hidden','false');
+}
+function closeD(){
+  drawer.classList.remove('on'); veil.classList.remove('on'); hamb.classList.remove('open');
+  drawer.setAttribute('aria-hidden','true');
+}
+hamb.onclick = ()=> drawer.classList.contains('on') ? closeD() : openD();
+document.getElementById('xbtn').onclick = closeD;
+veil.onclick = closeD;
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeD(); });
+
+function goPage(p){
+  PAGES.forEach(id=>document.getElementById(id).classList.toggle('active', id===p));
+  document.querySelectorAll('.nl[data-page]').forEach(el=>el.classList.toggle('cur', el.dataset.page===p));
+  closeD();
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(initRv, 60);
+}
+document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click', e=>{ e.preventDefault(); goPage(el.dataset.page); }));
+document.getElementById('logoHome').addEventListener('click', ()=>goPage('home'));
+
+const projSearch = document.getElementById("projSearch");
+const projSearchClear = document.getElementById("projSearchClear");
+const projEmpty = document.getElementById("projEmpty");
+
+function filterProjects(){
+  const q = (projSearch.value || "").trim().toLowerCase();
+  projSearchClear.classList.toggle("show", q.length > 0);
+  const items = document.querySelectorAll("#projects .searchable");
+  let visibleCount = 0;
+  items.forEach(el=>{
+    const hay = ((el.dataset.search || "") + " " + (el.textContent || "")).toLowerCase();
+    const match = !q || hay.includes(q);
+    el.style.display = match ? "" : "none";
+    if(match) visibleCount++;
+  });
+  projEmpty.classList.toggle("show", visibleCount === 0);
+}
+projSearch.addEventListener("input", filterProjects);
+projSearchClear.addEventListener("click", ()=>{ projSearch.value = ""; filterProjects(); projSearch.focus(); });
+
+function initRv(){
+  const ob = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('on'); ob.unobserve(e.target); }
+  }), {threshold:.08});
+  document.querySelectorAll('.view.active .rv:not(.on)').forEach(el=>ob.observe(el));
+}
+initRv();
+
+async function copyText(text, btnEl, resetLabel){
+  const t = I18N[currentLang];
+  try{ await navigator.clipboard.writeText(text); btnEl.textContent = t.copied; }
+  catch{
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    btnEl.textContent = t.copied;
+  }
+  setTimeout(()=>{ btnEl.textContent = resetLabel; }, 1600);
+}
+
+document.getElementById('copybtn').onclick = function(){
+  copyText(document.getElementById('scriptcode').innerText, this, I18N[currentLang].copy);
+};
+document.getElementById('execCopyBtn').onclick = function(){
+  copyText(document.getElementById('scriptcode').innerText, this, I18N[currentLang].copyLoadstring);
+};
+
+const log = document.getElementById('chatlog'),
+      form = document.getElementById('chatform'),
+      inp = document.getElementById('chatinput'),
+      snd = document.getElementById('sendbt'),
+      clearChatBtn = document.getElementById('clearChatBtn'),
+      aiStatusPill = document.getElementById('aiStatusPill'),
+      modelBadge = document.getElementById('modelBadge');
+
+modelBadge.textContent = CHAT_CONFIG.modelLabel;
+let hist = [], busy = false;
+
+clearChatBtn.onclick = ()=>{
+  hist = [];
+  const msg = currentLang === "id"
+    ? "Riwayat chat direset. Ada yang ingin ditanyakan?"
+    : "Chat history reset. What would you like to ask?";
+  log.innerHTML = `<div class="bub bot">${msg}</div>`;
+};
+
+inp.addEventListener('input', ()=>{ inp.style.height='auto'; inp.style.height=Math.min(inp.scrollHeight,120)+'px'; });
+inp.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); doSend(); } });
+
+function scrollLog(){ log.scrollTo({top:log.scrollHeight, behavior:'smooth'}); }
+function addBub(text, role){
+  const d = document.createElement('div'); d.className = 'bub ' + role; d.textContent = text;
+  log.appendChild(d); scrollLog(); return d;
+}
+function showDots(){
+  const d = document.createElement('div'); d.className = 'bub bot';
+  d.innerHTML = '<div class="tdots"><span></span><span></span><span></span></div>';
+  log.appendChild(d); scrollLog(); return d;
+}
+
+async function doSend(){
+  const q = (inp.value || '').trim();
+  if(!q || busy) return;
+
+  document.querySelectorAll('.qchips').forEach(c=>c.remove());
+  addBub(q, 'user');
+  inp.value = ''; inp.style.height = 'auto';
+  busy = true; snd.disabled = true; aiStatusPill.textContent = '...';
+  const dot = showDots();
+  hist.push({role:'user', parts:[{text:q}]});
+
+  try{
+    const res = await fetch(CHAT_CONFIG.endpoint, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        systemPrompt: CHAT_CONFIG.systemPrompt,
+        contents: hist.slice(-16)
+      })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+    const reply = data?.reply || 'No response.';
+    dot.className = 'bub bot'; dot.textContent = reply;
+    hist.push({role:'model', parts:[{text:reply}]});
+  } catch(err){
+    hist.pop();
+    dot.className = 'bub bot err';
+    dot.textContent = (currentLang === "id" ? "Gagal memuat respons: " : "Request failed: ") + (err.message || "Error");
+  } finally {
+    busy = false; snd.disabled = false; aiStatusPill.textContent = 'ONLINE'; inp.focus(); scrollLog();
+  }
+}
+form.addEventListener('submit', e=>{ e.preventDefault(); doSend(); });
+document.querySelectorAll('.qchip').forEach(b=>b.addEventListener('click', ()=>{ inp.value = b.dataset.q; doSend(); }));
+
+const au = document.getElementById('audio'),
+      bgVideo = document.getElementById('bgVideo'),
+      stageSub = document.getElementById('stageSub'),
+      eqSpans = document.querySelectorAll('#eqBars span');
+
+const MP3_CANDIDATES = ['assets/music.mp3', 'music.mp3'];
+let mp3Idx = 0, mon = false, mp3Available = false, synthTimer = null;
+let audioCtx = null, masterGain = null;
+
+function probeNextMp3(){
+  if(mp3Idx >= MP3_CANDIDATES.length){ mp3Available = false; return; }
+  au.src = MP3_CANDIDATES[mp3Idx++]; au.load();
+}
+au.addEventListener('canplay', ()=>{ mp3Available = true; });
+au.addEventListener('error', ()=>{ mp3Available = false; probeNextMp3(); });
+probeNextMp3();
+
+function unlockWebAudio(){
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if(!Ctx) return null;
+  if(!audioCtx){
+    audioCtx = new Ctx();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+    masterGain.connect(audioCtx.destination);
+  }
+  if(audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+  return audioCtx;
+}
+
+function triggerSoftPad(step){
+  const ctx = unlockWebAudio();
+  if(!ctx || !masterGain || !mon || mp3Available) return;
+  const now = ctx.currentTime + 0.01;
+  const chords = [
+    [130.81, 196.00, 246.94, 329.63],
+    [110.00, 164.81, 220.00, 261.63],
+    [87.31,  130.81, 174.61, 220.00],
+    [98.00,  146.83, 196.00, 246.94]
+  ];
+  chords[step % chords.length].forEach((freq, i)=>{
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+    osc.type = i === 0 ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(850, now);
+    filter.frequency.exponentialRampToValueAtTime(380, now + 2.6);
+    const amp = i === 0 ? 0.16 : 0.08;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(amp, now + 0.35);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.7);
+    osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
+    osc.start(now); osc.stop(now + 2.75);
+  });
+}
+
+function startSynthLoop(){
+  if(synthTimer) return;
+  let step = 0;
+  triggerSoftPad(step++);
+  synthTimer = setInterval(()=>{
+    if(!mon || mp3Available){ clearInterval(synthTimer); synthTimer = null; return; }
+    triggerSoftPad(step++);
+  }, 2700);
+}
+
+async function autoStartAudio(){
+  if(mon) return;
+  if(bgVideo && bgVideo.paused) bgVideo.play().catch(()=>{});
+  const ctx = unlockWebAudio();
+  if(au.src){
+    try{
+      au.muted = false; au.volume = 0.65;
+      await au.play();
+      if(!au.paused){ mp3Available = true; mon = true; stageSub.textContent = I18N[currentLang].soundPlaying; return; }
+    }catch(_){}
+  }
+  if(ctx && ctx.state === 'running'){
+    mp3Available = false; mon = true; stageSub.textContent = I18N[currentLang].soundPlaying; startSynthLoop();
+  }
+}
+
+let isDown = false;
+window.addEventListener('pointerdown', ()=>{ isDown = true; autoStartAudio(); }, {passive:true});
+window.addEventListener('pointermove', ()=>{ if(isDown) autoStartAudio(); }, {passive:true});
+window.addEventListener('pointerup', ()=>{ isDown = false; }, {passive:true});
+window.addEventListener('touchstart', autoStartAudio, {passive:true});
+window.addEventListener('touchmove', autoStartAudio, {passive:true});
+
+(function tickVis(){
+  let t = 0;
+  function loop(){
+    t += 0.07;
+    if(mon){
+      audioEnergy = 0.25 + 0.15 * Math.sin(t * 1.3);
+      eqSpans.forEach((s, idx)=>{
+        const h = 5 + Math.round((Math.sin(t*2 + idx*0.75)*0.5 + 0.5) * 12);
+        s.style.height = h + 'px';
+      });
+    } else {
+      audioEnergy *= 0.9;
+      eqSpans.forEach(s=>{ s.style.height = '5px'; });
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>
