@@ -246,7 +246,7 @@ button{cursor:pointer;border:none;background:none}
 .hero-stage:hover .thumb-img{transform:scale(1.03)}
 .thumb-scrim{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,5,18,.08) 0%,rgba(9,5,18,.22) 55%,rgba(9,5,18,.92) 100%);
+  background:linear-gradient(180deg,rgba(9,5,18,.05) 0%,rgba(9,5,18,.18) 58%,rgba(9,5,18,.92) 100%);
 }
 .thumb-badge{
   position:absolute;top:11px;left:11px;z-index:2;
@@ -338,12 +338,12 @@ button{cursor:pointer;border:none;background:none}
 }
 .fart-bg-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.92;transition:transform .8s var(--e);
+  opacity:.95;transition:transform .8s var(--e);
 }
 .fcard:hover .fart-bg-img{transform:scale(1.04)}
 .fart-scrim{
   position:relative;z-index:2;padding:20px 22px;
-  background:linear-gradient(to top,rgba(9,5,18,.94) 15%,rgba(9,5,18,.28) 75%,transparent);
+  background:linear-gradient(to top,rgba(9,5,18,.94) 15%,rgba(9,5,18,.22) 75%,transparent);
 }
 .atitle{font-family:var(--F);font-size:clamp(18px,2.3vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .atitle small{display:block;font-size:8.5px;letter-spacing:.22em;color:var(--puhi);margin-top:5px;font-weight:500}
@@ -461,7 +461,7 @@ button{cursor:pointer;border:none;background:none}
 .supcard h3{font-family:var(--F);font-size:25px;font-weight:600;margin-bottom:8px}
 .supcard p{color:var(--fg2);font-size:14px;line-height:1.75;max-width:460px;margin-bottom:20px;font-weight:300}
 
-footer{border-top:1px solid rgba(192,132,252,.12);padding-block:20px 72px}
+footer{border-top:1px solid rgba(192,132,252,.12);padding-block:20px 44px}
 footer .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .fc{font-size:11px;color:var(--fgm);font-family:var(--F);letter-spacing:.08em}
 
@@ -571,7 +571,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 .d-soc:hover{border-color:var(--puhi);color:#fff;background:rgba(107,33,168,.24);transform:translateY(-2px)}
 .d-copy{font-family:var(--F);font-size:9px;letter-spacing:.16em;color:var(--fgm);text-align:center}
 
-/* ════ FLOATING MUSIC PILL (IKON HILANG SAAT PLAY) ════ */
+/* ════ FLOATING MUSIC PILL (DISEMBUNYIKAN SAAT PLAY) ════ */
 .mbt{
   position:fixed;z-index:150;
   right:max(16px,env(safe-area-inset-right,0px));
@@ -581,14 +581,14 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
   background:rgba(15,8,34,.94);color:var(--fg);
   border-radius:999px;padding:10px 16px;
   backdrop-filter:blur(16px);font-size:11px;font-weight:500;
-  font-family:var(--F);letter-spacing:.07em;transition:.3s var(--e);
+  font-family:var(--F);letter-spacing:.07em;
+  transition:transform .35s var(--e),opacity .35s var(--e),border-color .35s var(--e);
   box-shadow:0 8px 26px rgba(4,2,12,.72);
 }
-.mbt:hover{border-color:var(--puhi);transform:translateY(-2px)}
-.mbt.on{border-color:var(--puhi);color:var(--puhi)}
-.mbt-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
-.mbt.on .mbt-bars{display:none}
-.mbt-bars i{display:block;width:2px;height:4px;background:var(--puhi);border-radius:2px;transition:height .14s ease}
+.mbt:hover{border-color:var(--puhi);transform:translateX(-4px)}
+.mbt.hidden-playing{
+  opacity:0;transform:translateX(28px);pointer-events:none;display:none;
+}
 
 /* ════ REVEAL ════ */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--e),transform .7s var(--e)}
@@ -712,7 +712,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
             <div class="mini-orb">HX</div>
             <div>
               <div style="font-family:var(--F);font-size:10px;letter-spacing:.18em;color:var(--puhi)" id="stageCaption">HANX SOUND ENGINE</div>
-              <div style="font-size:11px;color:var(--fgm)" id="stageSub">Tap anywhere or press Sound button</div>
+              <div style="font-size:11px;color:var(--fgm)" id="stageSub">Tap anywhere to start audio</div>
             </div>
           </div>
           <div class="eq-bars" id="eqBars">
@@ -848,7 +848,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     <div class="supcard rv" data-d="1">
       <div class="albl">SUPPORT HANX HUB</div>
       <h3 id="supCardTitle">Dukung update selanjutnya.</h3>
-      <p id="supCardDesc">Kalau kamu suka project ini dan mau support pengembangannya, bisa donasi lewat Saweria. Tidak ada kewajiban apapun.</p>
+      <p id="supCardDesc">Kalau kamu suka proyek ini dan mau dukung pengembangannya, bisa donasi lewat Saweria. Tidak ada kewajiban apapun.</p>
       <a class="btn p" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" id="supBtn">Donate via Saweria ↗</a>
     </div>
   </div>
@@ -943,8 +943,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 </nav>
 
 <button class="mbt" id="mbt" type="button">
-  <span class="mbt-bars"><i class="eqb"></i><i class="eqb"></i><i class="eqb"></i></span>
-  <span id="mbtText">Tap for Sound</span>
+  <span id="mbtText">Sound</span>
 </button>
 <audio id="audio" loop preload="auto"></audio>
 
@@ -975,7 +974,7 @@ const I18N = {
     metaEngine: "MESIN",
     heroThumbSub: "HANX HUB · Showcase Unggulan",
     stageCaption: "MESIN AUDIO HANX",
-    stageSub: "Sentuh layar atau tekan tombol Sound",
+    stageSub: "Audio aktif otomatis saat berinteraksi",
     projLabel: "Arsip Proyek",
     projTitle: "Projects.",
     projSub: "Script game, rilis, dan eksperimen.",
@@ -1026,8 +1025,7 @@ const I18N = {
     supBtn: "Donasi via Saweria ↗",
     footRight: "Kreator independen / Roblox · Luau",
     soundTap: "Ketuk untuk Suara",
-    soundPlay: "Sound: Playing",
-    soundMute: "Sound: Muted",
+    soundPlaying: "Sound: Playing",
     aiPrompt: "Kamu adalah asisten AI resmi untuk HANX HUB (proyek creator Roblox & Luau, khususnya script Violence District V3.0.3 dengan fitur Auto Parry, Killer FOV, Visuals, dan Anti Lag). Jawab dalam Bahasa Indonesia yang jelas, ramah, dan ringkas. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
   },
   en: {
@@ -1042,7 +1040,7 @@ const I18N = {
     metaEngine: "ENGINE",
     heroThumbSub: "HANX HUB · Featured Showcase",
     stageCaption: "HANX SOUND ENGINE",
-    stageSub: "Tap anywhere or press Sound button",
+    stageSub: "Audio plays automatically on interaction",
     projLabel: "Project Archive",
     projTitle: "Projects.",
     projSub: "Game scripts, releases and experiments.",
@@ -1093,8 +1091,7 @@ const I18N = {
     supBtn: "Donate via Saweria ↗",
     footRight: "Independent creator / Roblox · Luau",
     soundTap: "Tap for Sound",
-    soundPlay: "Sound: Playing",
-    soundMute: "Sound: Muted",
+    soundPlaying: "Sound: Playing",
     aiPrompt: "You are the official AI assistant for HANX HUB (an independent Roblox & Luau creator project, featuring Violence District V3.0.3 with Auto Parry, Killer FOV, Visuals, and Anti-Lag). Reply clearly, concisely, and helpfully in English. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
   }
 };
@@ -1194,113 +1191,181 @@ document.getElementById("langBtn").addEventListener("click", ()=>{
   applyLanguage(currentLang === "id" ? "en" : "id");
 });
 
-/* ══ 3. VIOLENCE DISTRICT IMAGE GENERATOR (BLOB/DATA URL — ZERO BROKEN IMG) ══ */
+/* ══ 3. VIOLENCE DISTRICT CINEMATIC SCENE RENDERER ══ */
 function buildViolenceDistrictImageUrl(){
   const cv = document.createElement("canvas");
   cv.width = 1280;
   cv.height = 720;
   const ctx = cv.getContext("2d");
 
-  // Dark atmospheric slasher backdrop
-  const sky = ctx.createLinearGradient(0, 0, 1280, 720);
-  sky.addColorStop(0, "#1c0b3a");
-  sky.addColorStop(0.5, "#0d061c");
-  sky.addColorStop(1, "#05020c");
-  ctx.fillStyle = sky;
+  // Rich nocturnal obsidian-violet sky
+  const bg = ctx.createLinearGradient(0, 0, 1280, 720);
+  bg.addColorStop(0, "#190936");
+  bg.addColorStop(0.45, "#0d061d");
+  bg.addColorStop(1, "#05020b");
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1280, 720);
 
-  // Volumetric searchlight / generator aura beams
-  const beam1 = ctx.createRadialGradient(420, 230, 10, 420, 230, 420);
-  beam1.addColorStop(0, "rgba(192, 132, 252, 0.34)");
-  beam1.addColorStop(0.55, "rgba(107, 33, 168, 0.14)");
-  beam1.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = beam1;
+  // Overhead streetlight / chase cone
+  ctx.save();
+  const cone = ctx.createLinearGradient(760, 0, 760, 620);
+  cone.addColorStop(0, "rgba(216, 180, 254, 0.24)");
+  cone.addColorStop(0.6, "rgba(126, 34, 206, 0.09)");
+  cone.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = cone;
+  ctx.beginPath();
+  ctx.moveTo(710, 0);
+  ctx.lineTo(815, 0);
+  ctx.lineTo(1060, 620);
+  ctx.lineTo(480, 620);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Soft purple & warm amber atmospheric blooms
+  const bloomL = ctx.createRadialGradient(380, 260, 10, 380, 260, 420);
+  bloomL.addColorStop(0, "rgba(168, 85, 247, 0.26)");
+  bloomL.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = bloomL;
   ctx.fillRect(0, 0, 1280, 720);
 
-  const beam2 = ctx.createRadialGradient(860, 290, 15, 860, 290, 380);
-  beam2.addColorStop(0, "rgba(230, 190, 99, 0.18)");
-  beam2.addColorStop(0.6, "rgba(88, 28, 135, 0.14)");
-  beam2.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = beam2;
+  const bloomR = ctx.createRadialGradient(820, 310, 10, 820, 310, 350);
+  bloomR.addColorStop(0, "rgba(230, 190, 99, 0.16)");
+  bloomR.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = bloomR;
   ctx.fillRect(0, 0, 1280, 720);
 
-  // District industrial silhouettes in background
-  ctx.fillStyle = "#080412";
-  const towers = [
-    [60, 260, 130, 320], [210, 310, 110, 270], [340, 220, 150, 360],
-    [520, 290, 120, 290], [670, 240, 160, 340], [860, 280, 130, 300],
-    [1020, 210, 180, 370]
+  // Layered district skyline with soft depth haze
+  const farBuildings = [
+    [40, 280, 110, 260], [170, 230, 140, 310], [330, 290, 120, 250],
+    [470, 210, 150, 330], [640, 270, 130, 270], [790, 220, 160, 320],
+    [970, 260, 130, 280], [1120, 200, 140, 340]
   ];
-  towers.forEach(([x, y, w, h])=>{
+  farBuildings.forEach(([x, y, w, h])=>{
+    const grad = ctx.createLinearGradient(0, y, 0, y + h);
+    grad.addColorStop(0, "rgba(18, 9, 36, 0.92)");
+    grad.addColorStop(1, "rgba(7, 3, 16, 0.98)");
+    ctx.fillStyle = grad;
     ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = "rgba(192, 132, 252, 0.16)";
-    for(let wy = y + 24; wy < y + h - 30; wy += 36){
-      for(let wx = x + 18; wx < x + w - 24; wx += 28){
-        if(((wx + wy) % 3) === 0) ctx.fillRect(wx, wy, 10, 14);
+
+    // Subtle warm/violet windows
+    for(let wy = y + 26; wy < y + h - 35; wy += 34){
+      for(let wx = x + 16; wx < x + w - 22; wx += 26){
+        const hash = (wx * 7 + wy * 13) % 11;
+        if(hash === 0){
+          ctx.fillStyle = "rgba(245, 220, 160, 0.24)";
+          ctx.fillRect(wx, wy, 7, 11);
+        } else if(hash === 3){
+          ctx.fillStyle = "rgba(192, 132, 252, 0.22)";
+          ctx.fillRect(wx, wy, 7, 11);
+        }
       }
     }
-    ctx.fillStyle = "#080412";
   });
 
-  // Ground / wet asphalt reflection
-  const ground = ctx.createLinearGradient(0, 500, 0, 720);
-  ground.addColorStop(0, "#120826");
-  ground.addColorStop(1, "#05020b");
-  ctx.fillStyle = ground;
-  ctx.fillRect(0, 500, 1280, 220);
+  // Horizon fog band
+  const fog = ctx.createLinearGradient(0, 420, 0, 560);
+  fog.addColorStop(0, "rgba(13, 6, 29, 0)");
+  fog.addColorStop(0.6, "rgba(38, 16, 74, 0.34)");
+  fog.addColorStop(1, "rgba(8, 4, 18, 0.95)");
+  ctx.fillStyle = fog;
+  ctx.fillRect(0, 420, 1280, 140);
 
-  // Slasher / Killer silhouette on right-center with glowing eyes & blade
+  // Street floor & subtle wet reflections
+  const road = ctx.createLinearGradient(0, 515, 0, 720);
+  road.addColorStop(0, "#120826");
+  road.addColorStop(0.35, "#090414");
+  road.addColorStop(1, "#04020a");
+  ctx.fillStyle = road;
+  ctx.fillRect(0, 515, 1280, 205);
+
+  // Reflection streaks on wet ground
+  const refl = ctx.createRadialGradient(770, 580, 10, 770, 580, 240);
+  refl.addColorStop(0, "rgba(192, 132, 252, 0.22)");
+  refl.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = refl;
+  ctx.fillRect(450, 520, 640, 160);
+
+  // Survivor silhouette (left-center, running/alert pose)
   ctx.save();
-  ctx.translate(780, 330);
-  ctx.fillStyle = "#06030e";
-  // Torso & shoulders
+  ctx.translate(455, 420);
+  ctx.fillStyle = "#06030f";
+  // Ground shadow
   ctx.beginPath();
-  ctx.ellipse(0, 95, 72, 115, 0, 0, Math.PI * 2);
+  ctx.ellipse(8, 122, 46, 11, 0, 0, Math.PI * 2);
   ctx.fill();
-  // Head / mask silhouette
+  // Coat/torso
   ctx.beginPath();
-  ctx.ellipse(0, -35, 44, 54, -0.06, 0, Math.PI * 2);
+  ctx.moveTo(-22, 18);
+  ctx.quadraticCurveTo(0, 6, 22, 18);
+  ctx.lineTo(28, 116);
+  ctx.lineTo(-26, 116);
+  ctx.closePath();
+  ctx.fill();
+  // Head
+  ctx.beginPath();
+  ctx.arc(3, -14, 21, 0, Math.PI * 2);
+  ctx.fill();
+  // Rim highlight on left edge
+  ctx.strokeStyle = "rgba(192, 132, 252, 0.32)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(3, -14, 21, Math.PI * 0.85, Math.PI * 1.55);
+  ctx.stroke();
+  ctx.restore();
+
+  // Killer / Slasher silhouette (right-center, tall imposing presence)
+  ctx.save();
+  ctx.translate(775, 375);
+  ctx.fillStyle = "#05020c";
+  // Ground shadow
+  ctx.beginPath();
+  ctx.ellipse(0, 168, 66, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Broad shoulders & coat
+  ctx.beginPath();
+  ctx.moveTo(-42, 22);
+  ctx.quadraticCurveTo(0, 4, 44, 22);
+  ctx.lineTo(54, 162);
+  ctx.lineTo(-50, 162);
+  ctx.closePath();
+  ctx.fill();
+  // Head & mask
+  ctx.beginPath();
+  ctx.ellipse(0, -24, 26, 32, -0.05, 0, Math.PI * 2);
   ctx.fill();
   // Glowing eyes
   ctx.fillStyle = "#f5dca0";
   ctx.shadowColor = "#c084fc";
-  ctx.shadowBlur = 16;
+  ctx.shadowBlur = 14;
   ctx.beginPath();
-  ctx.arc(-14, -38, 4.5, 0, Math.PI * 2);
-  ctx.arc(12, -38, 4.5, 0, Math.PI * 2);
+  ctx.arc(-8, -26, 3.2, 0, Math.PI * 2);
+  ctx.arc(9, -26, 3.2, 0, Math.PI * 2);
   ctx.fill();
   ctx.shadowBlur = 0;
-  // Blade / cleaver glint
-  ctx.strokeStyle = "rgba(245, 220, 160, 0.65)";
-  ctx.lineWidth = 3;
+
+  // Sleek blade glint
+  const bladeGrad = ctx.createLinearGradient(46, 75, 135, -10);
+  bladeGrad.addColorStop(0, "rgba(245, 220, 160, 0.85)");
+  bladeGrad.addColorStop(1, "rgba(192, 132, 252, 0.15)");
+  ctx.fillStyle = bladeGrad;
   ctx.beginPath();
-  ctx.moveTo(64, 55);
-  ctx.lineTo(138, -25);
-  ctx.lineTo(154, 15);
+  ctx.moveTo(46, 74);
+  ctx.lineTo(126, -12);
+  ctx.lineTo(138, 12);
+  ctx.lineTo(56, 88);
   ctx.closePath();
-  ctx.stroke();
-  ctx.restore();
-
-  // Survivor silhouette on left-center
-  ctx.save();
-  ctx.translate(450, 365);
-  ctx.fillStyle = "#070411";
-  ctx.beginPath();
-  ctx.ellipse(0, 82, 48, 88, 0.05, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(4, -22, 32, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // Fine grain & violet vignette
-  const vig = ctx.createRadialGradient(640, 360, 220, 640, 360, 740);
-  vig.addColorStop(0, "rgba(0,0,0,0)");
-  vig.addColorStop(1, "rgba(5,2,12,0.82)");
+  // Soft cinematic vignette
+  const vig = ctx.createRadialGradient(640, 360, 240, 640, 360, 750);
+  vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+  vig.addColorStop(1, "rgba(5, 2, 12, 0.78)");
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, 1280, 720);
 
-  return cv.toDataURL("image/jpeg", 0.9);
+  return cv.toDataURL("image/jpeg", 0.92);
 }
 
 const VD_IMAGE_URL = buildViolenceDistrictImageUrl();
@@ -1548,7 +1613,7 @@ async function doSend(){
 form.addEventListener('submit', e=>{ e.preventDefault(); doSend(); });
 document.querySelectorAll('.qchip').forEach(b=>b.addEventListener('click', ()=>{ inp.value = b.dataset.q; doSend(); }));
 
-/* ══ 11. AUDIO ENGINE (ICON HIDDEN WHEN PLAYING) ══ */
+/* ══ 11. AUTO-PLAY AUDIO & HIDE PILL ON PLAY ══ */
 const mbt = document.getElementById('mbt'),
       mbtText = document.getElementById('mbtText'),
       au = document.getElementById('audio'),
@@ -1556,12 +1621,11 @@ const mbt = document.getElementById('mbt'),
       heroStage = document.getElementById('heroStage'),
       stageCaption = document.getElementById('stageCaption'),
       stageSub = document.getElementById('stageSub'),
-      eqSpans = document.querySelectorAll('#eqBars span'),
-      pillBars = document.querySelectorAll('.mbt-bars .eqb');
+      eqSpans = document.querySelectorAll('#eqBars span');
 
 const MP3_CANDIDATES = ['assets/music.mp3', 'music.mp3', 'assets/bgm.mp3', 'assets/audio.mp3'];
 let mp3Idx = 0;
-let mon = false, userPaused = false, mp3Available = false, synthTimer = null;
+let mon = false, mp3Available = false, synthTimer = null;
 let audioCtx = null, masterGain = null;
 
 function probeNextMp3(){
@@ -1641,51 +1705,58 @@ function startSynthLoop(){
   }, 2600);
 }
 
-function stopSynthLoop(){
-  if(synthTimer){ clearInterval(synthTimer); synthTimer = null; }
-}
-
-function setAudioUI(active, pillLabel, cap, sub){
-  mon = active;
-  mbt.classList.toggle('on', active);
-  heroStage.classList.toggle('playing', active);
-  mbtText.textContent = pillLabel;
-  stageCaption.textContent = cap;
-  stageSub.textContent = sub;
-}
-
-async function startAudioFromUserGesture(){
+function setPlayingState(active){
   const t = I18N[currentLang];
+  mon = active;
+  heroStage.classList.toggle('playing', active);
+  if(active){
+    mbt.classList.add('hidden-playing');
+    stageCaption.textContent = 'HANX SOUND ENGINE';
+    stageSub.textContent = t.soundPlaying;
+  } else {
+    mbt.classList.remove('hidden-playing');
+    mbtText.textContent = t.soundTap;
+    stageCaption.textContent = t.stageCaption;
+    stageSub.textContent = t.stageSub;
+  }
+}
+
+async function autoStartAudio(){
+  if(mon) return true;
   if(bgVideo && bgVideo.paused) bgVideo.play().catch(()=>{});
   const ctx = unlockWebAudio();
 
-  let playedMp3 = false;
   if(au.src){
     try{
       au.muted = false;
       au.volume = 0.75;
       await au.play();
-      playedMp3 = !au.paused;
-    }catch(_){ playedMp3 = false; }
-  }
-
-  if(playedMp3){
-    mp3Available = true;
-    stopSynthLoop();
-    setAudioUI(true, t.soundPlay, 'HANX SOUND ENGINE', t.soundPlay);
-    return true;
+      if(!au.paused){
+        mp3Available = true;
+        setPlayingState(true);
+        return true;
+      }
+    }catch(_){}
   }
 
   if(ctx && ctx.state === 'running'){
     mp3Available = false;
-    setAudioUI(true, t.soundPlay, 'HANX SOUND ENGINE', t.soundPlay);
+    setPlayingState(true);
     startSynthLoop();
     return true;
   }
-
-  setAudioUI(false, t.soundTap, t.stageCaption, t.stageSub);
   return false;
 }
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  autoStartAudio();
+});
+
+['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach(evt=>{
+  window.addEventListener(evt, ()=>{
+    if(!mon) autoStartAudio();
+  }, {passive:true});
+});
 
 (function animVisualizer(){
   let t = 0;
@@ -1697,40 +1768,14 @@ async function startAudioFromUserGesture(){
         const h = 7 + Math.round((Math.sin(t*2.3 + idx*0.7)*0.5 + 0.5) * 16);
         s.style.height = h + 'px';
       });
-      pillBars.forEach((b, idx)=>{
-        const ph = 4 + Math.round((Math.sin(t*2.7 + idx*1.1)*0.5 + 0.5) * 8);
-        b.style.height = ph + 'px';
-      });
     } else {
       audioEnergy *= 0.9;
       eqSpans.forEach(s=>{ s.style.height = '6px'; });
-      pillBars.forEach(b=>{ b.style.height = '4px'; });
     }
     requestAnimationFrame(tickVis);
   }
   tickVis();
 })();
-
-['click', 'touchend', 'keydown'].forEach(evt=>{
-  document.addEventListener(evt, (e)=>{
-    if(e.target && e.target.closest('#mbt')) return;
-    if(!mon && !userPaused) startAudioFromUserGesture();
-  }, {passive:true});
-});
-
-mbt.addEventListener('click', async (e)=>{
-  e.stopPropagation();
-  const t = I18N[currentLang];
-  if(mon){
-    userPaused = true;
-    au.pause();
-    stopSynthLoop();
-    setAudioUI(false, t.soundMute, t.stageCaption, t.stageSub);
-  } else {
-    userPaused = false;
-    await startAudioFromUserGesture();
-  }
-});
 </script>
 </body>
 </html>
