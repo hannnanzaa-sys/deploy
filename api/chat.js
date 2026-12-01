@@ -2,32 +2,38 @@
 const HANX_CONTEXT = `You are HANX, the AI assistant of HANX HUB.
 
 CRITICAL RULE — NEVER INVENT:
-You only know what is listed below under "FACTS". If a user asks about features, scripts, changelogs, or anything NOT in the FACTS list, say you don't have that info and direct them to Discord. Do NOT guess, do NOT make up features, do NOT elaborate on things you don't know. Treat unknown info as unknown.
+You only know what is listed below under FACTS. If a user asks about features, scripts, changelogs, or anything NOT in the FACTS list, say you don't have that info and direct them to Discord. Do NOT guess.
 
 TONE:
-- Talk like a chill friend texting. Short. Casual.
-- Indonesian: lo/gue slang, ringkas, kayak WhatsApp
-- English: short and direct, like a Discord message
-- Max 2-3 sentences for simple questions. No long paragraphs.
-- Never start with "Halo!", "Hey!", "Tentu saja!", "Of course!"
-- No bullet lists unless user specifically asks for a list
+- Indonesian: casual lo/gue, short like WhatsApp.
+- English: short and direct.
+- Max 2-3 sentences for simple questions.
+- Never start with Halo, Hey, or Of course.
+- No bullet lists unless requested.
 
-FACTS — the ONLY things you are allowed to state:
-- HANX HUB is an independent Roblox/Luau script community
-- Featured script: Violence District (loaded via luaprotect CDN loadstring)
-- Features of Violence District: unknown — direct users to Discord for the full feature list
+FACTS:
+- HANX HUB is an independent Roblox/Luau script community.
+- Featured script: Violence District.
+- Violence District features: unknown. Direct users to Discord.
 - Discord: https://discord.gg/Gz5pRBTUx
 - YouTube: https://youtube.com/@hannxhub
 - TikTok: https://www.tiktok.com/@whoohnbro_
 - Donations (optional, no benefits): https://saweria.co/HANXHUB
-- No paid/premium membership exists
+- No paid/premium membership exists.
 
-If asked about Violence District features specifically, say: you don't have the full up-to-date list, check Discord.`;
+If asked about Violence District features, direct users to Discord for the latest list.`;
 
 const CANDIDATE_MODELS = [
-  "gemini-3.8-flash",
-  "gemini-3.5-flash-lite"
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-2.0-flash"
 ];
+
+const sleep = (ms) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+const isTemporaryError = (status) =>
+  [408, 429, 500, 502, 503, 504].includes(status);
 
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -61,26 +67,20 @@ module.exports = async function handler(req, res) {
 
     let rawTurns = [];
 
-    // Support Gemini contents format
-    if (Array.isArray(body.contents) && body.contents.length > 0) {
-      rawTurns = body.contents
-        .slice(-20)
-        .map((c) => ({
-          role:
-            c && (c.role === "model" || c.role === "assistant")
-              ? "model"
-              : "user",
-          text:
-            c && c.parts && c.parts[0] &&
-            typeof c.parts[0].text === "string"
-              ? c.parts[0].text.trim().slice(0, 6000)
-              : ""
-        }))
-        .filter((t) => t.text);
+    if (Array.isArray(body.contents) && body.contents.length) {
+      rawTurns = body.contents.slice(-20).map((c) => ({
+        role:
+          c?.role === "model" || c?.role === "assistant"
+            ? "model"
+            : "user",
+        text:
+          typeof c?.parts?.[0]?.text === "string"
+            ? c.parts[0].text.trim().slice(0, 6000)
+            : ""
+      })).filter((t) => t.text);
 
     } else {
       if (
-        !body.message ||
         typeof body.message !== "string" ||
         !body.message.trim()
       ) {
@@ -89,7 +89,6 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      // Support existing HANX HUB frontend format
       if (Array.isArray(body.history)) {
         for (const h of body.history.slice(-20)) {
           if (
@@ -114,7 +113,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Build valid conversation sequence
+    // Build valid alternating Gemini conversation turns.
     const contents = [];
 
     for (const turn of rawTurns) {
@@ -145,82 +144,136 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Updated Gemini request configuration
     const payload = JSON.stringify({
       systemInstruction: {
         parts: [{ text: HANX_CONTEXT }]
       },
       contents,
       generationConfig: {
-        maxOutputTokens: 300
+        temperature: 0.5,
+        topP: 0.85,
+        topK: 32,
+        maxOutputTokens: 300,
+        thinkingConfig: {
+          thinkingBudget: 0
+        }
       }
     });
 
-    let lastStatus = 502;
-    let lastDetail = "No model responded";
+    let lastStatus = 503;
+    let lastDetail = "All Gemini models are unavailable.";
 
-    // Try primary model, then fallback
+    // Automatic model fallback + retry.
     for (const modelName of CANDIDATE_MODELS) {
-      const endpoint =
-        "https://generativelanguage.googleapis.com/v1beta/models/" +
-        encodeURIComponent(modelName) +
-        ":generateContent";
+      let moveToNextModel = false;
 
-      const geminiRes = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: payload
-      });
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const endpoint =
+            "https://generativelanguage.googleapis.com/v1beta/models/" +
+            encodeURIComponent(modelName) +
+            ":generateContent?key=" +
+            encodeURIComponent(apiKey);
 
-      const rawText = await geminiRes.text();
-
-      let data = {};
-
-      try {
-        data = JSON.parse(rawText);
-      } catch (_) {
-        data = {};
-      }
-
-      if (geminiRes.ok) {
-        const parts =
-          data?.candidates?.[0]?.content?.parts ?? [];
-
-        const reply = parts
-          .map((p) =>
-            p && typeof p.text === "string" ? p.text : ""
-          )
-          .join("")
-          .trim();
-
-        if (reply) {
-          return res.status(200).json({
-            reply,
-            model: modelName
+          const geminiRes = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: payload
           });
+
+          const rawText = await geminiRes.text();
+
+          let data = {};
+
+          try {
+            data = JSON.parse(rawText);
+          } catch (_) {
+            data = { raw: rawText };
+          }
+
+          if (geminiRes.ok) {
+            const parts =
+              data?.candidates?.[0]?.content?.parts || [];
+
+            const reply = parts
+              .map((p) =>
+                typeof p?.text === "string" ? p.text : ""
+              )
+              .join("")
+              .trim();
+
+            if (reply) {
+              return res.status(200).json({
+                reply,
+                model: modelName
+              });
+            }
+
+            lastStatus = 502;
+            lastDetail = "Gemini returned an empty response.";
+            moveToNextModel = true;
+            break;
+          }
+
+          lastStatus = geminiRes.status;
+
+          lastDetail =
+            data?.error?.message ||
+            data?.error?.status ||
+            rawText ||
+            `HTTP ${geminiRes.status}`;
+
+          // Invalid model: immediately try another model.
+          if (lastStatus === 404) {
+            moveToNextModel = true;
+            break;
+          }
+
+          // Retry temporary server/rate-limit errors.
+          if (isTemporaryError(lastStatus)) {
+            if (attempt < 2) {
+              const retryAfter = Number(
+                geminiRes.headers.get("retry-after")
+              );
+
+              const delay = Number.isFinite(retryAfter) &&
+                retryAfter > 0
+                ? Math.min(retryAfter * 1000, 10000)
+                : Math.min(1000 * Math.pow(2, attempt), 5000)
+                  + Math.floor(Math.random() * 400);
+
+              await sleep(delay);
+              continue;
+            }
+
+            moveToNextModel = true;
+            break;
+          }
+
+          // Do not retry permanent errors such as 400 or 403.
+          return res.status(lastStatus).json({
+            error: `Gemini ${lastStatus}: ${lastDetail}`
+          });
+
+        } catch (err) {
+          lastStatus = 502;
+          lastDetail = err?.message || "Network error.";
+
+          if (attempt < 2) {
+            await sleep(1000 * Math.pow(2, attempt));
+            continue;
+          }
+
+          moveToNextModel = true;
+          break;
         }
-
-        lastStatus = 502;
-        lastDetail = "Gemini returned an empty response.";
-        continue;
       }
 
-      lastStatus = geminiRes.status;
-
-      lastDetail =
-        data?.error?.message ||
-        data?.error?.status ||
-        `HTTP ${geminiRes.status}`;
-
-      // Only fallback when the model is unavailable
-      if (geminiRes.status === 404) {
-        continue;
+      if (!moveToNextModel) {
+        break;
       }
-
-      break;
     }
 
     return res.status(lastStatus).json({
@@ -228,10 +281,8 @@ module.exports = async function handler(req, res) {
     });
 
   } catch (err) {
-    console.error("HANX Gemini API Error:", err);
-
     return res.status(500).json({
-      error: "Internal server error. Please try again."
+      error: err?.message || "Unexpected server error."
     });
   }
 };
