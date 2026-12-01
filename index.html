@@ -195,7 +195,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
 <video id="bgVideo" autoplay muted loop playsinline preload="metadata">
   <source src="assets/background.mp4" type="video/mp4">
 </video>
-<audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" loop preload="auto" playsinline>
+  <source src="assets/music.mp3" type="audio/mpeg">
+  <source src="/assets/music.mp3" type="audio/mpeg">
+</audio>
 <div class="bg-overlay"></div><div class="aurora"></div><canvas id="particles"></canvas><div class="cursor-glow" id="cursorGlow"></div>
 
 <header id="bar">
@@ -396,40 +399,64 @@ function showWelcome(){
 function resetChat(){showWelcome()}
 function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
 function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
-// Musik otomatis: sembunyikan kontrol, nyala saat ada gerakan / geser / sentuhan
-(function(){
+// Musik background — tanpa tombol, nyala saat gerakan / sentuhan / geser
+window.__hanxStartMusic=(function(){
   const audio=document.getElementById('bgMusic');
-  if(!audio)return;
-  audio.volume=0.55;
-  let unlocked=false;
+  if(!audio) return function(){return Promise.resolve(false)};
 
-  async function unlockMusic(){
-    if(unlocked)return;
-    try{
-      await audio.play();
-      unlocked=true;
-      cleanup();
-    }catch(e){
-      // Browser masih memblokir — tunggu interaksi berikutnya
-    }
-  }
+  audio.loop=true;
+  audio.preload='auto';
+  audio.volume=0.65;
+  let started=false;
+  const events=['pointerdown','pointermove','touchstart','touchmove','touchend','wheel','scroll','keydown','click','mousemove','mousedown'];
 
-  function cleanup(){
-    ['pointerdown','pointermove','touchstart','touchmove','wheel','scroll','keydown','click','mousemove'].forEach(ev=>{
-      window.removeEventListener(ev,unlockMusic);
-      document.removeEventListener(ev,unlockMusic);
+  function stopListening(){
+    events.forEach(ev=>{
+      window.removeEventListener(ev,onInteract,true);
+      document.removeEventListener(ev,onInteract,true);
     });
   }
 
-  // Dengarkan segala bentuk interaksi / gerakan
-  ['pointerdown','pointermove','touchstart','touchmove','wheel','scroll','keydown','click','mousemove'].forEach(ev=>{
-    window.addEventListener(ev,unlockMusic,{passive:true});
-    document.addEventListener(ev,unlockMusic,{passive:true});
+  async function startMusic(){
+    if(started) return true;
+    try{
+      if(audio.readyState<2) audio.load();
+      audio.muted=false;
+      audio.volume=0.65;
+      const p=audio.play();
+      if(p&&typeof p.then==='function') await p;
+      if(!audio.paused){
+        started=true;
+        stopListening();
+        return true;
+      }
+      return false;
+    }catch(err){
+      return false;
+    }
+  }
+
+  function onInteract(){ startMusic(); }
+
+  events.forEach(ev=>{
+    window.addEventListener(ev,onInteract,{capture:true,passive:true});
+    document.addEventListener(ev,onInteract,{capture:true,passive:true});
   });
 
-  // Coba juga saat load (beberapa browser mengizinkan)
-  if(document.readyState==='complete')unlockMusic();
-  else window.addEventListener('load',unlockMusic,{once:true});
+  function boot(){
+    try{ audio.load(); }catch(e){}
+    startMusic();
+  }
+  if(document.readyState==='complete') boot();
+  else window.addEventListener('load',boot,{once:true});
+
+  let tries=0;
+  const retry=setInterval(()=>{
+    if(started||++tries>20){ clearInterval(retry); return; }
+    startMusic();
+  },400);
+
+  return startMusic;
 })();
 function sendMsg(){const input=$('chatInput'),text=input.value.trim();if(!text||isBusy)return;input.value='';input.style.height='';sendText(text)}
 async function sendText(text){
@@ -471,10 +498,22 @@ document.addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left
   if(!intro)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const delay=reduce?400:2400;
-  setTimeout(()=>{
+  let closed=false;
+
+  function closeIntro(){
+    if(closed)return;
+    closed=true;
+    // Interaksi user → unlock musik
+    if(typeof window.__hanxStartMusic==='function') window.__hanxStartMusic();
     intro.classList.add('hide');
     setTimeout(()=>intro.remove(),1000);
-  },delay);
+  }
+
+  // Klik / tap intro juga langsung unlock musik & tutup
+  intro.addEventListener('pointerdown',closeIntro,{passive:true});
+  intro.addEventListener('click',closeIntro,{passive:true});
+
+  setTimeout(closeIntro,delay);
 })();
 </script>
 </body>
