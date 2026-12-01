@@ -29,9 +29,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const apiKey = (process.env.AI_GATEWAY_API_KEY || "").trim();
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
-    return res.status(500).json({ error: "AI_GATEWAY_API_KEY is missing in Vercel Environment Variables." });
+    return res.status(500).json({ error: "GEMINI_API_KEY is missing in Vercel Environment Variables." });
   }
 
   try {
@@ -42,18 +42,19 @@ module.exports = async function handler(req, res) {
       body = JSON.parse(body);
     }
 
-    const messages = [{ role: "system", content: HANX_CONTEXT }];
+    let rawTurns = [];
 
     if (Array.isArray(body.contents) && body.contents.length > 0) {
-      for (const item of body.contents.slice(-14)) {
-        const text = item && item.parts && item.parts[0] && typeof item.parts[0].text === "string"
-          ? item.parts[0].text.trim()
-          : "";
-        if (text) {
-          const role = item.role === "model" || item.role === "assistant" ? "assistant" : "user";
-          messages.push({ role, content: text.slice(0, 4000) });
-        }
-      }
+      rawTurns = body.contents
+        .slice(-14)
+        .map((c) => ({
+          role: c && (c.role === "model" || c.role === "assistant") ? "model" : "user",
+          text:
+            c && c.parts && c.parts[0] && typeof c.parts[0].text === "string"
+              ? c.parts[0].text.trim()
+              : ""
+        }))
+        .filter((t) => t.text);
     } else {
       if (!body.message || typeof body.message !== "string" || !body.message.trim()) {
         return res.status(400).json({ error: "Message is required." });
@@ -62,30 +63,57 @@ module.exports = async function handler(req, res) {
       if (Array.isArray(body.history)) {
         for (const h of body.history.slice(-14)) {
           if (h && typeof h.content === "string" && h.content.trim()) {
-            const role = h.role === "assistant" || h.role === "model" ? "assistant" : "user";
-            messages.push({ role, content: h.content.trim().slice(0, 4000) });
+            rawTurns.push({
+              role: h.role === "assistant" || h.role === "model" ? "model" : "user",
+              text: h.content.trim().slice(0, 4000)
+            });
           }
         }
       }
 
-      messages.push({ role: "user", content: body.message.trim().slice(0, 4000) });
+      rawTurns.push({ role: "user", text: body.message.trim().slice(0, 4000) });
     }
 
-    const gatewayRes = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+    const contents = [];
+    for (const turn of rawTurns) {
+      if (!contents.length) {
+        if (turn.role === "user") {
+          contents.push({ role: "user", parts: [{ text: turn.text }] });
+        }
+      } else {
+        const prev = contents[contents.length - 1];
+        if (prev.role === turn.role) {
+          prev.parts[0].text += "\n" + turn.text;
+        } else {
+          contents.push({ role: turn.role, parts: [{ text: turn.text }] });
+        }
+      }
+    }
+
+    if (!contents.length) {
+      return res.status(400).json({ error: "Empty user message." });
+    }
+
+    const endpoint =
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+      encodeURIComponent(apiKey);
+
+    const geminiRes = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + apiKey
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages,
-        temperature: 0.75,
-        max_tokens: 900
+        systemInstruction: {
+          parts: [{ text: HANX_CONTEXT }]
+        },
+        contents,
+        generationConfig: {
+          temperature: 0.75,
+          maxOutputTokens: 900
+        }
       })
     });
 
-    const rawText = await gatewayRes.text();
+    const rawText = await geminiRes.text();
     let data = {};
     try {
       data = JSON.parse(rawText);
@@ -93,28 +121,32 @@ module.exports = async function handler(req, res) {
       data = { raw: rawText };
     }
 
-    if (!gatewayRes.ok) {
+    if (!geminiRes.ok) {
       const detail =
-        (data && data.error && (data.error.message || data.error)) ||
-        data.message ||
+        (data && data.error && (data.error.message || data.error.status)) ||
         rawText ||
-        "Gateway request failed";
-      return res.status(gatewayRes.status).json({
-        error: `Gateway ${gatewayRes.status}: ${detail}`
+        "Gemini request failed";
+      return res.status(geminiRes.status).json({
+        error: `Gemini ${geminiRes.status}: ${detail}`
       });
     }
 
-    const reply =
+    const parts =
       data &&
-      data.choices &&
-      data.choices[0] &&
-      data.choices[0].message &&
-      typeof data.choices[0].message.content === "string"
-        ? data.choices[0].message.content.trim()
-        : "";
+      data.candidates &&
+      data.candidates[0] &&
+      data.candidates[0].content &&
+      Array.isArray(data.candidates[0].content.parts)
+        ? data.candidates[0].content.parts
+        : [];
+
+    const reply = parts
+      .map((p) => (p && typeof p.text === "string" ? p.text : ""))
+      .join("")
+      .trim();
 
     if (!reply) {
-      return res.status(502).json({ error: "Empty reply from AI Gateway." });
+      return res.status(502).json({ error: "Empty reply from Gemini." });
     }
 
     return res.status(200).json({ reply });
