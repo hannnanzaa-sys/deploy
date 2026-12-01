@@ -411,10 +411,9 @@ button { cursor: pointer; border: none; background: none }
   flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px;
   padding: 18px max(20px, env(safe-area-inset-left, 0px)); scroll-behavior: smooth;
 }
-/* FIX #3: render markdown bold properly in bubbles */
 .bub {
   max-width: 82%; padding: 12px 15px; border-radius: 16px;
-  font-size: 14px; line-height: 1.65; word-break: break-word;
+  font-size: 14px; line-height: 1.72; word-break: break-word;
 }
 .bub strong { font-weight: 700; color: var(--fg) }
 .bub.bot { align-self: flex-start; background: rgba(22,13,46,.9); border: 1px solid rgba(192,132,252,.18); color: var(--fg); border-bottom-left-radius: 4px }
@@ -1026,10 +1025,34 @@ let isBusy = false;
 
 /* FIX #3: convert **bold** markdown to <strong> tags */
 function renderMarkdown(text) {
-  // Bold: **text** or __text__
-  return text
+  // 1. Escape HTML
+  let s = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  // 2. Bold **text** or __text__
+  s = s
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/__(.*?)__/g, '<strong>$1</strong>');
+  // 3. Bullet lines starting with * or - become <ul><li>
+  const lines = s.split('\n');
+  const out = [];
+  let inList = false;
+  for (const line of lines) {
+    const m = line.match(/^\s*[\*\-]\s+(.*)/);
+    if (m) {
+      if (!inList) { out.push('<ul style="margin:.4em 0 .4em 1.1em;padding:0">'); inList = true; }
+      out.push('<li style="margin:.18em 0">' + m[1] + '</li>');
+    } else {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(line);
+    }
+  }
+  if (inList) out.push('</ul>');
+  // 4. Join lines — blank line = paragraph break, otherwise <br>
+  return out.join('\n')
+    .replace(/\n\n/g, '</p><p style="margin:.6em 0 0">')
+    .replace(/\n/g, '<br>');
 }
 
 function appendBub(text, role, isTyping) {
@@ -1039,9 +1062,7 @@ function appendBub(text, role, isTyping) {
   if (isTyping) {
     bub.innerHTML = '<div class="tdots"><span></span><span></span><span></span></div>';
   } else if (role === 'bot') {
-    // Render markdown bold, preserve line breaks
-    const rendered = renderMarkdown(text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
-    bub.innerHTML = rendered.replace(/\n/g, '<br>');
+    bub.innerHTML = renderMarkdown(text);
   } else {
     bub.textContent = text;
   }
