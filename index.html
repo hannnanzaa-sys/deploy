@@ -161,10 +161,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
 @media(max-width:390px){.wrap{padding-inline:15px}.brand{font-size:13px;letter-spacing:.14em}.brand img{width:32px;height:32px}.lang{padding:0 9px}.hero h1{font-size:47px}.hero-desc{font-size:14px}.actions .btn{padding:11px 13px;font-size:11px}.stat{padding:15px 7px}.stat strong{font-size:19px}.stat small{font-size:8px}.ai-model{max-width:145px}.reset{font-size:9px;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-.music-toggle{position:fixed;right:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line2);border-radius:999px;background:rgba(16,8,29,.88);backdrop-filter:blur(14px);color:var(--fg);font:600 10px var(--display);letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 28px #0006;transition:transform .2s,border-color .2s}
-.music-toggle:hover{transform:translateY(-2px);border-color:var(--violet)}
-.music-toggle[aria-pressed="true"]{color:#e9d5ff;border-color:#c084fc88}
-@media(max-width:390px){.music-toggle{right:12px;bottom:12px;padding:9px 11px}}
+/* Tombol musik disembunyikan — musik auto-unlock via interaksi */
+.music-toggle{display:none!important}
 
 /* Opening intro */
 .intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#080410;transition:opacity .9s var(--ease),visibility .9s}
@@ -198,7 +196,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
   <source src="assets/background.mp4" type="video/mp4">
 </video>
 <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
-<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" onclick="toggleMusic()">♫ MUSIC: OFF</button>
 <div class="bg-overlay"></div><div class="aurora"></div><canvas id="particles"></canvas><div class="cursor-glow" id="cursorGlow"></div>
 
 <header id="bar">
@@ -399,56 +396,40 @@ function showWelcome(){
 function resetChat(){showWelcome()}
 function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
 function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
-async function setMusicPlaying(playing){
-  const audio=$('bgMusic'),button=$('musicToggle');
-  if(!audio||!button)return false;
-  try{
-    if(playing){
-      await audio.play();
-      button.textContent='♫ MUSIC: ON';
-      button.setAttribute('aria-pressed','true');
-      return true;
-    }else{
-      audio.pause();
-      button.textContent='♫ MUSIC: OFF';
-      button.setAttribute('aria-pressed','false');
-      return true;
-    }
-  }catch(err){
-    button.textContent='♫ TAP TO PLAY';
-    button.setAttribute('aria-pressed','false');
-    return false;
-  }
-}
-async function toggleMusic(){
-  const audio=$('bgMusic');
-  if(!audio)return;
-  await setMusicPlaying(audio.paused);
-}
-
-// Autoplay musik: coba langsung, jika diblokir browser tunggu interaksi pertama
+// Musik otomatis: sembunyikan kontrol, nyala saat ada gerakan / geser / sentuhan
 (function(){
-  const audio=$('bgMusic');
+  const audio=document.getElementById('bgMusic');
   if(!audio)return;
   audio.volume=0.55;
   let unlocked=false;
-  async function tryPlay(){
-    if(unlocked||!audio.paused)return;
-    const ok=await setMusicPlaying(true);
-    if(ok){
+
+  async function unlockMusic(){
+    if(unlocked)return;
+    try{
+      await audio.play();
       unlocked=true;
-      window.removeEventListener('pointerdown',tryPlay);
-      window.removeEventListener('keydown',tryPlay);
-      window.removeEventListener('touchstart',tryPlay);
+      cleanup();
+    }catch(e){
+      // Browser masih memblokir — tunggu interaksi berikutnya
     }
   }
-  // Coba autoplay segera setelah load
-  if(document.readyState==='complete')tryPlay();
-  else window.addEventListener('load',tryPlay,{once:true});
-  // Fallback: putar saat user pertama kali klik/tap/ketik
-  window.addEventListener('pointerdown',tryPlay,{passive:true});
-  window.addEventListener('keydown',tryPlay);
-  window.addEventListener('touchstart',tryPlay,{passive:true});
+
+  function cleanup(){
+    ['pointerdown','pointermove','touchstart','touchmove','wheel','scroll','keydown','click','mousemove'].forEach(ev=>{
+      window.removeEventListener(ev,unlockMusic);
+      document.removeEventListener(ev,unlockMusic);
+    });
+  }
+
+  // Dengarkan segala bentuk interaksi / gerakan
+  ['pointerdown','pointermove','touchstart','touchmove','wheel','scroll','keydown','click','mousemove'].forEach(ev=>{
+    window.addEventListener(ev,unlockMusic,{passive:true});
+    document.addEventListener(ev,unlockMusic,{passive:true});
+  });
+
+  // Coba juga saat load (beberapa browser mengizinkan)
+  if(document.readyState==='complete')unlockMusic();
+  else window.addEventListener('load',unlockMusic,{once:true});
 })();
 function sendMsg(){const input=$('chatInput'),text=input.value.trim();if(!text||isBusy)return;input.value='';input.style.height='';sendText(text)}
 async function sendText(text){
