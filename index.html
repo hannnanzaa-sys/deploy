@@ -399,15 +399,14 @@ function showWelcome(){
 function resetChat(){showWelcome()}
 function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
 function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
-// Musik background — autoplay (muted dulu), unmute saat user sentuh/geser/klik
+// Musik background — play muted segera, unmute INSTAN saat tap/geser
 window.__hanxStartMusic=(function(){
   const audio=document.getElementById('bgMusic');
-  if(!audio) return function(){return Promise.resolve(false)};
+  if(!audio) return function(){return false};
 
   audio.loop=true;
   audio.preload='auto';
-  audio.volume=0.7;
-  let playing=false;
+  audio.volume=0.75;
   let unmuted=false;
   const events=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'];
 
@@ -418,39 +417,37 @@ window.__hanxStartMusic=(function(){
     });
   }
 
-  // 1) Putar muted dulu (diizinkan browser)
-  async function playMuted(){
+  // Putar muted secepat mungkin (diizinkan browser)
+  function playMuted(){
     try{
-      if(audio.readyState<2) audio.load();
       audio.muted=true;
-      audio.volume=0.7;
+      audio.volume=0.75;
       const p=audio.play();
-      if(p&&typeof p.then==='function') await p;
-      playing=!audio.paused;
-      return playing;
+      if(p&&typeof p.catch==='function') p.catch(()=>{});
+      return true;
     }catch(e){
       return false;
     }
   }
 
-  // 2) Unmute saat ada interaksi user
-  async function unmuteNow(){
+  // Unmute instan (kalau sudah playing muted, cukup lepas mute — tanpa delay)
+  function unmuteNow(){
     if(unmuted) return true;
     try{
-      if(!playing){
-        audio.muted=false;
+      audio.muted=false;
+      audio.volume=0.75;
+      if(audio.paused){
         const p=audio.play();
-        if(p&&typeof p.then==='function') await p;
-        playing=!audio.paused;
-      }else{
-        audio.muted=false;
+        if(p&&typeof p.catch==='function') p.catch(()=>{});
       }
       if(!audio.paused){
         unmuted=true;
-        audio.muted=false;
         stopListening();
         return true;
       }
+      // Masih gagal — coba sekali lagi cepat
+      audio.muted=false;
+      audio.play().then(()=>{ unmuted=true; stopListening(); }).catch(()=>{});
       return false;
     }catch(e){
       return false;
@@ -462,17 +459,15 @@ window.__hanxStartMusic=(function(){
     document.addEventListener(ev,unmuteNow,{capture:true,passive:true});
   });
 
-  async function boot(){
-    try{ audio.load(); }catch(e){}
-    await playMuted();
-    // Beberapa browser butuh retry
-    setTimeout(playMuted,600);
-    setTimeout(playMuted,1500);
-  }
-  if(document.readyState==='complete') boot();
-  else window.addEventListener('load',boot,{once:true});
+  // Preload + play muted seawal mungkin
+  try{ audio.load(); }catch(e){}
+  playMuted();
+  if(document.readyState==='complete') playMuted();
+  else window.addEventListener('load',playMuted,{once:true});
+  document.addEventListener('DOMContentLoaded',playMuted,{once:true});
+  setTimeout(playMuted,300);
+  setTimeout(playMuted,800);
 
-  // Dipanggil dari intro / eksternal
   return unmuteNow;
 })();
 function sendMsg(){const input=$('chatInput'),text=input.value.trim();if(!text||isBusy)return;input.value='';input.style.height='';sendText(text)}
@@ -590,20 +585,21 @@ document.addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left
   const intro=document.getElementById('intro');
   if(!intro)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const delay=reduce?400:2400;
+  const delay=reduce?300:1400; // lebih cepat biar user bisa interaksi lebih awal
   let closed=false;
 
   function closeIntro(){
     if(closed)return;
     closed=true;
-    // Interaksi user → unlock musik
+    // Unmute musik SEBELUM animasi tutup (terasa langsung)
     if(typeof window.__hanxStartMusic==='function') window.__hanxStartMusic();
     intro.classList.add('hide');
-    setTimeout(()=>intro.remove(),1000);
+    setTimeout(()=>intro.remove(),700);
   }
 
-  // Klik / tap intro juga langsung unlock musik & tutup
+  // Tap intro = musik nyala instan + tutup
   intro.addEventListener('pointerdown',closeIntro,{passive:true});
+  intro.addEventListener('touchstart',closeIntro,{passive:true});
   intro.addEventListener('click',closeIntro,{passive:true});
 
   setTimeout(closeIntro,delay);
