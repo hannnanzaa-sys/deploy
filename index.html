@@ -45,9 +45,9 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inheri
 .hero{min-height:calc(100svh - 68px);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:78px 0 64px;position:relative}
 .hero:before{content:"";position:absolute;width:min(720px,100%);height:460px;top:12%;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(108,33,168,.16),transparent 68%);pointer-events:none}
 .emblem{width:112px;height:112px;position:relative;margin-bottom:32px;z-index:1}
-.emblem img{width:100%;height:100%;object-fit:cover;border-radius:29px;border:1px solid #d8b4fe88;box-shadow:0 0 35px #8b32df88,0 0 95px #6b21a844;animation:float 5s ease-in-out infinite}
-.emblem:before,.emblem:after{content:"";position:absolute;inset:-13px;border:1px solid #c084fc44;border-radius:38px;animation:ring 4s ease-in-out infinite}
-.emblem:after{inset:-27px;border-color:#c084fc22;animation-delay:.8s}
+.emblem img{width:100%;height:100%;object-fit:cover;border-radius:29px;border:1px solid #d8b4feaa;box-shadow:0 0 40px #8b32dfaa,0 0 110px #6b21a866,0 0 160px #4c1d9544;animation:float 5s ease-in-out infinite}
+.emblem:before,.emblem:after{content:"";position:absolute;inset:-13px;border:1px solid #c084fc66;border-radius:38px;animation:ring 4s ease-in-out infinite}
+.emblem:after{inset:-27px;border-color:#c084fc33;animation-delay:.8s}
 @keyframes ring{50%{transform:scale(1.06);opacity:.45}}
 @keyframes float{50%{transform:translateY(-7px)}}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:#7e22ce20;color:#d9b4ff;border-radius:99px;padding:7px 15px;font:600 10px var(--display);letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
@@ -60,8 +60,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inheri
 .actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-bottom:48px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:14px;border:1px solid var(--line2);background:#ffffff08;color:var(--fg);font:600 12px var(--display);letter-spacing:.025em;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,background .3s}
 .btn:hover{transform:translateY(-3px);border-color:#d8b4fe;box-shadow:0 12px 30px #6b21a844}
-.btn.primary{background:linear-gradient(120deg,#9333ea,#6b21a8 65%,#4c1d95);border-color:#d8b4fe88;box-shadow:0 8px 28px #7e22ce55}
-.btn.primary:hover{background:linear-gradient(120deg,#a855f7,#7e22ce)}
+.btn.primary{background:linear-gradient(120deg,#9333ea,#6b21a8 65%,#4c1d95);border-color:#d8b4feaa;box-shadow:0 8px 32px #7e22ce77,0 0 40px #8b32df33}
+.btn.primary:hover{background:linear-gradient(120deg,#a855f7,#7e22ce);box-shadow:0 12px 40px #7e22ce99,0 0 50px #c084fc44}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);width:min(570px,100%);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#1b1030dd,#0d071beF);box-shadow:0 20px 65px #03010766}
 .stat{padding:19px 12px;position:relative}.stat+.stat{border-left:1px solid var(--line)}
 .stat strong{display:block;font:700 23px var(--display)}.stat small{display:block;color:var(--dim);font:500 9px var(--display);letter-spacing:.16em;text-transform:uppercase;margin-top:5px}
@@ -166,14 +166,38 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
 .music-toggle[aria-pressed="true"]{color:#e9d5ff;border-color:#c084fc88}
 @media(max-width:390px){.music-toggle{right:12px;bottom:12px;padding:9px 11px}}
 
+/* Opening intro */
+.intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#080410;transition:opacity .9s var(--ease),visibility .9s}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{text-align:center;animation:introIn 1.1s var(--ease) both}
+.intro-emblem{width:110px;height:110px;margin:0 auto 22px;position:relative}
+.intro-emblem img{width:100%;height:100%;object-fit:cover;border-radius:28px;border:1px solid #d8b4fe88;box-shadow:0 0 40px #8b32dfaa,0 0 100px #6b21a866;animation:float 4s ease-in-out infinite}
+.intro-emblem:before{content:"";position:absolute;inset:-16px;border:1px solid #c084fc55;border-radius:40px;animation:ring 3.5s ease-in-out infinite}
+.intro-title{font:700 clamp(42px,9vw,72px)/1 var(--display);letter-spacing:-.04em;margin-bottom:10px}
+.intro-title span{color:#c084fc}
+.intro-sub{font:600 11px var(--display);letter-spacing:.28em;color:var(--violet);margin-bottom:28px}
+.intro-bar{width:120px;height:2px;margin:0 auto;background:rgba(192,132,252,.2);border-radius:99px;overflow:hidden}
+.intro-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b32df,#c084fc,#f0d28b);animation:introBar 1.6s var(--ease) .3s forwards}
+@keyframes introIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes introBar{to{width:100%}}
+
 </style>
 </head>
 <body>
+<!-- Opening intro for HANX HUB -->
+<div id="intro" class="intro">
+  <div class="intro-inner">
+    <div class="intro-emblem"><img src="assets/logo.png" alt="HANX HUB"></div>
+    <div class="intro-title">HANX <span>HUB</span></div>
+    <div class="intro-sub">SCRIPT • COMMUNITY • MORE</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
 <!-- Background video dan musik memakai aset asli dari folder assets. -->
 <video id="bgVideo" autoplay muted loop playsinline preload="metadata">
   <source src="assets/background.mp4" type="video/mp4">
 </video>
-<audio id="bgMusic" src="assets/music.mp3" loop preload="none"></audio>
+<audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
 <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" onclick="toggleMusic()">♫ MUSIC: OFF</button>
 <div class="bg-overlay"></div><div class="aurora"></div><canvas id="particles"></canvas><div class="cursor-glow" id="cursorGlow"></div>
 
@@ -201,10 +225,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
   <div class="drawer-label">NAVIGATION</div>
   <nav class="drawer-nav">
     <button class="dnav active" data-view="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-    <button class="dnav" data-view="scripts" onclick="go('scripts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>Scripts <span style="margin-left:auto;color:var(--gold);font-size:9px">FEATURED</span></button>
-    <button class="dnav" data-view="events" onclick="go('events')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Events & Updates</button>
-    <button class="dnav" data-view="about" onclick="go('about')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>About HANX</button>
-    <button class="dnav" data-view="socials" onclick="go('socials')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg>Social Links</button>
+    <button class="dnav" data-view="scripts" onclick="go('scripts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>Projects <span style="margin-left:auto;color:var(--gold);font-size:9px">FEATURED</span></button>
+    <button class="dnav" data-view="events" onclick="go('events')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Updates</button>
+    <button class="dnav" data-view="socials" onclick="go('socials')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg>Social Media</button>
+    <button class="dnav" data-view="about" onclick="go('about')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>About</button>
     <button class="dnav" data-view="community" onclick="go('community')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>HANX AI Chat <span style="margin-left:auto;color:#86efac;font-size:9px">AI</span></button>
   </nav>
   <div class="drawer-spacer"></div>
@@ -219,32 +243,32 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
   <div class="wrap">
     <div class="hero">
       <div class="emblem"><img src="assets/logo.png" alt="HANX HUB emblem"></div>
-      <div class="eyebrow" data-id="Komunitas Script Roblox" data-en="Roblox Script Community">Komunitas Script Roblox</div>
-      <h1><span class="gradient">HANX</span> HUB</h1>
-      <p class="hero-sub" data-id="Script · Komunitas · Kualitas" data-en="Script · Community · Excellence">Script · Komunitas · Kualitas</p>
-      <p class="hero-desc" data-id="Komunitas script Roblox independen yang menghadirkan tool berkualitas tinggi, terus di-update, dan mudah diakses." data-en="An independent Roblox script community delivering quality tools, regular updates, and easy access.">Komunitas script Roblox independen yang menghadirkan tool berkualitas tinggi, terus di-update, dan mudah diakses.</p>
+      <div class="eyebrow" data-id="SCRIPT • COMMUNITY • MORE" data-en="SCRIPT • COMMUNITY • MORE">SCRIPT • COMMUNITY • MORE</div>
+      <h1><span class="gradient">HANX</span> <span style="color:#c084fc">HUB</span></h1>
+      <p class="hero-sub" data-id="Your Ultimate Roblox Script Hub" data-en="Your Ultimate Roblox Script Hub">Your Ultimate Roblox Script Hub</p>
+      <p class="hero-desc" data-id="Explore. Execute. Enjoy. — Komunitas script Roblox independen dengan identitas premium hitam–ungu neon." data-en="Explore. Execute. Enjoy. — Independent Roblox script community with a premium black–purple neon identity.">Explore. Execute. Enjoy. — Komunitas script Roblox independen dengan identitas premium hitam–ungu neon.</p>
       <div class="actions">
-        <button class="btn primary" onclick="showView('scripts')">〈 〉 <span data-id="Lihat Scripts" data-en="View Scripts">Lihat Scripts</span></button>
+        <button class="btn primary" onclick="showView('scripts')">▶ <span data-id="Explore Scripts" data-en="Explore Scripts">Explore Scripts</span></button>
         <button class="btn" onclick="showView('community')">✧ <span data-id="Chat dengan AI" data-en="Chat with AI">Chat dengan AI</span></button>
         <a class="btn" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">◈ Discord</a>
       </div>
       <div class="stats">
-        <div class="stat"><strong>01</strong><small data-id="Featured Script" data-en="Featured Script">Featured Script</small></div>
+        <div class="stat"><strong>01</strong><small data-id="Featured Project" data-en="Featured Project">Featured Project</small></div>
         <div class="stat"><strong>CDN</strong><small data-id="Auto Update" data-en="Auto Updated">Auto Update</small></div>
-        <div class="stat"><strong>FREE</strong><small data-id="Tanpa Premium" data-en="No Premium">Tanpa Premium</small></div>
+        <div class="stat"><strong>OPEN</strong><small data-id="Komunitas" data-en="Community">Komunitas</small></div>
       </div>
     </div>
-    <div class="divider"><span data-id="Jelajahi HANX HUB" data-en="Explore HANX HUB">Jelajahi HANX HUB</span></div>
+    <div class="divider"><span data-id="SCRIPT COLLECTION" data-en="SCRIPT COLLECTION">SCRIPT COLLECTION</span></div>
     <div class="grid3">
-      <article class="tile reveal" onclick="showView('scripts')"><div class="tile-label">01 / SCRIPTS</div><h3>Violence District</h3><p data-id="Script unggulan HANX HUB, diperbarui melalui CDN." data-en="HANX HUB featured script, updated through CDN.">Script unggulan HANX HUB, diperbarui melalui CDN.</p></article>
-      <article class="tile reveal" onclick="showView('community')"><div class="tile-label">02 / AI ASSISTANT</div><h3>HANX Gemini AI</h3><p data-id="Asisten AI untuk informasi script dan komunitas." data-en="AI assistant for script and community information.">Asisten AI untuk informasi script dan komunitas.</p></article>
+      <article class="tile reveal" onclick="showView('scripts')"><div class="tile-label">01 / PROJECTS</div><h3>Violence District</h3><p data-id="Script unggulan HANX HUB, diperbarui melalui CDN." data-en="HANX HUB featured script, updated through CDN.">Script unggulan HANX HUB, diperbarui melalui CDN.</p></article>
+      <article class="tile reveal" onclick="showView('community')"><div class="tile-label">02 / AI ASSISTANT</div><h3>HANX Gemini AI</h3><p data-id="Asisten AI lebih pintar dengan konteks percakapan yang terjaga." data-en="Smarter AI assistant with maintained conversation context.">Asisten AI lebih pintar dengan konteks percakapan yang terjaga.</p></article>
       <article class="tile reveal" onclick="window.open('https://discord.gg/Gz5pRBTUx','_blank')"><div class="tile-label">03 / COMMUNITY</div><h3>Discord Server</h3><p data-id="Bergabung untuk mendapatkan kabar dan berdiskusi." data-en="Join for announcements and community discussions.">Bergabung untuk mendapatkan kabar dan berdiskusi.</p></article>
     </div>
   </div>
 </section>
 
 <section id="scripts" class="view"><div class="wrap section">
-  <div class="section-label">HANX LIBRARY / 01</div><h2 class="section-title">Featured <span class="gradient">Scripts</span></h2><p class="section-desc" data-id="Temukan script pilihan dari HANX HUB." data-en="Explore featured scripts from HANX HUB.">Temukan script pilihan dari HANX HUB.</p>
+  <div class="section-label">SCRIPT COLLECTION / 01</div><h2 class="section-title">Script <span class="gradient">Collection</span></h2><p class="section-desc" data-id="Premium Scripts for Your Roblox Experience. Temukan script pilihan dari HANX HUB." data-en="Premium Scripts for Your Roblox Experience. Explore featured scripts from HANX HUB.">Premium Scripts for Your Roblox Experience. Temukan script pilihan dari HANX HUB.</p>
   <div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" placeholder="Cari script..." oninput="handleSearch(this.value)"></div>
   <div id="scriptList"><article class="feature" data-script="violence district">
     <div class="feature-body"><span class="badge">● ACTIVE PROJECT</span><h2>Violence <span class="gradient">District</span></h2><p data-id="Script unggulan HANX HUB untuk Violence District. Distribusi dan pembaruan mengikuti konfigurasi CDN project." data-en="HANX HUB featured project for Violence District. Distribution and updates follow the project's CDN configuration.">Script unggulan HANX HUB untuk Violence District. Distribusi dan pembaruan mengikuti konfigurasi CDN project.</p>
@@ -259,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
   <div class="grid3" style="margin-bottom:0">
     <article class="card reveal"><div class="card-label">UPDATE / 01</div><h3>CDN Auto-Update</h3><p>Informasi pembaruan script mengikuti distribusi CDN project.</p></article>
     <article class="card reveal"><div class="card-label">COMMUNITY / 02</div><h3>Discord Server</h3><p>Tempat untuk kabar komunitas, informasi, dan diskusi.</p><a class="btn" style="margin-top:14px" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">Join Discord ↗</a></article>
-    <article class="card reveal"><div class="card-label">ACCESS / 03</div><h3>Free Access</h3><p>HANX HUB menyediakan akses komunitas tanpa membership premium.</p></article>
+    <article class="card reveal"><div class="card-label">ACCESS / 03</div><h3>Open Access</h3><p>HANX HUB menyediakan akses komunitas tanpa membership premium.</p></article>
   </div>
 </div></section>
 
@@ -268,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
   <div class="grid2">
     <article class="card reveal"><div class="card-label">01 / MISSION</div><h3>Quality Projects</h3><p>Mengembangkan project dengan perhatian pada kualitas, pembaruan, dan pengalaman pengguna.</p></article>
     <article class="card reveal"><div class="card-label">02 / COMMUNITY</div><h3>Independent Creator</h3><p>Komunitas yang dibangun oleh kreator independen untuk berbagi informasi dan berdiskusi.</p></article>
-    <article class="card reveal"><div class="card-label">03 / ACCESS</div><h3>Free Community</h3><p>Tidak ada membership premium. Dukungan komunitas bersifat opsional.</p></article>
+    <article class="card reveal"><div class="card-label">03 / ACCESS</div><h3>Open Community</h3><p>Tidak ada membership premium. Dukungan komunitas bersifat opsional.</p></article>
     <article class="card reveal"><div class="card-label">04 / TECHNOLOGY</div><h3>CDN Distribution</h3><p>Project menggunakan sistem distribusi CDN sesuai konfigurasi masing-masing.</p></article>
   </div>
   <div class="support"><h3>Support <span class="gradient">HANX HUB</span></h3><p>Jika ingin mendukung pengembangan komunitas, kamu bisa memberikan donasi secara sukarela.</p><a class="btn primary" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener">Donate via Saweria ↗</a></div>
@@ -369,22 +393,63 @@ function appendSuggestions(items){
 }
 function showWelcome(){
   $('chatLog').innerHTML='';chatHistory=[];
-  const msg=currentLang==='id'?'Halo! Gue HANX AI, asisten resmi HANX HUB.\n\nGue bisa bantu lo soal:\n• Informasi project HANX HUB\n• Info komunitas dan update\n• Link resmi dan sosial media\n\nMau tanya apa?':'Hey! I’m HANX AI, the official HANX HUB assistant.\n\nI can help with:\n• HANX HUB project information\n• Community and updates\n• Official links and socials\n\nWhat would you like to know?';
-  appendMessage(msg);appendSuggestions(currentLang==='id'?['Apa itu HANX HUB?','Script apa yang tersedia?','Link Discord','Link sosial media']:['What is HANX HUB?','Available scripts?','Discord link','Social links']);
+  const msg=currentLang==='id'?'Selamat datang di HANX AI.\n\nSaya asisten resmi HANX HUB. Saya dapat membantu menjelaskan informasi project, script yang tersedia, serta kanal resmi HANX HUB berdasarkan informasi yang terverifikasi.\n\nApa yang ingin Anda ketahui?':'Welcome to HANX AI.\n\nI’m the official HANX HUB assistant. I can help with project information, available scripts, and official HANX HUB channels using verified information.\n\nWhat would you like to know?';
+  appendMessage(msg);appendSuggestions(currentLang==='id'?['Apa itu HANX HUB?','Script apa yang tersedia?','Bagaimana cara mengetahui update?','Apa saja kanal resmi HANX HUB?']:['What is HANX HUB?','Which scripts are available?','How can I check for updates?','What are the official HANX HUB channels?']);
 }
 function resetChat(){showWelcome()}
 function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
 function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
-async function toggleMusic(){
+async function setMusicPlaying(playing){
   const audio=$('bgMusic'),button=$('musicToggle');
-  if(!audio||!button)return;
-  if(audio.paused){
-    try{await audio.play();button.textContent='♫ MUSIC: ON';button.setAttribute('aria-pressed','true')}
-    catch(err){button.textContent='♫ TAP TO PLAY';button.setAttribute('aria-pressed','false')}
-  }else{
-    audio.pause();button.textContent='♫ MUSIC: OFF';button.setAttribute('aria-pressed','false');
+  if(!audio||!button)return false;
+  try{
+    if(playing){
+      await audio.play();
+      button.textContent='♫ MUSIC: ON';
+      button.setAttribute('aria-pressed','true');
+      return true;
+    }else{
+      audio.pause();
+      button.textContent='♫ MUSIC: OFF';
+      button.setAttribute('aria-pressed','false');
+      return true;
+    }
+  }catch(err){
+    button.textContent='♫ TAP TO PLAY';
+    button.setAttribute('aria-pressed','false');
+    return false;
   }
 }
+async function toggleMusic(){
+  const audio=$('bgMusic');
+  if(!audio)return;
+  await setMusicPlaying(audio.paused);
+}
+
+// Autoplay musik: coba langsung, jika diblokir browser tunggu interaksi pertama
+(function(){
+  const audio=$('bgMusic');
+  if(!audio)return;
+  audio.volume=0.55;
+  let unlocked=false;
+  async function tryPlay(){
+    if(unlocked||!audio.paused)return;
+    const ok=await setMusicPlaying(true);
+    if(ok){
+      unlocked=true;
+      window.removeEventListener('pointerdown',tryPlay);
+      window.removeEventListener('keydown',tryPlay);
+      window.removeEventListener('touchstart',tryPlay);
+    }
+  }
+  // Coba autoplay segera setelah load
+  if(document.readyState==='complete')tryPlay();
+  else window.addEventListener('load',tryPlay,{once:true});
+  // Fallback: putar saat user pertama kali klik/tap/ketik
+  window.addEventListener('pointerdown',tryPlay,{passive:true});
+  window.addEventListener('keydown',tryPlay);
+  window.addEventListener('touchstart',tryPlay,{passive:true});
+})();
 function sendMsg(){const input=$('chatInput'),text=input.value.trim();if(!text||isBusy)return;input.value='';input.style.height='';sendText(text)}
 async function sendText(text){
   if(isBusy)return;isBusy=true;$('sendBtn').disabled=true;appendMessage(text,'user');chatHistory.push({role:'user',content:text});
@@ -417,6 +482,18 @@ document.addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left
   function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:Math.min(55,Math.floor(w/8))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.45+.12,s:Math.random()*.22+.06}))}
   function draw(){ctx.clearRect(0,0,w,h);for(const p of dots){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(216,180,254,'+p.a+')';ctx.fill();if(!reduce){p.y-=p.s;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}}}if(!reduce)raf=requestAnimationFrame(draw)}
   resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()});
+})();
+
+// Special opening intro for HANX HUB
+(function(){
+  const intro=document.getElementById('intro');
+  if(!intro)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const delay=reduce?400:2400;
+  setTimeout(()=>{
+    intro.classList.add('hide');
+    setTimeout(()=>intro.remove(),1000);
+  },delay);
 })();
 </script>
 </body>
