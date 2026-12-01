@@ -1,1178 +1,403 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090512">
+<meta name="description" content="HANX HUB — Roblox Script Community">
 <title>HANX HUB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ── Layout: sticky nav, full-bleed hero intro, tabbed sections below ── */
-:root {
-  --bg: #090512;
-  --bg2: #0d071c;
-  --surf: #120a26;
-  --surf2: #1a0f36;
-  --b: rgba(168,85,247,.20);
-  --bhi: rgba(192,132,252,.48);
-  --fg: #f4f0fc;
-  --fg2: #bfb4dc;
-  --fgm: #8476a8;
-  --fgd: #4a3f6b;
-  --pu: #6b21a8;
-  --puhi: #c084fc;
-  --pulo: #4c1d95;
-  --gold: #e6be63;
-  --gold2: #f2d799;
-  --F: 'Space Grotesk', sans-serif;
-  --B: 'DM Sans', sans-serif;
-  --M: 'DM Mono', monospace;
-  --e: cubic-bezier(.22,1,.36,1);
-  --es: cubic-bezier(.34,1.35,.64,1);
-  color-scheme: dark;
-}
-/* single dark theme — this site is dark-only by design */
-
-*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0 }
-html { scroll-behavior: smooth }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--B);
-  font-size: 15px;
-  line-height: 1.65;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-left: max(0px, env(safe-area-inset-left, 0px));
-  padding-right: max(0px, env(safe-area-inset-right, 0px));
-}
-body.chat-open { overflow: hidden; height: 100dvh }
-body.chat-open footer { display: none }
-a { color: inherit; text-decoration: none }
-button, input, textarea { font-family: inherit }
-button { cursor: pointer; border: none; background: none }
-
-/* ── Background ── */
-.bg-media-wrap { position: fixed; inset: 0; z-index: -5; pointer-events: none; overflow: hidden }
-#bgVideo {
-  width: 100%; height: 100%; object-fit: cover;
-  opacity: .22; filter: saturate(1.1) contrast(1.05) brightness(.65);
-  transform: scale(1.02);
-}
-.bg-vignette {
-  position: fixed; inset: 0; z-index: -4; pointer-events: none;
-  background:
-    radial-gradient(circle at 55% 15%, rgba(107,33,168,.22), transparent 56%),
-    radial-gradient(circle at 85% 82%, rgba(76,29,149,.20), transparent 52%),
-    linear-gradient(180deg, rgba(9,5,18,.84) 0%, rgba(9,5,18,.68) 55%, rgba(9,5,18,.98) 100%);
-}
-.aurora {
-  position: fixed; inset: -20%; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(circle at 22% 24%, rgba(107,33,168,.24), transparent 46%),
-    radial-gradient(circle at 80% 76%, rgba(76,29,149,.22), transparent 48%);
-  filter: blur(56px);
-  animation: auroraShift 22s ease-in-out infinite alternate;
-}
-@keyframes auroraShift {
-  0% { transform: translate3d(-1.5%,-1.5%,0) scale(1) }
-  100% { transform: translate3d(1.5%,2%,0) scale(1.04) }
-}
-#cg {
-  position: fixed; pointer-events: none; z-index: 1;
-  width: 360px; height: 360px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(192,132,252,.09), transparent 68%);
-  transform: translate(-50%,-50%); display: none;
-}
-@media (pointer: fine) { #cg { display: block } }
-
-/* ── Layout wrapper ── */
-.w {
-  width: min(1120px, 100%);
-  margin: auto;
-  padding-inline: max(20px, env(safe-area-inset-left, 0px));
-}
-@media (max-width: 420px) { .w { padding-inline: 16px } }
-
-/* ── Navbar ── */
-#bar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100;
-  backdrop-filter: blur(22px) saturate(1.4);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  background: rgba(9,5,18,.90);
-  border-bottom: 1px solid rgba(192,132,252,.15);
-  transition: border-color .35s var(--e), background .35s var(--e);
-}
-#bar.on { border-color: rgba(192,132,252,.28); background: rgba(9,5,18,.96); box-shadow: 0 8px 28px rgba(4,2,12,.45) }
-#bar .w { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 8px }
-
-.logo {
-  font-family: var(--F); font-weight: 700; font-size: 15px; letter-spacing: .18em;
-  cursor: pointer; user-select: none; display: flex; align-items: center; gap: 10px;
-}
-.brand-mark {
-  width: 28px; height: 28px; border-radius: 9px; object-fit: cover;
-  border: 1px solid rgba(192,132,252,.32);
-}
-.logo em {
-  font-style: normal;
-  background: linear-gradient(115deg, #ffffff 0%, var(--puhi) 65%, var(--gold2) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.nr { display: flex; align-items: center; gap: 8px }
-.lang-btn {
-  font-family: var(--F); font-size: 10px; font-weight: 600; letter-spacing: .12em;
-  color: var(--fg2); padding: 7px 11px; border-radius: 10px;
-  border: 1px solid rgba(192,132,252,.22); background: rgba(255,255,255,.03);
-  transition: border-color .28s var(--e), background .28s var(--e), color .28s var(--e);
-}
-.lang-btn:hover { border-color: var(--puhi); color: #fff; background: rgba(107,33,168,.18) }
-.hbtn {
-  width: 40px; height: 40px; border-radius: 12px;
-  border: 1px solid rgba(192,132,252,.22); background: rgba(255,255,255,.03);
-  display: grid; place-items: center;
-  transition: border-color .3s var(--e), background .3s var(--e), transform .3s var(--e);
-}
-.hbtn:hover { border-color: var(--puhi); background: rgba(107,33,168,.2) }
-.hbtn:active { transform: scale(.95) }
-.hlines { position: relative; width: 17px; height: 11px }
-.hlines span {
-  position: absolute; left: 0; right: 0; height: 1.5px;
-  background: var(--fg); border-radius: 2px;
-  transition: transform .42s var(--es), top .42s var(--es), opacity .25s ease, right .42s var(--es);
-  transform-origin: center;
-}
-.hlines span:nth-child(1) { top: 0 }
-.hlines span:nth-child(2) { top: 4.75px; right: 2px }
-.hlines span:nth-child(3) { top: 9.5px }
-.hbtn.open .hlines span:nth-child(1) { top: 4.75px; transform: rotate(45deg) }
-.hbtn.open .hlines span:nth-child(2) { opacity: 0; transform: scaleX(0) }
-.hbtn.open .hlines span:nth-child(3) { top: 4.75px; transform: rotate(-45deg); right: 0 }
-
-/* ── Views ── */
-.view { display: none }
-.view.active { display: block; animation: viewSmooth .48s var(--e) both }
-@keyframes viewSmooth {
-  from { opacity: 0; transform: translateY(12px) }
-  to { opacity: 1; transform: none }
-}
-
-/* ── Buttons ── */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 11px 18px; border-radius: 13px;
-  border: 1px solid rgba(192,132,252,.22);
-  background: rgba(22,13,44,.75);
-  color: var(--fg); font-family: var(--F); font-size: 12.5px; font-weight: 500; letter-spacing: .03em;
-  transition: transform .32s var(--e), border-color .32s var(--e), background .32s var(--e), box-shadow .32s var(--e);
-  white-space: nowrap;
-}
-.btn:hover { transform: translateY(-2px); border-color: var(--puhi); box-shadow: 0 10px 24px rgba(76,29,149,.28) }
-.btn.p {
-  background: linear-gradient(135deg, #7e22ce 0%, #6b21a8 55%, #4c1d95 100%);
-  border-color: rgba(216,180,254,.38);
-  box-shadow: 0 8px 24px rgba(107,33,168,.36);
-}
-.btn.p:hover { background: linear-gradient(135deg, #9333ea 0%, #7e22ce 55%, #5b21b6 100%) }
-.btn:active { transform: scale(.98) }
-
-/* ── Typography helpers ── */
-.sl { font-family: var(--F); font-size: 10px; letter-spacing: .2em; color: var(--puhi); margin-bottom: 8px; text-transform: uppercase }
-.st { font-family: var(--F); font-size: clamp(30px,5vw,48px); font-weight: 700; letter-spacing: -.035em; line-height: 1.04; margin-bottom: 10px }
-.ss { color: var(--fg2); font-size: 14px; line-height: 1.72; max-width: 500px; font-weight: 400 }
-.sec { padding-block: clamp(34px,6vw,68px) }
-
-/* ══════════════════════════════════════════════
-   HERO — luxurious intro, full-bleed, centered
-   ══════════════════════════════════════════════ */
-.hero {
-  min-height: calc(100svh - 60px);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center;
-  padding-block: clamp(60px,8vw,120px);
-  position: relative;
-}
-
-/* Decorative ring behind logo */
-.hero-emblem {
-  position: relative;
-  width: 96px; height: 96px;
-  margin: 0 auto 32px;
-}
-.hero-emblem img {
-  width: 100%; height: 100%; border-radius: 24px; object-fit: cover;
-  border: 2px solid rgba(192,132,252,.4);
-  box-shadow: 0 0 48px rgba(107,33,168,.5), 0 0 100px rgba(107,33,168,.2);
-  position: relative; z-index: 1;
-}
-.hero-ring {
-  position: absolute; inset: -16px;
-  border: 1px solid rgba(192,132,252,.18);
-  border-radius: 36px;
-  animation: ringPulse 3.5s ease-in-out infinite;
-}
-.hero-ring2 {
-  position: absolute; inset: -32px;
-  border: 1px solid rgba(192,132,252,.08);
-  border-radius: 46px;
-  animation: ringPulse 3.5s ease-in-out infinite .6s;
-}
-@keyframes ringPulse {
-  0%,100% { opacity: .6; transform: scale(1) }
-  50% { opacity: 1; transform: scale(1.03) }
-}
-
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--F); font-size: 10px; letter-spacing: .24em; color: var(--puhi);
-  text-transform: uppercase; margin-bottom: 20px;
-  padding: 6px 16px; border-radius: 999px;
-  border: 1px solid rgba(192,132,252,.22);
-  background: rgba(107,33,168,.12);
-}
-.hero-eyebrow::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--puhi); animation: blink 2s ease-in-out infinite }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-
-.hero h1 {
-  font-family: var(--F);
-  font-size: clamp(44px, 8vw, 88px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.045em;
-  margin-bottom: 10px;
-}
-.hero-sub-name {
-  font-family: var(--F);
-  font-size: clamp(22px, 4vw, 38px);
-  font-weight: 400;
-  letter-spacing: -.02em;
-  color: var(--fg2);
-  margin-bottom: 24px;
-}
-.gr {
-  background: linear-gradient(120deg, #ffffff 10%, var(--puhi) 70%, var(--gold2) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-
-.hero-desc {
-  color: var(--fg2); font-size: 15px; line-height: 1.8;
-  max-width: 480px; margin: 0 auto 36px; font-weight: 400;
-}
-
-.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 56px }
-
-/* Stats strip */
-.hero-stats {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-  gap: 0;
-  border: 1px solid rgba(192,132,252,.20);
-  border-radius: 18px;
-  overflow: hidden;
-  background: linear-gradient(155deg, rgba(24,14,50,.86), rgba(11,6,24,.94));
-  max-width: 540px; margin: 0 auto;
-}
-.hs-cell {
-  flex: 1; min-width: 120px;
-  padding: 18px 20px;
-  border-right: 1px solid rgba(192,132,252,.12);
-  text-align: center;
-}
-.hs-cell:last-child { border-right: none }
-.hs-val { font-family: var(--F); font-size: 20px; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums }
-.hs-lbl { font-family: var(--F); font-size: 9px; letter-spacing: .16em; color: var(--fgm); margin-top: 4px; text-transform: uppercase }
-
-/* Divider line between sections */
-.section-divider {
-  display: flex; align-items: center; gap: 20px;
-  padding-block: 0 32px;
-}
-.section-divider::before,
-.section-divider::after {
-  content: ''; flex: 1;
-  height: 1px; background: linear-gradient(to right, transparent, rgba(192,132,252,.25), transparent);
-}
-.section-divider span {
-  font-family: var(--F); font-size: 9px; letter-spacing: .24em; color: var(--fgm);
-  text-transform: uppercase; white-space: nowrap;
-}
-
-/* ── Hero stagger animation ── */
-.hero-stagger {
-  opacity: 0; transform: translateY(16px);
-  transition: opacity .7s var(--e), transform .7s var(--e);
-}
-.hero-stagger.in { opacity: 1; transform: none }
-
-/* ── Search box ── */
-.search-box { position: relative; margin-top: 18px; max-width: 440px }
-.search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--fgm); pointer-events: none }
-.search-input {
-  width: 100%; padding: 11px 36px 11px 40px; border-radius: 13px;
-  border: 1px solid rgba(192,132,252,.22); background: rgba(18,10,38,.88);
-  color: var(--fg); font-size: 13.5px; outline: none; transition: border-color .25s var(--e);
-}
-.search-input::placeholder { color: var(--fgm) }
-.search-input:focus { border-color: var(--puhi) }
-.search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--fgm); font-size: 12px; padding: 4px 7px; display: none }
-.search-clear.show { display: block }
-.search-empty { display: none; margin-top: 20px; padding: 22px; border-radius: 16px; border: 1px dashed rgba(192,132,252,.22); color: var(--fgm); font-size: 13px; text-align: center }
-.search-empty.show { display: block }
-
-/* ── Script card ── */
-.fcard {
-  display: grid; grid-template-columns: 1.05fr .95fr;
-  border: 1px solid rgba(192,132,252,.22); border-radius: 22px; overflow: hidden;
-  background: linear-gradient(155deg, var(--surf), var(--bg2));
-  transition: transform .38s var(--e), border-color .38s var(--e);
-  margin-top: 20px;
-}
-.fcard:hover { border-color: rgba(192,132,252,.42); transform: translateY(-2px) }
-.fbody { padding: clamp(20px,3.8vw,36px) }
-.fbadge { display: inline-block; border: 1px solid rgba(230,190,99,.28); color: var(--gold2); border-radius: 100px; padding: 4px 11px; font-size: 9px; letter-spacing: .15em; font-family: var(--F); margin-bottom: 12px; background: rgba(230,190,99,.06) }
-.ftitle { font-family: var(--F); font-size: clamp(26px,4vw,42px); font-weight: 700; letter-spacing: -.035em; line-height: 1.04; margin-bottom: 10px }
-.fdesc { color: var(--fg2); font-size: 14px; line-height: 1.72; margin-bottom: 18px }
-.sblock { border: 1px solid rgba(192,132,252,.2); border-radius: 14px; background: rgba(6,3,14,.75); overflow: hidden; margin-top: 16px }
-.stop { display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 9px; letter-spacing: .14em; color: var(--fg2); font-family: var(--F) }
-.scode { padding: 12px 13px; font-family: var(--M); font-size: 11px; line-height: 1.6; color: var(--puhi); white-space: pre-wrap; word-break: break-all; margin: 0 }
-.cbtn { font-size: 9px; letter-spacing: .1em; font-family: var(--F); color: var(--fg); background: rgba(107,33,168,.28); border: 1px solid rgba(192,132,252,.28); border-radius: 7px; padding: 4px 10px; transition: .25s var(--e) }
-.cbtn:hover { border-color: var(--puhi); background: rgba(107,33,168,.42) }
-
-.fart { position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; min-height: 220px; background: linear-gradient(145deg,#180b33,#0a0517) }
-.fart-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .96; filter: contrast(1.06) saturate(1.14); transition: transform .75s var(--e) }
-.fcard:hover .fart-bg-img { transform: scale(1.03) }
-.fart-scrim { position: relative; z-index: 2; padding: 18px 20px; background: linear-gradient(to top,rgba(9,5,18,.94) 15%,rgba(9,5,18,.22) 75%,transparent) }
-.atitle { font-family: var(--F); font-size: 20px; font-weight: 600; line-height: 1.15 }
-.atitle small { display: block; font-size: 8.5px; letter-spacing: .18em; color: var(--puhi); margin-top: 4px; font-weight: 500 }
-
-/* ── Tiles / event cards ── */
-.tiles, .egrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 14px }
-.tile, .ecard {
-  border: 1px solid rgba(192,132,252,.18); border-radius: 18px; padding: 20px;
-  background: linear-gradient(155deg, rgba(22,12,46,.88), rgba(10,6,22,.95));
-  transition: transform .35s var(--e), border-color .35s var(--e);
-}
-.tile:hover, .ecard:hover { transform: translateY(-2px); border-color: rgba(192,132,252,.4) }
-.tnum, .elbl { font-family: var(--F); font-size: 9px; letter-spacing: .16em; color: var(--puhi); margin-bottom: 8px }
-.tile h3, .ecard h3 { font-family: var(--F); font-size: 16px; font-weight: 600; margin-bottom: 6px }
-.tile p, .ecard p { font-size: 13px; line-height: 1.68; color: var(--fg2) }
-.etag { display: inline-block; margin-top: 10px; font-family: var(--F); font-size: 9px; letter-spacing: .12em; color: var(--gold2); background: rgba(230,190,99,.08); border: 1px solid rgba(230,190,99,.24); padding: 3px 9px; border-radius: 999px }
-
-/* ── About/Social cards ── */
-.agrid, .sgrid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 24px }
-.acard, .scard { border: 1px solid rgba(192,132,252,.18); border-radius: 18px; padding: 20px; background: linear-gradient(155deg,rgba(22,12,46,.88),rgba(10,6,22,.95)); transition: transform .35s var(--e),border-color .35s var(--e); position: relative }
-.acard:hover, .scard:hover { border-color: rgba(192,132,252,.4); transform: translateY(-2px) }
-.albl { font-size: 9px; letter-spacing: .18em; color: var(--puhi); font-family: var(--F); margin-bottom: 8px }
-.acard h3, .sname { font-family: var(--F); font-size: 18px; font-weight: 600; margin-bottom: 6px }
-.acard p { color: var(--fg2); font-size: 13px; line-height: 1.7 }
-.shandle { color: var(--fgm); font-size: 12px }
-.sarr { position: absolute; top: 18px; right: 18px; font-size: 15px; color: var(--fgm); transition: .28s var(--e) }
-.scard:hover .sarr { color: var(--puhi); transform: translate(2px,-2px) }
-
-/* ══════════════════════════════
-   CHAT VIEW
-   ══════════════════════════════ */
-#community.view.active {
-  position: fixed;
-  top: calc(60px + env(safe-area-inset-top, 0px));
-  left: 0; right: 0;
-  height: calc(100dvh - 60px - env(safe-area-inset-top, 0px));
-  z-index: 40;
-  display: flex; flex-direction: column;
-  background: var(--bg);
-}
-.chat-shell { display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden }
-.chat-topbar {
-  flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px max(20px, env(safe-area-inset-left, 0px));
-  border-bottom: 1px solid rgba(192,132,252,.16); background: rgba(13,7,28,.94);
-}
-.cav {
-  width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
-  background: linear-gradient(135deg, #7e22ce, #4c1d95);
-  border: 1px solid rgba(192,132,252,.35);
-  display: grid; place-items: center; font-family: var(--F); font-size: 14px; font-weight: 700; color: #fff;
-}
-.cname { font-family: var(--F); font-size: 13.5px; font-weight: 600 }
-.csub { font-size: 11px; color: var(--fgm) }
-.chat-actions { display: flex; align-items: center; gap: 8px }
-.cpill {
-  display: flex; align-items: center; gap: 6px; font-size: 9px; letter-spacing: .14em; font-family: var(--F);
-  border: 1px solid rgba(192,132,252,.26); color: var(--puhi); padding: 5px 10px; border-radius: 100px;
-  background: rgba(107,33,168,.14);
-}
-.cpill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--puhi) }
-.reset-btn {
-  font-family: var(--F); font-size: 10px; letter-spacing: .08em; font-weight: 500;
-  padding: 6px 11px; border-radius: 10px; border: 1px solid var(--b);
-  background: rgba(255,255,255,.03); color: var(--fg2); transition: .25s var(--e);
-}
-.reset-btn:hover { border-color: var(--puhi); color: var(--fg) }
-
-.chat-log {
-  flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px;
-  padding: 18px max(20px, env(safe-area-inset-left, 0px)); scroll-behavior: smooth;
-}
-.bub {
-  max-width: 82%; padding: 12px 15px; border-radius: 16px;
-  font-size: 14px; line-height: 1.72; word-break: break-word;
-}
-.bub strong { font-weight: 700; color: var(--fg) }
-.bub.bot { align-self: flex-start; background: rgba(22,13,46,.9); border: 1px solid rgba(192,132,252,.18); color: var(--fg); border-bottom-left-radius: 4px }
-.bub.user { align-self: flex-end; background: linear-gradient(135deg,#7e22ce,#581c87); border: 1px solid rgba(192,132,252,.3); color: #fff; border-bottom-right-radius: 4px }
-.bub.err { background: rgba(90,14,26,.7); border-color: rgba(248,113,113,.35); color: #fecaca }
-.qchips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px }
-.qchip { font-family: var(--F); font-size: 11px; border: 1px solid rgba(192,132,252,.22); background: rgba(107,33,168,.12); color: var(--fg2); border-radius: 100px; padding: 6px 12px; transition: .25s var(--e) }
-.qchip:hover { background: rgba(107,33,168,.24); border-color: var(--puhi); color: #fff }
-.tdots { display: flex; align-items: center; gap: 5px; padding: 3px 2px }
-.tdots span { width: 6px; height: 6px; border-radius: 50%; background: var(--puhi); opacity: .45; animation: td 1.3s ease-in-out infinite }
-.tdots span:nth-child(2) { animation-delay: .18s }
-.tdots span:nth-child(3) { animation-delay: .36s }
-@keyframes td { 0%,80%,100%{transform:scale(1);opacity:.45}40%{transform:scale(1.25);opacity:1} }
-
-.chat-bar {
-  flex-shrink: 0;
-  padding: 12px max(16px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-bottom, 0px));
-  background: rgba(9,5,18,.96); border-top: 1px solid rgba(192,132,252,.15);
-}
-.chat-form { display: flex; gap: 8px; align-items: flex-end }
-.cinput {
-  flex: 1; min-width: 0; resize: none; overflow: hidden; background: rgba(255,255,255,.04);
-  border: 1px solid var(--b); color: var(--fg); padding: 11px 14px; border-radius: 14px;
-  font-size: 14px; line-height: 1.5; outline: none; transition: .25s var(--e); min-height: 44px; max-height: 120px;
-}
-.cinput::placeholder { color: var(--fgm) }
-.cinput:focus { border-color: var(--puhi) }
-.csend {
-  flex-shrink: 0; width: 44px; height: 44px; border-radius: 13px;
-  background: linear-gradient(135deg,#7e22ce,#581c87); border: 1px solid rgba(192,132,252,.32);
-  color: #fff; font-size: 16px; display: grid; place-items: center; transition: .28s var(--e);
-}
-.csend:hover { transform: translateY(-1px); background: linear-gradient(135deg,#9333ea,#6b21a8) }
-.csend:disabled { opacity: .4; cursor: wait }
-.cnote { text-align: center; color: var(--fgm); font-size: 10px; padding-top: 6px; font-family: var(--F); letter-spacing: .05em }
-
-/* ── Support card ── */
-.supcard {
-  margin-top: 24px; border: 1px solid rgba(192,132,252,.22); border-radius: 22px;
-  padding: clamp(22px,4vw,36px);
-  background: radial-gradient(ellipse at 85% 15%,rgba(107,33,168,.24),transparent 65%), var(--surf);
-}
-.supcard h3 { font-family: var(--F); font-size: 22px; font-weight: 600; margin-bottom: 8px }
-.supcard p { color: var(--fg2); font-size: 14px; line-height: 1.72; max-width: 460px; margin-bottom: 18px }
-
-/* ── Footer ── */
-footer { border-top: 1px solid rgba(192,132,252,.12); padding-block: 18px 40px }
-footer .w { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px }
-.flogo { font-family: var(--F); font-size: 11px; letter-spacing: .15em; font-weight: 600 }
-.flinks { display: flex; gap: 16px }
-.flinks a { font-size: 12px; color: var(--fgm); transition: color .22s var(--e) }
-.flinks a:hover { color: var(--fg) }
-.fcopy { font-size: 11px; color: var(--fgd); font-family: var(--F) }
-
-/* ── Drawer nav ── */
-#drawer {
-  position: fixed; top: calc(60px + env(safe-area-inset-top, 0px)); right: 0; bottom: 0; z-index: 90;
-  width: min(300px, 85vw); background: rgba(10,6,22,.98);
-  border-left: 1px solid rgba(192,132,252,.18);
-  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-  transform: translateX(100%); transition: transform .42s var(--es);
-  padding: 24px 20px; display: flex; flex-direction: column; gap: 6px;
-}
-#drawer.open { transform: none }
-.dnav-item {
-  font-family: var(--F); font-size: 13px; font-weight: 500; letter-spacing: .04em;
-  padding: 11px 15px; border-radius: 12px; color: var(--fg2);
-  border: 1px solid transparent;
-  transition: color .25s var(--e), background .25s var(--e), border-color .25s var(--e);
-  cursor: pointer;
-}
-.dnav-item:hover, .dnav-item.active { color: #fff; background: rgba(107,33,168,.2); border-color: rgba(192,132,252,.22) }
-#drawer-overlay {
-  position: fixed; inset: 0; z-index: 89; background: rgba(0,0,0,.55);
-  opacity: 0; pointer-events: none; transition: opacity .35s;
-}
-#drawer-overlay.on { opacity: 1; pointer-events: auto }
-
-/* ── Responsive ── */
-@media (max-width: 700px) {
-  .fcard { grid-template-columns: 1fr }
-  .fart { min-height: 180px }
-  .tiles, .egrid { grid-template-columns: 1fr }
-  .agrid, .sgrid { grid-template-columns: 1fr }
-  .hero-stats { flex-direction: row }
-}
-@media (max-width: 420px) {
-  .hs-cell { min-width: 90px; padding: 14px 12px }
-  .hs-val { font-size: 17px }
-}
+:root{--bg:#080410;--bg2:#10081d;--panel:rgba(22,12,39,.78);--panel2:#1b1030;--line:rgba(192,132,252,.18);--line2:rgba(192,132,252,.38);--fg:#f7f1ff;--muted:#b7a9d0;--dim:#817397;--purple:#8b32df;--violet:#c084fc;--pink:#ed9cff;--gold:#f0d28b;--font:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif;--mono:'DM Mono',monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{min-height:100vh;background:var(--bg);color:var(--fg);font:15px/1.65 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body.chat-open{overflow:hidden;height:100dvh}
+body.chat-open footer{display:none}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+::selection{background:#8b32df;color:white}
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-5;opacity:.19;filter:brightness(.55) saturate(1.25)}
+.bg-overlay{position:fixed;inset:0;z-index:-4;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(113,36,181,.30),transparent 48%),radial-gradient(ellipse at 90% 80%,rgba(65,24,130,.22),transparent 45%),linear-gradient(180deg,rgba(8,4,16,.78),rgba(8,4,16,.91) 55%,#080410)}
+.aurora{position:fixed;inset:-35%;z-index:-3;pointer-events:none;filter:blur(75px);opacity:.65;background:conic-gradient(from 90deg at 50% 50%,transparent,rgba(126,34,206,.18),transparent,rgba(192,132,252,.16),transparent);animation:aurora 24s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(5%,3%) rotate(22deg) scale(1.08)}}
+#particles{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55}
+.cursor-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(192,132,252,.09),transparent 68%);transform:translate(-50%,-50%);display:none}
+@media(pointer:fine){.cursor-glow{display:block}}
+.wrap{width:min(1120px,100%);padding-inline:24px;margin:auto}
+#bar{height:68px;position:sticky;top:0;z-index:100;background:rgba(9,5,18,.76);border-bottom:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);transition:.3s}
+#bar.scrolled{background:rgba(9,5,18,.95);box-shadow:0 10px 35px #03010788;border-color:var(--line2)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;background:none;color:var(--fg);font:700 15px var(--display);letter-spacing:.2em}
+.brand img{width:36px;height:36px;border-radius:11px;object-fit:cover;border:1px solid var(--line2);box-shadow:0 0 20px #8b32df44}
+.brand span{background:linear-gradient(110deg,#fff 15%,#d7a4ff 65%,#f0d28b);color:transparent;background-clip:text}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.lang,.menu-btn{height:42px;border:1px solid var(--line);background:#ffffff08;color:var(--muted);border-radius:13px}
+.lang{padding:0 13px;font:600 10px var(--display);letter-spacing:.12em}
+.menu-btn{width:44px;display:grid;place-items:center}
+.menu-lines{width:18px;height:14px;position:relative}
+.menu-lines i{position:absolute;left:0;width:100%;height:1.5px;border-radius:5px;background:white;transition:.35s var(--ease)}
+.menu-lines i:nth-child(1){top:1px}.menu-lines i:nth-child(2){top:6px;width:75%}.menu-lines i:nth-child(3){top:11px}
+.menu-btn.open i:nth-child(1){top:6px;transform:rotate(45deg)}.menu-btn.open i:nth-child(2){opacity:0}.menu-btn.open i:nth-child(3){top:6px;transform:rotate(-45deg);width:100%}
+.view{display:none}.view.active{display:block;animation:viewIn .5s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{min-height:calc(100svh - 68px);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:78px 0 64px;position:relative}
+.hero:before{content:"";position:absolute;width:min(720px,100%);height:460px;top:12%;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(108,33,168,.16),transparent 68%);pointer-events:none}
+.emblem{width:112px;height:112px;position:relative;margin-bottom:32px;z-index:1}
+.emblem img{width:100%;height:100%;object-fit:cover;border-radius:29px;border:1px solid #d8b4fe88;box-shadow:0 0 35px #8b32df88,0 0 95px #6b21a844;animation:float 5s ease-in-out infinite}
+.emblem:before,.emblem:after{content:"";position:absolute;inset:-13px;border:1px solid #c084fc44;border-radius:38px;animation:ring 4s ease-in-out infinite}
+.emblem:after{inset:-27px;border-color:#c084fc22;animation-delay:.8s}
+@keyframes ring{50%{transform:scale(1.06);opacity:.45}}
+@keyframes float{50%{transform:translateY(-7px)}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:#7e22ce20;color:#d9b4ff;border-radius:99px;padding:7px 15px;font:600 10px var(--display);letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#d8b4fe;box-shadow:0 0 12px #d8b4fe;animation:pulse 1.7s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero h1{font:700 clamp(48px,9vw,92px)/.98 var(--display);letter-spacing:-.06em;margin-bottom:13px}
+.gradient{background:linear-gradient(115deg,#fff 8%,#d8b4fe 58%,#f0d28b 100%);color:transparent;background-clip:text}
+.hero-sub{font:400 clamp(20px,3.6vw,34px) var(--display);color:#c7b9dc;margin-bottom:22px}
+.hero-desc{max-width:540px;color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:30px}
+.actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-bottom:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:14px;border:1px solid var(--line2);background:#ffffff08;color:var(--fg);font:600 12px var(--display);letter-spacing:.025em;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,background .3s}
+.btn:hover{transform:translateY(-3px);border-color:#d8b4fe;box-shadow:0 12px 30px #6b21a844}
+.btn.primary{background:linear-gradient(120deg,#9333ea,#6b21a8 65%,#4c1d95);border-color:#d8b4fe88;box-shadow:0 8px 28px #7e22ce55}
+.btn.primary:hover{background:linear-gradient(120deg,#a855f7,#7e22ce)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);width:min(570px,100%);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#1b1030dd,#0d071beF);box-shadow:0 20px 65px #03010766}
+.stat{padding:19px 12px;position:relative}.stat+.stat{border-left:1px solid var(--line)}
+.stat strong{display:block;font:700 23px var(--display)}.stat small{display:block;color:var(--dim);font:500 9px var(--display);letter-spacing:.16em;text-transform:uppercase;margin-top:5px}
+.section{padding:58px 0 75px}.section-label{font:600 10px var(--display);letter-spacing:.22em;color:var(--violet);text-transform:uppercase;margin-bottom:9px}
+.section-title{font:700 clamp(30px,5vw,49px)/1.05 var(--display);letter-spacing:-.04em;margin-bottom:12px}
+.section-desc{color:var(--muted);font-size:14px;max-width:570px;line-height:1.75}
+.divider{display:flex;align-items:center;gap:18px;color:var(--dim);font:500 9px var(--display);letter-spacing:.22em;text-transform:uppercase;padding:0 0 27px}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 70px}
+.tile,.card{border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#1b1030dd,#0d071beF);padding:21px;position:relative;overflow:hidden;transition:.35s var(--ease)}
+.tile:before,.card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(192,132,252,.07),transparent);transform:translateX(-100%);transition:.7s}
+.tile:hover:before,.card:hover:before{transform:translateX(100%)}
+.tile:hover,.card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 16px 35px #03010755}
+.tile{cursor:pointer}.tile-label,.card-label{font:600 9px var(--display);letter-spacing:.17em;color:var(--violet);text-transform:uppercase;margin-bottom:9px}
+.tile h3,.card h3{font:600 17px var(--display);margin-bottom:7px}.tile p,.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.search{position:relative;margin-top:22px;max-width:450px}
+.search input{width:100%;padding:12px 15px 12px 42px;border-radius:13px;border:1px solid var(--line);background:#160d26;color:white;outline:0}
+.search input:focus{border-color:var(--violet);box-shadow:0 0 0 3px #c084fc18}
+.search svg{position:absolute;left:14px;top:14px;color:var(--dim)}
+.feature{display:grid;grid-template-columns:1.05fr .95fr;margin-top:22px;border:1px solid var(--line);border-radius:23px;overflow:hidden;background:linear-gradient(145deg,#1a0f30,#0b0615);transition:.35s}
+.feature:hover{border-color:var(--line2);box-shadow:0 20px 55px #03010755}
+.feature-body{padding:clamp(21px,4vw,38px)}
+.badge{display:inline-block;color:var(--gold);border:1px solid #f0d28b55;background:#f0d28b0d;border-radius:99px;padding:4px 11px;font:600 9px var(--display);letter-spacing:.15em;margin-bottom:13px}
+.feature h2{font:700 clamp(27px,4vw,42px)/1.05 var(--display);letter-spacing:-.04em;margin-bottom:12px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.75}
+.codebox{margin-top:19px;border:1px solid var(--line);border-radius:14px;background:#080410;overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;border-bottom:1px solid #ffffff10;color:var(--muted);font:500 9px var(--mono);letter-spacing:.12em}
+.copy{padding:5px 10px;border-radius:8px;background:#7e22ce35;border:1px solid var(--line2);color:white;font:500 9px var(--display)}
+.codebox pre{white-space:pre-wrap;word-break:break-all;padding:14px;color:#d8b4fe;font:11px/1.7 var(--mono)}
+.feature-art{position:relative;min-height:300px;background:linear-gradient(145deg,#200e3a,#090411);overflow:hidden}
+.feature-art img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;transition:transform .8s var(--ease)}
+.feature:hover .feature-art img{transform:scale(1.05)}
+.art-caption{position:absolute;inset:auto 0 0;padding:35px 22px 20px;background:linear-gradient(transparent,#090411ed)}
+.art-caption strong{font:600 21px var(--display)}.art-caption small{display:block;color:var(--violet);font:500 9px var(--display);letter-spacing:.17em;margin-top:5px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:25px}
+.support{margin-top:28px;padding:30px;border:1px solid var(--line2);border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#7e22ce30,transparent 55%),#160d26}
+.support h3{font:600 23px var(--display);margin-bottom:8px}.support p{max-width:520px;color:var(--muted);font-size:14px;margin-bottom:18px}
+.social-card{display:block;position:relative}.social-card .arrow{position:absolute;right:20px;top:18px;color:var(--dim);transition:.25s}.social-card:hover .arrow{color:var(--violet);transform:translate(3px,-3px)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);font-size:11px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-links{display:flex;gap:17px}.footer-links a:hover{color:white}
+#overlay{position:fixed;inset:0;z-index:119;background:#030107a8;opacity:0;pointer-events:none;backdrop-filter:blur(5px);transition:opacity .35s}
+#overlay.show{opacity:1;pointer-events:auto}
+#drawer{position:fixed;z-index:120;right:0;top:0;bottom:0;width:min(360px,88vw);padding:calc(20px + env(safe-area-inset-top)) 19px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#180d2bfa,#090511fa);border-left:1px solid var(--line2);box-shadow:-25px 0 70px #0008;transform:translateX(105%);transition:transform .48s var(--ease);display:flex;flex-direction:column;overflow:auto}
+#drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.drawer-title{font:700 11px var(--display);letter-spacing:.2em;color:#d8b4fe}
+.drawer-close{width:35px;height:35px;border:1px solid var(--line);border-radius:11px;color:white;background:#ffffff08;font-size:19px}
+.profile-card{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid var(--line2);border-radius:18px;background:radial-gradient(circle at 15% 0%,#9333ea44,transparent 65%),#ffffff06;margin-bottom:23px}
+.profile-logo{width:54px;height:54px;border-radius:16px;object-fit:cover;border:1px solid #d8b4fe88;box-shadow:0 0 25px #8b32df66}
+.profile-card strong{display:block;font:700 15px var(--display)}.profile-card small{display:block;color:var(--dim);font-size:11px}
+.online{display:inline-flex;align-items:center;gap:6px;color:#c4f4d0;font:500 9px var(--display);letter-spacing:.1em;margin-top:5px}
+.online:before{content:"";width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.drawer-label{font:600 9px var(--display);letter-spacing:.2em;color:var(--dim);margin:0 0 9px 9px}
+.drawer-nav{display:grid;gap:6px}
+.dnav{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#c8bddb;text-align:left;font:500 13px var(--display);transition:.25s}
+.dnav svg{width:17px;height:17px;color:#a78bca}
+.dnav:hover,.dnav.active{color:white;border-color:var(--line2);background:linear-gradient(100deg,#7e22ce38,#7e22ce0a);box-shadow:inset 3px 0 #c084fc}
+.dnav.active svg{color:#d8b4fe}
+.drawer-spacer{flex:1;min-height:25px}
+.drawer-community{padding:16px;border-radius:16px;border:1px solid var(--line);background:#ffffff06}
+.drawer-community strong{font:600 13px var(--display)}.drawer-community p{font-size:11px;color:var(--dim);margin:4px 0 12px}
+.drawer-social{display:flex;gap:8px;flex-wrap:wrap}.drawer-social a{font:500 10px var(--display);color:#d8b4fe;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.chat-view.active{position:fixed;inset:68px 0 0;z-index:40;display:flex;flex-direction:column;background:rgba(8,4,16,.97);height:calc(100dvh - 68px)}
+.chat-shell{height:100%;display:flex;flex-direction:column;max-width:950px;width:100%;margin:auto;overflow:hidden}
+.chat-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line);background:#10091df0}
+.ai-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.ai-avatar{width:48px;height:48px;position:relative;flex:none;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 35% 25%,#e9c8ff,#8b32df 42%,#260b4d 78%);border:1px solid #e9c8ff88;box-shadow:0 0 25px #8b32df77;overflow:hidden}
+.ai-avatar:before,.ai-avatar:after{content:"";position:absolute;width:58px;height:58px;border:1px solid #fff8;border-radius:50%;animation:orbit 5s linear infinite}
+.ai-avatar:after{width:72px;height:72px;border-color:#e9c8ff66;animation-direction:reverse;animation-duration:8s}
+.ai-avatar span{font:700 18px var(--display);color:white;text-shadow:0 2px 8px #260b4d;z-index:1}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.ai-name{font:700 14px var(--display);white-space:nowrap}.ai-model{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.chat-actions{display:flex;align-items:center;gap:8px}.online-pill{font:600 9px var(--display);letter-spacing:.12em;color:#c4f4d0;border:1px solid #4ade8044;border-radius:99px;padding:6px 10px;background:#4ade800d}
+.reset{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#ffffff07;color:var(--muted);font:500 10px var(--display)}
+.chat-log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:13px;padding:22px 20px;scroll-behavior:smooth}
+.message-row{display:flex;align-items:flex-end;gap:9px;max-width:88%;animation:messageIn .35s var(--ease)}
+@keyframes messageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.message-row.user{align-self:flex-end;flex-direction:row-reverse}
+.mini-avatar{width:27px;height:27px;flex:none;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#9333ea,#32105c);border:1px solid var(--line2);font:700 10px var(--display);color:white}
+.bubble{padding:12px 15px;border-radius:17px;font-size:13px;line-height:1.75;word-break:break-word}
+.bot .bubble{background:linear-gradient(145deg,#1c1230,#120a20);border:1px solid var(--line);border-bottom-left-radius:5px;color:#eee5fa}
+.user .bubble{background:linear-gradient(135deg,#8730d2,#581c87);border:1px solid #d8b4fe55;border-bottom-right-radius:5px;color:white}
+.bubble strong{color:white}.bubble ul{padding-left:19px;margin:6px 0}
+.typing{display:flex;gap:5px;padding:4px 2px}.typing i{width:6px;height:6px;border-radius:50%;background:#d8b4fe;animation:typing 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{50%{opacity:.3;transform:translateY(-4px)}}
+.suggestions{display:flex;gap:7px;flex-wrap:wrap;padding-left:36px}
+.suggestion{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:#7e22ce14;color:#d8b4fe;font:500 10px var(--display)}
+.chat-bottom{padding:12px 18px max(13px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#090512f5}
+.chat-form{display:flex;gap:9px;align-items:flex-end}
+.chat-input{flex:1;min-width:0;min-height:46px;max-height:120px;resize:none;border:1px solid var(--line);border-radius:15px;background:#ffffff08;color:white;padding:12px 14px;outline:0;font-size:13px}
+.chat-input:focus{border-color:var(--violet);box-shadow:0 0 0 3px #c084fc16}
+.send{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(135deg,#9333ea,#581c87);border:1px solid #d8b4fe66;color:white;font-size:18px;box-shadow:0 6px 20px #7e22ce44}
+.send:disabled{opacity:.45}.chat-note{text-align:center;color:var(--dim);font-size:9px;padding-top:7px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.reveal.visible{opacity:1;transform:none}
+@media(max-width:720px){.wrap{padding-inline:18px}.hero{padding:66px 0 48px;min-height:calc(100svh - 68px)}.grid3{grid-template-columns:1fr;gap:11px}.grid2{grid-template-columns:1fr}.feature{grid-template-columns:1fr}.feature-art{min-height:210px;grid-row:1}.section{padding:43px 0 60px}.stats{max-width:460px}.chat-top{padding:10px 13px}.chat-log{padding:17px 13px}.chat-bottom{padding-inline:12px}.message-row{max-width:94%}.online-pill{display:none}}
+@media(max-width:390px){.wrap{padding-inline:15px}.brand{font-size:13px;letter-spacing:.14em}.brand img{width:32px;height:32px}.lang{padding:0 9px}.hero h1{font-size:47px}.hero-desc{font-size:14px}.actions .btn{padding:11px 13px;font-size:11px}.stat{padding:15px 7px}.stat strong{font-size:19px}.stat small{font-size:8px}.ai-model{max-width:145px}.reset{font-size:9px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+</head>
+<body>
+<!-- Background video tetap menggunakan file lama. Tidak ada audio/music.mp3. -->
+<video id="bgVideo" autoplay muted loop playsinline preload="metadata">
+  <source src="assets/bg.mp4" type="video/mp4">
+</video>
+<div class="bg-overlay"></div><div class="aurora"></div><canvas id="particles"></canvas><div class="cursor-glow" id="cursorGlow"></div>
 
-<!-- Background -->
-<div class="bg-media-wrap">
-  <video id="bgVideo" autoplay muted loop playsinline>
-    <source src="assets/bg.mp4" type="video/mp4">
-  </video>
-</div>
-<div class="bg-vignette"></div>
-<div class="aurora"></div>
-<div id="cg"></div>
-
-<!-- Navbar -->
-<nav id="bar">
-  <div class="w">
-    <button class="logo" onclick="showView('home')" aria-label="HANX HUB home">
-      <img class="brand-mark" src="assets/logo.png" alt="HANX HUB">
-      <em>HANX HUB</em>
+<header id="bar">
+  <div class="wrap nav-inner">
+    <button class="brand" onclick="showView('home')" aria-label="HANX HUB Home">
+      <img src="assets/logo.png" alt="HANX HUB logo"><span>HANX HUB</span>
     </button>
-    <div class="nr">
-      <button class="lang-btn" id="langBtn" onclick="toggleLang()">ID ⇄ EN</button>
-      <button class="hbtn" id="menuBtn" onclick="toggleDrawer()" aria-label="Menu">
-        <span class="hlines"><span></span><span></span><span></span></span>
+    <div class="nav-actions">
+      <button class="lang" id="langBtn" onclick="toggleLang()">ID ⇄ EN</button>
+      <button class="menu-btn" id="menuBtn" onclick="toggleDrawer()" aria-label="Open menu">
+        <span class="menu-lines"><i></i><i></i><i></i></span>
       </button>
     </div>
   </div>
-</nav>
+</header>
 
-<!-- Drawer nav -->
-<div id="drawer-overlay" onclick="closeDrawer()"></div>
-<nav id="drawer">
-  <div class="dnav-item active" onclick="showView('home');closeDrawer()" data-i18n-drawer="nav_home">Home</div>
-  <div class="dnav-item" onclick="showView('scripts');closeDrawer()" data-i18n-drawer="nav_scripts">Scripts</div>
-  <div class="dnav-item" onclick="showView('events');closeDrawer()" data-i18n-drawer="nav_events">Events</div>
-  <div class="dnav-item" onclick="showView('about');closeDrawer()" data-i18n-drawer="nav_about">About</div>
-  <div class="dnav-item" onclick="showView('socials');closeDrawer()" data-i18n-drawer="nav_socials">Socials</div>
-  <div class="dnav-item" onclick="showView('community');closeDrawer()" data-i18n-drawer="nav_ai">AI Chat</div>
-</nav>
+<div id="overlay" onclick="closeDrawer()"></div>
+<aside id="drawer" aria-label="Main navigation">
+  <div class="drawer-head"><span class="drawer-title">HANX HUB / MENU</span><button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">×</button></div>
+  <div class="profile-card">
+    <img class="profile-logo" src="assets/logo.png" alt="HANX HUB">
+    <div><strong>HANX HUB</strong><small>Independent Roblox Community</small><span class="online">COMMUNITY ONLINE</span></div>
+  </div>
+  <div class="drawer-label">NAVIGATION</div>
+  <nav class="drawer-nav">
+    <button class="dnav active" data-view="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="dnav" data-view="scripts" onclick="go('scripts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>Scripts <span style="margin-left:auto;color:var(--gold);font-size:9px">FEATURED</span></button>
+    <button class="dnav" data-view="events" onclick="go('events')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Events & Updates</button>
+    <button class="dnav" data-view="about" onclick="go('about')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>About HANX</button>
+    <button class="dnav" data-view="socials" onclick="go('socials')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg>Social Links</button>
+    <button class="dnav" data-view="community" onclick="go('community')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>HANX AI Chat <span style="margin-left:auto;color:#86efac;font-size:9px">AI</span></button>
+  </nav>
+  <div class="drawer-spacer"></div>
+  <div class="drawer-community">
+    <strong>Join the community</strong><p>Get updates, announcements, and connect with HANX HUB.</p>
+    <div class="drawer-social"><a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">Discord ↗</a><a href="https://youtube.com/@hannxhub" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener">TikTok ↗</a></div>
+  </div>
+</aside>
 
-<!-- ════════════════════════════
-     HOME — luxurious intro
-     ════════════════════════════ -->
 <main>
 <section id="home" class="view active">
-  <div class="w">
+  <div class="wrap">
     <div class="hero">
-      <!-- Logo emblem -->
-      <div class="hero-emblem hero-stagger">
-        <img src="assets/logo.png" alt="HANX HUB">
-        <div class="hero-ring"></div>
-        <div class="hero-ring2"></div>
+      <div class="emblem"><img src="assets/logo.png" alt="HANX HUB emblem"></div>
+      <div class="eyebrow" data-id="Komunitas Script Roblox" data-en="Roblox Script Community">Komunitas Script Roblox</div>
+      <h1><span class="gradient">HANX</span> HUB</h1>
+      <p class="hero-sub" data-id="Script · Komunitas · Kualitas" data-en="Script · Community · Excellence">Script · Komunitas · Kualitas</p>
+      <p class="hero-desc" data-id="Komunitas script Roblox independen yang menghadirkan tool berkualitas tinggi, terus di-update, dan mudah diakses." data-en="An independent Roblox script community delivering quality tools, regular updates, and easy access.">Komunitas script Roblox independen yang menghadirkan tool berkualitas tinggi, terus di-update, dan mudah diakses.</p>
+      <div class="actions">
+        <button class="btn primary" onclick="showView('scripts')">〈 〉 <span data-id="Lihat Scripts" data-en="View Scripts">Lihat Scripts</span></button>
+        <button class="btn" onclick="showView('community')">✧ <span data-id="Chat dengan AI" data-en="Chat with AI">Chat dengan AI</span></button>
+        <a class="btn" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">◈ Discord</a>
       </div>
-
-      <!-- Eyebrow -->
-      <div class="hero-eyebrow hero-stagger" data-i18n="hero_eyebrow">Roblox Script Community</div>
-
-      <!-- Main title -->
-      <h1 class="hero-stagger"><span class="gr">HANX</span> HUB</h1>
-      <p class="hero-sub-name hero-stagger" data-i18n="hero_subname">Script · Community · Excellence</p>
-
-      <!-- Description -->
-      <p class="hero-desc hero-stagger" data-i18n="hero_desc">
-        Komunitas script Roblox independen yang menghadirkan tool berkualitas tinggi, terus di-update, dan aman digunakan.
-      </p>
-
-      <!-- CTAs -->
-      <div class="hero-cta hero-stagger">
-        <button class="btn p" onclick="showView('scripts')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          <span data-i18n="cta_scripts">Lihat Scripts</span>
-        </button>
-        <button class="btn" onclick="showView('community')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span data-i18n="cta_chat">Chat dengan AI</span>
-        </button>
-        <a class="btn" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-          Discord
-        </a>
+      <div class="stats">
+        <div class="stat"><strong>01</strong><small data-id="Featured Script" data-en="Featured Script">Featured Script</small></div>
+        <div class="stat"><strong>CDN</strong><small data-id="Auto Update" data-en="Auto Updated">Auto Update</small></div>
+        <div class="stat"><strong>FREE</strong><small data-id="Tanpa Premium" data-en="No Premium">Tanpa Premium</small></div>
       </div>
-
-      <!-- Stats strip -->
-      <div class="hero-stats hero-stagger">
-        <div class="hs-cell">
-          <div class="hs-val">1</div>
-          <div class="hs-lbl" data-i18n="stat_scripts">Featured Script</div>
-        </div>
-        <div class="hs-cell">
-          <div class="hs-val">CDN</div>
-          <div class="hs-lbl" data-i18n="stat_cdn">Auto-updated</div>
-        </div>
-        <div class="hs-cell">
-          <div class="hs-val">Free</div>
-          <div class="hs-lbl" data-i18n="stat_free">No premium tier</div>
-        </div>
-      </div>
-    </div><!-- /.hero -->
-
-    <!-- Divider -->
-    <div class="section-divider">
-      <span data-i18n="divider_explore">Jelajahi HANX HUB</span>
     </div>
-
-    <!-- Quick nav tiles -->
-    <div class="tiles" style="margin-bottom: clamp(40px,7vw,80px)">
-      <div class="tile" onclick="showView('scripts')" style="cursor:pointer">
-        <div class="tnum" data-i18n="tile_scripts_lbl">Scripts</div>
-        <h3 data-i18n="tile_scripts_h">Violence District</h3>
-        <p data-i18n="tile_scripts_p">Script unggulan HANX HUB, di-update terus via CDN.</p>
-      </div>
-      <div class="tile" onclick="showView('community')" style="cursor:pointer">
-        <div class="tnum" data-i18n="tile_ai_lbl">AI Assistant</div>
-        <h3 data-i18n="tile_ai_h">HANX Gemini AI</h3>
-        <p data-i18n="tile_ai_p">Tanya apapun soal script dan komunitas HANX HUB.</p>
-      </div>
-      <div class="tile" onclick="window.open('https://discord.gg/Gz5pRBTUx','_blank')" style="cursor:pointer">
-        <div class="tnum" data-i18n="tile_discord_lbl">Community</div>
-        <h3 data-i18n="tile_discord_h">Discord Server</h3>
-        <p data-i18n="tile_discord_p">Join server resmi untuk script, update, dan diskusi.</p>
-      </div>
+    <div class="divider"><span data-id="Jelajahi HANX HUB" data-en="Explore HANX HUB">Jelajahi HANX HUB</span></div>
+    <div class="grid3">
+      <article class="tile reveal" onclick="showView('scripts')"><div class="tile-label">01 / SCRIPTS</div><h3>Violence District</h3><p data-id="Script unggulan HANX HUB, diperbarui melalui CDN." data-en="HANX HUB featured script, updated through CDN.">Script unggulan HANX HUB, diperbarui melalui CDN.</p></article>
+      <article class="tile reveal" onclick="showView('community')"><div class="tile-label">02 / AI ASSISTANT</div><h3>HANX Gemini AI</h3><p data-id="Asisten AI untuk informasi script dan komunitas." data-en="AI assistant for script and community information.">Asisten AI untuk informasi script dan komunitas.</p></article>
+      <article class="tile reveal" onclick="window.open('https://discord.gg/Gz5pRBTUx','_blank')"><div class="tile-label">03 / COMMUNITY</div><h3>Discord Server</h3><p data-id="Bergabung untuk mendapatkan kabar dan berdiskusi." data-en="Join for announcements and community discussions.">Bergabung untuk mendapatkan kabar dan berdiskusi.</p></article>
     </div>
   </div>
 </section>
 
-<!-- ════════════════════════════
-     SCRIPTS VIEW
-     ════════════════════════════ -->
-<section id="scripts" class="view">
-  <div class="w sec">
-    <div class="sl" data-i18n="scripts_sl">Scripts</div>
-    <h2 class="st" data-i18n="scripts_h">Featured Script</h2>
-    <p class="ss" data-i18n="scripts_desc">Script pilihan HANX HUB, diperbarui otomatis lewat CDN.</p>
-
-    <div class="search-box">
-      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="search-input" id="searchInput" type="text" placeholder="Cari script…" oninput="handleSearch(this.value)">
-      <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+<section id="scripts" class="view"><div class="wrap section">
+  <div class="section-label">HANX LIBRARY / 01</div><h2 class="section-title">Featured <span class="gradient">Scripts</span></h2><p class="section-desc" data-id="Temukan script pilihan dari HANX HUB." data-en="Explore featured scripts from HANX HUB.">Temukan script pilihan dari HANX HUB.</p>
+  <div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" placeholder="Cari script..." oninput="handleSearch(this.value)"></div>
+  <div id="scriptList"><article class="feature" data-script="violence district">
+    <div class="feature-body"><span class="badge">● ACTIVE PROJECT</span><h2>Violence <span class="gradient">District</span></h2><p data-id="Script unggulan HANX HUB untuk Violence District. Distribusi dan pembaruan mengikuti konfigurasi CDN project." data-en="HANX HUB featured project for Violence District. Distribution and updates follow the project's CDN configuration.">Script unggulan HANX HUB untuk Violence District. Distribusi dan pembaruan mengikuti konfigurasi CDN project.</p>
+      <div class="codebox"><div class="code-head"><span>LOADSTRING</span><button class="copy" onclick="copyCode()">COPY</button></div><pre id="codeSnippet">loadstring(game:HttpGet("https://raw.githubusercontent.com/hanxhub/vd/main/loader.lua"))()</pre></div>
     </div>
-    <div class="search-empty" id="searchEmpty" data-i18n="search_empty">Gak ada script yang cocok.</div>
+    <div class="feature-art"><img src="assets/vd-thumb.jpg" alt="Violence District thumbnail"><div class="art-caption"><strong>Violence District</strong><small>HANX HUB / CDN PROJECT</small></div></div>
+  </article></div><p id="searchEmpty" style="display:none;color:var(--dim);padding:22px">Tidak ada script yang cocok.</p>
+</div></section>
 
-    <div id="scriptList">
-      <div class="fcard" data-script="violence district">
-        <div class="fbody">
-          <span class="fbadge" data-i18n="badge_active">ACTIVE</span>
-          <h2 class="ftitle">Violence District</h2>
-          <p class="fdesc" data-i18n="vd_desc">Script serba bisa buat Violence District. Auto-load via luaprotect CDN — selalu up to date tanpa perlu update manual.</p>
-          <div class="sblock">
-            <div class="stop">
-              <span data-i18n="code_label">LOADSTRING</span>
-              <button class="cbtn" onclick="copyCode()" data-i18n="copy_btn">COPY</button>
-            </div>
-            <pre class="scode" id="codeSnippet">loadstring(game:HttpGet("https://raw.githubusercontent.com/hanxhub/vd/main/loader.lua"))()</pre>
-          </div>
-        </div>
-        <div class="fart">
-          <img class="fart-bg-img" src="assets/vd-thumb.jpg" alt="Violence District">
-          <div class="fart-scrim">
-            <p class="atitle">Violence District<small data-i18n="vd_art_sub">Luaprotect CDN</small></p>
-          </div>
-        </div>
-      </div>
-    </div>
+<section id="events" class="view"><div class="wrap section">
+  <div class="section-label">WHAT'S NEW / 02</div><h2 class="section-title">Events & <span class="gradient">Updates</span></h2><p class="section-desc">Informasi, pembaruan, dan pengumuman HANX HUB.</p>
+  <div class="grid3" style="margin-bottom:0">
+    <article class="card reveal"><div class="card-label">UPDATE / 01</div><h3>CDN Auto-Update</h3><p>Informasi pembaruan script mengikuti distribusi CDN project.</p></article>
+    <article class="card reveal"><div class="card-label">COMMUNITY / 02</div><h3>Discord Server</h3><p>Tempat untuk kabar komunitas, informasi, dan diskusi.</p><a class="btn" style="margin-top:14px" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">Join Discord ↗</a></article>
+    <article class="card reveal"><div class="card-label">ACCESS / 03</div><h3>Free Access</h3><p>HANX HUB menyediakan akses komunitas tanpa membership premium.</p></article>
   </div>
-</section>
+</div></section>
 
-<!-- ════════════════════════════
-     EVENTS VIEW
-     ════════════════════════════ -->
-<section id="events" class="view">
-  <div class="w sec">
-    <div class="sl" data-i18n="events_sl">Events</div>
-    <h2 class="st" data-i18n="events_h">Events &amp; Updates</h2>
-    <p class="ss" data-i18n="events_desc">Update terbaru, event komunitas, dan pengumuman dari HANX HUB.</p>
-    <div class="egrid" id="eventGrid">
-      <div class="ecard">
-        <div class="elbl" data-i18n="event_lbl_1">Update</div>
-        <h3 data-i18n="event_h_1">CDN Auto-Update</h3>
-        <p data-i18n="event_p_1">Script sekarang otomatis di-update via CDN, gak perlu re-execute setiap patch.</p>
-        <span class="etag">Violence District</span>
-      </div>
-      <div class="ecard">
-        <div class="elbl" data-i18n="event_lbl_2">Community</div>
-        <h3 data-i18n="event_h_2">Discord Server Live</h3>
-        <p data-i18n="event_p_2">Join server Discord resmi buat dapetin script, update langsung, dan diskusi.</p>
-        <span class="etag">discord.gg/Gz5pRBTUx</span>
-      </div>
-      <div class="ecard">
-        <div class="elbl" data-i18n="event_lbl_3">Info</div>
-        <h3 data-i18n="event_h_3">Gratis Selamanya</h3>
-        <p data-i18n="event_p_3">HANX HUB tidak punya membership premium. Semua script 100% gratis.</p>
-        <span class="etag">Free</span>
-      </div>
-    </div>
+<section id="about" class="view"><div class="wrap section">
+  <div class="section-label">OUR STORY / 03</div><h2 class="section-title">About <span class="gradient">HANX HUB</span></h2><p class="section-desc">Komunitas dan kreator independen yang berfokus pada project Roblox dan Luau.</p>
+  <div class="grid2">
+    <article class="card reveal"><div class="card-label">01 / MISSION</div><h3>Quality Projects</h3><p>Mengembangkan project dengan perhatian pada kualitas, pembaruan, dan pengalaman pengguna.</p></article>
+    <article class="card reveal"><div class="card-label">02 / COMMUNITY</div><h3>Independent Creator</h3><p>Komunitas yang dibangun oleh kreator independen untuk berbagi informasi dan berdiskusi.</p></article>
+    <article class="card reveal"><div class="card-label">03 / ACCESS</div><h3>Free Community</h3><p>Tidak ada membership premium. Dukungan komunitas bersifat opsional.</p></article>
+    <article class="card reveal"><div class="card-label">04 / TECHNOLOGY</div><h3>CDN Distribution</h3><p>Project menggunakan sistem distribusi CDN sesuai konfigurasi masing-masing.</p></article>
   </div>
-</section>
+  <div class="support"><h3>Support <span class="gradient">HANX HUB</span></h3><p>Jika ingin mendukung pengembangan komunitas, kamu bisa memberikan donasi secara sukarela.</p><a class="btn primary" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener">Donate via Saweria ↗</a></div>
+</div></section>
 
-<!-- ════════════════════════════
-     ABOUT VIEW
-     ════════════════════════════ -->
-<section id="about" class="view">
-  <div class="w sec">
-    <div class="sl" data-i18n="about_sl">About</div>
-    <h2 class="st" data-i18n="about_h">Tentang HANX HUB</h2>
-    <p class="ss" data-i18n="about_desc">Komunitas dan kreator script Roblox/Luau independen.</p>
-    <div class="agrid">
-      <div class="acard">
-        <div class="albl" data-i18n="about_lbl_1">Mission</div>
-        <h3 data-i18n="about_h_1">Script Berkualitas</h3>
-        <p data-i18n="about_p_1">Kami bikin script yang beneran work, terus di-update, dan aman dipakai tanpa khawatir ban.</p>
-      </div>
-      <div class="acard">
-        <div class="albl" data-i18n="about_lbl_2">Community</div>
-        <h3 data-i18n="about_h_2">Independent Creator</h3>
-        <p data-i18n="about_p_2">HANX HUB bukan organisasi besar — ini komunitas yang dibangun oleh creator independen untuk sesama player.</p>
-      </div>
-      <div class="acard">
-        <div class="albl" data-i18n="about_lbl_3">Model</div>
-        <h3 data-i18n="about_h_3">Gratis, Tanpa Premium</h3>
-        <p data-i18n="about_p_3">Tidak ada membership berbayar. Donasi bersifat opsional dan tidak membuka fitur eksklusif apapun.</p>
-      </div>
-      <div class="acard">
-        <div class="albl" data-i18n="about_lbl_4">Tech</div>
-        <h3 data-i18n="about_h_4">CDN & Luaprotect</h3>
-        <p data-i18n="about_p_4">Script didistribusikan via CDN luaprotect sehingga update langsung aktif tanpa perlu load ulang.</p>
-      </div>
-    </div>
-    <div class="supcard" style="margin-top:28px">
-      <h3 data-i18n="donate_h">Support HANX HUB</h3>
-      <p data-i18n="donate_p">Donasi 100% opsional. Tidak ada tier premium — script tetap gratis untuk semua orang.</p>
-      <a class="btn" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" data-i18n="donate_btn">Donasi via Saweria ↗</a>
-    </div>
+<section id="socials" class="view"><div class="wrap section">
+  <div class="section-label">STAY CONNECTED / 04</div><h2 class="section-title">Find <span class="gradient">Our Network</span></h2><p class="section-desc">Ikuti kanal resmi dan temukan komunitas HANX HUB.</p>
+  <div class="grid2">
+    <a class="card social-card reveal" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener"><div class="card-label">COMMUNITY</div><h3>Discord Server</h3><p>discord.gg/Gz5pRBTUx</p><span class="arrow">↗</span></a>
+    <a class="card social-card reveal" href="https://youtube.com/@hannxhub" target="_blank" rel="noopener"><div class="card-label">VIDEO</div><h3>YouTube</h3><p>@hannxhub</p><span class="arrow">↗</span></a>
+    <a class="card social-card reveal" href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener"><div class="card-label">SHORT VIDEOS</div><h3>TikTok</h3><p>@whoohnbro_</p><span class="arrow">↗</span></a>
+    <a class="card social-card reveal" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener"><div class="card-label">OPTIONAL SUPPORT</div><h3>Saweria</h3><p>saweria.co/HANXHUB</p><span class="arrow">↗</span></a>
   </div>
-</section>
+</div></section>
 
-<!-- ════════════════════════════
-     SOCIALS VIEW
-     ════════════════════════════ -->
-<section id="socials" class="view">
-  <div class="w sec">
-    <div class="sl" data-i18n="socials_sl">Connect</div>
-    <h2 class="st" data-i18n="socials_h">Temuin Kami</h2>
-    <p class="ss" data-i18n="socials_desc">Follow dan join komunitas HANX HUB di berbagai platform.</p>
-    <div class="sgrid">
-      <a class="scard" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">
-        <div class="albl">Discord</div>
-        <div class="sname">Official Server</div>
-        <div class="shandle">discord.gg/Gz5pRBTUx</div>
-        <span class="sarr">↗</span>
-      </a>
-      <a class="scard" href="https://youtube.com/@hannxhub" target="_blank" rel="noopener">
-        <div class="albl">YouTube</div>
-        <div class="sname">@hannxhub</div>
-        <div class="shandle">youtube.com/@hannxhub</div>
-        <span class="sarr">↗</span>
-      </a>
-      <a class="scard" href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener">
-        <div class="albl">TikTok</div>
-        <div class="sname">@whoohnbro_</div>
-        <div class="shandle">tiktok.com/@whoohnbro_</div>
-        <span class="sarr">↗</span>
-      </a>
-      <a class="scard" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener">
-        <div class="albl">Donasi (opsional)</div>
-        <div class="sname">Saweria</div>
-        <div class="shandle">saweria.co/HANXHUB</div>
-        <span class="sarr">↗</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════
-     COMMUNITY / AI CHAT VIEW
-     ════════════════════════════ -->
-<section id="community" class="view">
+<section id="community" class="view chat-view">
   <div class="chat-shell">
-    <div class="chat-topbar">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div class="cav">H</div>
-        <div>
-          <div class="cname">HANX Gemini AI</div>
-          <div class="csub" id="modelLabel">gemini-2.5-flash · HANX HUB Assistant</div>
-        </div>
-      </div>
-      <div class="chat-actions">
-        <button class="reset-btn" onclick="resetChat()" data-i18n="chat_reset">Reset Chat</button>
-        <div class="cpill" data-i18n="chat_online">ONLINE</div>
-      </div>
+    <div class="chat-top">
+      <div class="ai-identity"><div class="ai-avatar"><span>HN</span></div><div><div class="ai-name">HANX Gemini AI</div><div class="ai-model" id="modelLabel">gemini-2.5-flash · HANX HUB Assistant</div></div></div>
+      <div class="chat-actions"><span class="online-pill">● ONLINE</span><button class="reset" onclick="resetChat()">Reset Chat</button></div>
     </div>
-
     <div class="chat-log" id="chatLog"></div>
-
-    <div class="chat-bar">
-      <div class="chat-form">
-        <textarea class="cinput" id="chatInput" rows="1"
-          placeholder="Tulis pertanyaan…"
-          onkeydown="handleKey(event)"
-          oninput="autoResize(this)"></textarea>
-        <button class="csend" id="sendBtn" onclick="sendMsg()" aria-label="Kirim">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
-      </div>
-      <div class="cnote" data-i18n="chat_note">AI dapat membuat kesalahan. Verifikasi info penting.</div>
-    </div>
+    <div class="chat-bottom"><div class="chat-form">
+      <textarea class="chat-input" id="chatInput" rows="1" placeholder="Tulis pertanyaan..." onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send" id="sendBtn" onclick="sendMsg()" aria-label="Kirim pesan">➤</button>
+    </div><div class="chat-note">AI dapat membuat kesalahan. Verifikasi informasi penting.</div></div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="w">
-    <span class="flogo"><em style="font-style:normal;background:linear-gradient(115deg,#fff,var(--puhi));-webkit-background-clip:text;background-clip:text;color:transparent">HANX HUB</em></span>
-    <div class="flinks">
-      <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">Discord</a>
-      <a href="https://youtube.com/@hannxhub" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://saweria.co/HANXHUB" target="_blank" rel="noopener">Donate</a>
-    </div>
-    <span class="fcopy">© 2025 HANX HUB</span>
-  </div>
-</footer>
+<footer><div class="wrap footer-inner"><strong class="gradient" style="font:700 12px var(--display);letter-spacing:.18em">HANX HUB</strong><div class="footer-links"><a href="https://discord.gg/Gz5pRBTUx" target="_blank">Discord</a><a href="https://youtube.com/@hannxhub" target="_blank">YouTube</a><a href="https://saweria.co/HANXHUB" target="_blank">Support</a></div><span>© 2026 HANX HUB</span></div></footer>
 
 <script>
-/* ══════════════════════════════════════════
-   i18n
-   ══════════════════════════════════════════ */
-const LANG = {
-  id: {
-    hero_eyebrow: 'Komunitas Script Roblox',
-    hero_subname: 'Script · Komunitas · Kualitas',
-    hero_desc: 'Komunitas script Roblox independen yang menghadirkan tool berkualitas tinggi, terus di-update, dan aman digunakan.',
-    cta_scripts: 'Lihat Scripts',
-    cta_chat: 'Chat dengan AI',
-    stat_scripts: 'Featured Script',
-    stat_cdn: 'Auto-updated',
-    stat_free: 'No premium tier',
-    divider_explore: 'Jelajahi HANX HUB',
-    tile_scripts_lbl: 'Scripts', tile_scripts_h: 'Violence District', tile_scripts_p: 'Script unggulan HANX HUB, di-update terus via CDN.',
-    tile_ai_lbl: 'AI Assistant', tile_ai_h: 'HANX Gemini AI', tile_ai_p: 'Tanya apapun soal script dan komunitas HANX HUB.',
-    tile_discord_lbl: 'Community', tile_discord_h: 'Discord Server', tile_discord_p: 'Join server resmi untuk script, update, dan diskusi.',
-    scripts_sl: 'Scripts', scripts_h: 'Featured Script', scripts_desc: 'Script pilihan HANX HUB, diperbarui otomatis lewat CDN.',
-    badge_active: 'ACTIVE',
-    vd_desc: 'Script serba bisa buat Violence District. Auto-load via luaprotect CDN — selalu up to date tanpa perlu update manual.',
-    code_label: 'LOADSTRING', copy_btn: 'COPY', vd_art_sub: 'Luaprotect CDN',
-    search_empty: 'Gak ada script yang cocok.',
-    events_sl: 'Events', events_h: 'Events & Updates', events_desc: 'Update terbaru, event komunitas, dan pengumuman dari HANX HUB.',
-    event_lbl_1: 'Update', event_h_1: 'CDN Auto-Update', event_p_1: 'Script sekarang otomatis di-update via CDN, gak perlu re-execute setiap patch.',
-    event_lbl_2: 'Community', event_h_2: 'Discord Server Live', event_p_2: 'Join server Discord resmi buat dapetin script, update langsung, dan diskusi.',
-    event_lbl_3: 'Info', event_h_3: 'Gratis Selamanya', event_p_3: 'HANX HUB tidak punya membership premium. Semua script 100% gratis.',
-    about_sl: 'About', about_h: 'Tentang HANX HUB', about_desc: 'Komunitas dan kreator script Roblox/Luau independen.',
-    about_lbl_1:'Mission',about_h_1:'Script Berkualitas',about_p_1:'Kami bikin script yang beneran work, terus di-update, dan aman dipakai tanpa khawatir ban.',
-    about_lbl_2:'Community',about_h_2:'Independent Creator',about_p_2:'HANX HUB bukan organisasi besar — ini komunitas yang dibangun oleh creator independen untuk sesama player.',
-    about_lbl_3:'Model',about_h_3:'Gratis, Tanpa Premium',about_p_3:'Tidak ada membership berbayar. Donasi bersifat opsional dan tidak membuka fitur eksklusif apapun.',
-    about_lbl_4:'Tech',about_h_4:'CDN & Luaprotect',about_p_4:'Script didistribusikan via CDN luaprotect sehingga update langsung aktif tanpa perlu load ulang.',
-    donate_h:'Support HANX HUB',donate_p:'Donasi 100% opsional. Tidak ada tier premium — script tetap gratis untuk semua orang.',donate_btn:'Donasi via Saweria ↗',
-    socials_sl:'Connect',socials_h:'Temuin Kami',socials_desc:'Follow dan join komunitas HANX HUB di berbagai platform.',
-    chat_reset:'Reset Chat',chat_online:'ONLINE',chat_note:'AI dapat membuat kesalahan. Verifikasi info penting.',
-    nav_home:'Home',nav_scripts:'Scripts',nav_events:'Events',nav_about:'About',nav_socials:'Socials',nav_ai:'AI Chat',
-    welcome_msg: 'Halo! Gue HANX AI, asisten resmi HANX HUB.\n\nGue bisa bantu lo soal:\n• Script Violence District\n• Info komunitas HANX HUB\n• Link resmi & sosial media\n\nMau tanya apa?',
-    chip1: 'Apa itu HANX HUB?', chip2: 'Script apa yang tersedia?', chip3: 'Join Discord', chip4: 'Link sosial media',
-  },
-  en: {
-    hero_eyebrow: 'Roblox Script Community',
-    hero_subname: 'Script · Community · Excellence',
-    hero_desc: 'An independent Roblox/Luau script community delivering high-quality, continuously updated tools.',
-    cta_scripts: 'View Scripts',
-    cta_chat: 'Chat with AI',
-    stat_scripts: 'Featured Script',
-    stat_cdn: 'Auto-updated',
-    stat_free: 'No premium tier',
-    divider_explore: 'Explore HANX HUB',
-    tile_scripts_lbl:'Scripts',tile_scripts_h:'Violence District',tile_scripts_p:'HANX HUB\'s featured script, continuously updated via CDN.',
-    tile_ai_lbl:'AI Assistant',tile_ai_h:'HANX Gemini AI',tile_ai_p:'Ask anything about HANX HUB scripts and community.',
-    tile_discord_lbl:'Community',tile_discord_h:'Discord Server',tile_discord_p:'Join the official server for scripts, updates, and discussion.',
-    scripts_sl:'Scripts',scripts_h:'Featured Script',scripts_desc:'HANX HUB\'s featured script, auto-updated via CDN.',
-    badge_active:'ACTIVE',
-    vd_desc:'A versatile script for Violence District. Auto-loads via luaprotect CDN — always up to date, no manual updates needed.',
-    code_label:'LOADSTRING',copy_btn:'COPY',vd_art_sub:'Luaprotect CDN',
-    search_empty:'No scripts match your search.',
-    events_sl:'Events',events_h:'Events & Updates',events_desc:'Latest updates, community events, and announcements from HANX HUB.',
-    event_lbl_1:'Update',event_h_1:'CDN Auto-Update',event_p_1:'Scripts now auto-update via CDN — no need to re-execute after each patch.',
-    event_lbl_2:'Community',event_h_2:'Discord Server Live',event_p_2:'Join the official Discord server for scripts, live updates, and discussion.',
-    event_lbl_3:'Info',event_h_3:'Forever Free',event_p_3:'HANX HUB has no premium membership. All scripts are 100% free.',
-    about_sl:'About',about_h:'About HANX HUB',about_desc:'An independent Roblox/Luau script creator and community.',
-    about_lbl_1:'Mission',about_h_1:'Quality Scripts',about_p_1:'We build scripts that actually work, continuously updated and safe to use.',
-    about_lbl_2:'Community',about_h_2:'Independent Creator',about_p_2:'HANX HUB is not a big organization — it\'s a community built by independent creators for fellow players.',
-    about_lbl_3:'Model',about_h_3:'Free, No Premium',about_p_3:'No paid membership. Donations are optional and unlock no exclusive features.',
-    about_lbl_4:'Tech',about_h_4:'CDN & Luaprotect',about_p_4:'Scripts are distributed via luaprotect CDN so updates are instant — no reload required.',
-    donate_h:'Support HANX HUB',donate_p:'Donations are 100% optional. No premium tier — scripts stay free for everyone.',donate_btn:'Donate via Saweria ↗',
-    socials_sl:'Connect',socials_h:'Find Us',socials_desc:'Follow and join the HANX HUB community across platforms.',
-    chat_reset:'Reset Chat',chat_online:'ONLINE',chat_note:'AI can make mistakes. Verify important info.',
-    nav_home:'Home',nav_scripts:'Scripts',nav_events:'Events',nav_about:'About',nav_socials:'Socials',nav_ai:'AI Chat',
-    welcome_msg: 'Hey! I\'m HANX AI, the official HANX HUB assistant.\n\nI can help you with:\n• Violence District script info\n• HANX HUB community details\n• Official links & socials\n\nWhat would you like to know?',
-    chip1: 'What is HANX HUB?', chip2: 'What scripts are available?', chip3: 'Join Discord', chip4: 'Social media links',
-  }
-};
+const VIEWS=['home','scripts','events','about','socials','community'];
+let currentLang='id',chatHistory=[],isBusy=false;
+const $=id=>document.getElementById(id);
 
-let currentLang = 'id';
+function showView(id){
+  if(!VIEWS.includes(id))return;
+  VIEWS.forEach(v=>$(v).classList.toggle('active',v===id));
+  document.body.classList.toggle('chat-open',id==='community');
+  document.querySelectorAll('.dnav').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  if(id==='community'&&chatHistory.length===0)showWelcome();
+  if(id!=='community')window.scrollTo({top:0,behavior:'smooth'});
+  closeDrawer();
+}
+function go(id){showView(id)}
+function toggleDrawer(){
+  const open=!$('drawer').classList.contains('open');
+  $('drawer').classList.toggle('open',open);$('overlay').classList.toggle('show',open);$('menuBtn').classList.toggle('open',open);
+  $('menuBtn').setAttribute('aria-expanded',String(open));
+}
+function closeDrawer(){$('drawer').classList.remove('open');$('overlay').classList.remove('show');$('menuBtn').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+window.addEventListener('scroll',()=>$('bar').classList.toggle('scrolled',scrollY>8),{passive:true});
 
-function applyLang(l) {
-  const d = LANG[l];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.dataset.i18n;
-    if (d[k] !== undefined) el.textContent = d[k];
-  });
-  document.querySelectorAll('[data-i18n-drawer]').forEach(el => {
-    const k = el.dataset.i18nDrawer;
-    if (d[k] !== undefined) el.textContent = d[k];
-  });
-  document.querySelectorAll('.search-input').forEach(el => {
-    el.placeholder = l === 'id' ? 'Cari script…' : 'Search scripts…';
-  });
-  document.querySelectorAll('.cinput').forEach(el => {
-    el.placeholder = l === 'id' ? 'Tulis pertanyaan…' : 'Ask a question…';
-  });
+function toggleLang(){
+  currentLang=currentLang==='id'?'en':'id';$('langBtn').textContent=currentLang==='id'?'ID ⇄ EN':'EN ⇄ ID';
+  document.querySelectorAll('[data-id][data-en]').forEach(el=>el.textContent=el.dataset[currentLang]);
+  $('searchInput').placeholder=currentLang==='id'?'Cari script...':'Search scripts...';
+  $('chatInput').placeholder=currentLang==='id'?'Tulis pertanyaan...':'Ask a question...';
+  if(chatHistory.length===0&&$('community').classList.contains('active'))showWelcome();
+}
+function handleSearch(value){
+  const match='violence district'.includes(value.trim().toLowerCase());
+  document.querySelector('[data-script]').style.display=(!value.trim()||match)?'grid':'none';
+  $('searchEmpty').style.display=(!value.trim()||match)?'none':'block';
+}
+async function copyCode(){
+  const code=$('codeSnippet').textContent,btn=document.querySelector('.copy');
+  try{await navigator.clipboard.writeText(code);btn.textContent='COPIED ✓'}
+  catch(e){const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();btn.textContent='COPIED ✓'}
+  setTimeout(()=>btn.textContent='COPY',1600);
 }
 
-function toggleLang() {
-  currentLang = currentLang === 'id' ? 'en' : 'id';
-  applyLang(currentLang);
-  if (chatHistory.length === 0) showWelcome();
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderMarkdown(text){
+  let s=escapeHTML(text);
+  s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/__(.*?)__/g,'<strong>$1</strong>');
+  const lines=s.split('\n'),out=[];let list=false;
+  for(const line of lines){const m=line.match(/^\s*[-*]\s+(.*)/);if(m){if(!list){out.push('<ul>');list=true}out.push('<li>'+m[1]+'</li>')}else{if(list){out.push('</ul>');list=false}out.push(line)}}
+  if(list)out.push('</ul>');
+  return out.join('\n').replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+}
+function appendMessage(text,role='bot',typing=false){
+  const log=$('chatLog'),row=document.createElement('div');row.className='message-row '+(role==='user'?'user':'bot');
+  const avatar=document.createElement('div');avatar.className='mini-avatar';avatar.textContent=role==='user'?'YOU':'HN';
+  const bubble=document.createElement('div');bubble.className='bubble';
+  if(typing){bubble.innerHTML='<div class="typing"><i></i><i></i><i></i></div>'}
+  else if(role==='bot'||role==='err')bubble.innerHTML=renderMarkdown(text);
+  else bubble.textContent=text;
+  row.append(avatar,bubble);log.appendChild(row);log.scrollTop=log.scrollHeight;return row;
+}
+function appendSuggestions(items){
+  const row=document.createElement('div');row.className='suggestions';
+  items.forEach(item=>{const b=document.createElement('button');b.className='suggestion';b.textContent=item;b.onclick=()=>{row.remove();sendText(item)};row.appendChild(b)});
+  $('chatLog').appendChild(row);$('chatLog').scrollTop=$('chatLog').scrollHeight;
+}
+function showWelcome(){
+  $('chatLog').innerHTML='';chatHistory=[];
+  const msg=currentLang==='id'?'Halo! Gue HANX AI, asisten resmi HANX HUB.\n\nGue bisa bantu lo soal:\n• Informasi project HANX HUB\n• Info komunitas dan update\n• Link resmi dan sosial media\n\nMau tanya apa?':'Hey! I’m HANX AI, the official HANX HUB assistant.\n\nI can help with:\n• HANX HUB project information\n• Community and updates\n• Official links and socials\n\nWhat would you like to know?';
+  appendMessage(msg);appendSuggestions(currentLang==='id'?['Apa itu HANX HUB?','Script apa yang tersedia?','Link Discord','Link sosial media']:['What is HANX HUB?','Available scripts?','Discord link','Social links']);
+}
+function resetChat(){showWelcome()}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
+function sendMsg(){const input=$('chatInput'),text=input.value.trim();if(!text||isBusy)return;input.value='';input.style.height='';sendText(text)}
+async function sendText(text){
+  if(isBusy)return;isBusy=true;$('sendBtn').disabled=true;appendMessage(text,'user');chatHistory.push({role:'user',content:text});
+  const typing=appendMessage('','bot',true);
+  try{
+    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:chatHistory.slice(0,-1).map(h=>({role:h.role,content:h.content}))})});
+    const data=await res.json();typing.remove();
+    if(!res.ok||data.error)appendMessage(data.error||'Koneksi gagal. Coba lagi nanti.','err');
+    else{const reply=data.reply||'Tidak ada jawaban dari AI.';chatHistory.push({role:'assistant',content:reply});appendMessage(reply,'bot');if(data.model)$('modelLabel').textContent=data.model+' · HANX HUB Assistant'}
+  }catch(err){typing.remove();appendMessage('Gagal terhubung ke server. Periksa koneksi dan endpoint /api/chat.','err')}
+  finally{isBusy=false;$('sendBtn').disabled=false}
 }
 
-/* ══════════════════════════════════════════
-   Navigation
-   ══════════════════════════════════════════ */
-const VIEWS = ['home','scripts','events','about','socials','community'];
+// Reveal-on-scroll animation
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+function observeReveals(){document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
+observeReveals();
+const viewObserver=new MutationObserver(()=>observeReveals());
+VIEWS.forEach(v=>viewObserver.observe($(v),{attributes:true,attributeFilter:['class']}));
 
-function showView(id) {
-  VIEWS.forEach(v => {
-    const el = document.getElementById(v);
-    el.classList.toggle('active', v === id);
-  });
-  document.body.classList.toggle('chat-open', id === 'community');
-  if (id === 'community' && chatHistory.length === 0) showWelcome();
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  // Update drawer active state
-  document.querySelectorAll('[data-i18n-drawer]').forEach(el => {
-    el.classList.toggle('active', el.textContent === LANG[currentLang]['nav_' + (id === 'community' ? 'ai' : id)]);
-  });
-}
+// Ambient cursor glow
+document.addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
 
-/* Drawer */
-function toggleDrawer() {
-  const d = document.getElementById('drawer');
-  const o = document.getElementById('drawer-overlay');
-  const btn = document.getElementById('menuBtn');
-  const isOpen = d.classList.toggle('open');
-  o.classList.toggle('on', isOpen);
-  btn.classList.toggle('open', isOpen);
-}
-function closeDrawer() {
-  document.getElementById('drawer').classList.remove('open');
-  document.getElementById('drawer-overlay').classList.remove('on');
-  document.getElementById('menuBtn').classList.remove('open');
-}
-
-/* Navbar scroll */
-window.addEventListener('scroll', () => {
-  document.getElementById('bar').classList.toggle('on', window.scrollY > 10);
-}, { passive: true });
-
-/* Cursor glow */
-document.addEventListener('mousemove', e => {
-  const cg = document.getElementById('cg');
-  cg.style.left = e.clientX + 'px';
-  cg.style.top = e.clientY + 'px';
-});
-
-/* Hero stagger */
-function runStagger() {
-  document.querySelectorAll('.hero-stagger').forEach((el, i) => {
-    setTimeout(() => el.classList.add('in'), 120 + i * 90);
-  });
-}
-setTimeout(runStagger, 80);
-
-/* ══════════════════════════════════════════
-   Search
-   ══════════════════════════════════════════ */
-function handleSearch(val) {
-  const v = val.trim().toLowerCase();
-  document.getElementById('searchClear').classList.toggle('show', v.length > 0);
-  const cards = document.querySelectorAll('#scriptList [data-script]');
-  let any = false;
-  cards.forEach(card => {
-    const match = !v || card.dataset.script.includes(v);
-    card.style.display = match ? '' : 'none';
-    if (match) any = true;
-  });
-  document.getElementById('searchEmpty').classList.toggle('show', !any);
-}
-function clearSearch() {
-  const inp = document.getElementById('searchInput');
-  inp.value = '';
-  handleSearch('');
-}
-
-/* Copy code */
-function copyCode() {
-  const code = document.getElementById('codeSnippet').textContent;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).catch(() => fallbackCopy(code));
-  } else {
-    fallbackCopy(code);
-  }
-}
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); } catch (_) {}
-  document.body.removeChild(ta);
-}
-
-/* ══════════════════════════════════════════
-   CHAT
-   ══════════════════════════════════════════ */
-let chatHistory = [];
-let isBusy = false;
-
-/* FIX #3: convert **bold** markdown to <strong> tags */
-function renderMarkdown(text) {
-  // 1. Escape HTML
-  let s = text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-  // 2. Bold **text** or __text__
-  s = s
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/__(.*?)__/g, '<strong>$1</strong>');
-  // 3. Bullet lines starting with * or - become <ul><li>
-  const lines = s.split('\n');
-  const out = [];
-  let inList = false;
-  for (const line of lines) {
-    const m = line.match(/^\s*[\*\-]\s+(.*)/);
-    if (m) {
-      if (!inList) { out.push('<ul style="margin:.4em 0 .4em 1.1em;padding:0">'); inList = true; }
-      out.push('<li style="margin:.18em 0">' + m[1] + '</li>');
-    } else {
-      if (inList) { out.push('</ul>'); inList = false; }
-      out.push(line);
-    }
-  }
-  if (inList) out.push('</ul>');
-  // 4. Join lines — blank line = paragraph break, otherwise <br>
-  return out.join('\n')
-    .replace(/\n\n/g, '</p><p style="margin:.6em 0 0">')
-    .replace(/\n/g, '<br>');
-}
-
-function appendBub(text, role, isTyping) {
-  const log = document.getElementById('chatLog');
-  const bub = document.createElement('div');
-  bub.className = 'bub ' + (role === 'user' ? 'user' : role === 'err' ? 'err bot' : 'bot');
-  if (isTyping) {
-    bub.innerHTML = '<div class="tdots"><span></span><span></span><span></span></div>';
-  } else if (role === 'bot') {
-    bub.innerHTML = renderMarkdown(text);
-  } else {
-    bub.textContent = text;
-  }
-  log.appendChild(bub);
-  log.scrollTop = log.scrollHeight;
-  return bub;
-}
-
-function appendChips(chips) {
-  const log = document.getElementById('chatLog');
-  const row = document.createElement('div');
-  row.className = 'qchips';
-  chips.forEach(c => {
-    const btn = document.createElement('button');
-    btn.className = 'qchip';
-    btn.textContent = c;
-    btn.onclick = () => { row.remove(); sendText(c); };
-    row.appendChild(btn);
-  });
-  log.appendChild(row);
-  log.scrollTop = log.scrollHeight;
-}
-
-function showWelcome() {
-  const log = document.getElementById('chatLog');
-  log.innerHTML = '';
-  chatHistory = [];
-  const d = LANG[currentLang];
-  appendBub(d.welcome_msg, 'bot');
-  appendChips([d.chip1, d.chip2, d.chip3, d.chip4]);
-}
-
-function resetChat() {
-  showWelcome();
-}
-
-function handleKey(e) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendMsg();
-  }
-}
-
-function autoResize(ta) {
-  ta.style.height = 'auto';
-  ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
-}
-
-function sendMsg() {
-  const inp = document.getElementById('chatInput');
-  const text = inp.value.trim();
-  if (!text || isBusy) return;
-  inp.value = '';
-  inp.style.height = '';
-  sendText(text);
-}
-
-async function sendText(text) {
-  if (isBusy) return;
-  isBusy = true;
-
-  const sendBtn = document.getElementById('sendBtn');
-  sendBtn.disabled = true;
-
-  appendBub(text, 'user');
-  chatHistory.push({ role: 'user', content: text });
-
-  const typingBub = appendBub('', 'typing', true);
-
-  try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: text,
-        history: chatHistory.slice(0, -1).map(h => ({ role: h.role, content: h.content }))
-      })
-    });
-
-    const data = await res.json();
-    typingBub.remove();
-
-    if (!res.ok || data.error) {
-      appendBub('Koneksi gagal. Coba lagi nanti.', 'err');
-    } else {
-      const reply = data.reply || '';
-      chatHistory.push({ role: 'assistant', content: reply });
-      appendBub(reply, 'bot');
-
-      // Update model label
-      if (data.model) {
-        document.getElementById('modelLabel').textContent = data.model + ' · HANX HUB Assistant';
-      }
-    }
-  } catch (err) {
-    typingBub.remove();
-    appendBub('Gagal terhubung ke server.', 'err');
-  }
-
-  isBusy = false;
-  sendBtn.disabled = false;
-
-  /* FIX #2: DO NOT focus input after AI replies — prevents keyboard popup on mobile */
-  // (intentionally not calling chatInput.focus() here)
-}
-
-/* ══════════════════════════════════════════
-   Init
-   ══════════════════════════════════════════ */
-applyLang(currentLang);
+// Lightweight animated particles; respects reduced-motion preference.
+(function(){
+  const canvas=$('particles'),ctx=canvas.getContext('2d');let w,h,dots=[],raf;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:Math.min(55,Math.floor(w/8))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.45+.12,s:Math.random()*.22+.06}))}
+  function draw(){ctx.clearRect(0,0,w,h);for(const p of dots){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(216,180,254,'+p.a+')';ctx.fill();if(!reduce){p.y-=p.s;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}}}if(!reduce)raf=requestAnimationFrame(draw)}
+  resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()});
+})();
 </script>
-
-</body></html>
+</body>
+</html>
