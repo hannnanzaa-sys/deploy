@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HANX HUB — Official</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#05030d;--bg2:#0a061c;--surf:#120d26;--surf2:#191233;
+  --b:rgba(168,85,247,.16);--bhi:rgba(192,132,252,.48);
+  --fg:#f2ecff;--fg2:#b8aed6;--fgm:#7c709c;--fgd:#4a4068;
+  --pu:#a855f7;--puhi:#c084fc;--pulo:#6d28d9;--gold:#e2b857;
+  --F:'Space Grotesk',sans-serif;--B:'DM Sans',sans-serif;--M:'DM Mono',monospace;
+  --e:cubic-bezier(.16,1,.3,1);--eb:cubic-bezier(.68,-.6,.32,1.6);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--B);
+  font-size:15px;line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer;border:none;background:none}
+
+/* ── 3D Canvas & Ambient Layers ── */
+#c{position:fixed;inset:0;z-index:-4;pointer-events:none}
+.aurora{
+  position:fixed;inset:-20%;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(168,85,247,.16), transparent 42%),
+    radial-gradient(circle at 80% 70%, rgba(109,40,217,.18), transparent 46%),
+    radial-gradient(circle at 55% 15%, rgba(226,184,87,.07), transparent 36%);
+  filter:blur(36px);
+  animation:auroraShift 18s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{
+  0%{transform:translate3d(-2%,-2%,0) scale(1)}
+  50%{transform:translate3d(2%,3%,0) scale(1.06)}
+  100%{transform:translate3d(-1%,2%,0) scale(1.02)}
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:200;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#cg{
+  position:fixed;pointer-events:none;z-index:1;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(168,85,247,.08),transparent 65%);
+  transform:translate(-50%,-50%);display:none;
+}
+@media(pointer:fine){#cg{display:block}}
+
+.w{width:min(1180px,100%);margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+@media(max-width:420px){.w{padding-inline:16px}}
+
+/* ════ TOPBAR ════ */
+#bar{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);
+  background:rgba(5,3,13,.82);
+  border-bottom:1px solid rgba(168,85,247,.12);
+  transition:border-color .4s,background .4s;
+}
+#bar.on{border-color:rgba(168,85,247,.28);background:rgba(5,3,13,.92)}
+#bar .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+
+.logo{font-family:var(--F);font-weight:700;font-size:16px;letter-spacing:.2em;cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px}
+.logo em{font-style:normal;background:linear-gradient(110deg,var(--puhi) 30%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.nr{display:flex;align-items:center;gap:12px}
+.ldot-wrap{
+  display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.18em;
+  color:var(--fg2);font-family:var(--F);padding:6px 10px;border-radius:999px;
+  border:1px solid rgba(168,85,247,.16);background:rgba(168,85,247,.06);
+}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--puhi);box-shadow:0 0 10px var(--pu);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.65)}}
+
+.hbtn{
+  width:42px;height:42px;border-radius:13px;
+  border:1px solid var(--b);background:rgba(255,255,255,.04);
+  display:grid;place-items:center;transition:.28s var(--e);
+}
+.hbtn:hover{border-color:var(--bhi);background:rgba(168,85,247,.12)}
+.hlines{position:relative;width:18px;height:12px}
+.hlines span{
+  position:absolute;left:0;right:0;height:1.5px;
+  background:var(--fg);border-radius:2px;
+  transition:.36s var(--eb);transform-origin:center;
+}
+.hlines span:nth-child(1){top:0}
+.hlines span:nth-child(2){top:5px;right:3px}
+.hlines span:nth-child(3){top:10px}
+.hbtn.open .hlines span:nth-child(1){top:5px;transform:rotate(45deg)}
+.hbtn.open .hlines span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hbtn.open .hlines span:nth-child(3){top:5px;transform:rotate(-45deg);right:0}
+
+/* ════ VIEWS ════ */
+.view{display:none}.view.active{display:block}
+
+/* ════ BUTTONS ════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;border-radius:13px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  color:var(--fg);font-family:var(--F);font-size:12px;font-weight:600;letter-spacing:.05em;
+  transition:.28s var(--e);white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--bhi);background:rgba(168,85,247,.12);box-shadow:0 10px 28px rgba(109,40,217,.22)}
+.btn.p{background:linear-gradient(135deg,#9333ea,#7e22ce);border-color:rgba(216,180,254,.25);box-shadow:0 6px 24px rgba(126,34,206,.4)}
+.btn.p:hover{background:linear-gradient(135deg,#a855f7,#9333ea);box-shadow:0 12px 34px rgba(168,85,247,.5)}
+.btn:active{transform:scale(.97)}
+
+/* ════ SECTION ════ */
+.sl{font-family:var(--F);font-size:10px;letter-spacing:.26em;color:var(--puhi);margin-bottom:12px;text-transform:uppercase}
+.st{font-family:var(--F);font-size:clamp(34px,6vw,64px);font-weight:700;letter-spacing:-.045em;line-height:.96;margin-bottom:16px}
+.ss{color:var(--fg2);font-size:14px;line-height:1.75;max-width:500px;font-weight:300}
+.sec{padding-block:clamp(42px,7vw,84px)}
+
+/* ════ TICKER ════ */
+.ticker-wrap{
+  overflow:hidden;border-bottom:1px solid var(--b);
+  padding:9px 0;position:relative;background:rgba(168,85,247,.03);
+}
+.ticker-wrap::before,.ticker-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;width:54px;z-index:2;pointer-events:none;
+}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.ticker{display:flex;width:max-content;animation:tick 28s linear infinite}
+.ticker:hover{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ti{display:flex;align-items:center;gap:12px;padding:0 22px;font-family:var(--F);font-size:9px;letter-spacing:.2em;color:var(--fgm);white-space:nowrap}
+.td{width:4px;height:4px;border-radius:50%;background:var(--puhi);box-shadow:0 0 8px var(--pu);flex-shrink:0}
+
+/* ════ HERO (FIXED SPACING & VISUAL STAGE) ════ */
+.hero{
+  min-height:calc(100svh - 96px);
+  display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;
+  padding-top:clamp(28px,5vw,56px);
+  padding-bottom:clamp(44px,7vw,76px);
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background-image:
+    linear-gradient(rgba(168,85,247,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,85,247,.04) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at 50% 45%,black 25%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,black 25%,transparent 78%);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--F);font-size:10px;letter-spacing:.22em;color:var(--puhi);
+  margin-bottom:20px;text-transform:uppercase;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--puhi);flex-shrink:0}
+
+.hero h1{
+  font-family:var(--F);
+  font-size:clamp(42px,7.2vw,86px);
+  font-weight:700;line-height:.94;letter-spacing:-.05em;
+  margin-bottom:20px;
+}
+.gr{
+  background:linear-gradient(118deg,#f5ebff 0%,var(--puhi) 48%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-desc{
+  color:var(--fg2);font-size:14.5px;line-height:1.8;
+  max-width:450px;margin-bottom:28px;font-weight:300;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+
+/* Clean 2x2 / 4-col Meta Bar */
+.hero-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--b);border-radius:16px;overflow:hidden;
+  background:rgba(18,13,38,.72);backdrop-filter:blur(12px);
+}
+.hm-item{
+  padding:14px 16px;position:relative;font-family:var(--F);
+  border-right:1px solid var(--b);
+}
+.hm-item:last-child{border-right:none}
+.hm-n{font-size:clamp(17px,2.5vw,22px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--fg)}
+.hm-l{font-size:8.5px;letter-spacing:.16em;color:var(--fgm);margin-top:5px}
+
+/* Hero Right: Interactive Sonic Orb & Visualizer Card */
+.hero-stage{
+  position:relative;border:1px solid var(--b);border-radius:26px;
+  padding:28px 22px;min-height:320px;
+  background:radial-gradient(circle at 50% 42%,rgba(147,51,234,.24),rgba(10,6,28,.92) 72%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;box-shadow:0 24px 64px rgba(5,2,18,.65);
+}
+.orb-shell{
+  position:relative;width:168px;height:168px;display:grid;place-items:center;margin-bottom:20px;
+}
+.orb-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(192,132,252,.28);
+  animation:orbSpin 14s linear infinite;
+}
+.orb-ring:nth-child(2){
+  inset:18px;border-style:dashed;border-color:rgba(226,184,87,.3);
+  animation:orbSpinRev 10s linear infinite;
+}
+.orb-ring:nth-child(3){
+  inset:36px;border-color:rgba(168,85,247,.42);
+  animation:orbPulse 3s ease-in-out infinite;
+}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbSpinRev{to{transform:rotate(-360deg)}}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+
+.orb-core{
+  width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f3e8ff,#a855f7 58%,#4c1d95);
+  box-shadow:0 0 36px rgba(168,85,247,.65),inset 0 0 14px rgba(255,255,255,.45);
+  display:grid;place-items:center;font-family:var(--F);font-weight:700;font-size:18px;letter-spacing:.08em;color:#fff;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.hero-stage.playing .orb-core{
+  animation:beatCore .85s ease-in-out infinite alternate;
+}
+@keyframes beatCore{
+  from{transform:scale(.96);box-shadow:0 0 28px rgba(168,85,247,.55)}
+  to{transform:scale(1.08);box-shadow:0 0 52px rgba(192,132,252,.9)}
+}
+
+/* Equalizer Bars synced with Music */
+.eq-bars{
+  display:flex;align-items:flex-end;justify-content:center;gap:5px;height:34px;margin-bottom:14px;
+}
+.eq-bars span{
+  width:4px;height:8px;border-radius:99px;
+  background:linear-gradient(to top,var(--pu),var(--puhi),var(--gold));
+  transition:height .14s ease;
+}
+.hero-stage.playing .eq-bars span{animation:eqWave .9s ease-in-out infinite alternate}
+.hero-stage.playing .eq-bars span:nth-child(1){animation-delay:.05s}
+.hero-stage.playing .eq-bars span:nth-child(2){animation-delay:.22s}
+.hero-stage.playing .eq-bars span:nth-child(3){animation-delay:.12s}
+.hero-stage.playing .eq-bars span:nth-child(4){animation-delay:.35s}
+.hero-stage.playing .eq-bars span:nth-child(5){animation-delay:.18s}
+.hero-stage.playing .eq-bars span:nth-child(6){animation-delay:.28s}
+.hero-stage.playing .eq-bars span:nth-child(7){animation-delay:.08s}
+.hero-stage.playing .eq-bars span:nth-child(8){animation-delay:.31s}
+.hero-stage.playing .eq-bars span:nth-child(9){animation-delay:.15s}
+@keyframes eqWave{0%{height:7px}100%{height:32px}}
+
+.stage-caption{
+  font-family:var(--F);font-size:10px;letter-spacing:.2em;color:var(--fg2);text-align:center;
+}
+.stage-sub{
+  font-size:11px;color:var(--fgm);margin-top:4px;text-align:center;
+}
+
+/* ════ PROJECTS ════ */
+.fcard{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  border:1px solid var(--b);border-radius:26px;overflow:hidden;
+  background:linear-gradient(145deg,var(--surf),var(--bg2));
+  transition:.4s var(--e);margin-top:32px;
+}
+.fcard:hover{border-color:var(--bhi);transform:translateY(-4px);box-shadow:0 28px 70px rgba(80,20,160,.24)}
+.fbody{padding:clamp(22px,4.5vw,44px)}
+.fbadge{display:inline-block;border:1px solid rgba(168,85,247,.35);color:var(--puhi);border-radius:100px;padding:6px 13px;font-size:9px;letter-spacing:.16em;font-family:var(--F);margin-bottom:16px}
+.ftitle{font-family:var(--F);font-size:clamp(30px,4.8vw,54px);font-weight:700;letter-spacing:-.045em;line-height:.95;margin-bottom:12px}
+.fdesc{color:var(--fg2);font-size:14px;line-height:1.75;margin-bottom:22px;font-weight:300}
+.sblock{border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(0,0,0,.42);overflow:hidden;margin-top:20px}
+.stop{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.07);font-size:9px;letter-spacing:.16em;color:var(--fgm);font-family:var(--F)}
+.scode{padding:12px 14px;font-family:var(--M);font-size:11px;line-height:1.65;color:var(--puhi);white-space:pre-wrap;word-break:break-all;margin:0}
+.cbtn{font-size:9px;letter-spacing:.12em;font-family:var(--F);color:var(--fg);background:rgba(168,85,247,.16);border:1px solid var(--b);border-radius:7px;padding:5px 10px;transition:.2s}
+.cbtn:hover{border-color:var(--bhi);background:rgba(168,85,247,.28)}
+
+.fart{
+  position:relative;display:grid;place-items:center;overflow:hidden;min-height:260px;
+  background:radial-gradient(ellipse at 50% 50%,#2d0d52 0%,#110726 55%,var(--bg2) 85%);
+}
+.ring3d-wrap{position:relative;width:168px;height:168px;transform-style:preserve-3d;animation:spin3 18s linear infinite}
+@keyframes spin3{to{transform:rotateY(360deg)}}
+.r3{position:absolute;border-radius:50%;border:1px solid rgba(192,132,252,.25)}
+.r3:nth-child(1){inset:0;animation:tlt1 9s ease-in-out infinite alternate}
+.r3:nth-child(2){inset:26px;border-color:rgba(192,132,252,.18);animation:tlt2 7s ease-in-out infinite alternate}
+.r3:nth-child(3){inset:54px;border-color:rgba(192,132,252,.36);animation:tlt3 5s ease-in-out infinite alternate}
+@keyframes tlt1{from{transform:rotateX(0) rotateZ(0)}to{transform:rotateX(55deg) rotateZ(25deg)}}
+@keyframes tlt2{from{transform:rotateX(28deg) rotateZ(55deg)}to{transform:rotateX(-25deg) rotateZ(-18deg)}}
+@keyframes tlt3{from{transform:rotateX(-18deg) rotateZ(-38deg)}to{transform:rotateX(38deg) rotateZ(44deg)}}
+.r3-core{
+  position:absolute;width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle,#e9d5ff,var(--pu));
+  top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+  box-shadow:0 0 32px 10px rgba(168,85,247,.6);
+}
+.atitle{position:absolute;bottom:20px;text-align:center;left:0;right:0;z-index:3;font-family:var(--F);font-size:clamp(15px,2.2vw,20px);font-weight:700;letter-spacing:-.03em;line-height:.98}
+.atitle small{display:block;font-size:8px;letter-spacing:.22em;color:var(--puhi);margin-top:8px;font-weight:500}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tile{border:1px solid var(--b);border-radius:20px;padding:22px;background:linear-gradient(150deg,rgba(18,12,34,.85),rgba(9,6,18,.85));position:relative;overflow:hidden;transition:.35s var(--e)}
+.tile:hover{transform:translateY(-4px);border-color:var(--bhi)}
+.tnum{font-family:var(--F);font-size:9px;letter-spacing:.18em;color:var(--puhi);margin-bottom:12px}
+.tile h3{font-family:var(--F);font-size:17px;font-weight:600;margin-bottom:7px}
+.tile p{font-size:13px;line-height:1.7;color:var(--fg2);font-weight:300}
+
+/* ════ ABOUT & SOCIAL ════ */
+.agrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}
+.acard,.scard{border:1px solid var(--b);border-radius:20px;padding:24px;background:linear-gradient(150deg,rgba(18,13,36,.82),rgba(9,6,18,.82));transition:.35s var(--e);position:relative;overflow:hidden}
+.acard:hover,.scard:hover{border-color:var(--bhi);transform:translateY(-4px)}
+.albl{font-size:9px;letter-spacing:.2em;color:var(--puhi);font-family:var(--F);margin-bottom:10px}
+.acard h3,.sname{font-family:var(--F);font-size:19px;font-weight:600;margin-bottom:8px}
+.acard p{color:var(--fg2);font-size:13px;line-height:1.75;font-weight:300}
+.shandle{color:var(--fgm);font-size:12px}
+.sarr{position:absolute;top:20px;right:20px;font-size:16px;color:var(--fgm);transition:.25s}
+.scard:hover .sarr{color:var(--puhi);transform:translate(3px,-3px)}
+
+/* ════ ADVANCED GEMINI AI CHAT ════ */
+#community.view.active{display:flex;flex-direction:column}
+.chat-shell{display:flex;flex-direction:column;height:calc(100svh - 60px);position:relative;overflow:hidden}
+.chat-topbar{
+  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px max(20px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid var(--b);background:rgba(5,3,13,.85);
+  backdrop-filter:blur(20px);z-index:2;
+}
+.cav{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--pulo),var(--pu));
+  display:grid;place-items:center;font-family:var(--F);font-size:15px;font-weight:700;
+  box-shadow:0 0 20px rgba(168,85,247,.4);
+}
+.cname{font-family:var(--F);font-size:14px;font-weight:600}
+.csub{font-size:11px;color:var(--fgm)}
+.chat-actions{display:flex;align-items:center;gap:8px}
+.cpill{
+  display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.14em;font-family:var(--F);
+  border:1px solid rgba(168,85,247,.32);color:var(--puhi);padding:6px 11px;border-radius:100px;
+  background:rgba(168,85,247,.08);
+}
+.cpill::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--puhi);animation:pulse 2s infinite}
+.key-btn{
+  font-family:var(--F);font-size:10px;letter-spacing:.1em;font-weight:600;
+  padding:7px 12px;border-radius:10px;border:1px solid var(--b);
+  background:rgba(255,255,255,.05);color:var(--fg);transition:.2s;
+}
+.key-btn:hover{border-color:var(--bhi);background:rgba(168,85,247,.14)}
+.key-btn.ready{border-color:rgba(74,222,128,.35);color:#86efac;background:rgba(34,197,94,.08)}
+
+/* Gemini API Key Drawer Panel inside Chat */
+.key-panel{
+  display:none;flex-shrink:0;padding:14px max(20px,env(safe-area-inset-left,0px));
+  background:rgba(18,13,38,.96);border-bottom:1px solid var(--b);z-index:2;
+}
+.key-panel.open{display:block}
+.key-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.key-input{
+  flex:1;min-width:200px;background:rgba(0,0,0,.45);border:1px solid var(--b);
+  color:var(--fg);padding:10px 13px;border-radius:11px;font-family:var(--M);font-size:12px;outline:none;
+}
+.key-input:focus{border-color:var(--bhi)}
+.key-select{
+  background:rgba(0,0,0,.45);border:1px solid var(--b);color:var(--fg);
+  padding:10px 12px;border-radius:11px;font-family:var(--F);font-size:11px;outline:none;
+}
+.key-hint{font-size:11px;color:var(--fg2)}
+
+.chat-log{
+  flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;
+  padding:20px max(20px,env(safe-area-inset-left,0px));scroll-behavior:smooth;z-index:1;
+}
+.chat-log::-webkit-scrollbar{width:4px}
+.chat-log::-webkit-scrollbar-thumb{background:rgba(168,85,247,.25);border-radius:4px}
+.bub{
+  max-width:82%;padding:13px 16px;border-radius:18px;font-size:14px;line-height:1.7;
+  animation:biIn .26s var(--e);white-space:pre-wrap;word-break:break-word;
+}
+@keyframes biIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bub.bot{align-self:flex-start;background:rgba(22,15,44,.94);border:1px solid rgba(168,85,247,.2);color:var(--fg);border-bottom-left-radius:5px}
+.bub.user{align-self:flex-end;background:linear-gradient(135deg,#5b21b6,#9333ea);color:#fff;border-bottom-right-radius:5px;box-shadow:0 6px 22px rgba(88,28,135,.38)}
+.bub.err{background:rgba(90,14,26,.65);border-color:rgba(248,113,113,.3);color:#fecaca}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.qchip{
+  font-family:var(--F);font-size:11px;border:1px solid rgba(168,85,247,.28);
+  background:rgba(168,85,247,.08);color:var(--puhi);border-radius:100px;padding:8px 14px;transition:.2s;
+}
+.qchip:hover{background:rgba(168,85,247,.18);border-color:var(--bhi)}
+.tdots{display:flex;align-items:center;gap:5px;padding:3px 2px}
+.tdots span{width:6px;height:6px;border-radius:50%;background:var(--puhi);opacity:.4;animation:td 1.3s ease-in-out infinite}
+.tdots span:nth-child(2){animation-delay:.18s}
+.tdots span:nth-child(3){animation-delay:.36s}
+@keyframes td{0%,80%,100%{transform:scale(1);opacity:.4}40%{transform:scale(1.3);opacity:1}}
+
+.chat-bar{
+  flex-shrink:0;z-index:2;
+  padding:12px max(16px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-bottom,0px));
+  background:rgba(5,3,13,.88);border-top:1px solid var(--b);backdrop-filter:blur(20px);
+}
+.chat-form{display:flex;gap:9px;align-items:flex-end}
+.cinput{
+  flex:1;min-width:0;resize:none;overflow:hidden;
+  background:rgba(255,255,255,.05);border:1px solid var(--b);color:var(--fg);
+  padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.5;
+  outline:none;transition:.2s;min-height:46px;max-height:120px;
+}
+.cinput::placeholder{color:var(--fgm)}
+.cinput:focus{border-color:var(--bhi);box-shadow:0 0 0 3px rgba(168,85,247,.1)}
+.csend{
+  flex-shrink:0;width:46px;height:46px;border-radius:14px;background:var(--pu);color:#fff;
+  font-size:17px;display:grid;place-items:center;transition:.24s var(--e);
+  box-shadow:0 4px 18px rgba(109,40,217,.35);
+}
+.csend:hover{transform:translateY(-2px);background:#9333ea}
+.csend:disabled{opacity:.4;cursor:wait;transform:none}
+.cnote{text-align:center;color:var(--fgm);font-size:10px;padding-top:7px;font-family:var(--F);letter-spacing:.05em}
+
+/* ════ SUPPORT & FOOTER ════ */
+.supcard{margin-top:32px;border:1px solid rgba(168,85,247,.25);border-radius:24px;padding:clamp(24px,5vw,44px);background:radial-gradient(ellipse at 90% 10%,rgba(88,28,135,.4),transparent 60%),var(--surf)}
+.supcard h3{font-family:var(--F);font-size:26px;font-weight:600;margin-bottom:10px}
+.supcard p{color:var(--fg2);font-size:14px;line-height:1.75;max-width:460px;margin-bottom:22px;font-weight:300}
+
+footer{border-top:1px solid var(--b);padding-block:22px 72px}
+footer .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fc{font-size:11px;color:var(--fgm);font-family:var(--F);letter-spacing:.08em}
+
+/* ════ DRAWER ════ */
+.veil{position:fixed;inset:0;z-index:300;background:rgba(2,1,8,.78);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;z-index:310;right:0;top:0;bottom:0;
+  width:min(360px,100%);background:var(--bg2);
+  border-left:1px solid var(--b);
+  transform:translateX(102%);transition:transform .46s var(--e);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.drawer.on{transform:none}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--b)}
+.d-logo{font-family:var(--F);font-weight:700;font-size:15px;letter-spacing:.2em}
+.d-logo em{font-style:normal;background:linear-gradient(110deg,var(--puhi),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.d-close{font-family:var(--F);font-size:11px;letter-spacing:.1em;color:var(--fg2);border:1px solid var(--b);border-radius:10px;padding:7px 12px;background:rgba(255,255,255,.04);transition:.2s}
+.d-close:hover{border-color:var(--bhi);color:var(--fg)}
+.d-nav{flex:1;padding:8px 0;overflow-y:auto}
+.nl{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:62px;border-bottom:1px solid rgba(255,255,255,.05);
+  font-family:var(--F);font-size:19px;font-weight:500;color:var(--fg2);
+  transition:.28s var(--e);position:relative;
+}
+.nl::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,var(--puhi),var(--pu));
+  transform:scaleY(0);transition:.28s var(--e);
+}
+.nl:hover,.nl.cur{color:var(--fg);padding-left:34px;background:linear-gradient(90deg,rgba(168,85,247,.1),transparent)}
+.nl:hover::before,.nl.cur::before{transform:scaleY(1)}
+.nl-num{font-family:var(--M);font-size:11px;color:var(--fgm)}
+.d-foot{padding:20px 24px max(20px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--b)}
+.d-socials{display:flex;gap:10px;margin-bottom:14px}
+.d-soc{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--b);background:rgba(255,255,255,.04);font-size:12px;font-family:var(--F);color:var(--fg2);transition:.2s}
+.d-soc:hover{border-color:var(--bhi);color:var(--puhi)}
+.d-copy{font-family:var(--F);font-size:9px;letter-spacing:.15em;color:var(--fgm)}
+
+/* ════ FLOATING MUSIC PILL ════ */
+.mbt{
+  position:fixed;z-index:150;
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:max(16px,env(safe-area-inset-bottom,0px));
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(168,85,247,.32);
+  background:rgba(12,8,28,.92);color:var(--fg);
+  border-radius:999px;padding:10px 16px;
+  backdrop-filter:blur(18px);font-size:11px;
+  font-family:var(--F);letter-spacing:.07em;transition:.28s;
+  box-shadow:0 8px 26px rgba(5,2,16,.6);
+}
+.mbt:hover{border-color:var(--bhi);transform:translateY(-2px)}
+.mbt.on{border-color:var(--bhi);color:var(--puhi)}
+.mbt-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.mbt-bars i{display:block;width:2px;height:4px;background:var(--puhi);border-radius:2px}
+.mbt.on .mbt-bars i{animation:miniBar .65s ease-in-out infinite alternate}
+.mbt.on .mbt-bars i:nth-child(2){animation-delay:.18s}
+.mbt.on .mbt-bars i:nth-child(3){animation-delay:.34s}
+@keyframes miniBar{from{height:3px}to{height:12px}}
+
+/* ════ REVEAL ════ */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .65s var(--e),transform .65s var(--e)}
+.rv.on{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.07s}
+.rv[data-d="2"]{transition-delay:.14s}
+.rv[data-d="3"]{transition-delay:.21s}
+
+/* ════ RESPONSIVE MOBILE POLISH ════ */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:24px;padding-bottom:44px;gap:26px}
+  .hero-stage{min-height:240px;padding:22px 18px}
+  .orb-shell{width:136px;height:136px;margin-bottom:14px}
+  .fcard{grid-template-columns:1fr}
+  .fart{order:-1;min-height:200px}
+  .tiles,.agrid,.sgrid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .hero h1{font-size:clamp(36px,11vw,52px);line-height:.98}
+  .hero-meta{grid-template-columns:repeat(2,1fr)}
+  .hm-item:nth-child(1),.hm-item:nth-child(2){border-bottom:1px solid var(--b)}
+  .hm-item:nth-child(2){border-right:none}
+  .bub{max-width:92%}
+  .nl{font-size:18px;height:58px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+<div class="aurora"></div>
+<div id="cg"></div>
+
+<!-- TOPBAR -->
+<div id="bar">
+  <div class="w">
+    <div class="logo" id="logoHome">HANX <em>HUB</em></div>
+    <div class="nr">
+      <div class="ldot-wrap"><div class="ldot"></div><span>OFFICIAL</span></div>
+      <button class="hbtn" id="hamb" aria-label="Menu">
+        <div class="hlines"><span></span><span></span><span></span></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ HOME ═══ -->
+<section class="view active" id="home">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ti"><span class="td"></span>HANX HUB</span>
+      <span class="ti"><span class="td"></span>ROBLOX · LUAU</span>
+      <span class="ti"><span class="td"></span>VIOLENCE DISTRICT V3</span>
+      <span class="ti"><span class="td"></span>GEMINI AI ASSISTANT</span>
+      <span class="ti"><span class="td"></span>COMMUNITY BUILT</span>
+      <span class="ti"><span class="td"></span>2026 · OFFICIAL</span>
+      <span class="ti"><span class="td"></span>HANX HUB</span>
+      <span class="ti"><span class="td"></span>ROBLOX · LUAU</span>
+      <span class="ti"><span class="td"></span>VIOLENCE DISTRICT V3</span>
+      <span class="ti"><span class="td"></span>GEMINI AI ASSISTANT</span>
+      <span class="ti"><span class="td"></span>COMMUNITY BUILT</span>
+      <span class="ti"><span class="td"></span>2026 · OFFICIAL</span>
+    </div>
+  </div>
+
+  <div class="w">
+    <div class="hero">
+      <div class="hero-grid"></div>
+
+      <div>
+        <div class="hero-eyebrow">Independent creator · Roblox &amp; digital projects</div>
+        <h1>A LITTLE<br><span class="gr">DARKER.</span><br>A LOT MORE<br>CREATIVE.</h1>
+        <p class="hero-desc">Scripts, experiments, updates and AI community tools. Built independently and shaped by real player feedback.</p>
+
+        <div class="hero-cta">
+          <button class="btn p" data-page="projects">Explore Projects ↗</button>
+          <button class="btn" data-page="community">Ask Gemini AI ↗</button>
+          <button class="btn" data-page="about">About HANX ↗</button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hm-item">
+            <div class="hm-n">01</div>
+            <div class="hm-l">FEATURED PROJECT</div>
+          </div>
+          <div class="hm-item">
+            <div class="hm-n">V3.0.3</div>
+            <div class="hm-l">CURRENT BUILD</div>
+          </div>
+          <div class="hm-item">
+            <div class="hm-n">LUAU</div>
+            <div class="hm-l">ENGINE</div>
+          </div>
+          <div class="hm-item">
+            <div class="hm-n">2026</div>
+            <div class="hm-l">OFFICIAL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Interactive Sonic & Particle Stage -->
+      <div class="hero-stage" id="heroStage">
+        <div class="orb-shell">
+          <div class="orb-ring"></div>
+          <div class="orb-ring"></div>
+          <div class="orb-ring"></div>
+          <div class="orb-core" id="orbCore">HX</div>
+        </div>
+        <div class="eq-bars" id="eqBars">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="stage-caption" id="stageCaption">HANX AMBIENT ENGINE</div>
+        <div class="stage-sub" id="stageSub">Tap anywhere or toggle audio below</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section class="view" id="projects">
+  <div class="w sec">
+    <div class="rv"><div class="sl">01 — Project Archive</div><h2 class="st">Projects.</h2><p class="ss">Game scripts, releases and experiments.</p></div>
+    <article class="fcard rv" data-d="1">
+      <div class="fbody">
+        <div class="fbadge">FEATURED · ROBLOX</div>
+        <h3 class="ftitle">Violence<br>District.</h3>
+        <p class="fdesc">The flagship HANX HUB script with Auto Parry, Visuals, Killer &amp; Anti-Lag modules. Updates via official Discord.</p>
+        <a class="btn p" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">View Updates ↗</a>
+        <div class="sblock">
+          <div class="stop"><span>LOADSTRING · V3.0.3</span><button class="cbtn" id="copybtn">Copy</button></div>
+          <pre class="scode" id="scriptcode">loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/203c4d/kT-594voVkniYhNU"))()</pre>
+        </div>
+      </div>
+      <div class="fart">
+        <div class="ring3d-wrap">
+          <div class="r3"></div><div class="r3"></div><div class="r3"></div>
+          <div class="r3-core"></div>
+        </div>
+        <div class="atitle">VIOLENCE<br>DISTRICT<small>HANX HUB · SCRIPT</small></div>
+      </div>
+    </article>
+    <div class="tiles">
+      <article class="tile rv" data-d="1"><div class="tnum">01 / RELEASE</div><h3>Violence District</h3><p>Featured Roblox script. Latest version via Discord.</p></article>
+      <article class="tile rv" data-d="2"><div class="tnum">02 / WIP</div><h3>Experiments</h3><p>Small ideas, testing and new project concepts.</p></article>
+      <article class="tile rv" data-d="3"><div class="tnum">03 / COMING</div><h3>More Projects</h3><p>New releases showcased here as they arrive.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="view" id="about">
+  <div class="w sec">
+    <div class="rv"><div class="sl">02 — The Creator</div><h2 class="st">Behind HANX.</h2><p class="ss">A small independent project with a community around it.</p></div>
+    <div class="agrid">
+      <article class="acard rv" data-d="1"><div class="albl">CREATOR / HANX HUB</div><h3>Made out of curiosity.</h3><p>HANX HUB is an independent creator project focused on Roblox scripting, UI experiments, design and community-driven improvements. Built through iteration, testing and learning.</p></article>
+      <article class="acard rv" data-d="2"><div class="albl">COLLABORATION</div><h3>Built together.</h3><p>Feedback, bug reports, testing and collaboration make projects better. Credits and contributors highlighted as the project evolves.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL ═══ -->
+<section class="view" id="social">
+  <div class="w sec">
+    <div class="rv"><div class="sl">03 — Follow the Signal</div><h2 class="st">Find HANX.</h2><p class="ss">Release posts, clips, community announcements and updates.</p></div>
+    <div class="sgrid">
+      <a class="scard rv" href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" data-d="1"><span class="sarr">↗</span><div class="sname">YouTube</div><small class="shandle">@hannxhub · Videos &amp; updates</small></a>
+      <a class="scard rv" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" data-d="2"><span class="sarr">↗</span><div class="sname">Discord</div><small class="shandle">HANX HUB Official · Community</small></a>
+      <a class="scard rv" href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" data-d="3"><span class="sarr">↗</span><div class="sname">TikTok</div><small class="shandle">@whoohnbro_ · Clips &amp; shorts</small></a>
+      <a class="scard rv" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" data-d="4"><span class="sarr">↗</span><div class="sname">Saweria</div><small class="shandle">Optional support · Donations</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AI CHAT (GEMINI API KEY INTEGRATED) ═══ -->
+<section class="view" id="community">
+  <div class="chat-shell">
+    <div class="chat-topbar">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="cav">H</div>
+        <div><div class="cname">HANX Gemini AI</div><div class="csub" id="modelBadge">Gemini 2.5 Flash · Context Memory</div></div>
+      </div>
+      <div class="chat-actions">
+        <button class="key-btn" id="toggleKeyBtn" type="button">API Key</button>
+        <div class="cpill" id="aiStatusPill">READY</div>
+      </div>
+    </div>
+
+    <div class="key-panel" id="keyPanel">
+      <div class="key-hint">Masukkan <strong>Gemini API Key</strong> kamu (tersimpan lokal di browser ini, tidak dikirim ke server lain).</div>
+      <div class="key-row">
+        <input class="key-input" id="geminiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off">
+        <select class="key-select" id="geminiModelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+        <button class="btn p" id="saveKeyBtn" type="button" style="padding:10px 16px">Simpan</button>
+        <button class="btn" id="clearChatBtn" type="button" style="padding:10px 14px">Reset Chat</button>
+      </div>
+    </div>
+
+    <div class="chat-log" id="chatlog">
+      <div class="bub bot">Halo! Saya asisten AI resmi HANX HUB berbasis Gemini. Tanyakan apa saja tentang script Violence District, Luau, atau fitur HANX HUB. Klik tombol <strong>API Key</strong> di atas kanan untuk memasang Gemini API Key kamu ya!</div>
+      <div class="qchips">
+        <button class="qchip" data-q="Apa saja fitur utama HANX HUB di Violence District?">Fitur HANX HUB</button>
+        <button class="qchip" data-q="Bagaimana cara menjalankan loadstring HANX HUB di executor?">Cara pakai script</button>
+        <button class="qchip" data-q="Buatkan contoh struktur script Luau modular yang rapi">Contoh Luau</button>
+        <button class="qchip" data-q="Link Discord resmi HANX HUB">Discord HANX HUB</button>
+      </div>
+    </div>
+
+    <div class="chat-bar">
+      <form class="chat-form" id="chatform">
+        <textarea class="cinput" id="chatinput" placeholder="Tanya Gemini AI apa saja…" autocomplete="off" rows="1"></textarea>
+        <button class="csend" type="submit" id="sendbt" aria-label="Send">↑</button>
+      </form>
+      <div class="cnote">Direct Google Gemini API · Multi-turn memory aktif</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SUPPORT ═══ -->
+<section class="view" id="support">
+  <div class="w sec">
+    <div class="rv"><div class="sl">05 — Optional Support</div><h2 class="st">Keep it moving.</h2><p class="ss">Donasi bersifat opsional. Tidak ada versi premium.</p></div>
+    <div class="supcard rv" data-d="1">
+      <div class="albl">SUPPORT HANX HUB</div>
+      <h3>Dukung update selanjutnya.</h3>
+      <p>Kalau kamu suka project ini dan mau support pengembangannya, bisa donasi lewat Saweria. Tidak ada kewajiban apapun.</p>
+      <a class="btn p" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener">Donate via Saweria ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="w">
+    <span class="fc">© 2026 HANX HUB · OFFICIAL</span>
+    <span class="fc">Independent creator / Roblox · Luau</span>
+  </div>
+</footer>
+
+<!-- DRAWER -->
+<div class="veil" id="veil"></div>
+<nav class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head">
+    <div class="d-logo">HANX <em>HUB</em></div>
+    <button class="d-close" id="xbtn">ESC ×</button>
+  </div>
+  <div class="d-nav">
+    <a class="nl cur" href="#" data-page="home"><span>Home</span><span class="nl-num">01</span></a>
+    <a class="nl" href="#" data-page="projects"><span>Projects</span><span class="nl-num">02</span></a>
+    <a class="nl" href="#" data-page="about"><span>About</span><span class="nl-num">03</span></a>
+    <a class="nl" href="#" data-page="social"><span>Social</span><span class="nl-num">04</span></a>
+    <a class="nl" href="#" data-page="community"><span>AI Chat</span><span class="nl-num">05</span></a>
+    <a class="nl" href="#" data-page="support"><span>Support</span><span class="nl-num">06</span></a>
+  </div>
+  <div class="d-foot">
+    <div class="d-socials">
+      <a class="d-soc" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" title="Discord">DS</a>
+      <a class="d-soc" href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" title="YouTube">YT</a>
+      <a class="d-soc" href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" title="TikTok">TK</a>
+    </div>
+    <div class="d-copy">© 2026 HANX HUB · OFFICIAL</div>
+  </div>
+</nav>
+
+<button class="mbt" id="mbt">
+  <span class="mbt-bars"><i></i><i></i><i></i></span>
+  <span id="mbtText">Music: Auto</span>
+</button>
+<audio id="audio" loop preload="auto"></audio>
+
+<script>
+/* ══ 3D NEBULA + REACTIVE PARTICLE CANVAS ══ */
+let audioEnergy = 0;
+(function(){
+  const cv = document.getElementById('c'), cx = cv.getContext('2d');
+  let W, H, mouse = {x:.5, y:.5};
+  const orbs = [
+    {x:.68,y:.14,r:.44,c:'rgba(88,20,165,.30)',dx:.00008,dy:.00006},
+    {x:.12,y:.78,r:.38,c:'rgba(52,12,118,.24)',dx:-.00006,dy:.00005},
+    {x:.50,y:-.05,r:.32,c:'rgba(126,34,206,.18)',dx:.00005,dy:.00008},
+    {x:.88,y:.55,r:.28,c:'rgba(212,169,74,.08)',dx:-.00005,dy:-.00005},
+  ];
+  const N = 95;
+  const pts = Array.from({length:N}, ()=>({
+    x:Math.random(), y:Math.random(), z:Math.random(),
+    vx:(Math.random()-.5)*.00022, vy:(Math.random()-.5)*.00018, vz:(Math.random()-.5)*.00045,
+    phase:Math.random()*Math.PI*2, base:Math.random()*.5+.15,
+    hue:Math.round(Math.random()*55+262), sx:0, sy:0,
+  }));
+  function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', e=>{ mouse.x = e.clientX/W; mouse.y = e.clientY/H; }, {passive:true});
+
+  let t = 0;
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    const boost = 1 + audioEnergy * 0.45;
+    orbs.forEach(o=>{
+      o.x += o.dx * boost; o.y += o.dy * boost;
+      if(o.x<-.4)o.x=1.4; if(o.x>1.4)o.x=-.4;
+      if(o.y<-.4)o.y=1.4; if(o.y>1.4)o.y=-.4;
+      const mx = o.x + (mouse.x-.5)*.06, my = o.y + (mouse.y-.5)*.05;
+      const rad = o.r * Math.min(W,H) * (1 + audioEnergy * 0.14);
+      const g = cx.createRadialGradient(mx*W,my*H,0,mx*W,my*H,rad);
+      g.addColorStop(0,o.c); g.addColorStop(1,'transparent');
+      cx.fillStyle = g; cx.fillRect(0,0,W,H);
+    });
+    t += .004 + audioEnergy * .006;
+    pts.sort((a,b)=>a.z-b.z);
+    pts.forEach(p=>{
+      p.x += p.vx * boost; p.y += p.vy * boost; p.z += p.vz;
+      if(p.x<0)p.x=1; if(p.x>1)p.x=0;
+      if(p.y<0)p.y=1; if(p.y>1)p.y=0;
+      if(p.z<0)p.z=1; if(p.z>1)p.z=0;
+      const mx2 = p.x + (mouse.x-.5)*.07*(1+p.z*.8);
+      const my2 = p.y + (mouse.y-.5)*.05*(1+p.z*.8);
+      p.sx = mx2*W; p.sy = my2*H;
+      const r = (.4 + p.z*2.3) * (.75 + .25*Math.sin(t*1.4+p.phase)) * (1 + audioEnergy*0.35);
+      const op = Math.min(1, p.base * (.4+p.z*.65) * (.6+.4*Math.sin(t+p.phase)));
+      if(p.z > .68){ cx.shadowBlur = 8 + p.z*12; cx.shadowColor = `hsla(${p.hue},85%,68%,.5)`; }
+      else cx.shadowBlur = 0;
+      cx.beginPath(); cx.arc(p.sx,p.sy,Math.max(.6,r),0,Math.PI*2);
+      cx.fillStyle = `hsla(${p.hue},75%,68%,${op})`; cx.fill();
+    });
+    cx.shadowBlur = 0;
+    const near = pts.filter(p=>p.z>.52);
+    for(let i=0;i<near.length;i++){
+      for(let j=i+1;j<near.length;j++){
+        const dx = near[i].sx-near[j].sx, dy = near[i].sy-near[j].sy;
+        const d = Math.sqrt(dx*dx+dy*dy);
+        if(d<95){
+          cx.beginPath(); cx.moveTo(near[i].sx,near[i].sy); cx.lineTo(near[j].sx,near[j].sy);
+          cx.strokeStyle = `rgba(168,85,247,${(.09+audioEnergy*.08)*(1-d/95)})`;
+          cx.lineWidth = .6; cx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══ CURSOR GLOW ══ */
+const cg = document.getElementById('cg');
+let cgx = 0, cgy = 0;
+window.addEventListener('pointermove', e=>{
+  cgx += (e.clientX-cgx)*.12; cgy += (e.clientY-cgy)*.12;
+  cg.style.left = cgx+'px'; cg.style.top = cgy+'px';
+}, {passive:true});
+
+/* ══ SCROLL BAR ══ */
+window.addEventListener('scroll', ()=>document.getElementById('bar').classList.toggle('on', scrollY>24), {passive:true});
+
+/* ══ NAVIGATION & DRAWER ══ */
+const PAGES = ['home','projects','about','social','community','support'];
+const drawer = document.getElementById('drawer'), veil = document.getElementById('veil'), hamb = document.getElementById('hamb');
+
+function openD(){
+  drawer.classList.add('on'); veil.classList.add('on'); hamb.classList.add('open');
+  drawer.setAttribute('aria-hidden','false');
+}
+function closeD(){
+  drawer.classList.remove('on'); veil.classList.remove('on'); hamb.classList.remove('open');
+  drawer.setAttribute('aria-hidden','true');
+}
+hamb.onclick = ()=> drawer.classList.contains('on') ? closeD() : openD();
+document.getElementById('xbtn').onclick = closeD;
+veil.onclick = closeD;
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeD(); });
+
+function goPage(p){
+  PAGES.forEach(id=>document.getElementById(id).classList.toggle('active', id===p));
+  document.querySelectorAll('.nl[data-page]').forEach(el=>el.classList.toggle('cur', el.dataset.page===p));
+  closeD();
+  window.scrollTo({top:0, behavior:'instant'});
+  setTimeout(initRv, 60);
+}
+document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click', e=>{ e.preventDefault(); goPage(el.dataset.page); }));
+document.getElementById('logoHome').addEventListener('click', ()=>goPage('home'));
+
+/* ══ REVEAL ══ */
+function initRv(){
+  const ob = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('on'); ob.unobserve(e.target); }
+  }), {threshold:.08});
+  document.querySelectorAll('.view.active .rv:not(.on)').forEach(el=>ob.observe(el));
+}
+initRv();
+
+/* ══ COPY SCRIPT ══ */
+document.getElementById('copybtn').onclick = async function(){
+  const code = document.getElementById('scriptcode').innerText;
+  try{ await navigator.clipboard.writeText(code); this.textContent = 'Copied!'; }
+  catch{
+    const r = document.createRange(); r.selectNode(document.getElementById('scriptcode'));
+    getSelection().removeAllRanges(); getSelection().addRange(r); this.textContent = 'Selected';
+  }
+  setTimeout(()=>this.textContent = 'Copy', 1800);
+};
+
+/* ══ ADVANCED GEMINI AI CHAT (DIRECT API KEY) ══ */
+const log = document.getElementById('chatlog'),
+      form = document.getElementById('chatform'),
+      inp = document.getElementById('chatinput'),
+      snd = document.getElementById('sendbt'),
+      keyPanel = document.getElementById('keyPanel'),
+      toggleKeyBtn = document.getElementById('toggleKeyBtn'),
+      geminiKeyInput = document.getElementById('geminiKeyInput'),
+      geminiModelSelect = document.getElementById('geminiModelSelect'),
+      saveKeyBtn = document.getElementById('saveKeyBtn'),
+      clearChatBtn = document.getElementById('clearChatBtn'),
+      aiStatusPill = document.getElementById('aiStatusPill'),
+      modelBadge = document.getElementById('modelBadge');
+
+const STORAGE_KEY = 'hanx_gemini_api_key';
+const STORAGE_MODEL = 'hanx_gemini_model';
+let hist = [], busy = false;
+
+function getSavedKey(){ return (localStorage.getItem(STORAGE_KEY) || '').trim(); }
+function getSavedModel(){ return localStorage.getItem(STORAGE_MODEL) || 'gemini-2.5-flash'; }
+
+function refreshKeyUI(){
+  const k = getSavedKey();
+  const m = getSavedModel();
+  geminiKeyInput.value = k;
+  geminiModelSelect.value = m;
+  modelBadge.textContent = `${m} · Multi-turn Memory`;
+  if(k){
+    toggleKeyBtn.textContent = 'API Key ✓';
+    toggleKeyBtn.classList.add('ready');
+    aiStatusPill.textContent = 'GEMINI ACTIVE';
+  } else {
+    toggleKeyBtn.textContent = 'Set API Key';
+    toggleKeyBtn.classList.remove('ready');
+    aiStatusPill.textContent = 'NO KEY';
+  }
+}
+refreshKeyUI();
+
+toggleKeyBtn.onclick = ()=> keyPanel.classList.toggle('open');
+saveKeyBtn.onclick = ()=>{
+  const k = geminiKeyInput.value.trim();
+  const m = geminiModelSelect.value;
+  if(k) localStorage.setItem(STORAGE_KEY, k);
+  else localStorage.removeItem(STORAGE_KEY);
+  localStorage.setItem(STORAGE_MODEL, m);
+  refreshKeyUI();
+  keyPanel.classList.remove('open');
+  addBub(k ? 'Gemini API Key berhasil disimpan! Silakan mulai chat.' : 'API Key dihapus.', 'bot');
+};
+clearChatBtn.onclick = ()=>{
+  hist = [];
+  log.innerHTML = '<div class="bub bot">Riwayat percakapan direset. Ada yang bisa saya bantu?</div>';
+};
+
+inp.addEventListener('input', ()=>{ inp.style.height='auto'; inp.style.height=Math.min(inp.scrollHeight,120)+'px'; });
+inp.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); doSend(); } });
+
+function scrollLog(){ log.scrollTo({top:log.scrollHeight, behavior:'smooth'}); }
+function addBub(text, role){
+  const d = document.createElement('div');
+  d.className = 'bub ' + role;
+  d.textContent = text;
+  log.appendChild(d);
+  scrollLog();
+  return d;
+}
+function showDots(){
+  const d = document.createElement('div');
+  d.className = 'bub bot';
+  d.innerHTML = '<div class="tdots"><span></span><span></span><span></span></div>';
+  log.appendChild(d);
+  scrollLog();
+  return d;
+}
+
+const SYSTEM_PROMPT = `Kamu adalah asisten AI resmi untuk HANX HUB (proyek creator Roblox & Luau, khususnya script Violence District V3.0.3 dengan fitur Auto Parry, Killer FOV, Visuals, dan Anti Lag). Jawab secara cerdas, ramah, ringkas, dan akurat sesuai bahasa pengguna (Indonesia atau Inggris). Discord resmi: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB.`;
+
+async function doSend(){
+  const q = (inp.value || '').trim();
+  if(!q || busy) return;
+  const apiKey = getSavedKey();
+  if(!apiKey){
+    keyPanel.classList.add('open');
+    geminiKeyInput.focus();
+    addBub('Masukkan Gemini API Key kamu dulu pada panel di atas untuk menggunakan AI Chat.', 'err');
+    return;
+  }
+
+  document.querySelectorAll('.qchips').forEach(c=>c.remove());
+  addBub(q, 'user');
+  inp.value = ''; inp.style.height = 'auto';
+  busy = true; snd.disabled = true; aiStatusPill.textContent = 'THINKING...';
+  const dot = showDots();
+
+  hist.push({role:'user', parts:[{text:q}]});
+  const model = getSavedModel();
+
+  try{
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        systemInstruction: { parts:[{text: SYSTEM_PROMPT}] },
+        contents: hist.slice(-16),
+        generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
+      })
+    });
+    const data = await res.json();
+    if(!res.ok){
+      const msg = data?.error?.message || `HTTP ${res.status}`;
+      throw new Error(msg);
+    }
+    const reply = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join('') || 'Tidak ada respons dari Gemini.';
+    dot.className = 'bub bot';
+    dot.textContent = reply;
+    hist.push({role:'model', parts:[{text:reply}]});
+  } catch(err){
+    hist.pop();
+    dot.className = 'bub bot err';
+    dot.textContent = 'Gagal memanggil Gemini API: ' + (err.message || 'Periksa koneksi atau API Key kamu.');
+  } finally {
+    busy = false; snd.disabled = false; refreshKeyUI(); inp.focus(); scrollLog();
+  }
+}
+form.addEventListener('submit', e=>{ e.preventDefault(); doSend(); });
+document.querySelectorAll('.qchip').forEach(b=>b.addEventListener('click', ()=>{ inp.value = b.dataset.q; doSend(); }));
+
+/* ══ BACKGROUND MUSIC AUTOPLAY + WEB AUDIO AMBIENT FALLBACK + VISUALIZER ══ */
+const mbt = document.getElementById('mbt'),
+      mbtText = document.getElementById('mbtText'),
+      au = document.getElementById('audio'),
+      heroStage = document.getElementById('heroStage'),
+      stageCaption = document.getElementById('stageCaption'),
+      stageSub = document.getElementById('stageSub'),
+      eqSpans = document.querySelectorAll('#eqBars span');
+
+au.src = 'assets/music.mp3';
+au.volume = 0.35;
+
+let mon = false, useSynth = false, audioCtx = null, synthTimer = null, analyser = null, freqData = null;
+
+function setPlayingState(active, label){
+  mon = active;
+  mbt.classList.toggle('on', active);
+  heroStage.classList.toggle('playing', active);
+  mbtText.textContent = active ? (label || 'Music: Playing') : 'Music: Paused';
+  stageCaption.textContent = active ? 'AMBIENT SOUNDWAVE ACTIVE' : 'HANX AMBIENT ENGINE';
+  stageSub.textContent = active ? 'Synced reactive particle & wave field' : 'Tap button below to resume audio';
+}
+
+/* Built-in Dark Ambient Synth Fallback (if assets/music.mp3 is missing or blocked) */
+function startAmbientSynth(){
+  if(synthTimer) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if(!Ctx) return;
+  if(!audioCtx) audioCtx = new Ctx();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+
+  const master = audioCtx.createGain();
+  master.gain.value = 0.12;
+  master.connect(audioCtx.destination);
+
+  const chords = [
+    [130.81, 196.00, 246.94, 293.66], // Cmaj9
+    [110.00, 164.81, 196.00, 246.94], // Am9
+    [87.31,  130.81, 174.61, 220.00], // Fmaj7
+    [98.00,  146.83, 196.00, 246.94]  // G6
+  ];
+  let step = 0;
+
+  function playPad(){
+    if(!mon || !useSynth || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const notes = chords[step % chords.length];
+    step++;
+    notes.forEach(freq=>{
+      const osc = audioCtx.createOscillator();
+      const filt = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      filt.type = 'lowpass';
+      filt.frequency.setValueAtTime(520, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.18, now + 1.1);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+      osc.connect(filt); filt.connect(g); g.connect(master);
+      osc.start(now); osc.stop(now + 4.5);
+    });
+  }
+  playPad();
+  synthTimer = setInterval(playPad, 4000);
+}
+
+function stopAmbientSynth(){
+  if(synthTimer){ clearInterval(synthTimer); synthTimer = null; }
+}
+
+/* Drive reactive energy for canvas & equalizer */
+(function animVisualizer(){
+  let t = 0;
+  function tickVis(){
+    t += 0.08;
+    if(mon){
+      if(analyser && freqData){
+        analyser.getByteFrequencyData(freqData);
+        let sum = 0;
+        for(let i=0;i<16;i++) sum += freqData[i];
+        audioEnergy = (sum / 16) / 255;
+      } else {
+        audioEnergy = 0.35 + 0.25 * Math.sin(t * 1.6);
+      }
+      eqSpans.forEach((s, idx)=>{
+        const h = 8 + Math.round((Math.sin(t*2.4 + idx*0.7)*0.5 + 0.5) * (18 + audioEnergy*14));
+        s.style.height = h + 'px';
+      });
+    } else {
+      audioEnergy *= 0.9;
+      eqSpans.forEach(s=>{ s.style.height = '7px'; });
+    }
+    requestAnimationFrame(tickVis);
+  }
+  tickVis();
+})();
+
+async function tryAutoPlay(){
+  if(mon) return;
+  try{
+    if(!analyser){
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if(Ctx){
+        audioCtx = audioCtx || new Ctx();
+        if(audioCtx.state === 'suspended') await audioCtx.resume();
+        const srcNode = audioCtx.createMediaElementSource(au);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        srcNode.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+    }
+    await au.play();
+    useSynth = false;
+    setPlayingState(true, 'Music: Playing');
+  } catch {
+    // Fallback to Web Audio dark ambient synth if mp3 missing or autoplay restricted
+    try{
+      useSynth = true;
+      setPlayingState(true, 'Ambient: Playing');
+      startAmbientSynth();
+    } catch {
+      setPlayingState(false);
+    }
+  }
+}
+
+au.addEventListener('error', ()=>{
+  useSynth = true;
+  if(mon) startAmbientSynth();
+});
+
+// Attempt immediate autoplay on load + unlock on first interaction
+window.addEventListener('load', tryAutoPlay);
+['pointerdown','touchstart','keydown','scroll'].forEach(evt=>{
+  document.addEventListener(evt, ()=>{ if(!mon) tryAutoPlay(); }, {once:true, passive:true});
+});
+
+mbt.onclick = async ()=>{
+  if(mon){
+    au.pause();
+    stopAmbientSynth();
+    setPlayingState(false);
+  } else {
+    await tryAutoPlay();
+  }
+};
+</script>
+</body>
+</html>
