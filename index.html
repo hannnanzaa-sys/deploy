@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#090512;--bg2:#0d071c;--surf:#120a26;--surf2:#1a0f36;
-  --b:rgba(168,85,247,.20);--bhi:rgba(192,132,252,.50);
+  --b:rgba(168,85,247,.22);--bhi:rgba(192,132,252,.52);
   --fg:#f6f2ff;--fg2:#c4b8e6;--fgm:#8677ad;--fgd:#4a3f6b;
   --pu:#6b21a8;--puhi:#c084fc;--pulo:#4c1d95;--gold:#e6be63;--gold2:#f5dca0;
   --F:'Space Grotesk',sans-serif;--B:'DM Sans',sans-serif;--M:'DM Mono',monospace;
@@ -28,27 +28,27 @@ a{color:inherit;text-decoration:none}
 button,input,textarea{font-family:inherit}
 button{cursor:pointer;border:none;background:none}
 
-/* ── Smooth Obsidian Violet Atmosphere ── */
+/* ── Modern Obsidian Purple Atmosphere ── */
 .bg-media-wrap{position:fixed;inset:0;z-index:-5;pointer-events:none;overflow:hidden}
 #bgVideo{
   width:100%;height:100%;object-fit:cover;
-  opacity:.30;filter:saturate(1.2) contrast(1.05) brightness(.72);
+  opacity:.30;filter:saturate(1.22) contrast(1.06) brightness(.72);
   transform:scale(1.03);
 }
 .bg-vignette{
   position:fixed;inset:0;z-index:-4;pointer-events:none;
   background:
-    radial-gradient(circle at 50% 15%, rgba(107,33,168,.26), transparent 55%),
-    radial-gradient(circle at 85% 80%, rgba(76,29,149,.22), transparent 50%),
-    linear-gradient(180deg, rgba(9,5,18,.72) 0%, rgba(9,5,18,.48) 52%, rgba(9,5,18,.94) 100%);
+    radial-gradient(circle at 50% 15%, rgba(107,33,168,.28), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(76,29,149,.24), transparent 50%),
+    linear-gradient(180deg, rgba(9,5,18,.70) 0%, rgba(9,5,18,.46) 52%, rgba(9,5,18,.94) 100%);
 }
 #c{position:fixed;inset:0;z-index:-3;pointer-events:none}
 .aurora{
   position:fixed;inset:-24%;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(circle at 22% 24%, rgba(107,33,168,.28), transparent 46%),
-    radial-gradient(circle at 78% 74%, rgba(76,29,149,.26), transparent 48%),
-    radial-gradient(circle at 60% 14%, rgba(192,132,252,.12), transparent 40%);
+    radial-gradient(circle at 22% 24%, rgba(107,33,168,.30), transparent 46%),
+    radial-gradient(circle at 78% 74%, rgba(76,29,149,.28), transparent 48%),
+    radial-gradient(circle at 60% 14%, rgba(192,132,252,.14), transparent 40%);
   filter:blur(48px);
   animation:auroraShift 18s ease-in-out infinite alternate;
 }
@@ -59,7 +59,7 @@ button{cursor:pointer;border:none;background:none}
 }
 #cg{
   position:fixed;pointer-events:none;z-index:1;width:380px;height:380px;border-radius:50%;
-  background:radial-gradient(circle,rgba(192,132,252,.09),transparent 66%);
+  background:radial-gradient(circle,rgba(192,132,252,.10),transparent 66%);
   transform:translate(-50%,-50%);display:none;
 }
 @media(pointer:fine){#cg{display:block}}
@@ -70,12 +70,12 @@ button{cursor:pointer;border:none;background:none}
 /* ════ TOPBAR ════ */
 #bar{
   position:sticky;top:0;z-index:100;
-  backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
-  background:rgba(9,5,18,.78);
-  border-bottom:1px solid rgba(192,132,252,.14);
+  backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45);
+  background:rgba(9,5,18,.80);
+  border-bottom:1px solid rgba(192,132,252,.16);
   transition:border-color .4s var(--e),background .4s var(--e);
 }
-#bar.on{border-color:rgba(192,132,252,.28);background:rgba(9,5,18,.94)}
+#bar.on{border-color:rgba(192,132,252,.30);background:rgba(9,5,18,.95)}
 #bar .w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:8px}
 
 .logo{
@@ -151,18 +151,18 @@ button{cursor:pointer;border:none;background:none}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 18px;border-radius:13px;
-  border:1px solid rgba(192,132,252,.22);background:rgba(255,255,255,.04);
+  border:1px solid rgba(192,132,252,.24);background:rgba(255,255,255,.04);
   color:var(--fg);font-family:var(--F);font-size:12px;font-weight:600;letter-spacing:.05em;
   transition:transform .35s var(--e),border-color .35s var(--e),background .35s var(--e),box-shadow .35s var(--e);
   white-space:nowrap;backdrop-filter:blur(10px);
 }
-.btn:hover{transform:translateY(-2px);border-color:var(--puhi);background:rgba(107,33,168,.2);box-shadow:0 10px 26px rgba(76,29,149,.28)}
+.btn:hover{transform:translateY(-2px);border-color:var(--puhi);background:rgba(107,33,168,.22);box-shadow:0 10px 26px rgba(76,29,149,.30)}
 .btn.p{
   background:linear-gradient(135deg,#7e22ce 0%,#6b21a8 55%,#4c1d95 100%);
-  border-color:rgba(192,132,252,.42);
-  box-shadow:0 8px 26px rgba(107,33,168,.42),inset 0 1px 0 rgba(255,255,255,.22);
+  border-color:rgba(192,132,252,.45);
+  box-shadow:0 8px 26px rgba(107,33,168,.45),inset 0 1px 0 rgba(255,255,255,.22);
 }
-.btn.p:hover{background:linear-gradient(135deg,#9333ea 0%,#7e22ce 55%,#5b21b6 100%);box-shadow:0 12px 32px rgba(107,33,168,.55)}
+.btn.p:hover{background:linear-gradient(135deg,#9333ea 0%,#7e22ce 55%,#5b21b6 100%);box-shadow:0 12px 32px rgba(107,33,168,.58)}
 .btn:active{transform:scale(.97)}
 
 /* ════ SECTION TYPOGRAPHY ════ */
@@ -173,8 +173,8 @@ button{cursor:pointer;border:none;background:none}
 
 /* ════ TICKER ════ */
 .ticker-wrap{
-  overflow:hidden;border-bottom:1px solid rgba(192,132,252,.12);
-  padding:8px 0;position:relative;background:rgba(107,33,168,.06);
+  overflow:hidden;border-bottom:1px solid rgba(192,132,252,.14);
+  padding:8px 0;position:relative;background:rgba(107,33,168,.07);
 }
 .ticker-wrap::before,.ticker-wrap::after{
   content:'';position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none;
@@ -214,8 +214,8 @@ button{cursor:pointer;border:none;background:none}
 
 .hero-meta{
   display:grid;grid-template-columns:repeat(4,1fr);
-  border:1px solid rgba(192,132,252,.18);border-radius:16px;overflow:hidden;
-  background:linear-gradient(150deg,rgba(26,15,54,.82),rgba(13,7,28,.92));
+  border:1px solid rgba(192,132,252,.20);border-radius:16px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(26,15,54,.85),rgba(13,7,28,.94));
   backdrop-filter:blur(14px);
 }
 .hm-item{padding:13px 15px;font-family:var(--F);border-right:1px solid rgba(192,132,252,.12)}
@@ -223,35 +223,36 @@ button{cursor:pointer;border:none;background:none}
 .hm-n{font-size:clamp(16px,2.4vw,21px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--fg)}
 .hm-l{font-size:8.5px;letter-spacing:.16em;color:var(--fgm);margin-top:5px}
 
-/* Hero Showcase Card */
+/* Modern HD Artwork Stage */
 .hero-stage{
-  position:relative;border:1px solid rgba(192,132,252,.26);border-radius:26px;
-  padding:18px;
+  position:relative;border:1px solid rgba(192,132,252,.28);border-radius:26px;
+  padding:16px;
   background:linear-gradient(165deg,rgba(26,15,54,.92),rgba(10,6,22,.96));
   display:flex;flex-direction:column;gap:14px;
-  overflow:hidden;box-shadow:0 24px 64px rgba(4,2,12,.75);
+  overflow:hidden;box-shadow:0 24px 64px rgba(4,2,12,.78);
   animation:stageFloat 7s ease-in-out infinite;
 }
 @keyframes stageFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
 .thumb-frame{
   position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
-  border:1px solid rgba(192,132,252,.20);
+  border:1px solid rgba(192,132,252,.24);
   background:#0d071c;
 }
 .thumb-img{
   width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .8s var(--e);
+  filter:contrast(1.07) saturate(1.14) brightness(1.02);
+  transition:transform .8s var(--e),filter .5s var(--e);
 }
-.hero-stage:hover .thumb-img{transform:scale(1.03)}
+.hero-stage:hover .thumb-img{transform:scale(1.04);filter:contrast(1.1) saturate(1.2) brightness(1.05)}
 .thumb-scrim{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,5,18,.05) 0%,rgba(9,5,18,.18) 58%,rgba(9,5,18,.92) 100%);
+  background:linear-gradient(180deg,rgba(9,5,18,.04) 0%,rgba(9,5,18,.14) 60%,rgba(9,5,18,.90) 100%);
 }
 .thumb-badge{
   position:absolute;top:11px;left:11px;z-index:2;
   font-family:var(--F);font-size:8.5px;letter-spacing:.18em;color:var(--fg);
-  background:rgba(9,5,18,.78);border:1px solid rgba(192,132,252,.32);
+  background:rgba(9,5,18,.78);border:1px solid rgba(192,132,252,.35);
   padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);
 }
 .thumb-title-bar{
@@ -263,7 +264,7 @@ button{cursor:pointer;border:none;background:none}
 .sonic-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:11px 14px;border-radius:15px;
-  border:1px solid rgba(192,132,252,.16);background:rgba(255,255,255,.025);
+  border:1px solid rgba(192,132,252,.18);background:rgba(255,255,255,.03);
 }
 .mini-orb{
   width:40px;height:40px;border-radius:50%;flex-shrink:0;
@@ -283,7 +284,7 @@ button{cursor:pointer;border:none;background:none}
   transition:height .14s ease;
 }
 
-/* ════ PROJECTS SEARCH & CARDS ════ */
+/* ════ PROJECTS SEARCH & MODERN CARDS ════ */
 .search-box{
   position:relative;margin-top:20px;max-width:460px;
 }
@@ -293,12 +294,12 @@ button{cursor:pointer;border:none;background:none}
 }
 .search-input{
   width:100%;padding:12px 38px 12px 42px;border-radius:14px;
-  border:1px solid rgba(192,132,252,.24);
-  background:rgba(18,10,38,.88);color:var(--fg);font-size:13.5px;
+  border:1px solid rgba(192,132,252,.25);
+  background:rgba(18,10,38,.90);color:var(--fg);font-size:13.5px;
   outline:none;transition:border-color .28s var(--e),box-shadow .28s var(--e);
 }
 .search-input::placeholder{color:var(--fgm)}
-.search-input:focus{border-color:var(--puhi);box-shadow:0 0 0 3px rgba(168,85,247,.14)}
+.search-input:focus{border-color:var(--puhi);box-shadow:0 0 0 3px rgba(168,85,247,.16)}
 .search-clear{
   position:absolute;right:10px;top:50%;transform:translateY(-50%);
   color:var(--fgm);font-size:12px;padding:4px 7px;border-radius:8px;
@@ -314,23 +315,23 @@ button{cursor:pointer;border:none;background:none}
 .search-empty.show{display:block}
 
 .fcard{
-  display:grid;grid-template-columns:1.1fr .9fr;
-  border:1px solid rgba(192,132,252,.22);border-radius:24px;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr .95fr;
+  border:1px solid rgba(192,132,252,.24);border-radius:26px;overflow:hidden;
   background:linear-gradient(150deg,var(--surf),var(--bg2));
   transition:transform .42s var(--e),border-color .42s var(--e),box-shadow .42s var(--e);
   margin-top:22px;
-  box-shadow:0 22px 56px rgba(4,2,12,.65);
+  box-shadow:0 24px 60px rgba(4,2,12,.72);
 }
-.fcard:hover{border-color:rgba(192,132,252,.45);transform:translateY(-3px)}
+.fcard:hover{border-color:rgba(192,132,252,.48);transform:translateY(-3px)}
 .fbody{padding:clamp(22px,4.2vw,40px)}
-.fbadge{display:inline-block;border:1px solid rgba(192,132,252,.3);color:var(--puhi);border-radius:100px;padding:5px 12px;font-size:9px;letter-spacing:.18em;font-family:var(--F);margin-bottom:14px;background:rgba(107,33,168,.14)}
+.fbadge{display:inline-block;border:1px solid rgba(192,132,252,.32);color:var(--puhi);border-radius:100px;padding:5px 12px;font-size:9px;letter-spacing:.18em;font-family:var(--F);margin-bottom:14px;background:rgba(107,33,168,.15)}
 .ftitle{font-family:var(--F);font-size:clamp(28px,4.5vw,50px);font-weight:700;letter-spacing:-.04em;line-height:.98;margin-bottom:12px}
 .fdesc{color:var(--fg2);font-size:14px;line-height:1.75;margin-bottom:20px;font-weight:300}
-.sblock{border:1px solid rgba(192,132,252,.18);border-radius:14px;background:rgba(5,3,12,.65);overflow:hidden;margin-top:18px}
+.sblock{border:1px solid rgba(192,132,252,.20);border-radius:14px;background:rgba(5,3,12,.70);overflow:hidden;margin-top:18px}
 .stop{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.06);font-size:9px;letter-spacing:.16em;color:var(--fg2);font-family:var(--F)}
 .scode{padding:12px 14px;font-family:var(--M);font-size:11px;line-height:1.65;color:var(--puhi);white-space:pre-wrap;word-break:break-all;margin:0}
-.cbtn{font-size:9px;letter-spacing:.12em;font-family:var(--F);color:var(--fg);background:rgba(107,33,168,.28);border:1px solid rgba(192,132,252,.25);border-radius:8px;padding:5px 10px;transition:.25s var(--e)}
-.cbtn:hover{border-color:var(--puhi);background:rgba(107,33,168,.42)}
+.cbtn{font-size:9px;letter-spacing:.12em;font-family:var(--F);color:var(--fg);background:rgba(107,33,168,.30);border:1px solid rgba(192,132,252,.28);border-radius:8px;padding:5px 10px;transition:.25s var(--e)}
+.cbtn:hover{border-color:var(--puhi);background:rgba(107,33,168,.46)}
 
 .fart{
   position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:240px;
@@ -338,9 +339,10 @@ button{cursor:pointer;border:none;background:none}
 }
 .fart-bg-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.95;transition:transform .8s var(--e);
+  opacity:.96;filter:contrast(1.07) saturate(1.15) brightness(1.02);
+  transition:transform .8s var(--e),filter .5s var(--e);
 }
-.fcard:hover .fart-bg-img{transform:scale(1.04)}
+.fcard:hover .fart-bg-img{transform:scale(1.05);filter:contrast(1.1) saturate(1.2) brightness(1.05)}
 .fart-scrim{
   position:relative;z-index:2;padding:20px 22px;
   background:linear-gradient(to top,rgba(9,5,18,.94) 15%,rgba(9,5,18,.22) 75%,transparent);
@@ -348,16 +350,16 @@ button{cursor:pointer;border:none;background:none}
 .atitle{font-family:var(--F);font-size:clamp(18px,2.3vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .atitle small{display:block;font-size:8.5px;letter-spacing:.22em;color:var(--puhi);margin-top:5px;font-weight:500}
 
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.tile{border:1px solid rgba(192,132,252,.16);border-radius:18px;padding:20px;background:linear-gradient(150deg,rgba(18,10,38,.88),rgba(10,6,22,.92));transition:transform .38s var(--e),border-color .38s var(--e)}
-.tile:hover{transform:translateY(-3px);border-color:rgba(192,132,252,.38)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tile{border:1px solid rgba(192,132,252,.18);border-radius:20px;padding:20px;background:linear-gradient(150deg,rgba(18,10,38,.90),rgba(10,6,22,.94));transition:transform .38s var(--e),border-color .38s var(--e)}
+.tile:hover{transform:translateY(-3px);border-color:rgba(192,132,252,.42)}
 .tnum{font-family:var(--F);font-size:9px;letter-spacing:.18em;color:var(--puhi);margin-bottom:10px}
 .tile h3{font-family:var(--F);font-size:16.5px;font-weight:600;margin-bottom:6px}
 .tile p{font-size:13px;line-height:1.7;color:var(--fg2);font-weight:300}
 
 .agrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
-.acard,.scard{border:1px solid rgba(192,132,252,.16);border-radius:18px;padding:22px;background:linear-gradient(150deg,rgba(18,10,38,.88),rgba(10,6,22,.92));transition:transform .38s var(--e),border-color .38s var(--e);position:relative}
-.acard:hover,.scard:hover{border-color:rgba(192,132,252,.4);transform:translateY(-3px)}
+.acard,.scard{border:1px solid rgba(192,132,252,.18);border-radius:20px;padding:22px;background:linear-gradient(150deg,rgba(18,10,38,.90),rgba(10,6,22,.94));transition:transform .38s var(--e),border-color .38s var(--e);position:relative}
+.acard:hover,.scard:hover{border-color:rgba(192,132,252,.42);transform:translateY(-3px)}
 .albl{font-size:9px;letter-spacing:.2em;color:var(--puhi);font-family:var(--F);margin-bottom:8px}
 .acard h3,.sname{font-family:var(--F);font-size:18.5px;font-weight:600;margin-bottom:6px}
 .acard p{color:var(--fg2);font-size:13px;line-height:1.72;font-weight:300}
@@ -571,24 +573,8 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 .d-soc:hover{border-color:var(--puhi);color:#fff;background:rgba(107,33,168,.24);transform:translateY(-2px)}
 .d-copy{font-family:var(--F);font-size:9px;letter-spacing:.16em;color:var(--fgm);text-align:center}
 
-/* ════ FLOATING MUSIC PILL (DISEMBUNYIKAN SAAT PLAY) ════ */
-.mbt{
-  position:fixed;z-index:150;
-  right:max(16px,env(safe-area-inset-right,0px));
-  bottom:max(16px,env(safe-area-inset-bottom,0px));
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid rgba(192,132,252,.34);
-  background:rgba(15,8,34,.94);color:var(--fg);
-  border-radius:999px;padding:10px 16px;
-  backdrop-filter:blur(16px);font-size:11px;font-weight:500;
-  font-family:var(--F);letter-spacing:.07em;
-  transition:transform .35s var(--e),opacity .35s var(--e),border-color .35s var(--e);
-  box-shadow:0 8px 26px rgba(4,2,12,.72);
-}
-.mbt:hover{border-color:var(--puhi);transform:translateX(-4px)}
-.mbt.hidden-playing{
-  opacity:0;transform:translateX(28px);pointer-events:none;display:none;
-}
+/* ════ HIDDEN SOUND CONTROL (NO ICON, AUTO ON TAP/DRAG) ════ */
+.mbt{display:none !important}
 
 /* ════ REVEAL ════ */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--e),transform .7s var(--e)}
@@ -599,9 +585,9 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;min-height:auto;padding-top:22px;padding-bottom:42px;gap:22px}
-  .hero-stage{padding:16px}
+  .hero-stage{padding:14px}
   .fcard{grid-template-columns:1fr}
-  .fart{order:-1;min-height:200px}
+  .fart{order:-1;min-height:210px}
   .tiles,.agrid,.sgrid{grid-template-columns:1fr}
 }
 @media(max-width:540px){
@@ -698,9 +684,9 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 
       <div class="hero-stage hero-stagger" id="heroStage">
         <div class="thumb-frame">
-          <img class="thumb-img vd-artwork" alt="Violence District Roblox">
+          <img class="thumb-img vd-artwork" src="assets/7897.jpg" alt="Violence District Roblox">
           <div class="thumb-scrim"></div>
-          <div class="thumb-badge">VIOLENCE DISTRICT</div>
+          <div class="thumb-badge">VIOLENCE DISTRICT · HD</div>
           <div class="thumb-title-bar">
             <div class="thumb-game">Violence District</div>
             <div class="thumb-sub" id="heroThumbSub">HANX HUB · Featured Showcase</div>
@@ -712,7 +698,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
             <div class="mini-orb">HX</div>
             <div>
               <div style="font-family:var(--F);font-size:10px;letter-spacing:.18em;color:var(--puhi)" id="stageCaption">HANX SOUND ENGINE</div>
-              <div style="font-size:11px;color:var(--fgm)" id="stageSub">Tap anywhere to start audio</div>
+              <div style="font-size:11px;color:var(--fgm)" id="stageSub">Tap or drag anywhere to activate</div>
             </div>
           </div>
           <div class="eq-bars" id="eqBars">
@@ -751,7 +737,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
         </div>
       </div>
       <div class="fart">
-        <img class="fart-bg-img vd-artwork" alt="Violence District Roblox">
+        <img class="fart-bg-img vd-artwork" src="assets/7897.jpg" alt="Violence District Roblox">
         <div class="fart-scrim">
           <div class="atitle">VIOLENCE DISTRICT<small>HANX HUB · V3.0.3</small></div>
         </div>
@@ -942,9 +928,6 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
   </div>
 </nav>
 
-<button class="mbt" id="mbt" type="button">
-  <span id="mbtText">Sound</span>
-</button>
 <audio id="audio" loop preload="auto"></audio>
 
 <script>
@@ -974,7 +957,7 @@ const I18N = {
     metaEngine: "MESIN",
     heroThumbSub: "HANX HUB · Showcase Unggulan",
     stageCaption: "MESIN AUDIO HANX",
-    stageSub: "Audio aktif otomatis saat berinteraksi",
+    stageSub: "Sentuh atau geser layar untuk menyalakan",
     projLabel: "Arsip Proyek",
     projTitle: "Projects.",
     projSub: "Script game, rilis, dan eksperimen.",
@@ -1024,7 +1007,6 @@ const I18N = {
     supCardDesc: "Kalau kamu suka proyek ini dan mau dukung pengembangannya, bisa donasi lewat Saweria. Tidak ada kewajiban apapun.",
     supBtn: "Donasi via Saweria ↗",
     footRight: "Kreator independen / Roblox · Luau",
-    soundTap: "Ketuk untuk Suara",
     soundPlaying: "Sound: Playing",
     aiPrompt: "Kamu adalah asisten AI resmi untuk HANX HUB (proyek creator Roblox & Luau, khususnya script Violence District V3.0.3 dengan fitur Auto Parry, Killer FOV, Visuals, dan Anti Lag). Jawab dalam Bahasa Indonesia yang jelas, ramah, dan ringkas. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
   },
@@ -1040,7 +1022,7 @@ const I18N = {
     metaEngine: "ENGINE",
     heroThumbSub: "HANX HUB · Featured Showcase",
     stageCaption: "HANX SOUND ENGINE",
-    stageSub: "Audio plays automatically on interaction",
+    stageSub: "Tap or drag anywhere to activate",
     projLabel: "Project Archive",
     projTitle: "Projects.",
     projSub: "Game scripts, releases and experiments.",
@@ -1090,7 +1072,6 @@ const I18N = {
     supCardDesc: "If you enjoy this project and want to support development, you can donate via Saweria. No obligation at all.",
     supBtn: "Donate via Saweria ↗",
     footRight: "Independent creator / Roblox · Luau",
-    soundTap: "Tap for Sound",
     soundPlaying: "Sound: Playing",
     aiPrompt: "You are the official AI assistant for HANX HUB (an independent Roblox & Luau creator project, featuring Violence District V3.0.3 with Auto Parry, Killer FOV, Visuals, and Anti-Lag). Reply clearly, concisely, and helpfully in English. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
   }
@@ -1124,11 +1105,8 @@ function applyLanguage(lang){
   document.getElementById("metaBuild").textContent = t.metaBuild;
   document.getElementById("metaEngine").textContent = t.metaEngine;
   document.getElementById("heroThumbSub").textContent = t.heroThumbSub;
-  if(!mon){
-    document.getElementById("stageCaption").textContent = t.stageCaption;
-    document.getElementById("stageSub").textContent = t.stageSub;
-    document.getElementById("mbtText").textContent = t.soundTap;
-  }
+  document.getElementById("stageCaption").textContent = t.stageCaption;
+  document.getElementById("stageSub").textContent = mon ? t.soundPlaying : t.stageSub;
   document.getElementById("projLabel").textContent = t.projLabel;
   document.getElementById("projTitle").textContent = t.projTitle;
   document.getElementById("projSub").textContent = t.projSub;
@@ -1191,187 +1169,37 @@ document.getElementById("langBtn").addEventListener("click", ()=>{
   applyLanguage(currentLang === "id" ? "en" : "id");
 });
 
-/* ══ 3. VIOLENCE DISTRICT CINEMATIC SCENE RENDERER ══ */
-function buildViolenceDistrictImageUrl(){
-  const cv = document.createElement("canvas");
-  cv.width = 1280;
-  cv.height = 720;
-  const ctx = cv.getContext("2d");
+/* ══ 3. HD UPSCALER FOR VIOLENCE DISTRICT (7897.jpg) ══ */
+function enhanceViolenceDistrictArtwork(){
+  const imgs = document.querySelectorAll(".vd-artwork");
+  const probe = new Image();
+  probe.crossOrigin = "anonymous";
+  probe.onload = ()=>{
+    try{
+      const cv = document.createElement("canvas");
+      cv.width = 1600;
+      cv.height = 900;
+      const ctx = cv.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.filter = "contrast(1.08) saturate(1.16) brightness(1.03)";
 
-  // Rich nocturnal obsidian-violet sky
-  const bg = ctx.createLinearGradient(0, 0, 1280, 720);
-  bg.addColorStop(0, "#190936");
-  bg.addColorStop(0.45, "#0d061d");
-  bg.addColorStop(1, "#05020b");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1280, 720);
+      const scale = Math.max(cv.width / probe.naturalWidth, cv.height / probe.naturalHeight);
+      const sw = probe.naturalWidth * scale;
+      const sh = probe.naturalHeight * scale;
+      const dx = (cv.width - sw) / 2;
+      const dy = (cv.height - sh) / 2;
+      ctx.drawImage(probe, dx, dy, sw, sh);
 
-  // Overhead streetlight / chase cone
-  ctx.save();
-  const cone = ctx.createLinearGradient(760, 0, 760, 620);
-  cone.addColorStop(0, "rgba(216, 180, 254, 0.24)");
-  cone.addColorStop(0.6, "rgba(126, 34, 206, 0.09)");
-  cone.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = cone;
-  ctx.beginPath();
-  ctx.moveTo(710, 0);
-  ctx.lineTo(815, 0);
-  ctx.lineTo(1060, 620);
-  ctx.lineTo(480, 620);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  // Soft purple & warm amber atmospheric blooms
-  const bloomL = ctx.createRadialGradient(380, 260, 10, 380, 260, 420);
-  bloomL.addColorStop(0, "rgba(168, 85, 247, 0.26)");
-  bloomL.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = bloomL;
-  ctx.fillRect(0, 0, 1280, 720);
-
-  const bloomR = ctx.createRadialGradient(820, 310, 10, 820, 310, 350);
-  bloomR.addColorStop(0, "rgba(230, 190, 99, 0.16)");
-  bloomR.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = bloomR;
-  ctx.fillRect(0, 0, 1280, 720);
-
-  // Layered district skyline with soft depth haze
-  const farBuildings = [
-    [40, 280, 110, 260], [170, 230, 140, 310], [330, 290, 120, 250],
-    [470, 210, 150, 330], [640, 270, 130, 270], [790, 220, 160, 320],
-    [970, 260, 130, 280], [1120, 200, 140, 340]
-  ];
-  farBuildings.forEach(([x, y, w, h])=>{
-    const grad = ctx.createLinearGradient(0, y, 0, y + h);
-    grad.addColorStop(0, "rgba(18, 9, 36, 0.92)");
-    grad.addColorStop(1, "rgba(7, 3, 16, 0.98)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(x, y, w, h);
-
-    // Subtle warm/violet windows
-    for(let wy = y + 26; wy < y + h - 35; wy += 34){
-      for(let wx = x + 16; wx < x + w - 22; wx += 26){
-        const hash = (wx * 7 + wy * 13) % 11;
-        if(hash === 0){
-          ctx.fillStyle = "rgba(245, 220, 160, 0.24)";
-          ctx.fillRect(wx, wy, 7, 11);
-        } else if(hash === 3){
-          ctx.fillStyle = "rgba(192, 132, 252, 0.22)";
-          ctx.fillRect(wx, wy, 7, 11);
-        }
-      }
+      const hdUrl = cv.toDataURL("image/jpeg", 0.94);
+      imgs.forEach(img=>{ img.src = hdUrl; });
+    }catch(_){
+      // Fallback keeps direct assets/7897.jpg when local file protocol blocks canvas export
     }
-  });
-
-  // Horizon fog band
-  const fog = ctx.createLinearGradient(0, 420, 0, 560);
-  fog.addColorStop(0, "rgba(13, 6, 29, 0)");
-  fog.addColorStop(0.6, "rgba(38, 16, 74, 0.34)");
-  fog.addColorStop(1, "rgba(8, 4, 18, 0.95)");
-  ctx.fillStyle = fog;
-  ctx.fillRect(0, 420, 1280, 140);
-
-  // Street floor & subtle wet reflections
-  const road = ctx.createLinearGradient(0, 515, 0, 720);
-  road.addColorStop(0, "#120826");
-  road.addColorStop(0.35, "#090414");
-  road.addColorStop(1, "#04020a");
-  ctx.fillStyle = road;
-  ctx.fillRect(0, 515, 1280, 205);
-
-  // Reflection streaks on wet ground
-  const refl = ctx.createRadialGradient(770, 580, 10, 770, 580, 240);
-  refl.addColorStop(0, "rgba(192, 132, 252, 0.22)");
-  refl.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = refl;
-  ctx.fillRect(450, 520, 640, 160);
-
-  // Survivor silhouette (left-center, running/alert pose)
-  ctx.save();
-  ctx.translate(455, 420);
-  ctx.fillStyle = "#06030f";
-  // Ground shadow
-  ctx.beginPath();
-  ctx.ellipse(8, 122, 46, 11, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // Coat/torso
-  ctx.beginPath();
-  ctx.moveTo(-22, 18);
-  ctx.quadraticCurveTo(0, 6, 22, 18);
-  ctx.lineTo(28, 116);
-  ctx.lineTo(-26, 116);
-  ctx.closePath();
-  ctx.fill();
-  // Head
-  ctx.beginPath();
-  ctx.arc(3, -14, 21, 0, Math.PI * 2);
-  ctx.fill();
-  // Rim highlight on left edge
-  ctx.strokeStyle = "rgba(192, 132, 252, 0.32)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(3, -14, 21, Math.PI * 0.85, Math.PI * 1.55);
-  ctx.stroke();
-  ctx.restore();
-
-  // Killer / Slasher silhouette (right-center, tall imposing presence)
-  ctx.save();
-  ctx.translate(775, 375);
-  ctx.fillStyle = "#05020c";
-  // Ground shadow
-  ctx.beginPath();
-  ctx.ellipse(0, 168, 66, 14, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // Broad shoulders & coat
-  ctx.beginPath();
-  ctx.moveTo(-42, 22);
-  ctx.quadraticCurveTo(0, 4, 44, 22);
-  ctx.lineTo(54, 162);
-  ctx.lineTo(-50, 162);
-  ctx.closePath();
-  ctx.fill();
-  // Head & mask
-  ctx.beginPath();
-  ctx.ellipse(0, -24, 26, 32, -0.05, 0, Math.PI * 2);
-  ctx.fill();
-  // Glowing eyes
-  ctx.fillStyle = "#f5dca0";
-  ctx.shadowColor = "#c084fc";
-  ctx.shadowBlur = 14;
-  ctx.beginPath();
-  ctx.arc(-8, -26, 3.2, 0, Math.PI * 2);
-  ctx.arc(9, -26, 3.2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Sleek blade glint
-  const bladeGrad = ctx.createLinearGradient(46, 75, 135, -10);
-  bladeGrad.addColorStop(0, "rgba(245, 220, 160, 0.85)");
-  bladeGrad.addColorStop(1, "rgba(192, 132, 252, 0.15)");
-  ctx.fillStyle = bladeGrad;
-  ctx.beginPath();
-  ctx.moveTo(46, 74);
-  ctx.lineTo(126, -12);
-  ctx.lineTo(138, 12);
-  ctx.lineTo(56, 88);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  // Soft cinematic vignette
-  const vig = ctx.createRadialGradient(640, 360, 240, 640, 360, 750);
-  vig.addColorStop(0, "rgba(0, 0, 0, 0)");
-  vig.addColorStop(1, "rgba(5, 2, 12, 0.78)");
-  ctx.fillStyle = vig;
-  ctx.fillRect(0, 0, 1280, 720);
-
-  return cv.toDataURL("image/jpeg", 0.92);
+  };
+  probe.src = "assets/7897.jpg";
 }
-
-const VD_IMAGE_URL = buildViolenceDistrictImageUrl();
-document.querySelectorAll(".vd-artwork").forEach(img=>{
-  img.src = VD_IMAGE_URL;
-});
+enhanceViolenceDistrictArtwork();
 
 /* ══ 4. INITIAL ENTRANCE & LANGUAGE ══ */
 window.addEventListener("DOMContentLoaded", ()=>{
@@ -1613,10 +1441,8 @@ async function doSend(){
 form.addEventListener('submit', e=>{ e.preventDefault(); doSend(); });
 document.querySelectorAll('.qchip').forEach(b=>b.addEventListener('click', ()=>{ inp.value = b.dataset.q; doSend(); }));
 
-/* ══ 11. AUTO-PLAY AUDIO & HIDE PILL ON PLAY ══ */
-const mbt = document.getElementById('mbt'),
-      mbtText = document.getElementById('mbtText'),
-      au = document.getElementById('audio'),
+/* ══ 11. HIDDEN AUDIO ENGINE — AUTO ON TAP OR DRAG ══ */
+const au = document.getElementById('audio'),
       bgVideo = document.getElementById('bgVideo'),
       heroStage = document.getElementById('heroStage'),
       stageCaption = document.getElementById('stageCaption'),
@@ -1710,14 +1536,8 @@ function setPlayingState(active){
   mon = active;
   heroStage.classList.toggle('playing', active);
   if(active){
-    mbt.classList.add('hidden-playing');
     stageCaption.textContent = 'HANX SOUND ENGINE';
     stageSub.textContent = t.soundPlaying;
-  } else {
-    mbt.classList.remove('hidden-playing');
-    mbtText.textContent = t.soundTap;
-    stageCaption.textContent = t.stageCaption;
-    stageSub.textContent = t.stageSub;
   }
 }
 
@@ -1752,11 +1572,21 @@ window.addEventListener('DOMContentLoaded', ()=>{
   autoStartAudio();
 });
 
-['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach(evt=>{
-  window.addEventListener(evt, ()=>{
-    if(!mon) autoStartAudio();
-  }, {passive:true});
-});
+// Trigger on tap, drag/swipe, click, keydown, or scroll
+let isPointerDown = false;
+window.addEventListener('pointerdown', ()=>{
+  isPointerDown = true;
+  if(!mon) autoStartAudio();
+}, {passive:true});
+window.addEventListener('pointermove', ()=>{
+  if(isPointerDown && !mon) autoStartAudio();
+}, {passive:true});
+window.addEventListener('pointerup', ()=>{ isPointerDown = false; }, {passive:true});
+window.addEventListener('touchstart', ()=>{ if(!mon) autoStartAudio(); }, {passive:true});
+window.addEventListener('touchmove', ()=>{ if(!mon) autoStartAudio(); }, {passive:true});
+window.addEventListener('click', ()=>{ if(!mon) autoStartAudio(); }, {passive:true});
+window.addEventListener('keydown', ()=>{ if(!mon) autoStartAudio(); }, {passive:true});
+window.addEventListener('scroll', ()=>{ if(!mon) autoStartAudio(); }, {passive:true});
 
 (function animVisualizer(){
   let t = 0;
