@@ -16,6 +16,12 @@ Rules:
 3. Never invent versions, changelogs, feature lists, or links not stated above.
 4. Do not claim to be human. Keep answers concise and complete.`;
 
+const CANDIDATE_MODELS = [
+  "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-1.5-flash"
+];
+
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -94,62 +100,75 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Empty user message." });
     }
 
-    const endpoint =
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
-      encodeURIComponent(apiKey);
-
-    const geminiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: HANX_CONTEXT }]
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.75,
-          maxOutputTokens: 900
-        }
-      })
+    const payload = JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: HANX_CONTEXT }]
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.75,
+        maxOutputTokens: 900
+      }
     });
 
-    const rawText = await geminiRes.text();
-    let data = {};
-    try {
-      data = JSON.parse(rawText);
-    } catch (_) {
-      data = { raw: rawText };
-    }
+    let lastStatus = 502;
+    let lastDetail = "No model responded";
 
-    if (!geminiRes.ok) {
-      const detail =
+    for (const modelName of CANDIDATE_MODELS) {
+      const endpoint =
+        "https://generativelanguage.googleapis.com/v1beta/models/" +
+        encodeURIComponent(modelName) +
+        ":generateContent?key=" +
+        encodeURIComponent(apiKey);
+
+      const geminiRes = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload
+      });
+
+      const rawText = await geminiRes.text();
+      let data = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch (_) {
+        data = { raw: rawText };
+      }
+
+      if (geminiRes.ok) {
+        const parts =
+          data &&
+          data.candidates &&
+          data.candidates[0] &&
+          data.candidates[0].content &&
+          Array.isArray(data.candidates[0].content.parts)
+            ? data.candidates[0].content.parts
+            : [];
+
+        const reply = parts
+          .map((p) => (p && typeof p.text === "string" ? p.text : ""))
+          .join("")
+          .trim();
+
+        if (reply) {
+          return res.status(200).json({ reply, model: modelName });
+        }
+      }
+
+      lastStatus = geminiRes.status;
+      lastDetail =
         (data && data.error && (data.error.message || data.error.status)) ||
         rawText ||
-        "Gemini request failed";
-      return res.status(geminiRes.status).json({
-        error: `Gemini ${geminiRes.status}: ${detail}`
-      });
+        `HTTP ${geminiRes.status}`;
+
+      if (geminiRes.status !== 404) {
+        break;
+      }
     }
 
-    const parts =
-      data &&
-      data.candidates &&
-      data.candidates[0] &&
-      data.candidates[0].content &&
-      Array.isArray(data.candidates[0].content.parts)
-        ? data.candidates[0].content.parts
-        : [];
-
-    const reply = parts
-      .map((p) => (p && typeof p.text === "string" ? p.text : ""))
-      .join("")
-      .trim();
-
-    if (!reply) {
-      return res.status(502).json({ error: "Empty reply from Gemini." });
-    }
-
-    return res.status(200).json({ reply });
+    return res.status(lastStatus).json({
+      error: `Gemini ${lastStatus}: ${lastDetail}`
+    });
   } catch (err) {
     return res.status(500).json({
       error: err && err.message ? err.message : "Unexpected server error"
