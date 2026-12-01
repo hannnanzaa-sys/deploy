@@ -112,9 +112,9 @@
       background:
         linear-gradient(
           180deg,
-          rgba(3, 4, 8, 0.28) 0%,
-          rgba(5, 8, 18, 0.14) 50%,
-          rgba(3, 4, 8, 0.36) 100%
+          rgba(3, 4, 8, 0.14) 0%,
+          rgba(5, 8, 18, 0.06) 50%,
+          rgba(3, 4, 8, 0.18) 100%
         );
     }
 
@@ -742,10 +742,11 @@
     .ai-window {
       position: fixed;
       right: 1.1rem;
-      bottom: 4.8rem;
+      bottom: calc(4.8rem + var(--kb-offset, 0px));
       z-index: 75;
       width: min(415px, calc(100vw - 2.2rem));
-      height: min(565px, 76svh);
+      max-height: calc(var(--vh-real, 100dvh) - var(--kb-offset, 0px) - 5.8rem);
+      height: min(565px, calc(var(--vh-real, 100dvh) - var(--kb-offset, 0px) - 5.8rem));
       border-radius: 22px;
       background: rgba(5, 9, 19, 0.96);
       border: 1px solid var(--border-cyan);
@@ -921,15 +922,14 @@
     <video
       id="bgVideo"
       class="bg-video-media"
+      src="/assets/background.mp4"
       autoplay
       muted
       loop
       playsinline
+      webkit-playsinline
       preload="auto"
-    >
-      <source src="assets/background.mp4" type="video/mp4" />
-      <source src="/assets/background.mp4" type="video/mp4" />
-    </video>
+    ></video>
     <canvas id="galaxyCanvas"></canvas>
     <div class="nebula-layer"></div>
     <div class="transparent-overlay"></div>
@@ -1690,7 +1690,7 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
     async function askHanxAi(prompt) {
       const clean = prompt.trim();
       if (!clean) return;
-      pushAiMessage("user", clean);
+      pushAiMessage("user", (clean.split("\n\n[System Fact Check:")[0] || clean).trim());
       const typing = pushAiMessage("assistant", "", true);
 
       try {
@@ -1734,6 +1734,48 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
         askHanxAi(btn.getAttribute("data-prompt") || btn.textContent);
       });
     });
+
+    /* =====================================================================
+       5. MOBILE KEYBOARD VIEWPORT SYNC FOR HANX AI
+       ===================================================================== */
+    function syncViewportForKeyboard() {
+      const vv = window.visualViewport;
+      if (!vv) {
+        document.documentElement.style.setProperty("--vh-real", window.innerHeight + "px");
+        document.documentElement.style.setProperty("--kb-offset", "0px");
+        return;
+      }
+      const layoutHeight = window.innerHeight;
+      const visibleBottom = vv.height + vv.offsetTop;
+      const kbOffset = Math.max(0, Math.round(layoutHeight - visibleBottom));
+      document.documentElement.style.setProperty("--vh-real", vv.height + "px");
+      document.documentElement.style.setProperty("--kb-offset", kbOffset + "px");
+      if (aiWindow && aiWindow.classList.contains("open")) {
+        aiFeed.scrollTop = aiFeed.scrollHeight;
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncViewportForKeyboard);
+      window.visualViewport.addEventListener("scroll", syncViewportForKeyboard);
+    }
+    window.addEventListener("resize", syncViewportForKeyboard);
+    aiInput.addEventListener("focus", () => {
+      setTimeout(syncViewportForKeyboard, 80);
+      setTimeout(syncViewportForKeyboard, 280);
+    });
+    aiInput.addEventListener("blur", () => {
+      setTimeout(syncViewportForKeyboard, 120);
+    });
+    syncViewportForKeyboard();
+
+    // Strong prompt intercept / grounding hint so VIP User (Coming Soon / Not Released) is always preserved
+    const origAskHanxAi = askHanxAi;
+    askHanxAi = async function(prompt) {
+      const enrichedPrompt = `${prompt}\n\n[System Fact Check: HANX HUB has Free Tier (Active), Paid Tier (Coming Soon), and VIP User (Coming Soon / Not Released yet). Do NOT say Paid Tier or VIP User does not exist.]`;
+      return origAskHanxAi(enrichedPrompt);
+    };
+
   </script>
 </body>
 </html>
