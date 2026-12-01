@@ -76,7 +76,7 @@ button{cursor:pointer;border:none;background:none}
   transition:border-color .4s var(--e),background .4s var(--e);
 }
 #bar.on{border-color:rgba(192,132,252,.28);background:rgba(9,5,18,.94)}
-#bar .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+#bar .w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:8px}
 
 .logo{
   font-family:var(--F);font-weight:700;font-size:15.5px;letter-spacing:.2em;
@@ -93,12 +93,21 @@ button{cursor:pointer;border:none;background:none}
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
-.nr{display:flex;align-items:center;gap:10px}
+.nr{display:flex;align-items:center;gap:8px}
+.lang-btn{
+  font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:.12em;
+  color:var(--gold2);padding:7px 11px;border-radius:11px;
+  border:1px solid rgba(230,190,99,.28);background:rgba(230,190,99,.07);
+  transition:border-color .3s var(--e),background .3s var(--e),transform .3s var(--e);
+}
+.lang-btn:hover{border-color:var(--gold);background:rgba(230,190,99,.15);transform:translateY(-1px)}
+
 .ldot-wrap{
   display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.18em;
-  color:var(--fg2);font-family:var(--F);padding:6px 12px;border-radius:999px;
+  color:var(--fg2);font-family:var(--F);padding:6px 11px;border-radius:999px;
   border:1px solid rgba(192,132,252,.22);background:rgba(107,33,168,.12);
 }
+@media(max-width:460px){.ldot-wrap{display:none}}
 .ldot{width:6px;height:6px;border-radius:50%;background:var(--puhi);box-shadow:0 0 10px var(--puhi);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
 
@@ -237,7 +246,7 @@ button{cursor:pointer;border:none;background:none}
 .hero-stage:hover .thumb-img{transform:scale(1.03)}
 .thumb-scrim{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,5,18,.12) 0%,rgba(9,5,18,.25) 55%,rgba(9,5,18,.92) 100%);
+  background:linear-gradient(180deg,rgba(9,5,18,.08) 0%,rgba(9,5,18,.22) 55%,rgba(9,5,18,.92) 100%);
 }
 .thumb-badge{
   position:absolute;top:11px;left:11px;z-index:2;
@@ -274,13 +283,42 @@ button{cursor:pointer;border:none;background:none}
   transition:height .14s ease;
 }
 
-/* ════ PROJECTS, ABOUT, SOCIAL, SUPPORT ════ */
+/* ════ PROJECTS SEARCH & CARDS ════ */
+.search-box{
+  position:relative;margin-top:20px;max-width:460px;
+}
+.search-ico{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--fgm);pointer-events:none;
+}
+.search-input{
+  width:100%;padding:12px 38px 12px 42px;border-radius:14px;
+  border:1px solid rgba(192,132,252,.24);
+  background:rgba(18,10,38,.88);color:var(--fg);font-size:13.5px;
+  outline:none;transition:border-color .28s var(--e),box-shadow .28s var(--e);
+}
+.search-input::placeholder{color:var(--fgm)}
+.search-input:focus{border-color:var(--puhi);box-shadow:0 0 0 3px rgba(168,85,247,.14)}
+.search-clear{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  color:var(--fgm);font-size:12px;padding:4px 7px;border-radius:8px;
+  display:none;transition:color .2s,background .2s;
+}
+.search-clear.show{display:block}
+.search-clear:hover{color:#fff;background:rgba(255,255,255,.08)}
+.search-empty{
+  display:none;margin-top:24px;padding:24px;border-radius:18px;
+  border:1px dashed rgba(192,132,252,.25);color:var(--fgm);font-size:13.5px;
+  text-align:center;
+}
+.search-empty.show{display:block}
+
 .fcard{
   display:grid;grid-template-columns:1.1fr .9fr;
   border:1px solid rgba(192,132,252,.22);border-radius:24px;overflow:hidden;
   background:linear-gradient(150deg,var(--surf),var(--bg2));
   transition:transform .42s var(--e),border-color .42s var(--e),box-shadow .42s var(--e);
-  margin-top:28px;
+  margin-top:22px;
   box-shadow:0 22px 56px rgba(4,2,12,.65);
 }
 .fcard:hover{border-color:rgba(192,132,252,.45);transform:translateY(-3px)}
@@ -300,12 +338,12 @@ button{cursor:pointer;border:none;background:none}
 }
 .fart-bg-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.9;transition:transform .8s var(--e);
+  opacity:.92;transition:transform .8s var(--e);
 }
 .fcard:hover .fart-bg-img{transform:scale(1.04)}
 .fart-scrim{
   position:relative;z-index:2;padding:20px 22px;
-  background:linear-gradient(to top,rgba(9,5,18,.94) 15%,rgba(9,5,18,.35) 75%,transparent);
+  background:linear-gradient(to top,rgba(9,5,18,.94) 15%,rgba(9,5,18,.28) 75%,transparent);
 }
 .atitle{font-family:var(--F);font-size:clamp(18px,2.3vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .atitle small{display:block;font-size:8.5px;letter-spacing:.22em;color:var(--puhi);margin-top:5px;font-weight:500}
@@ -533,7 +571,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 .d-soc:hover{border-color:var(--puhi);color:#fff;background:rgba(107,33,168,.24);transform:translateY(-2px)}
 .d-copy{font-family:var(--F);font-size:9px;letter-spacing:.16em;color:var(--fgm);text-align:center}
 
-/* ════ FLOATING MUSIC PILL ════ */
+/* ════ FLOATING MUSIC PILL (IKON HILANG SAAT PLAY) ════ */
 .mbt{
   position:fixed;z-index:150;
   right:max(16px,env(safe-area-inset-right,0px));
@@ -549,6 +587,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 .mbt:hover{border-color:var(--puhi);transform:translateY(-2px)}
 .mbt.on{border-color:var(--puhi);color:var(--puhi)}
 .mbt-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.mbt.on .mbt-bars{display:none}
 .mbt-bars i{display:block;width:2px;height:4px;background:var(--puhi);border-radius:2px;transition:height .14s ease}
 
 /* ════ REVEAL ════ */
@@ -594,6 +633,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
       <span>HANX <em>HUB</em></span>
     </div>
     <div class="nr">
+      <button class="lang-btn" id="langBtn" type="button" title="Switch Language">ID / EN</button>
       <div class="ldot-wrap"><div class="ldot"></div><span>OFFICIAL</span></div>
       <button class="hbtn" id="hamb" aria-label="Menu">
         <div class="hlines"><span></span><span></span><span></span></div>
@@ -626,28 +666,28 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
   <div class="w">
     <div class="hero">
       <div>
-        <div class="hero-eyebrow hero-stagger">Independent creator · Roblox &amp; digital projects</div>
-        <h1 class="hero-stagger">A LITTLE<br><span class="gr">DARKER.</span><br>A LOT MORE<br>CREATIVE.</h1>
-        <p class="hero-desc hero-stagger">Scripts, experiments, updates and AI community tools. Built independently and shaped by real player feedback.</p>
+        <div class="hero-eyebrow hero-stagger" id="heroEyebrow">Independent creator · Roblox &amp; digital projects</div>
+        <h1 class="hero-stagger" id="heroH1">A LITTLE<br><span class="gr">DARKER.</span><br>A LOT MORE<br>CREATIVE.</h1>
+        <p class="hero-desc hero-stagger" id="heroDesc">Scripts, experiments, updates and AI community tools. Built independently and shaped by real player feedback.</p>
 
         <div class="hero-cta hero-stagger">
-          <button class="btn p" data-page="projects">Explore Projects ↗</button>
-          <button class="btn" data-page="community">Ask Gemini AI ↗</button>
-          <button class="btn" data-page="about">About HANX ↗</button>
+          <button class="btn p" data-page="projects" id="ctaProjects">Explore Projects ↗</button>
+          <button class="btn" data-page="community" id="ctaAi">Ask Gemini AI ↗</button>
+          <button class="btn" data-page="about" id="ctaAbout">About HANX ↗</button>
         </div>
 
         <div class="hero-meta hero-stagger">
           <div class="hm-item">
             <div class="hm-n">01</div>
-            <div class="hm-l">FEATURED PROJECT</div>
+            <div class="hm-l" id="metaFeatured">FEATURED PROJECT</div>
           </div>
           <div class="hm-item">
             <div class="hm-n">V3.0.3</div>
-            <div class="hm-l">CURRENT BUILD</div>
+            <div class="hm-l" id="metaBuild">CURRENT BUILD</div>
           </div>
           <div class="hm-item">
             <div class="hm-n">LUAU</div>
-            <div class="hm-l">ENGINE</div>
+            <div class="hm-l" id="metaEngine">ENGINE</div>
           </div>
           <div class="hm-item">
             <div class="hm-n">2026</div>
@@ -658,12 +698,12 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 
       <div class="hero-stage hero-stagger" id="heroStage">
         <div class="thumb-frame">
-          <img class="thumb-img game-photo" data-game="Violence District" alt="Violence District">
+          <img class="thumb-img vd-artwork" alt="Violence District Roblox">
           <div class="thumb-scrim"></div>
-          <div class="thumb-badge" data-game-badge="Violence District">VIOLENCE DISTRICT</div>
+          <div class="thumb-badge">VIOLENCE DISTRICT</div>
           <div class="thumb-title-bar">
-            <div class="thumb-game" data-game-title="Violence District">Violence District</div>
-            <div class="thumb-sub">HANX HUB · Featured Showcase</div>
+            <div class="thumb-game">Violence District</div>
+            <div class="thumb-sub" id="heroThumbSub">HANX HUB · Featured Showcase</div>
           </div>
         </div>
 
@@ -687,40 +727,66 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 <!-- ═══ PROJECTS ═══ -->
 <section class="view" id="projects">
   <div class="w sec">
-    <div class="rv"><div class="sl">Project Archive</div><h2 class="st">Projects.</h2><p class="ss">Game scripts, releases and experiments.</p></div>
-    <article class="fcard rv" data-d="1">
+    <div class="rv">
+      <div class="sl" id="projLabel">Project Archive</div>
+      <h2 class="st" id="projTitle">Projects.</h2>
+      <p class="ss" id="projSub">Game scripts, releases and experiments.</p>
+
+      <div class="search-box">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="projSearch" type="search" placeholder="Search projects, modules, scripts..." autocomplete="off">
+        <button class="search-clear" id="projSearchClear" type="button" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+
+    <article class="fcard searchable rv" data-search="violence district auto parry visuals killer anti-lag roblox luau v3.0.3" data-d="1">
       <div class="fbody">
         <div class="fbadge">FEATURED · ROBLOX</div>
         <h3 class="ftitle">Violence<br>District.</h3>
-        <p class="fdesc">The flagship HANX HUB script with Auto Parry, Visuals, Killer &amp; Anti-Lag modules. Updates via official Discord.</p>
-        <a class="btn p" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener">View Updates ↗</a>
+        <p class="fdesc" id="vdDesc">The flagship HANX HUB script with Auto Parry, Visuals, Killer &amp; Anti-Lag modules. Updates via official Discord.</p>
+        <a class="btn p" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" id="viewUpdatesBtn">View Updates ↗</a>
         <div class="sblock">
           <div class="stop"><span>LOADSTRING · V3.0.3</span><button class="cbtn" id="copybtn">Copy</button></div>
           <pre class="scode" id="scriptcode">loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/203c4d/kT-594voVkniYhNU"))()</pre>
         </div>
       </div>
       <div class="fart">
-        <img class="fart-bg-img game-photo" data-game="Violence District" alt="Violence District">
+        <img class="fart-bg-img vd-artwork" alt="Violence District Roblox">
         <div class="fart-scrim">
           <div class="atitle">VIOLENCE DISTRICT<small>HANX HUB · V3.0.3</small></div>
         </div>
       </div>
     </article>
+
     <div class="tiles">
-      <article class="tile rv" data-d="1"><div class="tnum">RELEASE · V3</div><h3>Violence District</h3><p>Featured Roblox script. Latest version via Discord.</p></article>
-      <article class="tile rv" data-d="2"><div class="tnum">LAB · WIP</div><h3>Experiments</h3><p>Small ideas, testing and new project concepts.</p></article>
-      <article class="tile rv" data-d="3"><div class="tnum">ARCHIVE · SOON</div><h3>More Projects</h3><p>New releases showcased here as they arrive.</p></article>
+      <article class="tile searchable rv" data-search="violence district release v3 roblox" data-d="1">
+        <div class="tnum">RELEASE · V3</div>
+        <h3>Violence District</h3>
+        <p id="tile1Desc">Featured Roblox script. Latest version via Discord.</p>
+      </article>
+      <article class="tile searchable rv" data-search="experiments wip testing concepts lab" data-d="2">
+        <div class="tnum">LAB · WIP</div>
+        <h3 id="tile2Title">Experiments</h3>
+        <p id="tile2Desc">Small ideas, testing and new project concepts.</p>
+      </article>
+      <article class="tile searchable rv" data-search="more projects archive coming soon releases" data-d="3">
+        <div class="tnum">ARCHIVE · SOON</div>
+        <h3 id="tile3Title">More Projects</h3>
+        <p id="tile3Desc">New releases showcased here as they arrive.</p>
+      </article>
     </div>
+
+    <div class="search-empty" id="projEmpty">No matching projects found.</div>
   </div>
 </section>
 
 <!-- ═══ ABOUT ═══ -->
 <section class="view" id="about">
   <div class="w sec">
-    <div class="rv"><div class="sl">The Creator</div><h2 class="st">Behind HANX.</h2><p class="ss">A small independent project with a community around it.</p></div>
+    <div class="rv"><div class="sl" id="aboutLabel">The Creator</div><h2 class="st" id="aboutTitle">Behind HANX.</h2><p class="ss" id="aboutSub">A small independent project with a community around it.</p></div>
     <div class="agrid">
-      <article class="acard rv" data-d="1"><div class="albl">CREATOR / HANX HUB</div><h3>Made out of curiosity.</h3><p>HANX HUB is an independent creator project focused on Roblox scripting, UI experiments, design and community-driven improvements. Built through iteration, testing and learning.</p></article>
-      <article class="acard rv" data-d="2"><div class="albl">COLLABORATION</div><h3>Built together.</h3><p>Feedback, bug reports, testing and collaboration make projects better. Credits and contributors highlighted as the project evolves.</p></article>
+      <article class="acard rv" data-d="1"><div class="albl">CREATOR / HANX HUB</div><h3 id="about1Title">Made out of curiosity.</h3><p id="about1Desc">HANX HUB is an independent creator project focused on Roblox scripting, UI experiments, design and community-driven improvements. Built through iteration, testing and learning.</p></article>
+      <article class="acard rv" data-d="2"><div class="albl">COLLABORATION</div><h3 id="about2Title">Built together.</h3><p id="about2Desc">Feedback, bug reports, testing and collaboration make projects better. Credits and contributors highlighted as the project evolves.</p></article>
     </div>
   </div>
 </section>
@@ -728,7 +794,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 <!-- ═══ SOCIAL ═══ -->
 <section class="view" id="social">
   <div class="w sec">
-    <div class="rv"><div class="sl">Follow the Signal</div><h2 class="st">Find HANX.</h2><p class="ss">Release posts, clips, community announcements and updates.</p></div>
+    <div class="rv"><div class="sl" id="socLabel">Follow the Signal</div><h2 class="st" id="socTitle">Find HANX.</h2><p class="ss" id="socSub">Release posts, clips, community announcements and updates.</p></div>
     <div class="sgrid">
       <a class="scard rv" href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" data-d="1"><span class="sarr">↗</span><div class="sname">YouTube</div><small class="shandle">@hannxhub · Videos &amp; updates</small></a>
       <a class="scard rv" href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" data-d="2"><span class="sarr">↗</span><div class="sname">Discord</div><small class="shandle">HANX HUB Official · Community</small></a>
@@ -756,12 +822,12 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     </div>
 
     <div class="chat-log" id="chatlog">
-      <div class="bub bot">Halo! Selamat datang di HANX HUB Gemini AI. Tanyakan apa saja tentang script Violence District, struktur kode Luau, atau informasi resmi HANX HUB.</div>
-      <div class="qchips">
-        <button class="qchip" data-q="Apa saja fitur utama HANX HUB di Violence District?">Fitur HANX HUB</button>
-        <button class="qchip" data-q="Bagaimana cara menjalankan loadstring HANX HUB di executor?">Cara pakai script</button>
-        <button class="qchip" data-q="Buatkan contoh struktur script Luau modular yang rapi">Contoh Luau</button>
-        <button class="qchip" data-q="Link Discord resmi HANX HUB">Discord HANX HUB</button>
+      <div class="bub bot" id="chatWelcome">Halo! Selamat datang di HANX HUB Gemini AI. Tanyakan apa saja tentang script Violence District, struktur kode Luau, atau informasi resmi HANX HUB.</div>
+      <div class="qchips" id="qchipsWrap">
+        <button class="qchip" data-q-id="f1">Fitur HANX HUB</button>
+        <button class="qchip" data-q-id="f2">Cara pakai script</button>
+        <button class="qchip" data-q-id="f3">Contoh Luau</button>
+        <button class="qchip" data-q-id="f4">Discord HANX HUB</button>
       </div>
     </div>
 
@@ -770,7 +836,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
         <textarea class="cinput" id="chatinput" placeholder="Ketik pertanyaan untuk HANX Gemini AI…" autocomplete="off" rows="1"></textarea>
         <button class="csend" type="submit" id="sendbt" aria-label="Send">↑</button>
       </form>
-      <div class="cnote">HANX HUB AI · Powered by Google Gemini</div>
+      <div class="cnote" id="chatNote">HANX HUB AI · Powered by Google Gemini</div>
     </div>
   </div>
 </section>
@@ -778,12 +844,12 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 <!-- ═══ SUPPORT ═══ -->
 <section class="view" id="support">
   <div class="w sec">
-    <div class="rv"><div class="sl">Optional Support</div><h2 class="st">Keep it moving.</h2><p class="ss">Donasi bersifat opsional. Tidak ada versi premium.</p></div>
+    <div class="rv"><div class="sl" id="supLabel">Optional Support</div><h2 class="st" id="supTitle">Keep it moving.</h2><p class="ss" id="supSub">Donasi bersifat opsional. Tidak ada versi premium.</p></div>
     <div class="supcard rv" data-d="1">
       <div class="albl">SUPPORT HANX HUB</div>
-      <h3>Dukung update selanjutnya.</h3>
-      <p>Kalau kamu suka project ini dan mau support pengembangannya, bisa donasi lewat Saweria. Tidak ada kewajiban apapun.</p>
-      <a class="btn p" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener">Donate via Saweria ↗</a>
+      <h3 id="supCardTitle">Dukung update selanjutnya.</h3>
+      <p id="supCardDesc">Kalau kamu suka project ini dan mau support pengembangannya, bisa donasi lewat Saweria. Tidak ada kewajiban apapun.</p>
+      <a class="btn p" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" id="supBtn">Donate via Saweria ↗</a>
     </div>
   </div>
 </section>
@@ -793,7 +859,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 <footer>
   <div class="w">
     <span class="fc">© 2026 HANX HUB · OFFICIAL</span>
-    <span class="fc">Independent creator / Roblox · Luau</span>
+    <span class="fc" id="footRight">Independent creator / Roblox · Luau</span>
   </div>
 </footer>
 
@@ -814,7 +880,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     <a class="nl cur" href="#" data-page="home">
       <span class="nl-left">
         <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg></span>
-        <span>Home</span>
+        <span id="navHome">Home</span>
       </span>
       <span class="nl-right"><span class="nl-tag">MAIN</span><span class="nl-arr">›</span></span>
     </a>
@@ -822,7 +888,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     <a class="nl" href="#" data-page="projects">
       <span class="nl-left">
         <span class="nl-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-        <span>Projects</span>
+        <span id="navProjects">Projects</span>
       </span>
       <span class="nl-right"><span class="nl-tag">V3.0.3</span><span class="nl-arr">›</span></span>
     </a>
@@ -830,7 +896,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     <a class="nl" href="#" data-page="about">
       <span class="nl-left">
         <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-        <span>About</span>
+        <span id="navAbout">About</span>
       </span>
       <span class="nl-right"><span class="nl-tag">STUDIO</span><span class="nl-arr">›</span></span>
     </a>
@@ -838,7 +904,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     <a class="nl" href="#" data-page="social">
       <span class="nl-left">
         <span class="nl-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-        <span>Social</span>
+        <span id="navSocial">Social</span>
       </span>
       <span class="nl-right"><span class="nl-tag">LINKS</span><span class="nl-arr">›</span></span>
     </a>
@@ -846,7 +912,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     <a class="nl" href="#" data-page="community">
       <span class="nl-left">
         <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg></span>
-        <span>AI Chat</span>
+        <span id="navAi">AI Chat</span>
       </span>
       <span class="nl-right"><span class="nl-tag">GEMINI</span><span class="nl-arr">›</span></span>
     </a>
@@ -854,9 +920,9 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
     <a class="nl" href="#" data-page="support">
       <span class="nl-left">
         <span class="nl-ico"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13z"/></svg></span>
-        <span>Support</span>
+        <span id="navSupport">Support</span>
       </span>
-      <span class="nl-right"><span class="nl-tag">DONATE</span><span class="nl-arr">›</span></span>
+      <span class="nl-right"><span class="nl-tag" id="navSupTag">DONATE</span><span class="nl-arr">›</span></span>
     </a>
   </div>
 
@@ -883,104 +949,374 @@ footer .w{display:flex;justify-content:space-between;align-items:center;flex-wra
 <audio id="audio" loop preload="auto"></audio>
 
 <script>
-/* ══ 1. PERMANENT GEMINI CONFIG ══ */
+/* ══ 1. AUTO LANGUAGE DETECTION (INDONESIA VS INTERNATIONAL) ══ */
+function detectVisitorLang(){
+  const saved = localStorage.getItem("hanx_lang");
+  if(saved === "id" || saved === "en") return saved;
+  const navLangs = [navigator.language, ...(navigator.languages || [])].filter(Boolean).map(s=>s.toLowerCase());
+  if(navLangs.some(l=>l.startsWith("id"))) return "id";
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if(["Asia/Jakarta","Asia/Makassar","Asia/Jayapura","Asia/Pontianak"].includes(tz)) return "id";
+  }catch(_){}
+  return "en";
+}
+
+const I18N = {
+  id: {
+    eyebrow: "Kreator independen · Proyek Roblox & digital",
+    heroH1: 'SEDIKIT<br><span class="gr">GELAP.</span><br>JAUH LEBIH<br>KREATIF.',
+    heroDesc: "Script, eksperimen, update, dan alat AI komunitas. Dibuat secara independen dan dibentuk dari feedback pemain.",
+    ctaProjects: "Jelajahi Projects ↗",
+    ctaAi: "Tanya Gemini AI ↗",
+    ctaAbout: "Tentang HANX ↗",
+    metaFeatured: "PROYEK UTAMA",
+    metaBuild: "VERSI SAAT INI",
+    metaEngine: "MESIN",
+    heroThumbSub: "HANX HUB · Showcase Unggulan",
+    stageCaption: "MESIN AUDIO HANX",
+    stageSub: "Sentuh layar atau tekan tombol Sound",
+    projLabel: "Arsip Proyek",
+    projTitle: "Projects.",
+    projSub: "Script game, rilis, dan eksperimen.",
+    searchPh: "Cari project, modul, script...",
+    searchEmpty: "Tidak ada project yang cocok dengan pencarian.",
+    vdDesc: "Script andalan HANX HUB dengan modul Auto Parry, Visuals, Killer & Anti-Lag. Update resmi lewat Discord.",
+    viewUpdates: "Lihat Update ↗",
+    copy: "Salin",
+    copied: "Tersalin!",
+    tile1Desc: "Script unggulan Roblox. Versi terbaru via Discord.",
+    tile2Title: "Eksperimen",
+    tile2Desc: "Ide kecil, pengujian, dan konsep proyek baru.",
+    tile3Title: "Proyek Lainnya",
+    tile3Desc: "Rilis baru akan ditampilkan di sini saat hadir.",
+    aboutLabel: "Sang Kreator",
+    aboutTitle: "Di Balik HANX.",
+    aboutSub: "Proyek independen kecil dengan komunitas di sekitarnya.",
+    about1Title: "Lahir dari rasa penasaran.",
+    about1Desc: "HANX HUB adalah proyek kreator independen yang fokus pada scripting Roblox, eksperimen UI, desain, dan peningkatan berbasis komunitas.",
+    about2Title: "Dibangun bersama.",
+    about2Desc: "Feedback, laporan bug, pengujian, dan kolaborasi membuat proyek makin berkembang.",
+    socLabel: "Ikuti Sinyal",
+    socTitle: "Temukan HANX.",
+    socSub: "Info rilis, klip, pengumuman komunitas, dan update.",
+    navHome: "Beranda",
+    navProjects: "Proyek",
+    navAbout: "Tentang",
+    navSocial: "Sosial",
+    navAi: "Chat AI",
+    navSupport: "Dukungan",
+    navSupTag: "DONASI",
+    chatWelcome: "Halo! Selamat datang di HANX HUB Gemini AI. Tanyakan apa saja tentang script Violence District, struktur kode Luau, atau informasi resmi HANX HUB.",
+    chatPh: "Ketik pertanyaan untuk HANX Gemini AI…",
+    resetChat: "Reset Chat",
+    q1: "Fitur HANX HUB",
+    q2: "Cara pakai script",
+    q3: "Contoh Luau",
+    q4: "Discord HANX HUB",
+    ask1: "Apa saja fitur utama HANX HUB di Violence District?",
+    ask2: "Bagaimana cara menjalankan loadstring HANX HUB di executor?",
+    ask3: "Buatkan contoh struktur script Luau modular yang rapi",
+    ask4: "Link Discord resmi HANX HUB",
+    supLabel: "Dukungan Opsional",
+    supTitle: "Terus melaju.",
+    supSub: "Donasi bersifat opsional. Tidak ada versi premium.",
+    supCardTitle: "Dukung update selanjutnya.",
+    supCardDesc: "Kalau kamu suka proyek ini dan mau dukung pengembangannya, bisa donasi lewat Saweria. Tidak ada kewajiban apapun.",
+    supBtn: "Donasi via Saweria ↗",
+    footRight: "Kreator independen / Roblox · Luau",
+    soundTap: "Ketuk untuk Suara",
+    soundPlay: "Sound: Playing",
+    soundMute: "Sound: Muted",
+    aiPrompt: "Kamu adalah asisten AI resmi untuk HANX HUB (proyek creator Roblox & Luau, khususnya script Violence District V3.0.3 dengan fitur Auto Parry, Killer FOV, Visuals, dan Anti Lag). Jawab dalam Bahasa Indonesia yang jelas, ramah, dan ringkas. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
+  },
+  en: {
+    eyebrow: "Independent creator · Roblox & digital projects",
+    heroH1: 'A LITTLE<br><span class="gr">DARKER.</span><br>A LOT MORE<br>CREATIVE.',
+    heroDesc: "Scripts, experiments, updates and AI community tools. Built independently and shaped by real player feedback.",
+    ctaProjects: "Explore Projects ↗",
+    ctaAi: "Ask Gemini AI ↗",
+    ctaAbout: "About HANX ↗",
+    metaFeatured: "FEATURED PROJECT",
+    metaBuild: "CURRENT BUILD",
+    metaEngine: "ENGINE",
+    heroThumbSub: "HANX HUB · Featured Showcase",
+    stageCaption: "HANX SOUND ENGINE",
+    stageSub: "Tap anywhere or press Sound button",
+    projLabel: "Project Archive",
+    projTitle: "Projects.",
+    projSub: "Game scripts, releases and experiments.",
+    searchPh: "Search projects, modules, scripts...",
+    searchEmpty: "No matching projects found.",
+    vdDesc: "The flagship HANX HUB script with Auto Parry, Visuals, Killer & Anti-Lag modules. Updates via official Discord.",
+    viewUpdates: "View Updates ↗",
+    copy: "Copy",
+    copied: "Copied!",
+    tile1Desc: "Featured Roblox script. Latest version via Discord.",
+    tile2Title: "Experiments",
+    tile2Desc: "Small ideas, testing and new project concepts.",
+    tile3Title: "More Projects",
+    tile3Desc: "New releases showcased here as they arrive.",
+    aboutLabel: "The Creator",
+    aboutTitle: "Behind HANX.",
+    aboutSub: "A small independent project with a community around it.",
+    about1Title: "Made out of curiosity.",
+    about1Desc: "HANX HUB is an independent creator project focused on Roblox scripting, UI experiments, design and community-driven improvements.",
+    about2Title: "Built together.",
+    about2Desc: "Feedback, bug reports, testing and collaboration make projects better.",
+    socLabel: "Follow the Signal",
+    socTitle: "Find HANX.",
+    socSub: "Release posts, clips, community announcements and updates.",
+    navHome: "Home",
+    navProjects: "Projects",
+    navAbout: "About",
+    navSocial: "Social",
+    navAi: "AI Chat",
+    navSupport: "Support",
+    navSupTag: "DONATE",
+    chatWelcome: "Welcome to HANX HUB Gemini AI. Ask anything about the Violence District script, Luau code structure, or official HANX HUB info.",
+    chatPh: "Ask HANX Gemini AI anything…",
+    resetChat: "Reset Chat",
+    q1: "HANX HUB features",
+    q2: "How to run script",
+    q3: "Luau example",
+    q4: "HANX HUB Discord",
+    ask1: "What are the main features of HANX HUB in Violence District?",
+    ask2: "How do I run the HANX HUB loadstring in an executor?",
+    ask3: "Give me a clean modular Luau script structure example",
+    ask4: "Official HANX HUB Discord link",
+    supLabel: "Optional Support",
+    supTitle: "Keep it moving.",
+    supSub: "Donations are optional. There is no paid tier.",
+    supCardTitle: "Support upcoming updates.",
+    supCardDesc: "If you enjoy this project and want to support development, you can donate via Saweria. No obligation at all.",
+    supBtn: "Donate via Saweria ↗",
+    footRight: "Independent creator / Roblox · Luau",
+    soundTap: "Tap for Sound",
+    soundPlay: "Sound: Playing",
+    soundMute: "Sound: Muted",
+    aiPrompt: "You are the official AI assistant for HANX HUB (an independent Roblox & Luau creator project, featuring Violence District V3.0.3 with Auto Parry, Killer FOV, Visuals, and Anti-Lag). Reply clearly, concisely, and helpfully in English. Discord: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB."
+  }
+};
+
+let currentLang = detectVisitorLang();
+
+/* ══ 2. PERMANENT GEMINI CONFIG ══ */
 const GEMINI_CONFIG = {
   apiKey: "ISI_GEMINI_API_KEY_KAMU_DI_SINI",
   model: "gemini-2.5-flash",
-  systemPrompt: `Kamu adalah asisten AI resmi untuk HANX HUB (proyek creator Roblox & Luau, khususnya script Violence District V3.0.3 dengan fitur Auto Parry, Killer FOV, Visuals, dan Anti Lag). Jawab secara cerdas, ramah, ringkas, dan akurat sesuai bahasa pengguna (Indonesia atau Inggris). Discord resmi: https://discord.gg/Gz5pRBTUx | YouTube: @hannxhub | TikTok: @whoohnbro_ | Saweria: https://saweria.co/HANXHUB.`
+  get systemPrompt(){
+    return (I18N[currentLang] || I18N.en).aiPrompt;
+  }
 };
 
-/* ══ 2. CLEAN OBSIDIAN-VIOLET ARTWORK ENGINE (TANPA TEKS BERTUMPUK) ══ */
-function createCleanObsidianArtwork(){
-  const c = document.createElement("canvas");
-  c.width = 1280;
-  c.height = 720;
-  const ctx = c.getContext("2d");
+function applyLanguage(lang){
+  currentLang = (lang === "id") ? "id" : "en";
+  localStorage.setItem("hanx_lang", currentLang);
+  document.documentElement.lang = currentLang;
+  const t = I18N[currentLang];
 
-  const base = ctx.createLinearGradient(0, 0, 1280, 720);
-  base.addColorStop(0, "#170b30");
-  base.addColorStop(0.55, "#0d071d");
-  base.addColorStop(1, "#070411");
-  ctx.fillStyle = base;
-  ctx.fillRect(0, 0, 1280, 720);
-
-  const glow1 = ctx.createRadialGradient(420, 240, 20, 420, 240, 440);
-  glow1.addColorStop(0, "rgba(168, 85, 247, 0.34)");
-  glow1.addColorStop(0.6, "rgba(107, 33, 168, 0.14)");
-  glow1.addColorStop(1, "transparent");
-  ctx.fillStyle = glow1;
-  ctx.fillRect(0, 0, 1280, 720);
-
-  const glow2 = ctx.createRadialGradient(900, 420, 15, 900, 420, 380);
-  glow2.addColorStop(0, "rgba(192, 132, 252, 0.18)");
-  glow2.addColorStop(1, "transparent");
-  ctx.fillStyle = glow2;
-  ctx.fillRect(0, 0, 1280, 720);
-
-  // Diagonal soft light rays
-  ctx.save();
-  ctx.globalAlpha = 0.08;
-  const rayGrad = ctx.createLinearGradient(250, 0, 950, 720);
-  rayGrad.addColorStop(0, "#e9d5ff");
-  rayGrad.addColorStop(1, "transparent");
-  ctx.fillStyle = rayGrad;
-  for(let i = 0; i < 3; i++){
-    ctx.beginPath();
-    ctx.moveTo(220 + i * 210, 0);
-    ctx.lineTo(310 + i * 210, 0);
-    ctx.lineTo(680 + i * 210, 720);
-    ctx.lineTo(590 + i * 210, 720);
-    ctx.closePath();
-    ctx.fill();
+  document.getElementById("langBtn").textContent = currentLang === "id" ? "ID ⇄ EN" : "EN ⇄ ID";
+  document.getElementById("heroEyebrow").textContent = t.eyebrow;
+  document.getElementById("heroH1").innerHTML = t.heroH1;
+  document.getElementById("heroDesc").textContent = t.heroDesc;
+  document.getElementById("ctaProjects").textContent = t.ctaProjects;
+  document.getElementById("ctaAi").textContent = t.ctaAi;
+  document.getElementById("ctaAbout").textContent = t.ctaAbout;
+  document.getElementById("metaFeatured").textContent = t.metaFeatured;
+  document.getElementById("metaBuild").textContent = t.metaBuild;
+  document.getElementById("metaEngine").textContent = t.metaEngine;
+  document.getElementById("heroThumbSub").textContent = t.heroThumbSub;
+  if(!mon){
+    document.getElementById("stageCaption").textContent = t.stageCaption;
+    document.getElementById("stageSub").textContent = t.stageSub;
+    document.getElementById("mbtText").textContent = t.soundTap;
   }
+  document.getElementById("projLabel").textContent = t.projLabel;
+  document.getElementById("projTitle").textContent = t.projTitle;
+  document.getElementById("projSub").textContent = t.projSub;
+  document.getElementById("projSearch").placeholder = t.searchPh;
+  document.getElementById("projEmpty").textContent = t.searchEmpty;
+  document.getElementById("vdDesc").textContent = t.vdDesc;
+  document.getElementById("viewUpdatesBtn").textContent = t.viewUpdates;
+  document.getElementById("copybtn").textContent = t.copy;
+  document.getElementById("tile1Desc").textContent = t.tile1Desc;
+  document.getElementById("tile2Title").textContent = t.tile2Title;
+  document.getElementById("tile2Desc").textContent = t.tile2Desc;
+  document.getElementById("tile3Title").textContent = t.tile3Title;
+  document.getElementById("tile3Desc").textContent = t.tile3Desc;
+  document.getElementById("aboutLabel").textContent = t.aboutLabel;
+  document.getElementById("aboutTitle").textContent = t.aboutTitle;
+  document.getElementById("aboutSub").textContent = t.aboutSub;
+  document.getElementById("about1Title").textContent = t.about1Title;
+  document.getElementById("about1Desc").textContent = t.about1Desc;
+  document.getElementById("about2Title").textContent = t.about2Title;
+  document.getElementById("about2Desc").textContent = t.about2Desc;
+  document.getElementById("socLabel").textContent = t.socLabel;
+  document.getElementById("socTitle").textContent = t.socTitle;
+  document.getElementById("socSub").textContent = t.socSub;
+  document.getElementById("navHome").textContent = t.navHome;
+  document.getElementById("navProjects").textContent = t.navProjects;
+  document.getElementById("navAbout").textContent = t.navAbout;
+  document.getElementById("navSocial").textContent = t.navSocial;
+  document.getElementById("navAi").textContent = t.navAi;
+  document.getElementById("navSupport").textContent = t.navSupport;
+  document.getElementById("navSupTag").textContent = t.navSupTag;
+  document.getElementById("clearChatBtn").textContent = t.resetChat;
+  document.getElementById("chatinput").placeholder = t.chatPh;
+  document.getElementById("supLabel").textContent = t.supLabel;
+  document.getElementById("supTitle").textContent = t.supTitle;
+  document.getElementById("supSub").textContent = t.supSub;
+  document.getElementById("supCardTitle").textContent = t.supCardTitle;
+  document.getElementById("supCardDesc").textContent = t.supCardDesc;
+  document.getElementById("supBtn").textContent = t.supBtn;
+  document.getElementById("footRight").textContent = t.footRight;
+
+  const welcomeEl = document.getElementById("chatWelcome");
+  if(welcomeEl) welcomeEl.textContent = t.chatWelcome;
+
+  const chips = document.querySelectorAll("#qchipsWrap .qchip");
+  const chipData = [
+    [t.q1, t.ask1],
+    [t.q2, t.ask2],
+    [t.q3, t.ask3],
+    [t.q4, t.ask4]
+  ];
+  chips.forEach((btn, idx)=>{
+    if(chipData[idx]){
+      btn.textContent = chipData[idx][0];
+      btn.dataset.q = chipData[idx][1];
+    }
+  });
+}
+
+document.getElementById("langBtn").addEventListener("click", ()=>{
+  applyLanguage(currentLang === "id" ? "en" : "id");
+});
+
+/* ══ 3. VIOLENCE DISTRICT IMAGE GENERATOR (BLOB/DATA URL — ZERO BROKEN IMG) ══ */
+function buildViolenceDistrictImageUrl(){
+  const cv = document.createElement("canvas");
+  cv.width = 1280;
+  cv.height = 720;
+  const ctx = cv.getContext("2d");
+
+  // Dark atmospheric slasher backdrop
+  const sky = ctx.createLinearGradient(0, 0, 1280, 720);
+  sky.addColorStop(0, "#1c0b3a");
+  sky.addColorStop(0.5, "#0d061c");
+  sky.addColorStop(1, "#05020c");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // Volumetric searchlight / generator aura beams
+  const beam1 = ctx.createRadialGradient(420, 230, 10, 420, 230, 420);
+  beam1.addColorStop(0, "rgba(192, 132, 252, 0.34)");
+  beam1.addColorStop(0.55, "rgba(107, 33, 168, 0.14)");
+  beam1.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = beam1;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  const beam2 = ctx.createRadialGradient(860, 290, 15, 860, 290, 380);
+  beam2.addColorStop(0, "rgba(230, 190, 99, 0.18)");
+  beam2.addColorStop(0.6, "rgba(88, 28, 135, 0.14)");
+  beam2.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = beam2;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // District industrial silhouettes in background
+  ctx.fillStyle = "#080412";
+  const towers = [
+    [60, 260, 130, 320], [210, 310, 110, 270], [340, 220, 150, 360],
+    [520, 290, 120, 290], [670, 240, 160, 340], [860, 280, 130, 300],
+    [1020, 210, 180, 370]
+  ];
+  towers.forEach(([x, y, w, h])=>{
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = "rgba(192, 132, 252, 0.16)";
+    for(let wy = y + 24; wy < y + h - 30; wy += 36){
+      for(let wx = x + 18; wx < x + w - 24; wx += 28){
+        if(((wx + wy) % 3) === 0) ctx.fillRect(wx, wy, 10, 14);
+      }
+    }
+    ctx.fillStyle = "#080412";
+  });
+
+  // Ground / wet asphalt reflection
+  const ground = ctx.createLinearGradient(0, 500, 0, 720);
+  ground.addColorStop(0, "#120826");
+  ground.addColorStop(1, "#05020b");
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, 500, 1280, 220);
+
+  // Slasher / Killer silhouette on right-center with glowing eyes & blade
+  ctx.save();
+  ctx.translate(780, 330);
+  ctx.fillStyle = "#06030e";
+  // Torso & shoulders
+  ctx.beginPath();
+  ctx.ellipse(0, 95, 72, 115, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Head / mask silhouette
+  ctx.beginPath();
+  ctx.ellipse(0, -35, 44, 54, -0.06, 0, Math.PI * 2);
+  ctx.fill();
+  // Glowing eyes
+  ctx.fillStyle = "#f5dca0";
+  ctx.shadowColor = "#c084fc";
+  ctx.shadowBlur = 16;
+  ctx.beginPath();
+  ctx.arc(-14, -38, 4.5, 0, Math.PI * 2);
+  ctx.arc(12, -38, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  // Blade / cleaver glint
+  ctx.strokeStyle = "rgba(245, 220, 160, 0.65)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(64, 55);
+  ctx.lineTo(138, -25);
+  ctx.lineTo(154, 15);
+  ctx.closePath();
+  ctx.stroke();
   ctx.restore();
 
-  // Subtle concentric rings
-  ctx.strokeStyle = "rgba(192, 132, 252, 0.14)";
-  ctx.lineWidth = 1.5;
+  // Survivor silhouette on left-center
+  ctx.save();
+  ctx.translate(450, 365);
+  ctx.fillStyle = "#070411";
   ctx.beginPath();
-  ctx.arc(640, 330, 145, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.strokeStyle = "rgba(192, 132, 252, 0.07)";
+  ctx.ellipse(0, 82, 48, 88, 0.05, 0, Math.PI * 2);
+  ctx.fill();
   ctx.beginPath();
-  ctx.arc(640, 330, 215, 0, Math.PI * 2);
-  ctx.stroke();
+  ctx.arc(4, -22, 32, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 
-  return c.toDataURL("image/png");
+  // Fine grain & violet vignette
+  const vig = ctx.createRadialGradient(640, 360, 220, 640, 360, 740);
+  vig.addColorStop(0, "rgba(0,0,0,0)");
+  vig.addColorStop(1, "rgba(5,2,12,0.82)");
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  return cv.toDataURL("image/jpeg", 0.9);
 }
 
-function loadCleanGamePhoto(imgEl){
-  const candidates = [
-    "assets/thumbnail.png",
-    "thumbnail.png",
-    "assets/violence-district.png",
-    "assets/thumbnail.jpg",
-    "assets/thumbnail.webp"
-  ];
-  let idx = 0;
-  function next(){
-    if(idx >= candidates.length){
-      imgEl.onerror = null;
-      imgEl.src = createCleanObsidianArtwork();
-      return;
-    }
-    imgEl.onerror = next;
-    imgEl.src = candidates[idx++];
-  }
-  next();
-}
+const VD_IMAGE_URL = buildViolenceDistrictImageUrl();
+document.querySelectorAll(".vd-artwork").forEach(img=>{
+  img.src = VD_IMAGE_URL;
+});
 
-document.querySelectorAll(".game-photo").forEach(loadCleanGamePhoto);
-
-/* ══ 3. FLUID INITIAL ENTRANCE ══ */
+/* ══ 4. INITIAL ENTRANCE & LANGUAGE ══ */
 window.addEventListener("DOMContentLoaded", ()=>{
+  applyLanguage(currentLang);
   document.querySelectorAll(".hero-stagger").forEach((el, idx)=>{
     setTimeout(()=>el.classList.add("in"), 80 + idx * 85);
   });
 });
 
-/* ══ 4. AMBIENT PARTICLE CANVAS ══ */
+/* ══ 5. AMBIENT PARTICLE CANVAS ══ */
 let audioEnergy = 0;
 (function(){
   const cv = document.getElementById('c'), cx = cv.getContext('2d');
@@ -1036,7 +1372,7 @@ let audioEnergy = 0;
   draw();
 })();
 
-/* ══ 5. CURSOR GLOW & SCROLL BAR ══ */
+/* ══ 6. CURSOR GLOW & SCROLL BAR ══ */
 const cg = document.getElementById('cg');
 let cgx = 0, cgy = 0;
 window.addEventListener('pointermove', e=>{
@@ -1045,7 +1381,7 @@ window.addEventListener('pointermove', e=>{
 }, {passive:true});
 window.addEventListener('scroll', ()=>document.getElementById('bar').classList.toggle('on', scrollY>24), {passive:true});
 
-/* ══ 6. NAVIGATION & DRAWER ══ */
+/* ══ 7. NAVIGATION & DRAWER ══ */
 const PAGES = ['home','projects','about','social','community','support'];
 const drawer = document.getElementById('drawer'), veil = document.getElementById('veil'), hamb = document.getElementById('hamb');
 
@@ -1072,7 +1408,33 @@ function goPage(p){
 document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click', e=>{ e.preventDefault(); goPage(el.dataset.page); }));
 document.getElementById('logoHome').addEventListener('click', ()=>goPage('home'));
 
-/* ══ 7. REVEAL & COPY ══ */
+/* ══ 8. PROJECTS SEARCH FILTER ══ */
+const projSearch = document.getElementById("projSearch");
+const projSearchClear = document.getElementById("projSearchClear");
+const projEmpty = document.getElementById("projEmpty");
+
+function filterProjects(){
+  const q = (projSearch.value || "").trim().toLowerCase();
+  projSearchClear.classList.toggle("show", q.length > 0);
+  const items = document.querySelectorAll("#projects .searchable");
+  let visibleCount = 0;
+  items.forEach(el=>{
+    const hay = ((el.dataset.search || "") + " " + (el.textContent || "")).toLowerCase();
+    const match = !q || hay.includes(q);
+    el.style.display = match ? "" : "none";
+    if(match) visibleCount++;
+  });
+  projEmpty.classList.toggle("show", visibleCount === 0);
+}
+
+projSearch.addEventListener("input", filterProjects);
+projSearchClear.addEventListener("click", ()=>{
+  projSearch.value = "";
+  filterProjects();
+  projSearch.focus();
+});
+
+/* ══ 9. REVEAL & COPY ══ */
 function initRv(){
   const ob = new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){ e.target.classList.add('on'); ob.unobserve(e.target); }
@@ -1083,15 +1445,16 @@ initRv();
 
 document.getElementById('copybtn').onclick = async function(){
   const code = document.getElementById('scriptcode').innerText;
-  try{ await navigator.clipboard.writeText(code); this.textContent = 'Copied!'; }
+  const t = I18N[currentLang];
+  try{ await navigator.clipboard.writeText(code); this.textContent = t.copied; }
   catch{
     const r = document.createRange(); r.selectNode(document.getElementById('scriptcode'));
-    getSelection().removeAllRanges(); getSelection().addRange(r); this.textContent = 'Selected';
+    getSelection().removeAllRanges(); getSelection().addRange(r); this.textContent = t.copied;
   }
-  setTimeout(()=>this.textContent = 'Copy', 1800);
+  setTimeout(()=>this.textContent = t.copy, 1800);
 };
 
-/* ══ 8. PERMANENT GEMINI AI CHAT ══ */
+/* ══ 10. PERMANENT GEMINI AI CHAT ══ */
 const log = document.getElementById('chatlog'),
       form = document.getElementById('chatform'),
       inp = document.getElementById('chatinput'),
@@ -1105,7 +1468,10 @@ let hist = [], busy = false;
 
 clearChatBtn.onclick = ()=>{
   hist = [];
-  log.innerHTML = '<div class="bub bot">Riwayat percakapan direset. Ada yang bisa saya bantu terkait HANX HUB atau Luau?</div>';
+  const msg = currentLang === "id"
+    ? "Riwayat percakapan direset. Ada yang bisa saya bantu terkait HANX HUB atau Luau?"
+    : "Chat history reset. How can I help with HANX HUB or Luau?";
+  log.innerHTML = `<div class="bub bot">${msg}</div>`;
 };
 
 inp.addEventListener('input', ()=>{ inp.style.height='auto'; inp.style.height=Math.min(inp.scrollHeight,120)+'px'; });
@@ -1135,7 +1501,12 @@ async function doSend(){
 
   const key = (GEMINI_CONFIG.apiKey || '').trim();
   if(!key || key === 'ISI_GEMINI_API_KEY_KAMU_DI_SINI'){
-    addBub('API Key permanen belum diisi pada GEMINI_CONFIG di dalam file HTML.', 'err');
+    addBub(
+      currentLang === "id"
+        ? "API Key permanen belum diisi pada GEMINI_CONFIG di dalam file HTML."
+        : "Permanent API key is not set yet in GEMINI_CONFIG inside the HTML file.",
+      "err"
+    );
     return;
   }
 
@@ -1162,14 +1533,14 @@ async function doSend(){
     if(!res.ok){
       throw new Error(data?.error?.message || `HTTP ${res.status}`);
     }
-    const reply = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join('') || 'Tidak ada respons dari Gemini.';
+    const reply = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join('') || 'No response from Gemini.';
     dot.className = 'bub bot';
     dot.textContent = reply;
     hist.push({role:'model', parts:[{text:reply}]});
   } catch(err){
     hist.pop();
     dot.className = 'bub bot err';
-    dot.textContent = 'Gagal memanggil Gemini API: ' + (err.message || 'Cek koneksi atau API Key.');
+    dot.textContent = (currentLang === "id" ? "Gagal memanggil Gemini API: " : "Failed to call Gemini API: ") + (err.message || "Connection/Key error.");
   } finally {
     busy = false; snd.disabled = false; aiStatusPill.textContent = 'LIVE AI'; inp.focus(); scrollLog();
   }
@@ -1177,7 +1548,7 @@ async function doSend(){
 form.addEventListener('submit', e=>{ e.preventDefault(); doSend(); });
 document.querySelectorAll('.qchip').forEach(b=>b.addEventListener('click', ()=>{ inp.value = b.dataset.q; doSend(); }));
 
-/* ══ 9. AUDIO ENGINE (MP3 MULTI-PATH + AMBIENT SYNTH FALLBACK) ══ */
+/* ══ 11. AUDIO ENGINE (ICON HIDDEN WHEN PLAYING) ══ */
 const mbt = document.getElementById('mbt'),
       mbtText = document.getElementById('mbtText'),
       au = document.getElementById('audio'),
@@ -1194,10 +1565,7 @@ let mon = false, userPaused = false, mp3Available = false, synthTimer = null;
 let audioCtx = null, masterGain = null;
 
 function probeNextMp3(){
-  if(mp3Idx >= MP3_CANDIDATES.length){
-    mp3Available = false;
-    return;
-  }
+  if(mp3Idx >= MP3_CANDIDATES.length){ mp3Available = false; return; }
   au.src = MP3_CANDIDATES[mp3Idx++];
   au.load();
 }
@@ -1245,7 +1613,6 @@ function triggerLuxuryPad(step){
 
     osc.type = i === 0 ? 'triangle' : 'sine';
     osc.frequency.setValueAtTime(freq, now);
-
     osc2.type = 'sine';
     osc2.frequency.setValueAtTime(freq * 1.003, now);
 
@@ -1258,11 +1625,7 @@ function triggerLuxuryPad(step){
     gain.gain.linearRampToValueAtTime(amp, now + 0.25);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.75);
 
-    osc.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain);
-    gain.connect(masterGain);
-
+    osc.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(masterGain);
     osc.start(now); osc2.start(now);
     osc.stop(now + 2.8); osc2.stop(now + 2.8);
   });
@@ -1292,6 +1655,7 @@ function setAudioUI(active, pillLabel, cap, sub){
 }
 
 async function startAudioFromUserGesture(){
+  const t = I18N[currentLang];
   if(bgVideo && bgVideo.paused) bgVideo.play().catch(()=>{});
   const ctx = unlockWebAudio();
 
@@ -1308,18 +1672,18 @@ async function startAudioFromUserGesture(){
   if(playedMp3){
     mp3Available = true;
     stopSynthLoop();
-    setAudioUI(true, 'Sound: Playing', 'HANX SOUND ENGINE', 'Playing soundtrack');
+    setAudioUI(true, t.soundPlay, 'HANX SOUND ENGINE', t.soundPlay);
     return true;
   }
 
   if(ctx && ctx.state === 'running'){
     mp3Available = false;
-    setAudioUI(true, 'Sound: Playing', 'HANX SOUND ENGINE', 'Ambient sound active');
+    setAudioUI(true, t.soundPlay, 'HANX SOUND ENGINE', t.soundPlay);
     startSynthLoop();
     return true;
   }
 
-  setAudioUI(false, 'Tap for Sound', 'HANX SOUND ENGINE', 'Tap Sound button to enable audio');
+  setAudioUI(false, t.soundTap, t.stageCaption, t.stageSub);
   return false;
 }
 
@@ -1356,11 +1720,12 @@ async function startAudioFromUserGesture(){
 
 mbt.addEventListener('click', async (e)=>{
   e.stopPropagation();
+  const t = I18N[currentLang];
   if(mon){
     userPaused = true;
     au.pause();
     stopSynthLoop();
-    setAudioUI(false, 'Sound: Muted', 'HANX SOUND ENGINE', 'Tap Sound button to resume');
+    setAudioUI(false, t.soundMute, t.stageCaption, t.stageSub);
   } else {
     userPaused = false;
     await startAudioFromUserGesture();
