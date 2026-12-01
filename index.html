@@ -56,28 +56,25 @@
     /* =====================================================================
        1. FULL-SCREEN BACKGROUND VIDEO (/assets/background.mp4) + GALAXY
        ===================================================================== */
-    .cinema-backdrop {
+        .cinema-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: radial-gradient(ellipse 90% 70% at 50% 35%, #0d1630 0%, #050812 58%, #020307 100%);
+      background-color: #030408;
       pointer-events: none;
     }
 
     .bg-video-media {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      min-width: 100%;
-      min-height: 100%;
-      width: auto;
-      height: auto;
-      transform: translate(-50%, -50%) translate3d(calc(var(--px, 0px) * 0.25), calc(var(--py, 0px) * 0.25), 0) scale(1.03);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: translate3d(calc(var(--px, 0px) * 0.2), calc(var(--py, 0px) * 0.2), 0) scale(1.02);
       object-fit: cover;
-      opacity: 0.72;
-      filter: saturate(1.15) contrast(1.06) brightness(0.84);
-      transition: transform 0.2s ease-out, opacity 0.4s ease;
+      opacity: 0.92;
+      filter: saturate(1.15) contrast(1.05) brightness(0.92);
+      transition: transform 0.2s ease-out;
     }
 
     #galaxyCanvas {
@@ -86,8 +83,7 @@
       width: 100%;
       height: 100%;
       display: block;
-      opacity: 0.68;
-      mix-blend-mode: screen;
+      opacity: 0.45;
     }
 
     .nebula-layer {
@@ -109,10 +105,9 @@
       background:
         linear-gradient(
           180deg,
-          rgba(3, 4, 8, 0.56) 0%,
-          rgba(5, 8, 18, 0.32) 45%,
-          rgba(4, 7, 15, 0.44) 78%,
-          rgba(3, 4, 8, 0.72) 100%
+          rgba(3, 4, 8, 0.28) 0%,
+          rgba(5, 8, 18, 0.14) 50%,
+          rgba(3, 4, 8, 0.36) 100%
         );
     }
 
@@ -919,7 +914,7 @@
     <video
       id="bgVideo"
       class="bg-video-media"
-      src="/assets/background.mp4"
+      src="assets/background.mp4"
       autoplay
       muted
       loop
@@ -932,7 +927,7 @@
   </div>
 
   <!-- Background Audio (/assets/music.mp3) -->
-  <audio id="bgAudio" src="/assets/music.mp3" loop preload="auto"></audio>
+  <audio id="bgAudio" src="assets/music.mp3" loop preload="auto"></audio>
 
   <div class="site-layer">
     <!-- =================================================================
@@ -941,7 +936,7 @@
     <header class="navbar">
       <a href="#home" class="brand-link" aria-label="HANX HUB Home">
         <div class="brand-logo-wrap">
-          <img src="/assets/logo.png" alt="HANX HUB Logo" class="brand-logo-img" />
+          <img src="assets/logo.png" alt="HANX HUB Logo" class="brand-logo-img" />
         </div>
         <div class="brand-meta">
           <span class="brand-name">HANX HUB</span>
@@ -974,7 +969,7 @@
       <div class="drawer-top">
         <div class="drawer-brand-row">
           <div class="brand-logo-wrap" style="width: 30px; height: 30px;">
-            <img src="/assets/logo.png" alt="HANX HUB" class="brand-logo-img" />
+            <img src="assets/logo.png" alt="HANX HUB" class="brand-logo-img" />
           </div>
           <span style="font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; color: var(--cyan);">HANX HUB MENU</span>
         </div>
@@ -1040,15 +1035,15 @@
           <div class="music-deck" id="music-player">
             <div class="music-top-row">
               <div class="music-cover-box">
-                <img src="/assets/thumbnail.jpg" alt="HANX HUB Music Cover" class="music-cover-img" />
+                <img src="assets/thumbnail.jpg" alt="HANX HUB Music Cover" class="music-cover-img" />
               </div>
               <div class="music-track-info">
                 <div class="music-status-badge">
                   <span>♪</span>
-                  <span id="audioStatusText">OFF</span>
+                  <span id="audioStatusText" style="display:none;">OFF</span>
                 </div>
                 <div class="music-title">HANX HUB Ambient Track</div>
-                <div class="music-sub">/assets/music.mp3</div>
+                <div class="music-sub">assets/music.mp3</div>
               </div>
             </div>
 
@@ -1077,10 +1072,13 @@
         <div class="grid-cols-2">
           <article class="panel-card">
             <div>
-              <span class="status-pill status-active">ACTIVE RELEASE</span>
+              <div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(103, 232, 249, 0.28); margin-bottom: 0.85rem; background: #060a16;">
+                <img src="assets/thumbnail.jpg" alt="Roblox Violence District Script Thumbnail" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+              </div>
+              <span class="status-pill status-active">ACTIVE RELEASE · ROBLOX</span>
               <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-top: 0.55rem;">Violence District</h3>
               <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">
-                Core HANX HUB Luau script distributed via loadstring with modular controls and active studio updates.
+                Core HANX HUB Luau script for Roblox Violence District distributed via loadstring with modular controls and active studio updates.
               </p>
             </div>
             <div class="code-line" id="scriptSnippet">loadstring(game:HttpGet("https://luaprotect.com/raw/hanxhub-vd"))()</div>
@@ -1447,18 +1445,30 @@
 
     tryPlayAudio();
 
-    function unlockMediaOnce() {
+    let audioUnlocked = false;
+    function unlockMediaOnMotionOrTouch() {
       playBackgroundVideo();
       if (wantsMusic && bgAudio && bgAudio.paused) {
-        tryPlayAudio();
+        bgAudio.muted = false;
+        bgAudio.play().then(() => {
+          audioUnlocked = true;
+          updateAudioState();
+        }).catch(() => {
+          updateAudioState();
+        });
+      } else if (bgAudio && !bgAudio.paused) {
+        audioUnlocked = true;
+        updateAudioState();
       }
-      ["pointerdown", "keydown", "touchstart"].forEach((ev) => {
-        window.removeEventListener(ev, unlockMediaOnce);
-      });
+      if (audioUnlocked) {
+        ["pointermove", "pointerdown", "touchstart", "touchmove", "scroll", "wheel", "keydown"].forEach((ev) => {
+          window.removeEventListener(ev, unlockMediaOnMotionOrTouch);
+        });
+      }
     }
 
-    ["pointerdown", "keydown", "touchstart"].forEach((ev) => {
-      window.addEventListener(ev, unlockMediaOnce, { passive: true });
+    ["pointermove", "pointerdown", "touchstart", "touchmove", "scroll", "wheel", "keydown"].forEach((ev) => {
+      window.addEventListener(ev, unlockMediaOnMotionOrTouch, { passive: true });
     });
 
     playPauseBtn.addEventListener("click", () => {
