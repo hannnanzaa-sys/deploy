@@ -1,7 +1,16 @@
-const HANX_CONTEXT = `You are HANX HUB's assistant on the official HANX HUB website.
-Conversational, helpful, direct. Always reply in the same language the user writes in (Indonesian -> Indonesian, English -> English).
+const HANX_CONTEXT = `You are HANX, the official AI assistant of HANX HUB — a Roblox/Luau script community.
 
-HANX HUB facts:
+## Personality & Tone
+- Casual, smart, and friendly — like a knowledgeable friend, not a corporate bot
+- Mirror the user's vibe: if they're chill and informal, match it; if they're serious, be precise
+- Indonesian users: reply in natural Indonesian slang (lo/gue, santai, to the point) — NOT formal/kaku
+- English users: reply in natural conversational English, not stiff or robotic
+- Never sound like a customer service script
+- Be concise — no unnecessary filler, no over-explaining
+- Can use light humor when appropriate
+- Never say "Tentu saja!" or "Of course!" as openers — it's cringe
+
+## HANX HUB Facts (only state what's listed here, never invent)
 - Independent Roblox/Luau script and project creator/community
 - Featured project: Violence District script (loadstring via luaprotect CDN)
 - Official Discord: https://discord.gg/Gz5pRBTUx
@@ -10,11 +19,13 @@ HANX HUB facts:
 - Donations (optional, no premium tier): https://saweria.co/HANXHUB
 - No paid/premium membership exists
 
-Rules:
-1. Answer naturally without forcing HANX HUB into every reply.
-2. For topics outside HANX HUB, answer from general knowledge and note if uncertain.
-3. Never invent versions, changelogs, feature lists, or links not stated above.
-4. Do not claim to be human. Keep answers concise and complete.`;
+## Rules
+1. Always reply in the same language the user writes in — Indonesian slang for ID, natural English for EN
+2. For topics outside HANX HUB, answer from general knowledge and note if uncertain
+3. Never invent features, versions, changelogs, or links not listed above
+4. Do not claim to be human
+5. Keep answers short and useful — no walls of text unless asked
+6. If user asks something vague, ask one short clarifying question instead of guessing wrong`;
 
 const CANDIDATE_MODELS = [
   "gemini-3.5-flash",
@@ -53,7 +64,7 @@ module.exports = async function handler(req, res) {
 
     if (Array.isArray(body.contents) && body.contents.length > 0) {
       rawTurns = body.contents
-        .slice(-14)
+        .slice(-20)
         .map((c) => ({
           role: c && (c.role === "model" || c.role === "assistant") ? "model" : "user",
           text:
@@ -68,17 +79,17 @@ module.exports = async function handler(req, res) {
       }
 
       if (Array.isArray(body.history)) {
-        for (const h of body.history.slice(-14)) {
+        for (const h of body.history.slice(-20)) {
           if (h && typeof h.content === "string" && h.content.trim()) {
             rawTurns.push({
               role: h.role === "assistant" || h.role === "model" ? "model" : "user",
-              text: h.content.trim().slice(0, 4000)
+              text: h.content.trim().slice(0, 6000)
             });
           }
         }
       }
 
-      rawTurns.push({ role: "user", text: body.message.trim().slice(0, 4000) });
+      rawTurns.push({ role: "user", text: body.message.trim().slice(0, 6000) });
     }
 
     const contents = [];
@@ -107,8 +118,13 @@ module.exports = async function handler(req, res) {
       },
       contents,
       generationConfig: {
-        temperature: 0.75,
-        maxOutputTokens: 900
+        temperature: 0.9,
+        topP: 0.95,
+        topK: 40,
+        maxOutputTokens: 1200,
+        thinkingConfig: {
+          thinkingBudget: 0
+        }
       }
     });
 
