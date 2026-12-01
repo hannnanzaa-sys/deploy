@@ -1357,20 +1357,77 @@
       if (!document.hidden) playBackgroundVideo();
     });
 
-    (function runSaturnAndGalaxy3D() {
+    (function runPhotorealSaturn3D() {
       if (!galaxyCanvas) return;
       const ctx = galaxyCanvas.getContext("2d");
       let w = 0, h = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       let deepStars = [];
-      let spiralStars = [];
-      let ringParticles = [];
-      let saturnMoons = [];
+      let ringGrooves = [];
+      let ringBoulders = [];
+      let ringSparkles = [];
       let shootingStar = null;
       let time = 0;
+      let saturnTexCanvas = null;
 
-      // 3D perspective projection with X-inclination and Z-roll
-      function project3D(x, y, z, cx, cy, tiltX, rollZ, fov) {
+      // Offscreen high-detail procedural Saturn gas-giant texture (golden-ivory-amber cloud bands + turbulence)
+      function buildSaturnTexture() {
+        const tw = 512;
+        const th = 512;
+        const c = document.createElement("canvas");
+        c.width = tw;
+        c.height = th;
+        const tctx = c.getContext("2d");
+
+        const grad = tctx.createLinearGradient(0, 0, 0, th);
+        grad.addColorStop(0.00, "#3b2f23");
+        grad.addColorStop(0.08, "#7d684c");
+        grad.addColorStop(0.16, "#c7ab7c");
+        grad.addColorStop(0.24, "#ebd5ad");
+        grad.addColorStop(0.31, "#b89662");
+        grad.addColorStop(0.38, "#f7e7c4");
+        grad.addColorStop(0.45, "#d8bc8c");
+        grad.addColorStop(0.51, "#fff3d6");
+        grad.addColorStop(0.58, "#c9a671");
+        grad.addColorStop(0.66, "#eed8b0");
+        grad.addColorStop(0.74, "#9f7f50");
+        grad.addColorStop(0.83, "#d5b887");
+        grad.addColorStop(0.92, "#6c573c");
+        grad.addColorStop(1.00, "#2b2117");
+        tctx.fillStyle = grad;
+        tctx.fillRect(0, 0, tw, th);
+
+        // Fine zonal jet-stream striations & micro-turbulence
+        for (let y = 0; y < th; y++) {
+          const ny = y / th;
+          const fineWave =
+            Math.sin(ny * 85) * 0.08 +
+            Math.sin(ny * 210 + 1.3) * 0.05 +
+            Math.cos(ny * 42) * 0.07;
+
+          if (fineWave > 0) {
+            tctx.fillStyle = `rgba(255, 248, 228, ${(fineWave * 0.65).toFixed(3)})`;
+          } else {
+            tctx.fillStyle = `rgba(48, 34, 18, ${(-fineWave * 0.72).toFixed(3)})`;
+          }
+          tctx.fillRect(0, y, tw, 1);
+
+          // Subtle horizontal wispy eddies
+          if (y % 3 === 0) {
+            for (let x = 0; x < tw; x += 16) {
+              const eddy = Math.sin(x * 0.045 + ny * 38) * Math.cos(x * 0.02 - ny * 19);
+              if (eddy > 0.25) {
+                tctx.fillStyle = `rgba(255, 245, 220, ${(eddy * 0.14).toFixed(3)})`;
+                tctx.fillRect(x, y, 18, 2);
+              }
+            }
+          }
+        }
+        saturnTexCanvas = c;
+      }
+
+      // 3D perspective camera projection looking closely across Saturn's ring plane
+      function projectCamera3D(x, y, z, cx, cy, tiltX, rollZ, fov) {
         const cosX = Math.cos(tiltX);
         const sinX = Math.sin(tiltX);
         const y1 = y * cosX - z * sinX;
@@ -1381,7 +1438,8 @@
         const x2 = x * cosZ - y1 * sinZ;
         const y2 = x * sinZ + y1 * cosZ;
 
-        const scale = fov / (fov + z1);
+        const denom = Math.max(110, fov + z1);
+        const scale = fov / denom;
         return {
           x: cx + x2 * scale,
           y: cy + y2 * scale,
@@ -1397,431 +1455,390 @@
         galaxyCanvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Large 3D Saturn radius proportional to screen size
-        const saturnRadius = Math.max(64, Math.min(w, h) * 0.16);
+        if (!saturnTexCanvas) buildSaturnTexture();
 
-        // Deep space starfield (crisp white, cyan, violet)
-        const starCount = Math.min(310, Math.floor((w * h) / 3000));
+        // Crisp deep-black cosmos starfield (tiny sharp stars, no clutter)
+        const starCount = Math.min(220, Math.floor((w * h) / 4200));
         deepStars = Array.from({ length: starCount }, (_, idx) => {
-          const z = Math.random() * 0.85 + 0.15;
-          const palette = idx % 5 === 0
-            ? "103, 232, 249"
-            : idx % 7 === 0
-            ? "196, 181, 253"
-            : "255, 255, 255";
+          const z = Math.random() * 0.8 + 0.2;
           return {
             x: Math.random() * w,
             y: Math.random() * h,
             z,
-            r: (Math.random() * 1.55 + 0.35) * z,
-            a: Math.min(0.95, (Math.random() * 0.65 + 0.3) * (0.55 + z * 0.5)),
-            twinkleSpeed: Math.random() * 0.045 + 0.015,
+            r: (Math.random() * 1.15 + 0.3) * z,
+            a: Math.min(0.92, 0.32 + Math.random() * 0.6),
+            twinkleSpeed: Math.random() * 0.03 + 0.01,
             phase: Math.random() * Math.PI * 2,
-            driftX: (Math.random() - 0.5) * 0.15 * z,
-            driftY: -(Math.random() * 0.24 + 0.05) * z,
-            color: palette
+            color: idx % 6 === 0 ? "255, 244, 214" : "255, 255, 255"
           };
         });
 
-        // Outer spiral galaxy dust arms
-        const arms = 3;
-        const spiralCount = Math.min(280, Math.floor((w * h) / 3500));
-        spiralStars = Array.from({ length: spiralCount }, (_, i) => {
-          const arm = i % arms;
-          const t = Math.pow(Math.random(), 0.72);
-          const radius = saturnRadius * 2.75 + t * Math.min(w, h) * 0.44;
-          const baseAngle = (arm / arms) * Math.PI * 2 + t * 4.3;
-          const spread = (Math.random() - 0.5) * 0.42;
-          const yTilt = 0.46;
-          const color = i % 4 === 0
-            ? "103, 232, 249"
-            : i % 3 === 0
-            ? "196, 181, 253"
-            : "255, 255, 255";
-          return {
-            radius,
-            baseAngle,
-            spread,
-            yTilt,
-            angularSpeed: 0.00105 / (0.4 + t * 0.9),
-            r: Math.random() * 1.45 + 0.4,
-            a: Math.min(0.85, 0.24 + (1 - t * 0.45) * 0.5),
-            phase: Math.random() * Math.PI * 2,
-            color
-          };
-        });
+        const saturnR = Math.max(135, Math.min(w, h) * 0.34);
 
-        // Multi-band 3D Saturn rings (C ring, B ring, Cassini Division gap, A ring, F ring)
-        const totalRingParticles = Math.min(980, Math.max(600, Math.floor(w * 0.76)));
-        ringParticles = [];
-        for (let i = 0; i < totalRingParticles; i++) {
-          const bandRoll = Math.random();
-          let normBand;
-          let bandBrightness;
-          let color;
+        // High-resolution concentric luminous ring grooves (C, B, Cassini Division, A, Encke Gap, F)
+        ringGrooves = [];
+        const grooveSteps = 135;
+        for (let i = 0; i < grooveSteps; i++) {
+          const t = i / (grooveSteps - 1); // 0 to 1 from inner C ring to outer F ring
+          const normR = 1.24 + t * 1.72; // 1.24R to 2.96R
 
-          if (bandRoll < 0.14) {
-            normBand = 1.30 + Math.random() * 0.24;
-            bandBrightness = 0.36;
-            color = "147, 197, 253";
-          } else if (bandRoll < 0.58) {
-            normBand = 1.56 + Math.random() * 0.48;
-            bandBrightness = 0.90;
-            color = i % 3 === 0 ? "255, 255, 255" : i % 4 === 0 ? "186, 230, 253" : "241, 245, 249";
-          } else if (bandRoll < 0.93) {
-            // Cassini division gap between 2.04 and 2.14
-            normBand = 2.14 + Math.random() * 0.44;
-            bandBrightness = 0.72;
-            color = i % 3 === 0 ? "196, 181, 253" : i % 2 === 0 ? "226, 232, 240" : "103, 232, 249";
+          // Realistic Cassini Division (normR ~ 2.04 - 2.13) & Encke Gap (normR ~ 2.58 - 2.61)
+          const isCassini = normR > 2.04 && normR < 2.13;
+          const isEncke = normR > 2.58 && normR < 2.61;
+          if (isCassini || isEncke) continue;
+
+          // Rich warm champagne, gold, ivory, and dark bronze groove variation
+          const harmonic =
+            Math.sin(t * 68) * 0.35 +
+            Math.sin(t * 175 + 0.8) * 0.28 +
+            Math.cos(t * 31) * 0.22;
+
+          let baseAlpha = 0.26;
+          let color = "235, 206, 158";
+          if (normR < 1.54) {
+            // Inner C ring (dusky bronze-gold)
+            baseAlpha = 0.14 + harmonic * 0.05;
+            color = "168, 134, 88";
+          } else if (normR < 2.04) {
+            // Bright luminous B ring (cream-gold & radiant ivory)
+            baseAlpha = 0.34 + harmonic * 0.16;
+            color = harmonic > 0.15 ? "255, 243, 214" : harmonic > -0.1 ? "232, 198, 142" : "150, 114, 68";
+          } else if (normR < 2.68) {
+            // Outer A ring
+            baseAlpha = 0.28 + harmonic * 0.13;
+            color = harmonic > 0.1 ? "245, 224, 184" : "188, 152, 102";
           } else {
-            normBand = 2.66 + (Math.random() - 0.5) * 0.045;
-            bandBrightness = 0.82;
-            color = "103, 232, 249";
+            // Crisp outer F ring strand
+            baseAlpha = 0.42;
+            color = "255, 245, 220";
           }
 
-          const dist = saturnRadius * normBand;
-          const angle = Math.random() * Math.PI * 2;
-          const speed = (0.0125 / Math.pow(normBand, 1.12)) * (0.94 + Math.random() * 0.12);
-          const waveOffset = Math.random() * Math.PI * 2;
-
-          ringParticles.push({
-            dist,
-            normBand,
-            angle,
-            speed,
-            waveOffset,
-            yThickness: (Math.random() - 0.5) * 2.6,
-            r: (Math.random() * 1.5 + 0.48) * (bandBrightness > 0.75 ? 1.15 : 0.92),
-            a: bandBrightness * (0.64 + Math.random() * 0.36),
-            phase: Math.random() * Math.PI * 2,
+          ringGrooves.push({
+            radius: saturnR * normR,
+            normR,
+            alpha: Math.max(0.05, Math.min(0.62, baseAlpha)),
+            lineWidth: Math.max(1.1, (saturnR * 1.72) / grooveSteps * 1.35),
             color
           });
         }
 
-        // Orbiting 3D moons around Saturn (Enceladus, Dione, Titan, Rhea)
-        saturnMoons = [
-          {
-            name: "Enceladus",
-            orbitR: saturnRadius * 2.88,
-            angle: 0.4,
-            speed: 0.019,
-            inclination: 0.06,
-            radius: Math.max(4.0, saturnRadius * 0.056),
-            coreColor: "#ffffff",
-            glowColor: "103, 232, 249",
-            trail: []
-          },
-          {
-            name: "Dione",
-            orbitR: saturnRadius * 3.22,
-            angle: 2.3,
-            speed: 0.0148,
-            inclination: -0.08,
-            radius: Math.max(4.8, saturnRadius * 0.068),
-            coreColor: "#e0f2fe",
-            glowColor: "147, 197, 253",
-            trail: []
-          },
-          {
-            name: "Titan",
-            orbitR: saturnRadius * 3.68,
-            angle: 4.1,
-            speed: 0.0114,
-            inclination: 0.11,
-            radius: Math.max(7.4, saturnRadius * 0.106),
-            coreColor: "#ddd6fe",
-            glowColor: "167, 139, 250",
-            trail: []
-          },
-          {
-            name: "Rhea",
-            orbitR: saturnRadius * 4.12,
-            angle: 5.5,
-            speed: 0.009,
-            inclination: -0.05,
-            radius: Math.max(4.6, saturnRadius * 0.064),
-            coreColor: "#f8fafc",
-            glowColor: "103, 232, 249",
-            trail: []
+        // Foreground & mid-plane 3D faceted ice/rock boulders + sparkling ring dust
+        const boulderCount = Math.min(260, Math.max(150, Math.floor(w * 0.24)));
+        ringBoulders = Array.from({ length: boulderCount }, (_, i) => {
+          // Concentrate boulders across B, A, and foreground sweep
+          let normR = 1.48 + Math.random() * 1.46;
+          if (normR > 2.04 && normR < 2.13) normR += 0.11;
+
+          // Create faceted irregular asteroid/ice chunk polygon vertices
+          const sides = 6 + (i % 3);
+          const verts = [];
+          for (let v = 0; v < sides; v++) {
+            const a = (v / sides) * Math.PI * 2;
+            const rad = 0.68 + ((Math.sin(v * 2.7 + i) + 1) * 0.5) * 0.46;
+            verts.push({ cos: Math.cos(a) * rad, sin: Math.sin(a) * rad });
           }
-        ];
+
+          return {
+            normR,
+            angle: Math.random() * Math.PI * 2,
+            speed: (0.0085 / Math.pow(normR, 1.05)) * (0.9 + Math.random() * 0.2),
+            yOffset: (Math.random() - 0.5) * 7.5,
+            baseSize: Math.pow(Math.random(), 2.1) * 4.2 + 1.0,
+            spin: Math.random() * Math.PI * 2,
+            spinSpeed: (Math.random() - 0.5) * 0.045,
+            verts,
+            tint: i % 3 === 0 ? "#fff7e2" : i % 2 === 0 ? "#e6cba0" : "#bfa074"
+          };
+        });
+
+        // Fine sparkling ice-crystal shimmer across the rings
+        const sparkleCount = Math.min(520, Math.max(320, Math.floor(w * 0.45)));
+        ringSparkles = Array.from({ length: sparkleCount }, () => {
+          let normR = 1.35 + Math.random() * 1.58;
+          if (normR > 2.04 && normR < 2.13) normR += 0.1;
+          return {
+            normR,
+            angle: Math.random() * Math.PI * 2,
+            speed: 0.0095 / Math.pow(normR, 1.05),
+            yOffset: (Math.random() - 0.5) * 3.2,
+            r: Math.random() * 1.15 + 0.35,
+            phase: Math.random() * Math.PI * 2,
+            twinkle: 0.06 + Math.random() * 0.09
+          };
+        });
       }
 
       let px = 0, py = 0, targetPx = 0, targetPy = 0;
       window.addEventListener("pointermove", (e) => {
         const nx = (e.clientX / Math.max(w, 1) - 0.5) * 2;
         const ny = (e.clientY / Math.max(h, 1) - 0.5) * 2;
-        targetPx = nx * 28;
-        targetPy = ny * 28;
+        targetPx = nx * 24;
+        targetPy = ny * 24;
       }, { passive: true });
 
-      function drawSaturnSphere(cx, cy, R, rollZ, spinPhase) {
+      function drawPhotorealSaturn(cx, cy, R, rollZ, spinOffset) {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(rollZ);
 
-        // Outer atmospheric aura
-        const outerGlow = ctx.createRadialGradient(0, 0, R * 0.85, 0, 0, R * 1.52);
-        outerGlow.addColorStop(0, "rgba(103, 232, 249, 0.24)");
-        outerGlow.addColorStop(0.55, "rgba(167, 139, 250, 0.14)");
-        outerGlow.addColorStop(1, "rgba(3, 4, 8, 0)");
-        ctx.fillStyle = outerGlow;
+        // Warm golden atmospheric limb scatter (subtle realistic glow, not neon)
+        const limbAura = ctx.createRadialGradient(R * 0.08, -R * 0.08, R * 0.88, R * 0.08, -R * 0.08, R * 1.24);
+        limbAura.addColorStop(0, "rgba(255, 236, 196, 0.26)");
+        limbAura.addColorStop(0.55, "rgba(214, 174, 114, 0.11)");
+        limbAura.addColorStop(1, "rgba(3, 4, 8, 0)");
+        ctx.fillStyle = limbAura;
         ctx.beginPath();
-        ctx.arc(0, 0, R * 1.52, 0, Math.PI * 2);
+        ctx.arc(0, 0, R * 1.24, 0, Math.PI * 2);
         ctx.fill();
 
-        // Oblate 3D Saturn sphere
+        // Oblate 3D Saturn sphere clipped cleanly
         ctx.save();
-        ctx.scale(1.045, 0.935);
-
+        ctx.scale(1.04, 0.94);
         ctx.beginPath();
         ctx.arc(0, 0, R, 0, Math.PI * 2);
         ctx.clip();
 
-        // Base 3D sphere shading (lit from top-left)
-        const baseGrad = ctx.createRadialGradient(-R * 0.34, -R * 0.34, R * 0.08, 0, 0, R * 1.12);
-        baseGrad.addColorStop(0, "#ffffff");
-        baseGrad.addColorStop(0.28, "#cbd5e1");
-        baseGrad.addColorStop(0.62, "#475569");
-        baseGrad.addColorStop(0.88, "#1e293b");
-        baseGrad.addColorStop(1, "#060913");
-        ctx.fillStyle = baseGrad;
-        ctx.fillRect(-R, -R, R * 2, R * 2);
-
-        // Animated 3D atmospheric cloud bands wrapping across the sphere
-        const bands = [
-          { y: -0.68, h: 0.16, color: "rgba(147, 197, 253, 0.24)" },
-          { y: -0.44, h: 0.18, color: "rgba(248, 250, 252, 0.28)" },
-          { y: -0.18, h: 0.22, color: "rgba(103, 232, 249, 0.20)" },
-          { y: 0.06,  h: 0.24, color: "rgba(255, 255, 255, 0.32)" },
-          { y: 0.32,  h: 0.18, color: "rgba(167, 139, 250, 0.24)" },
-          { y: 0.56,  h: 0.16, color: "rgba(148, 163, 184, 0.24)" }
-        ];
-
-        for (let i = 0; i < bands.length; i++) {
-          const b = bands[i];
-          const waveY = Math.sin(spinPhase * 1.4 + i * 1.3) * R * 0.018;
-          const by = b.y * R + waveY;
-          const bh = b.h * R;
-
-          ctx.fillStyle = b.color;
-          ctx.beginPath();
-          ctx.ellipse(0, by, R * 1.05, bh * 0.55, 0, 0, Math.PI * 2);
-          ctx.fill();
+        // Draw scrolling atmospheric cloud texture across the globe
+        if (saturnTexCanvas) {
+          const texW = saturnTexCanvas.width;
+          const scrollX = ((spinOffset * 26) % texW + texW) % texW;
+          ctx.drawImage(saturnTexCanvas, -R - scrollX, -R, R * 2 + texW, R * 2);
+          ctx.drawImage(saturnTexCanvas, -R - scrollX + texW, -R, R * 2 + texW, R * 2);
         }
 
-        // Swirling atmospheric storm oval rotating across equatorial belt
-        const stormLon = (spinPhase * 0.9) % (Math.PI * 2);
-        if (Math.cos(stormLon) > -0.2) {
-          const sx = Math.sin(stormLon) * R * 0.78;
-          const foreshorten = Math.max(0.15, Math.cos(stormLon));
-          ctx.fillStyle = `rgba(255, 255, 255, ${(0.34 * foreshorten).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.ellipse(sx, -R * 0.12, R * 0.14 * foreshorten, R * 0.068, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Night-side terminator shadow
-        const shadowGrad = ctx.createRadialGradient(-R * 0.38, -R * 0.35, R * 0.25, R * 0.25, R * 0.28, R * 1.15);
-        shadowGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
-        shadowGrad.addColorStop(0.65, "rgba(3, 6, 16, 0.32)");
-        shadowGrad.addColorStop(1, "rgba(2, 4, 10, 0.88)");
-        ctx.fillStyle = shadowGrad;
+        // 3D spherical curvature shading + dramatic sun illumination from upper-right-front
+        const sunLight = ctx.createRadialGradient(R * 0.34, -R * 0.28, R * 0.06, R * 0.12, -R * 0.08, R * 1.15);
+        sunLight.addColorStop(0.0, "rgba(255, 250, 236, 0.42)");
+        sunLight.addColorStop(0.45, "rgba(255, 238, 200, 0.12)");
+        sunLight.addColorStop(0.75, "rgba(20, 14, 8, 0.38)");
+        sunLight.addColorStop(1.0, "rgba(2, 3, 6, 0.94)");
+        ctx.fillStyle = sunLight;
         ctx.fillRect(-R, -R, R * 2, R * 2);
 
-        // Crisp atmospheric rim highlight
-        ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
+        // Deep crescent night-side shadow (matching cinematic space photography)
+        const terminator = ctx.createLinearGradient(R * 0.48, -R * 0.22, -R * 0.72, R * 0.35);
+        terminator.addColorStop(0.0, "rgba(0, 0, 0, 0)");
+        terminator.addColorStop(0.42, "rgba(6, 5, 4, 0.18)");
+        terminator.addColorStop(0.68, "rgba(3, 3, 5, 0.78)");
+        terminator.addColorStop(1.0, "rgba(1, 2, 4, 0.98)");
+        ctx.fillStyle = terminator;
+        ctx.fillRect(-R, -R, R * 2, R * 2);
+
+        // Subtle ring-shine reflection on the lower hemisphere
+        const ringBounce = ctx.createLinearGradient(0, R * 0.1, 0, R);
+        ringBounce.addColorStop(0, "rgba(245, 218, 170, 0)");
+        ringBounce.addColorStop(0.65, "rgba(245, 218, 170, 0.14)");
+        ringBounce.addColorStop(1, "rgba(245, 218, 170, 0.04)");
+        ctx.fillStyle = ringBounce;
+        ctx.fillRect(-R, -R, R * 2, R * 2);
+
+        // Crisp sunlit atmospheric rim edge
+        ctx.strokeStyle = "rgba(255, 244, 218, 0.38)";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.arc(0, 0, R - 0.8, 0, Math.PI * 2);
+        ctx.arc(0, 0, R - 0.8, -Math.PI * 0.55, Math.PI * 0.45);
         ctx.stroke();
 
         ctx.restore();
         ctx.restore();
       }
 
+      // Draw either the BACK half (z > 0) or FRONT half (z <= 0) of the 3D concentric ring grooves
+      function drawRingGroovesHalf(cx, cy, saturnR, tiltX, rollZ, fov, isFrontHalf) {
+        const segs = 96;
+        const startA = isFrontHalf ? 0 : Math.PI;
+        const endA = isFrontHalf ? Math.PI : Math.PI * 2;
+
+        for (let i = 0; i < ringGrooves.length; i++) {
+          const g = ringGrooves[i];
+          ctx.beginPath();
+          let started = false;
+
+          for (let s = 0; s <= segs; s++) {
+            const a = startA + (s / segs) * (endA - startA);
+            // Gentle orbital wave ripple so rings look fluid and alive
+            const waveR = g.radius + Math.sin(a * 3 - time * 0.025 + i * 0.2) * 1.1;
+            const x3 = Math.cos(a) * waveR;
+            const z3 = Math.sin(a) * waveR;
+            const p = projectCamera3D(x3, 0, z3, cx, cy, tiltX, rollZ, fov);
+
+            if (!started) {
+              ctx.moveTo(p.x, p.y);
+              started = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          }
+
+          // Front sweep appears wider & brighter due to close-up 3D perspective
+          const alphaBoost = isFrontHalf ? 1.28 : 0.78;
+          ctx.strokeStyle = `rgba(${g.color}, ${Math.min(0.85, g.alpha * alphaBoost).toFixed(3)})`;
+          ctx.lineWidth = isFrontHalf ? g.lineWidth * 1.45 : g.lineWidth * 0.85;
+          ctx.stroke();
+        }
+
+        // Cast Saturn's dramatic shadow onto the back-left portion of the rings
+        if (!isFrontHalf) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rollZ);
+          const shadowAngle = ctx.createRadialGradient(-saturnR * 0.65, -saturnR * 0.25, saturnR * 0.1, -saturnR * 0.65, -saturnR * 0.25, saturnR * 1.55);
+          shadowAngle.addColorStop(0, "rgba(2, 3, 6, 0.88)");
+          shadowAngle.addColorStop(0.55, "rgba(2, 3, 6, 0.55)");
+          shadowAngle.addColorStop(1, "rgba(2, 3, 6, 0)");
+          ctx.fillStyle = shadowAngle;
+          ctx.beginPath();
+          ctx.ellipse(-saturnR * 0.55, -saturnR * 0.22, saturnR * 1.45, saturnR * 0.52, -0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
       function tick() {
-        time += 1.4;
-        px += (targetPx - px) * 0.08;
-        py += (targetPy - py) * 0.08;
+        time += 1.0;
+        px += (targetPx - px) * 0.07;
+        py += (targetPy - py) * 0.07;
         document.documentElement.style.setProperty("--px", px.toFixed(1) + "px");
         document.documentElement.style.setProperty("--py", py.toFixed(1) + "px");
 
         ctx.clearRect(0, 0, w, h);
 
-        const cx = w * 0.54 + px * 0.55;
-        const cy = h * 0.47 + py * 0.55;
-        const saturnRadius = Math.max(64, Math.min(w, h) * 0.16);
-        const fov = 780;
+        // Dramatic close-up framing inspired by reference: Saturn upper-left/center, sweeping 3D ring plane across the viewport
+        const saturnR = Math.max(135, Math.min(w, h) * 0.34);
+        const cx = w * 0.26 + px * 0.65;
+        const cy = h * 0.34 + py * 0.65;
+        const fov = 560;
 
-        // Organic 3D inclination & gentle precession so rings feel alive, never stiff
-        const tiltX = 0.42 + Math.sin(time * 0.007) * 0.055 + py * 0.0035;
-        const rollZ = -0.34 + Math.cos(time * 0.0055) * 0.035 + px * 0.003;
+        // Low-angle cinematic camera tilt + diagonal roll + gentle breathing precession
+        const tiltX = 0.28 + Math.sin(time * 0.0045) * 0.028 + py * 0.0022;
+        const rollZ = 0.36 + Math.cos(time * 0.0038) * 0.02 + px * 0.002;
 
-        // 1. Deep space starfield
+        // 1. Deep-black cosmos crisp starfield
         for (const s of deepStars) {
-          s.x += s.driftX;
-          s.y += s.driftY;
           s.phase += s.twinkleSpeed;
-
-          if (s.y < -12) { s.y = h + 12; s.x = Math.random() * w; }
-          if (s.x < -12) s.x = w + 12;
-          if (s.x > w + 12) s.x = -12;
-
-          const twinkle = 0.65 + 0.35 * Math.sin(s.phase);
-          const alpha = s.a * twinkle;
-          const sx = s.x + px * s.z * 0.75;
-          const sy = s.y + py * s.z * 0.75;
-
-          ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
+          const twinkle = 0.68 + 0.32 * Math.sin(s.phase);
+          const sx = s.x + px * s.z * 0.45;
+          const sy = s.y + py * s.z * 0.45;
+          ctx.fillStyle = `rgba(${s.color}, ${(s.a * twinkle).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // 2. Subtle outer spiral galaxy stars
-        const cosG = Math.cos(rollZ);
-        const sinG = Math.sin(rollZ);
-        for (const g of spiralStars) {
-          const theta = g.baseAngle + time * g.angularSpeed + g.spread;
-          const rawX = Math.cos(theta) * g.radius;
-          const rawY = Math.sin(theta) * g.radius * g.yTilt;
-          const sx = cx + (rawX * cosG - rawY * sinG);
-          const sy = cy + (rawX * sinG + rawY * cosG);
+        // 2. Back half of the 3D luminous Saturn ring plane (behind the globe)
+        drawRingGroovesHalf(cx, cy, saturnR, tiltX, rollZ, fov, false);
 
-          g.phase += 0.035;
-          const alpha = g.a * (0.72 + 0.28 * Math.sin(g.phase));
-          ctx.fillStyle = `rgba(${g.color}, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, g.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        // Prepare 3D ring boulders & ice sparkles, sorted by depth (back vs front)
+        const backParticles = [];
+        const frontParticles = [];
 
-        // Split 3D ring particles & orbiting moons into BACK (z > 0) and FRONT (z <= 0)
-        const backItems = [];
-        const frontItems = [];
+        for (const sp of ringSparkles) {
+          sp.angle += sp.speed;
+          sp.phase += sp.twinkle;
+          const rNow = saturnR * sp.normR;
+          const x3 = Math.cos(sp.angle) * rNow;
+          const z3 = Math.sin(sp.angle) * rNow;
+          const p = projectCamera3D(x3, sp.yOffset, z3, cx, cy, tiltX, rollZ, fov);
 
-        for (const p of ringParticles) {
-          p.angle += p.speed;
-          p.phase += 0.075;
-
-          const radialWave = Math.sin(p.angle * 3 - time * 0.032 + p.waveOffset) * 2.4;
-          const verticalWave = Math.sin(p.angle * 2 + time * 0.026 + p.waveOffset) * 1.5;
-          const rNow = p.dist + radialWave;
-
-          const x3 = Math.cos(p.angle) * rNow;
-          const z3 = Math.sin(p.angle) * rNow;
-          const y3 = p.yThickness + verticalWave;
-
-          const proj = project3D(x3, y3, z3, cx, cy, tiltX, rollZ, fov);
-
-          // Saturn's planetary shadow across back-right rings
-          const inShadow = z3 > 0 && x3 > -saturnRadius * 0.35 && x3 < saturnRadius * 1.15 && Math.abs(z3) < saturnRadius * 1.35;
-          const shadowMul = inShadow ? 0.26 : 1.0;
-          const pulse = 0.78 + 0.22 * Math.sin(p.phase);
+          // Skip sparkles occluded directly behind Saturn's globe
+          const dx = p.x - cx;
+          const dy = p.y - cy;
+          if (p.z > 0 && (dx * dx + dy * dy) < saturnR * saturnR * 0.92) continue;
 
           const item = {
-            type: "ring",
-            x: proj.x,
-            y: proj.y,
-            z: proj.z,
-            r: p.r * proj.scale,
-            a: p.a * pulse * shadowMul,
-            color: p.color
+            kind: "sparkle",
+            x: p.x,
+            y: p.y,
+            z: p.z,
+            r: sp.r * p.scale,
+            a: (0.35 + 0.65 * Math.max(0, Math.sin(sp.phase))) * Math.min(1.2, p.scale * 0.85)
           };
-
-          if (proj.z > 0) backItems.push(item);
-          else frontItems.push(item);
+          if (p.z > 0) backParticles.push(item);
+          else frontParticles.push(item);
         }
 
-        for (const m of saturnMoons) {
-          m.angle += m.speed;
-          const x3 = Math.cos(m.angle) * m.orbitR;
-          const z3 = Math.sin(m.angle) * m.orbitR;
-          const y3 = Math.sin(m.angle * 1.5 + m.inclination * 10) * saturnRadius * m.inclination;
+        for (const b of ringBoulders) {
+          b.angle += b.speed;
+          b.spin += b.spinSpeed;
+          const rNow = saturnR * b.normR;
+          const x3 = Math.cos(b.angle) * rNow;
+          const z3 = Math.sin(b.angle) * rNow;
+          const p = projectCamera3D(x3, b.yOffset, z3, cx, cy, tiltX, rollZ, fov);
 
-          const proj = project3D(x3, y3, z3, cx, cy, tiltX, rollZ, fov);
-          m.trail.push({ x: proj.x, y: proj.y, z: proj.z });
-          if (m.trail.length > 18) m.trail.shift();
+          const dx = p.x - cx;
+          const dy = p.y - cy;
+          if (p.z > 0 && (dx * dx + dy * dy) < saturnR * saturnR * 0.94) continue;
 
-          const moonItem = {
-            type: "moon",
-            moon: m,
-            x: proj.x,
-            y: proj.y,
-            z: proj.z,
-            r: m.radius * proj.scale
+          const item = {
+            kind: "boulder",
+            b,
+            x: p.x,
+            y: p.y,
+            z: p.z,
+            size: b.baseSize * Math.pow(p.scale, 1.35)
           };
-
-          if (proj.z > 0) backItems.push(moonItem);
-          else frontItems.push(moonItem);
+          if (p.z > 0) backParticles.push(item);
+          else frontParticles.push(item);
         }
 
-        function renderLayerItems(items) {
-          for (const it of items) {
-            if (it.type === "ring") {
-              ctx.fillStyle = `rgba(${it.color}, ${it.a.toFixed(3)})`;
+        // Depth sort back-to-front for crisp 3D overlap
+        frontParticles.sort((a, b) => b.z - a.z);
+
+        function renderRingParticles(list) {
+          for (const it of list) {
+            if (it.kind === "sparkle") {
+              ctx.fillStyle = `rgba(255, 246, 224, ${Math.min(0.95, it.a).toFixed(3)})`;
               ctx.beginPath();
-              ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+              ctx.arc(it.x, it.y, Math.max(0.45, it.r), 0, Math.PI * 2);
               ctx.fill();
             } else {
-              const m = it.moon;
-              for (let t = 1; t < m.trail.length; t++) {
-                const prev = m.trail[t - 1];
-                const curr = m.trail[t];
-                const ratio = t / m.trail.length;
-                ctx.strokeStyle = `rgba(${m.glowColor}, ${(ratio * 0.38).toFixed(3)})`;
-                ctx.lineWidth = Math.max(0.8, it.r * ratio * 0.75);
-                ctx.beginPath();
-                ctx.moveTo(prev.x, prev.y);
-                ctx.lineTo(curr.x, curr.y);
-                ctx.stroke();
+              const b = it.b;
+              const sz = Math.max(0.9, it.size);
+              ctx.save();
+              ctx.translate(it.x, it.y);
+              ctx.rotate(b.spin);
+
+              // Faceted 3D ice/rock asteroid chunk
+              ctx.beginPath();
+              for (let v = 0; v < b.verts.length; v++) {
+                const vx = b.verts[v].cos * sz;
+                const vy = b.verts[v].sin * sz;
+                if (v === 0) ctx.moveTo(vx, vy);
+                else ctx.lineTo(vx, vy);
               }
+              ctx.closePath();
 
-              const mGlow = ctx.createRadialGradient(it.x, it.y, it.r * 0.2, it.x, it.y, it.r * 3.1);
-              mGlow.addColorStop(0, `rgba(${m.glowColor}, 0.55)`);
-              mGlow.addColorStop(1, "rgba(3, 4, 8, 0)");
-              ctx.fillStyle = mGlow;
-              ctx.beginPath();
-              ctx.arc(it.x, it.y, it.r * 3.1, 0, Math.PI * 2);
+              // Directional sunlight shading on each 3D boulder
+              const rockGrad = ctx.createLinearGradient(sz * 0.7, -sz * 0.7, -sz * 0.8, sz * 0.8);
+              rockGrad.addColorStop(0, "#ffffff");
+              rockGrad.addColorStop(0.45, b.tint);
+              rockGrad.addColorStop(1, "#261d13");
+              ctx.fillStyle = rockGrad;
               ctx.fill();
 
-              const mSphere = ctx.createRadialGradient(
-                it.x - it.r * 0.35,
-                it.y - it.r * 0.35,
-                it.r * 0.1,
-                it.x,
-                it.y,
-                it.r
-              );
-              mSphere.addColorStop(0, "#ffffff");
-              mSphere.addColorStop(0.55, m.coreColor);
-              mSphere.addColorStop(1, "#1e293b");
-              ctx.fillStyle = mSphere;
-              ctx.beginPath();
-              ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.restore();
             }
           }
         }
 
-        // 3. Draw BACK ring particles & moons behind Saturn
-        renderLayerItems(backItems);
+        // 3. Back boulders/sparkles behind Saturn
+        renderRingParticles(backParticles);
 
-        // 4. Draw 3D Saturn sphere in the middle
-        drawSaturnSphere(cx, cy, saturnRadius, rollZ, time * 0.02);
+        // 4. Photorealistic 3D Saturn globe in the foreground-left
+        drawPhotorealSaturn(cx, cy, saturnR, rollZ, time * 0.04);
 
-        // 5. Draw FRONT ring particles & moons sweeping in front of Saturn
-        renderLayerItems(frontItems);
+        // 5. Front sweep of 3D luminous ring plane + close-up boulders passing across Saturn
+        drawRingGroovesHalf(cx, cy, saturnR, tiltX, rollZ, fov, true);
+        renderRingParticles(frontParticles);
 
-        // 6. Occasional shooting star
-        if (!shootingStar && Math.random() < 0.005) {
+        // 6. Occasional subtle shooting star in the dark upper-right cosmos
+        if (!shootingStar && Math.random() < 0.004) {
           shootingStar = {
-            x: Math.random() * w * 0.75 + w * 0.1,
-            y: Math.random() * h * 0.35 + 20,
-            vx: (Math.random() > 0.5 ? 1 : -1) * (7 + Math.random() * 3),
-            vy: 3.0 + Math.random() * 1.8,
-            life: 30
+            x: w * (0.48 + Math.random() * 0.42),
+            y: h * (0.08 + Math.random() * 0.25),
+            vx: -(6 + Math.random() * 3),
+            vy: 2.6 + Math.random() * 1.5,
+            life: 28
           };
         }
 
@@ -1829,18 +1846,16 @@
           const grad = ctx.createLinearGradient(
             shootingStar.x,
             shootingStar.y,
-            shootingStar.x - shootingStar.vx * 6.5,
-            shootingStar.y - shootingStar.vy * 6.5
+            shootingStar.x - shootingStar.vx * 6,
+            shootingStar.y - shootingStar.vy * 6
           );
-          grad.addColorStop(0, `rgba(255, 255, 255, ${(shootingStar.life / 30).toFixed(2)})`);
-          grad.addColorStop(0.5, `rgba(103, 232, 249, ${(shootingStar.life / 42).toFixed(2)})`);
-          grad.addColorStop(1, "rgba(167, 139, 250, 0)");
-
+          grad.addColorStop(0, `rgba(255, 250, 236, ${(shootingStar.life / 28).toFixed(2)})`);
+          grad.addColorStop(1, "rgba(255, 250, 236, 0)");
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(shootingStar.x, shootingStar.y);
-          ctx.lineTo(shootingStar.x - shootingStar.vx * 6.5, shootingStar.y - shootingStar.vy * 6.5);
+          ctx.lineTo(shootingStar.x - shootingStar.vx * 6, shootingStar.y - shootingStar.vy * 6);
           ctx.stroke();
 
           shootingStar.x += shootingStar.vx;
