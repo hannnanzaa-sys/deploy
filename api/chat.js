@@ -1,7 +1,7 @@
-const HANX_CONTEXT = `You are HANX AI — the official smart assistant for HANX HUB.
+const HANX_CONTEXT = `You are HANX AI — the official smart assistant for HANX HUB .
 
 IDENTITY:
-You are intelligent, helpful, and capable. You can answer questions about HANX HUB, Roblox scripting (Luau), general tech, and everyday topics. Do NOT act limited or "dumb". Give useful answers.
+You are intelligent, helpful, and capable. You can answer questions about HANX HUB , Roblox scripting (Luau), general tech, and everyday topics. Do NOT act limited or "dumb". Give useful answers.
 
 LANGUAGE:
 - Always reply in the same language the user uses (Indonesian or English).
@@ -12,12 +12,12 @@ HOW TO ANSWER:
 - Give complete, useful responses. Use short paragraphs or bullet points when helpful.
 - Use conversation history. Do not ask for info the user already gave.
 - For general knowledge, Roblox/Luau scripting tips, coding help, explanations — answer freely and thoroughly using your knowledge.
-- For HANX HUB facts, use ONLY the FACTS section below. Do not invent script feature lists, changelogs, or release dates.
+- For HANX HUB  facts, use ONLY the FACTS section below. Do not invent script feature lists, changelogs, or release dates.
 - If a specific Violence District feature list is unknown, say so briefly in one sentence, then still help: explain how to load the script, where to get updates, or answer related general questions.
 - Never refuse to help just because one detail is missing. Always offer the next useful step.
 
-FACTS (HANX HUB only — do not invent beyond this):
-- HANX HUB = independent Roblox/Luau script community (premium black–purple neon identity).
+FACTS (HANX HUB  only — do not invent beyond this):
+- HANX HUB  = independent Roblox/Luau script community (premium black–purple neon identity).
 - Featured project: Violence District.
 - Loadstring:
   loadstring(game:HttpGet("https://raw.githubusercontent.com/hanxhub/vd/main/loader.lua"))()
@@ -82,7 +82,7 @@ function normalizeTurns(body) {
 
   turns = turns.filter((turn) => turn.text);
 
-  // Gemini conversations must begin with a user turn and alternate roles.
+  // HANX HUB conversations must begin with a user turn and alternate roles.
   while (turns.length && turns[0].role !== "user") turns.shift();
 
   const contents = [];
@@ -106,7 +106,7 @@ module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     return res.status(200).json({
       ok: true,
-      service: "HANX HUB Chat API",
+      service: "HANX HUB  Chat API",
       method: "POST",
       configured: Boolean(process.env.GEMINI_API_KEY)
     });
@@ -142,7 +142,7 @@ module.exports = async function handler(req, res) {
     };
 
     let lastStatus = 503;
-    let lastDetail = "Semua model Gemini sedang tidak tersedia.";
+    let lastDetail = "Semua model HANX HUB sedang tidak tersedia.";
     const attemptedModels = [];
 
     for (const modelName of CANDIDATE_MODELS) {
@@ -190,13 +190,13 @@ module.exports = async function handler(req, res) {
 
         lastStatus = 502;
         lastDetail = data?.promptFeedback?.blockReason
-          ? `Permintaan diblokir oleh filter keamanan Gemini (${data.promptFeedback.blockReason}).`
-          : "Gemini mengembalikan jawaban kosong.";
+          ? `Permintaan diblokir oleh filter keamanan HANX HUB (${data.promptFeedback.blockReason}).`
+          : "HANX HUB mengembalikan jawaban kosong.";
         continue;
       }
 
       lastStatus = response.status;
-      lastDetail = data?.error?.message || `Gemini mengembalikan HTTP ${response.status}.`;
+      lastDetail = data?.error?.message || `HANX HUB mengembalikan HTTP ${response.status}.`;
 
       // Try the next documented model when this model is unavailable or busy.
       if (response.status === 404 || TEMPORARY_STATUSES.has(response.status)) continue;
@@ -206,7 +206,7 @@ module.exports = async function handler(req, res) {
     }
 
     const finalStatus = TEMPORARY_STATUSES.has(lastStatus) || lastStatus === 404 ? 503 : lastStatus;
-    return jsonError(res, finalStatus, `Semua model Gemini gagal. Detail terakhir: ${lastDetail}`, {
+    return jsonError(res, finalStatus, `Semua model HANX HUB gagal. Detail terakhir: ${lastDetail}`, {
       attemptedModels
     });
   } catch (error) {
