@@ -86,7 +86,7 @@
       width: 100vw;
       height: 100vh;
       display: block;
-      opacity: 0.28;
+      opacity: 0.96;
       z-index: 2;
       pointer-events: none;
     }
@@ -741,29 +741,29 @@
 
     .ai-window {
       position: fixed;
-      right: 1.1rem;
-      bottom: calc(4.8rem + var(--kb-offset, 0px));
-      z-index: 75;
-      width: min(415px, calc(100vw - 2.2rem));
-      max-height: calc(var(--vh-real, 100dvh) - var(--kb-offset, 0px) - 5.8rem);
-      height: min(565px, calc(var(--vh-real, 100dvh) - var(--kb-offset, 0px) - 5.8rem));
-      border-radius: 22px;
-      background: rgba(5, 9, 19, 0.96);
+      left: 50%;
+      top: 4.6rem;
+      bottom: auto;
+      z-index: 95;
+      width: min(420px, calc(100vw - 1.6rem));
+      height: min(470px, calc(var(--vh-real, 100dvh) - 5.4rem));
+      border-radius: 20px;
+      background: rgba(6, 10, 22, 0.98);
       border: 1px solid var(--border-cyan);
       backdrop-filter: blur(24px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       opacity: 0;
-      transform: translateY(14px) scale(0.97);
+      transform: translate(-50%, 10px) scale(0.98);
       pointer-events: none;
-      transition: opacity 0.24s ease, transform 0.24s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .ai-window.open {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate(-50%, 0) scale(1);
       pointer-events: auto;
     }
 
@@ -853,11 +853,13 @@
     }
 
     .ai-form {
-      padding: 0.75rem;
-      border-top: 1px solid rgba(147, 197, 253, 0.14);
+      flex-shrink: 0;
+      padding: 0.68rem 0.75rem;
+      border-top: 1px solid rgba(147, 197, 253, 0.18);
       display: flex;
+      align-items: center;
       gap: 0.5rem;
-      background: rgba(5, 8, 17, 0.95);
+      background: rgba(5, 8, 17, 0.99);
     }
 
     .ai-input {
@@ -1360,8 +1362,11 @@
       const ctx = galaxyCanvas.getContext("2d");
       let w = 0, h = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let stars = [];
+      let deepStars = [];
+      let spiralStars = [];
+      let dustParticles = [];
       let shootingStar = null;
+      let time = 0;
 
       function resize() {
         w = window.innerWidth;
@@ -1370,59 +1375,195 @@
         galaxyCanvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const total = Math.min(120, Math.floor((w * h) / 9500));
-        stars = Array.from({ length: total }, (_, idx) => ({
+        const starCount = Math.min(260, Math.floor((w * h) / 3600));
+        deepStars = Array.from({ length: starCount }, (_, idx) => {
+          const z = Math.random() * 0.85 + 0.15;
+          const palette = idx % 5 === 0
+            ? "103, 232, 249"
+            : idx % 7 === 0
+            ? "196, 181, 253"
+            : "255, 255, 255";
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            z,
+            r: (Math.random() * 1.45 + 0.35) * z,
+            a: Math.min(0.95, (Math.random() * 0.65 + 0.3) * (0.55 + z * 0.5)),
+            twinkleSpeed: Math.random() * 0.035 + 0.012,
+            phase: Math.random() * Math.PI * 2,
+            driftX: (Math.random() - 0.5) * 0.08 * z,
+            driftY: -(Math.random() * 0.14 + 0.03) * z,
+            color: palette
+          };
+        });
+
+        const arms = 3;
+        const spiralCount = Math.min(420, Math.floor((w * h) / 2400));
+        spiralStars = Array.from({ length: spiralCount }, (_, i) => {
+          const arm = i % arms;
+          const t = Math.pow(Math.random(), 0.72);
+          const radius = t * Math.min(w, h) * 0.56;
+          const baseAngle = (arm / arms) * Math.PI * 2 + t * 4.4;
+          const spread = (Math.random() - 0.5) * (0.48 - t * 0.18);
+          const yTilt = 0.44 + (Math.random() - 0.5) * 0.14;
+          const zDepth = Math.cos(baseAngle + spread) * 0.5 + 0.5;
+          const color = t < 0.22
+            ? "255, 255, 255"
+            : i % 4 === 0
+            ? "103, 232, 249"
+            : i % 3 === 0
+            ? "196, 181, 253"
+            : "240, 248, 255";
+          return {
+            radius,
+            baseAngle,
+            spread,
+            yTilt,
+            zDepth,
+            angularSpeed: (0.00042 / (0.35 + t * 0.95)),
+            r: (Math.random() * 1.65 + 0.4) * (0.65 + zDepth * 0.6),
+            a: Math.min(0.95, (0.28 + (1 - t * 0.45) * 0.62) * (0.6 + zDepth * 0.45)),
+            phase: Math.random() * Math.PI * 2,
+            color
+          };
+        });
+
+        dustParticles = Array.from({ length: 55 }, (_, i) => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.3 + 0.35,
-          a: Math.random() * 0.65 + 0.2,
-          vy: -(Math.random() * 0.12 + 0.03),
-          phase: Math.random() * Math.PI * 2,
-          color: idx % 3 === 0 ? "103, 232, 249" : idx % 3 === 1 ? "167, 139, 250" : "226, 232, 240"
+          r: Math.random() * 2.2 + 0.8,
+          a: Math.random() * 0.26 + 0.06,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.18,
+          color: i % 2 === 0 ? "103, 232, 249" : "167, 139, 250"
         }));
       }
 
-      let px = 0, py = 0;
+      let px = 0, py = 0, targetPx = 0, targetPy = 0;
       window.addEventListener("pointermove", (e) => {
         const nx = (e.clientX / Math.max(w, 1) - 0.5) * 2;
         const ny = (e.clientY / Math.max(h, 1) - 0.5) * 2;
-        px = nx * 16;
-        py = ny * 16;
-        document.documentElement.style.setProperty("--px", px.toFixed(1) + "px");
-        document.documentElement.style.setProperty("--py", py.toFixed(1) + "px");
+        targetPx = nx * 24;
+        targetPy = ny * 24;
       }, { passive: true });
 
       function tick() {
+        time += 1;
+        px += (targetPx - px) * 0.06;
+        py += (targetPy - py) * 0.06;
+        document.documentElement.style.setProperty("--px", px.toFixed(1) + "px");
+        document.documentElement.style.setProperty("--py", py.toFixed(1) + "px");
+
         ctx.clearRect(0, 0, w, h);
 
-        for (const s of stars) {
-          s.y += s.vy;
-          s.phase += 0.02;
-          if (s.y < -10) s.y = h + 10;
-          const alpha = s.a * (0.7 + 0.3 * Math.sin(s.phase));
+        const cx = w * 0.52 + px * 0.45;
+        const cy = h * 0.48 + py * 0.45;
+
+        const coreRadius = Math.min(w, h) * 0.28;
+        const coreGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreRadius);
+        coreGrad.addColorStop(0, "rgba(255, 255, 255, 0.22)");
+        coreGrad.addColorStop(0.28, "rgba(103, 232, 249, 0.11)");
+        coreGrad.addColorStop(0.62, "rgba(167, 139, 250, 0.06)");
+        coreGrad.addColorStop(1, "rgba(3, 4, 8, 0)");
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (const s of deepStars) {
+          s.x += s.driftX;
+          s.y += s.driftY;
+          s.phase += s.twinkleSpeed;
+          if (s.y < -12) { s.y = h + 12; s.x = Math.random() * w; }
+          if (s.x < -12) s.x = w + 12;
+          if (s.x > w + 12) s.x = -12;
+
+          const twinkle = 0.65 + 0.35 * Math.sin(s.phase);
+          const alpha = s.a * twinkle;
+          const sx = s.x + px * s.z * 0.7;
+          const sy = s.y + py * s.z * 0.7;
+
           ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(s.x + px * 0.2, s.y + py * 0.2, s.r, 0, Math.PI * 2);
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.z > 0.72 && twinkle > 0.88) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.22).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, s.r * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const tiltAngle = -0.34 + px * 0.004;
+        const cosT = Math.cos(tiltAngle);
+        const sinT = Math.sin(tiltAngle);
+
+        for (const g of spiralStars) {
+          const theta = g.baseAngle + time * g.angularSpeed + g.spread;
+          const rawX = Math.cos(theta) * g.radius;
+          const rawY = Math.sin(theta) * g.radius * g.yTilt;
+
+          const rotX = rawX * cosT - rawY * sinT;
+          const rotY = rawX * sinT + rawY * cosT;
+
+          const depthFactor = 0.75 + ((Math.sin(theta) + 1) * 0.5) * 0.45;
+          const sx = cx + rotX * depthFactor;
+          const sy = cy + rotY * depthFactor;
+
+          g.phase += 0.025;
+          const pulse = 0.75 + 0.25 * Math.sin(g.phase);
+          const alpha = g.a * pulse;
+
+          ctx.fillStyle = `rgba(${g.color}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, g.r * depthFactor, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        if (!shootingStar && Math.random() < 0.0025) {
+        for (const d of dustParticles) {
+          d.x += d.vx + px * 0.015;
+          d.y += d.vy + py * 0.015;
+          if (d.x < -10) d.x = w + 10;
+          if (d.x > w + 10) d.x = -10;
+          if (d.y < -10) d.y = h + 10;
+          if (d.y > h + 10) d.y = -10;
+
+          ctx.fillStyle = `rgba(${d.color}, ${d.a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!shootingStar && Math.random() < 0.004) {
           shootingStar = {
-            x: Math.random() * w * 0.7,
-            y: Math.random() * h * 0.35,
-            vx: 6.5,
-            vy: 3.2,
-            life: 28
+            x: Math.random() * w * 0.75 + w * 0.1,
+            y: Math.random() * h * 0.35 + 20,
+            vx: (Math.random() > 0.5 ? 1 : -1) * (6 + Math.random() * 3),
+            vy: 2.8 + Math.random() * 1.8,
+            life: 32
           };
         }
 
         if (shootingStar) {
-          ctx.strokeStyle = `rgba(103, 232, 249, ${(shootingStar.life / 28).toFixed(2)})`;
-          ctx.lineWidth = 1.5;
+          const grad = ctx.createLinearGradient(
+            shootingStar.x,
+            shootingStar.y,
+            shootingStar.x - shootingStar.vx * 6,
+            shootingStar.y - shootingStar.vy * 6
+          );
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(shootingStar.life / 32).toFixed(2)})`);
+          grad.addColorStop(0.5, `rgba(103, 232, 249, ${(shootingStar.life / 45).toFixed(2)})`);
+          grad.addColorStop(1, "rgba(167, 139, 250, 0)");
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.moveTo(shootingStar.x, shootingStar.y);
-          ctx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
+          ctx.lineTo(shootingStar.x - shootingStar.vx * 6, shootingStar.y - shootingStar.vy * 6);
           ctx.stroke();
+
           shootingStar.x += shootingStar.vx;
           shootingStar.y += shootingStar.vy;
           shootingStar.life -= 1;
@@ -1740,18 +1881,22 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
        ===================================================================== */
     function syncViewportForKeyboard() {
       const vv = window.visualViewport;
-      if (!vv) {
-        document.documentElement.style.setProperty("--vh-real", window.innerHeight + "px");
-        document.documentElement.style.setProperty("--kb-offset", "0px");
-        return;
-      }
+      const visibleHeight = vv ? vv.height : window.innerHeight;
+      const offsetTop = vv ? vv.offsetTop : 0;
       const layoutHeight = window.innerHeight;
-      const visibleBottom = vv.height + vv.offsetTop;
-      const kbOffset = Math.max(0, Math.round(layoutHeight - visibleBottom));
-      document.documentElement.style.setProperty("--vh-real", vv.height + "px");
+      const kbOffset = vv ? Math.max(0, Math.round(layoutHeight - (vv.height + vv.offsetTop))) : 0;
+
+      document.documentElement.style.setProperty("--vh-real", visibleHeight + "px");
       document.documentElement.style.setProperty("--kb-offset", kbOffset + "px");
-      if (aiWindow && aiWindow.classList.contains("open")) {
-        aiFeed.scrollTop = aiFeed.scrollHeight;
+
+      if (aiWindow) {
+        const topSafe = Math.max(72, Math.round(offsetTop + 72));
+        aiWindow.style.top = topSafe + "px";
+        const availableH = Math.max(240, Math.round(visibleHeight - topSafe - 14));
+        aiWindow.style.height = Math.min(480, availableH) + "px";
+        if (aiWindow.classList.contains("open")) {
+          aiFeed.scrollTop = aiFeed.scrollHeight;
+        }
       }
     }
 
