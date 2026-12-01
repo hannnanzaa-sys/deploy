@@ -20,10 +20,10 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inheri
 ::selection{background:#8b32df;color:white}
 #bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-5;opacity:.19;filter:brightness(.55) saturate(1.25)}
 .bg-overlay{position:fixed;inset:0;z-index:-4;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(113,36,181,.30),transparent 48%),radial-gradient(ellipse at 90% 80%,rgba(65,24,130,.22),transparent 45%),linear-gradient(180deg,rgba(8,4,16,.78),rgba(8,4,16,.91) 55%,#080410)}
-.aurora{position:fixed;inset:-35%;z-index:-3;pointer-events:none;filter:blur(75px);opacity:.65;background:conic-gradient(from 90deg at 50% 50%,transparent,rgba(126,34,206,.18),transparent,rgba(192,132,252,.16),transparent);animation:aurora 24s ease-in-out infinite alternate}
-@keyframes aurora{to{transform:translate(5%,3%) rotate(22deg) scale(1.08)}}
-#particles{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55}
-.cursor-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(192,132,252,.09),transparent 68%);transform:translate(-50%,-50%);display:none}
+.aurora{position:fixed;inset:-40%;z-index:-3;pointer-events:none;filter:blur(80px);opacity:.75;background:conic-gradient(from 90deg at 50% 50%,transparent,rgba(126,34,206,.22),transparent,rgba(192,132,252,.20),transparent,rgba(237,156,255,.12),transparent);animation:aurora 22s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(6%,4%) rotate(28deg) scale(1.12)}}
+#particles{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.85}
+.cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(192,132,252,.16),rgba(139,50,223,.06) 45%,transparent 70%);transform:translate(-50%,-50%);display:none}
 @media(pointer:fine){.cursor-glow{display:block}}
 .wrap{width:min(1120px,100%);padding-inline:24px;margin:auto}
 #bar{height:68px;position:sticky;top:0;z-index:100;background:rgba(9,5,18,.76);border-bottom:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);transition:.3s}
@@ -161,10 +161,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
 @media(max-width:390px){.wrap{padding-inline:15px}.brand{font-size:13px;letter-spacing:.14em}.brand img{width:32px;height:32px}.lang{padding:0 9px}.hero h1{font-size:47px}.hero-desc{font-size:14px}.actions .btn{padding:11px 13px;font-size:11px}.stat{padding:15px 7px}.stat strong{font-size:19px}.stat small{font-size:8px}.ai-model{max-width:145px}.reset{font-size:9px;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-.music-toggle{position:fixed;right:18px;bottom:18px;z-index:35;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line2);border-radius:999px;background:rgba(16,8,29,.88);backdrop-filter:blur(14px);color:var(--fg);font:600 10px var(--display);letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 28px #0006;transition:transform .2s,border-color .2s}
-.music-toggle:hover{transform:translateY(-2px);border-color:var(--violet)}
-.music-toggle[aria-pressed="true"]{color:#e9d5ff;border-color:#c084fc88}
-@media(max-width:390px){.music-toggle{right:12px;bottom:12px;padding:9px 11px}}
+/* Tombol musik disembunyikan — musik auto-unlock via interaksi */
+.music-toggle{display:none!important}
 
 /* Opening intro */
 .intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#080410;transition:opacity .9s var(--ease),visibility .9s}
@@ -197,8 +195,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
 <video id="bgVideo" autoplay muted loop playsinline preload="metadata">
   <source src="assets/background.mp4" type="video/mp4">
 </video>
-<audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
-<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" onclick="toggleMusic()">♫ MUSIC: OFF</button>
+<audio id="bgMusic" loop preload="auto" playsinline>
+  <source src="assets/music.mp3" type="audio/mpeg">
+  <source src="/assets/music.mp3" type="audio/mpeg">
+</audio>
 <div class="bg-overlay"></div><div class="aurora"></div><canvas id="particles"></canvas><div class="cursor-glow" id="cursorGlow"></div>
 
 <header id="bar">
@@ -399,56 +399,81 @@ function showWelcome(){
 function resetChat(){showWelcome()}
 function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
 function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
-async function setMusicPlaying(playing){
-  const audio=$('bgMusic'),button=$('musicToggle');
-  if(!audio||!button)return false;
-  try{
-    if(playing){
-      await audio.play();
-      button.textContent='♫ MUSIC: ON';
-      button.setAttribute('aria-pressed','true');
-      return true;
-    }else{
-      audio.pause();
-      button.textContent='♫ MUSIC: OFF';
-      button.setAttribute('aria-pressed','false');
-      return true;
-    }
-  }catch(err){
-    button.textContent='♫ TAP TO PLAY';
-    button.setAttribute('aria-pressed','false');
-    return false;
-  }
-}
-async function toggleMusic(){
-  const audio=$('bgMusic');
-  if(!audio)return;
-  await setMusicPlaying(audio.paused);
-}
+// Musik background — autoplay (muted dulu), unmute saat user sentuh/geser/klik
+window.__hanxStartMusic=(function(){
+  const audio=document.getElementById('bgMusic');
+  if(!audio) return function(){return Promise.resolve(false)};
 
-// Autoplay musik: coba langsung, jika diblokir browser tunggu interaksi pertama
-(function(){
-  const audio=$('bgMusic');
-  if(!audio)return;
-  audio.volume=0.55;
-  let unlocked=false;
-  async function tryPlay(){
-    if(unlocked||!audio.paused)return;
-    const ok=await setMusicPlaying(true);
-    if(ok){
-      unlocked=true;
-      window.removeEventListener('pointerdown',tryPlay);
-      window.removeEventListener('keydown',tryPlay);
-      window.removeEventListener('touchstart',tryPlay);
+  audio.loop=true;
+  audio.preload='auto';
+  audio.volume=0.7;
+  let playing=false;
+  let unmuted=false;
+  const events=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'];
+
+  function stopListening(){
+    events.forEach(ev=>{
+      window.removeEventListener(ev,unmuteNow,true);
+      document.removeEventListener(ev,unmuteNow,true);
+    });
+  }
+
+  // 1) Putar muted dulu (diizinkan browser)
+  async function playMuted(){
+    try{
+      if(audio.readyState<2) audio.load();
+      audio.muted=true;
+      audio.volume=0.7;
+      const p=audio.play();
+      if(p&&typeof p.then==='function') await p;
+      playing=!audio.paused;
+      return playing;
+    }catch(e){
+      return false;
     }
   }
-  // Coba autoplay segera setelah load
-  if(document.readyState==='complete')tryPlay();
-  else window.addEventListener('load',tryPlay,{once:true});
-  // Fallback: putar saat user pertama kali klik/tap/ketik
-  window.addEventListener('pointerdown',tryPlay,{passive:true});
-  window.addEventListener('keydown',tryPlay);
-  window.addEventListener('touchstart',tryPlay,{passive:true});
+
+  // 2) Unmute saat ada interaksi user
+  async function unmuteNow(){
+    if(unmuted) return true;
+    try{
+      if(!playing){
+        audio.muted=false;
+        const p=audio.play();
+        if(p&&typeof p.then==='function') await p;
+        playing=!audio.paused;
+      }else{
+        audio.muted=false;
+      }
+      if(!audio.paused){
+        unmuted=true;
+        audio.muted=false;
+        stopListening();
+        return true;
+      }
+      return false;
+    }catch(e){
+      return false;
+    }
+  }
+
+  events.forEach(ev=>{
+    window.addEventListener(ev,unmuteNow,{capture:true,passive:true});
+    document.addEventListener(ev,unmuteNow,{capture:true,passive:true});
+  });
+
+  async function boot(){
+    try{ audio.load(); }catch(e){}
+    await playMuted();
+    // Beberapa browser butuh retry
+    setTimeout(playMuted,600);
+    setTimeout(playMuted,1500);
+  }
+  if(document.readyState==='complete') boot();
+  else window.addEventListener('load',boot,{once:true});
+
+  // Dipanggil dari intro / eksternal
+  return unmuteNow;
 })();
 function sendMsg(){const input=$('chatInput'),text=input.value.trim();if(!text||isBusy)return;input.value='';input.style.height='';sendText(text)}
 async function sendText(text){
@@ -475,13 +500,89 @@ VIEWS.forEach(v=>viewObserver.observe($(v),{attributes:true,attributeFilter:['cl
 // Ambient cursor glow
 document.addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
 
-// Lightweight animated particles; respects reduced-motion preference.
+// Premium particle field — orbs, sparkles, connecting lines
 (function(){
-  const canvas=$('particles'),ctx=canvas.getContext('2d');let w,h,dots=[],raf;
+  const canvas=$('particles'),ctx=canvas.getContext('2d');
+  if(!canvas||!ctx)return;
+  let w,h,dots=[],orbs=[],raf,t=0;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:Math.min(55,Math.floor(w/8))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,a:Math.random()*.45+.12,s:Math.random()*.22+.06}))}
-  function draw(){ctx.clearRect(0,0,w,h);for(const p of dots){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(216,180,254,'+p.a+')';ctx.fill();if(!reduce){p.y-=p.s;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}}}if(!reduce)raf=requestAnimationFrame(draw)}
-  resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()});
+
+  function resize(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    w=innerWidth;h=innerHeight;
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(110,Math.floor(w/6));
+    dots=Array.from({length:count},()=>({
+      x:Math.random()*w,y:Math.random()*h,
+      r:Math.random()*1.8+.3,
+      a:Math.random()*.55+.15,
+      s:Math.random()*.35+.08,
+      drift:(Math.random()-.5)*.25,
+      pulse:Math.random()*Math.PI*2
+    }));
+    orbs=Array.from({length:Math.min(8,Math.floor(w/180))},()=>({
+      x:Math.random()*w,y:Math.random()*h,
+      r:Math.random()*40+25,
+      a:Math.random()*.08+.03,
+      vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.12
+    }));
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    t+=0.016;
+
+    for(const o of orbs){
+      const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      g.addColorStop(0,'rgba(168,85,247,'+(o.a+.02)+')');
+      g.addColorStop(0.5,'rgba(139,50,223,'+(o.a*.5)+')');
+      g.addColorStop(1,'rgba(139,50,223,0)');
+      ctx.beginPath();ctx.fillStyle=g;ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();
+      if(!reduce){
+        o.x+=o.vx;o.y+=o.vy;
+        if(o.x<-o.r)o.x=w+o.r;if(o.x>w+o.r)o.x=-o.r;
+        if(o.y<-o.r)o.y=h+o.r;if(o.y>h+o.r)o.y=-o.r;
+      }
+    }
+
+    for(let i=0;i<dots.length;i++){
+      for(let j=i+1;j<dots.length;j++){
+        const a=dots[i],b=dots[j];
+        const dx=a.x-b.x,dy=a.y-b.y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<110){
+          ctx.beginPath();
+          ctx.strokeStyle='rgba(192,132,252,'+(0.12*(1-dist/110))+')';
+          ctx.lineWidth=0.6;
+          ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+
+    for(const p of dots){
+      const pulse=0.65+Math.sin(t*2+p.pulse)*0.35;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);
+      ctx.fillStyle='rgba(232,200,255,'+(p.a*pulse)+')';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r*0.4,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,'+(p.a*0.5)+')';
+      ctx.fill();
+      if(!reduce){
+        p.y-=p.s;
+        p.x+=p.drift+Math.sin(t+p.pulse)*0.15;
+        if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}
+        if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;
+      }
+    }
+
+    if(!reduce) raf=requestAnimationFrame(draw);
+  }
+
+  resize();draw();
+  addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()});
 })();
 
 // Special opening intro for HANX HUB
@@ -490,10 +591,22 @@ document.addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left
   if(!intro)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const delay=reduce?400:2400;
-  setTimeout(()=>{
+  let closed=false;
+
+  function closeIntro(){
+    if(closed)return;
+    closed=true;
+    // Interaksi user → unlock musik
+    if(typeof window.__hanxStartMusic==='function') window.__hanxStartMusic();
     intro.classList.add('hide');
     setTimeout(()=>intro.remove(),1000);
-  },delay);
+  }
+
+  // Klik / tap intro juga langsung unlock musik & tutup
+  intro.addEventListener('pointerdown',closeIntro,{passive:true});
+  intro.addEventListener('click',closeIntro,{passive:true});
+
+  setTimeout(closeIntro,delay);
 })();
 </script>
 </body>
