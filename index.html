@@ -3,37 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HANX HUB — Luau Engineering &amp; Script Studio</title>
+  <title>HANX HUB — Luxury Luau Engineering &amp; Script Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-midnight: #04060c;
-      --bg-navy: #080d1a;
-      --bg-slate: #0d1526;
+      --bg-void: #030408;
+      --bg-midnight: #050812;
+      --bg-navy: #091022;
       --surface-glass: rgba(9, 14, 28, 0.68);
-      --surface-card: rgba(11, 18, 34, 0.74);
-      --surface-elevated: rgba(16, 25, 46, 0.88);
-      --border-subtle: rgba(148, 184, 255, 0.14);
-      --border-glow: rgba(103, 232, 249, 0.34);
-      --border-violet: rgba(167, 139, 250, 0.32);
+      --surface-elevated: rgba(14, 22, 42, 0.84);
+      --border-hairline: rgba(147, 197, 253, 0.16);
+      --border-cyan: rgba(103, 232, 249, 0.36);
+      --border-violet: rgba(167, 139, 250, 0.34);
 
       --text-primary: #f5f8ff;
-      --text-secondary: rgba(214, 224, 245, 0.82);
-      --text-muted: rgba(154, 170, 204, 0.66);
+      --text-secondary: rgba(218, 228, 248, 0.82);
+      --text-muted: rgba(156, 173, 208, 0.65);
 
       --ice-blue: #93c5fd;
-      --cyan-glow: #38bdf8;
-      --cyan-bright: #67e8f9;
-      --silver-white: #e2e8f0;
-      --soft-violet: #a78bfa;
-      --soft-violet-light: #ddd6fe;
+      --cyan: #67e8f9;
+      --cyan-mid: #38bdf8;
+      --silver: #e2e8f0;
+      --violet: #a78bfa;
+      --violet-soft: #ddd6fe;
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -41,7 +38,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-midnight);
+      background-color: var(--bg-void);
       color: var(--text-primary);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
@@ -49,7 +46,7 @@
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-midnight);
+      background-color: var(--bg-void);
       color: var(--text-primary);
       overflow-x: hidden;
       line-height: 1.65;
@@ -57,18 +54,18 @@
     }
 
     /* =====================================================================
-       1. FULL-SCREEN BACKGROUND VIDEO + GALAXY PARALLAX ACROSS ALL SECTIONS
+       1. FULL-SCREEN BACKGROUND VIDEO (/assets/background.mp4) + GALAXY
        ===================================================================== */
-    .bg-media-layer {
+    .cinema-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background-color: var(--bg-midnight);
+      background: radial-gradient(ellipse 90% 70% at 50% 35%, #0d1630 0%, #050812 58%, #020307 100%);
       pointer-events: none;
     }
 
-    .bg-video {
+    .bg-video-media {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -79,8 +76,8 @@
       transform: translate(-50%, -50%) translate3d(calc(var(--px, 0px) * 0.25), calc(var(--py, 0px) * 0.25), 0) scale(1.03);
       object-fit: cover;
       opacity: 0.72;
-      filter: saturate(1.12) contrast(1.06) brightness(0.84);
-      transition: transform 0.22s ease-out, opacity 0.4s ease;
+      filter: saturate(1.15) contrast(1.06) brightness(0.84);
+      transition: transform 0.2s ease-out, opacity 0.4s ease;
     }
 
     #galaxyCanvas {
@@ -88,49 +85,49 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.62;
+      display: block;
+      opacity: 0.68;
       mix-blend-mode: screen;
     }
 
-    .bg-ambient-lighting {
+    .nebula-layer {
       position: absolute;
-      inset: -12%;
+      inset: -14%;
       background:
-        radial-gradient(ellipse 75% 55% at 50% 22%, rgba(56, 189, 248, 0.14), transparent 64%),
-        radial-gradient(ellipse 65% 50% at 18% 72%, rgba(167, 139, 250, 0.14), transparent 62%),
-        radial-gradient(ellipse 60% 50% at 84% 66%, rgba(147, 197, 253, 0.11), transparent 60%);
-      filter: blur(28px);
+        radial-gradient(ellipse 70% 50% at 22% 28%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 78% 36%, rgba(167, 139, 250, 0.16), transparent 64%),
+        radial-gradient(ellipse 75% 50% at 52% 80%, rgba(147, 197, 253, 0.12), transparent 65%);
+      filter: blur(32px);
       transform: translate3d(calc(var(--px, 0px) * -0.4), calc(var(--py, 0px) * -0.4), 0);
-      animation: ambientSweep 18s ease-in-out infinite alternate;
+      animation: nebulaDrift 20s ease-in-out infinite alternate;
     }
 
-    /* Translucent atmospheric scrim (never solid black so video stays visible) */
-    .bg-scrim {
+    /* Transparent overlay so video & galaxy remain clearly visible across all sections */
+    .transparent-overlay {
       position: absolute;
       inset: 0;
       background:
         linear-gradient(
           180deg,
-          rgba(4, 6, 12, 0.56) 0%,
-          rgba(6, 10, 22, 0.34) 45%,
-          rgba(5, 8, 18, 0.46) 78%,
-          rgba(4, 6, 12, 0.72) 100%
+          rgba(3, 4, 8, 0.56) 0%,
+          rgba(5, 8, 18, 0.32) 45%,
+          rgba(4, 7, 15, 0.44) 78%,
+          rgba(3, 4, 8, 0.72) 100%
         );
     }
 
-    @keyframes ambientSweep {
-      0% { opacity: 0.78; }
+    @keyframes nebulaDrift {
+      0% { opacity: 0.82; }
       100% { opacity: 1; }
     }
 
-    /* All page UI sits cleanly above background layer */
-    .site-chrome {
+    .site-layer {
       position: relative;
       z-index: 10;
     }
 
     /* =====================================================================
-       2. NAVBAR (PRESERVING SMALL LOGO TOP-LEFT, LANG ID/EN, MUSIC & MENU)
+       2. NAVBAR (CONSISTENT /assets/logo.png TOP-LEFT + LANG + MENU)
        ===================================================================== */
     .navbar {
       position: fixed;
@@ -143,13 +140,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(5, 8, 18, 0.58);
+      background: rgba(4, 6, 14, 0.62);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(148, 184, 255, 0.12);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.12);
     }
 
-    .nav-brand {
+    .brand-link {
       display: inline-flex;
       align-items: center;
       gap: 0.68rem;
@@ -158,52 +155,59 @@
       flex-shrink: 0;
     }
 
-    .nav-logo-badge {
-      width: 36px;
-      height: 36px;
+    .brand-logo-wrap {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(145deg, rgba(18, 28, 52, 0.92), rgba(8, 12, 24, 0.95));
-      border: 1px solid rgba(103, 232, 249, 0.35);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      background: rgba(10, 16, 32, 0.88);
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 0 16px rgba(103, 232, 249, 0.18);
+      overflow: hidden;
       display: grid;
       place-items: center;
     }
 
-    .nav-brand-copy {
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-meta {
       display: flex;
       flex-direction: column;
       line-height: 1.08;
     }
 
-    .nav-brand-name {
+    .brand-name {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       letter-spacing: 0.15em;
       color: #ffffff;
     }
 
-    .nav-brand-sub {
-      font-size: 0.55rem;
+    .brand-sub {
+      font-size: 0.56rem;
       font-weight: 600;
       letter-spacing: 0.2em;
       color: var(--ice-blue);
-      opacity: 0.85;
       margin-top: 2px;
     }
 
-    .nav-actions {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.52rem;
     }
 
-    .icon-chip {
+    .pill-btn {
       height: 36px;
-      padding: 0 0.72rem;
+      padding: 0 0.78rem;
       border-radius: 999px;
-      background: rgba(12, 19, 36, 0.72);
-      border: 1px solid var(--border-subtle);
+      background: rgba(11, 18, 36, 0.78);
+      border: 1px solid var(--border-hairline);
       color: var(--text-secondary);
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.72rem;
@@ -211,159 +215,140 @@
       letter-spacing: 0.08em;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 0.35rem;
       cursor: pointer;
-      transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    .icon-chip:hover {
-      border-color: var(--border-glow);
+    .pill-btn:hover {
+      border-color: var(--border-cyan);
       color: #ffffff;
-      background: rgba(20, 31, 58, 0.85);
     }
 
-    .icon-chip.active-audio {
-      border-color: rgba(103, 232, 249, 0.5);
-      color: var(--cyan-bright);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
-    }
-
-    .lang-seg .active-lang {
-      color: #ffffff;
+    .pill-btn .active-code {
+      color: var(--cyan);
       font-weight: 700;
     }
 
-    .menu-trigger {
+    .hamburger-trigger {
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: rgba(12, 19, 36, 0.78);
-      border: 1px solid var(--border-subtle);
+      background: rgba(11, 18, 36, 0.82);
+      border: 1px solid var(--border-hairline);
       color: #ffffff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: border-color 0.22s ease, background 0.22s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .menu-trigger:hover {
-      border-color: var(--border-glow);
-      background: rgba(22, 34, 62, 0.9);
+    .hamburger-trigger:hover {
+      border-color: var(--border-cyan);
       transform: scale(1.03);
     }
 
     /* =====================================================================
-       3. FULL-FEATURED HAMBURGER DRAWER (SCROLLABLE, GLASS, GALAXY ACCENT)
+       3. FULL HAMBURGER MENU DRAWER (ALL SECTIONS & LINKS POPULATED)
        ===================================================================== */
-    .drawer-scrim {
+    .drawer-overlay {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(2, 4, 10, 0.66);
+      background: rgba(2, 3, 8, 0.68);
       backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.26s ease;
     }
 
-    .drawer-scrim.open {
+    .drawer-overlay.open {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .drawer-aside {
+    .drawer-panel {
       position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
       z-index: 90;
-      width: min(340px, 88vw);
-      background: linear-gradient(165deg, rgba(9, 15, 30, 0.94) 0%, rgba(6, 9, 20, 0.97) 100%);
-      border-left: 1px solid rgba(103, 232, 249, 0.2);
-      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.72);
+      width: min(345px, 88vw);
+      background: linear-gradient(170deg, rgba(8, 14, 28, 0.96), rgba(4, 7, 16, 0.98));
+      border-left: 1px solid var(--border-cyan);
+      box-shadow: -22px 0 64px rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(24px);
       display: flex;
       flex-direction: column;
       transform: translateX(102%);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .drawer-aside.open {
+    .drawer-panel.open {
       transform: translateX(0);
     }
 
     .drawer-top {
-      padding: 1.15rem 1.25rem;
-      border-bottom: 1px solid rgba(148, 184, 255, 0.12);
+      padding: 1.1rem 1.2rem;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
     }
 
-    .drawer-top-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--cyan-bright);
+    .drawer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
 
-    .drawer-close {
+    .close-icon-btn {
       width: 34px;
       height: 34px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .drawer-close:hover {
-      background: rgba(255, 255, 255, 0.14);
-      transform: rotate(90deg);
-    }
-
-    .drawer-scroll {
+    .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 1rem 1.15rem 1.5rem;
+      padding: 1rem 1.15rem 1.6rem;
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
       -webkit-overflow-scrolling: touch;
     }
 
-    .drawer-group-label {
+    .drawer-sec-label {
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 0 0.5rem 0.4rem;
+      color: var(--cyan);
+      padding: 0 0.45rem 0.38rem;
     }
 
-    .drawer-list {
+    .drawer-menu-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.32rem;
+      gap: 0.3rem;
     }
 
-    .drawer-link {
+    .drawer-item-link {
       width: 100%;
       padding: 0.72rem 0.85rem;
       border-radius: 12px;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-secondary);
-      font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
@@ -374,635 +359,525 @@
       transition: all 0.2s ease;
     }
 
-    .drawer-link-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.72rem;
-    }
-
-    .drawer-link:hover,
-    .drawer-link:active {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(103, 232, 249, 0.25);
+    .drawer-item-link:hover,
+    .drawer-item-link.active {
+      background: rgba(103, 232, 249, 0.1);
+      border-color: rgba(103, 232, 249, 0.26);
       color: #ffffff;
-      transform: translateX(3px);
-    }
-
-    .drawer-link.is-active {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.12));
-      border-color: rgba(103, 232, 249, 0.35);
-      color: #ffffff;
-    }
-
-    .drawer-audio-card {
-      padding: 0.9rem;
-      border-radius: 14px;
-      background: rgba(13, 22, 42, 0.78);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .drawer-audio-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .vol-slider {
-      width: 100%;
-      accent-color: var(--cyan-bright);
-      cursor: pointer;
     }
 
     /* =====================================================================
-       4. HERO SECTION (NO CENTER LOGO, EDITORIAL LUXURY + VIDEO SHOWCASE)
+       4. HERO SECTION (NO CENTER LOGO, EDITORIAL LUXURY + ASYMMETRIC STAGE)
        ===================================================================== */
     .hero-section {
-      position: relative;
       min-height: 100svh;
-      padding: 6.4rem 1.35rem 3.5rem;
+      padding: 6.4rem 1.25rem 3.4rem;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .hero-container {
+    .hero-grid {
       width: 100%;
-      max-width: 820px;
-      display: flex;
-      flex-direction: column;
+      max-width: 1060px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 1.6rem;
       align-items: center;
-      text-align: center;
-      gap: 1.25rem;
-      transform: translate3d(calc(var(--px, 0px) * -0.25), calc(var(--py, 0px) * -0.25), 0);
-      transition: transform 0.2s ease-out;
+      transform: translate3d(calc(var(--px, 0px) * -0.22), calc(var(--py, 0px) * -0.22), 0);
     }
 
-    .hero-tag {
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.58rem;
-      padding: 0.42rem 1rem;
+      gap: 0.55rem;
+      padding: 0.38rem 0.92rem;
       border-radius: 999px;
-      background: rgba(8, 14, 28, 0.62);
-      border: 1px solid rgba(147, 197, 253, 0.24);
-      backdrop-filter: blur(12px);
+      background: rgba(8, 14, 28, 0.68);
+      border: 1px solid rgba(103, 232, 249, 0.26);
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.66rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ice-blue);
-      animation: revealUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      color: var(--cyan);
+      margin-bottom: 0.9rem;
     }
 
-    .live-beacon {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cyan-bright);
-      box-shadow: 0 0 12px var(--cyan-glow);
-      animation: beaconPulse 2.8s ease-in-out infinite;
-    }
-
-    @keyframes beaconPulse {
-      0%, 100% { opacity: 0.55; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.25); }
-    }
-
-    .hero-title {
+    .hero-h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.1rem, 8.2vw, 4.35rem);
+      font-size: clamp(2.15rem, 6.2vw, 3.85rem);
       font-weight: 700;
-      line-height: 1.06;
+      line-height: 1.07;
       letter-spacing: -0.03em;
       color: #ffffff;
-      max-width: 15ch;
-      text-shadow: 0 14px 42px rgba(0, 0, 0, 0.72);
-      animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+      text-shadow: 0 12px 38px rgba(0, 0, 0, 0.72);
     }
 
-    .hero-title .italic-accent {
-      font-family: "Cormorant Garamond", Georgia, serif;
+    .hero-h1 em {
+      font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
-      font-weight: 600;
-      font-size: 1.18em;
-      letter-spacing: -0.01em;
-      background: linear-gradient(120deg, #ffffff 0%, #bae6fd 48%, #c4b5fd 100%);
+      font-weight: 400;
+      font-size: 1.15em;
+      background: linear-gradient(125deg, #ffffff 0%, #67e8f9 50%, #c4b5fd 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .hero-subtitle {
+    .hero-desc {
+      margin-top: 0.95rem;
       max-width: 46ch;
-      font-size: clamp(0.92rem, 2.5vw, 1.06rem);
+      font-size: 0.95rem;
       color: var(--text-secondary);
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
-      animation: revealUp 1.14s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
     }
 
-    .hero-cta-row {
-      margin-top: 0.25rem;
+    .hero-btns {
+      margin-top: 1.35rem;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      animation: revealUp 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+      gap: 0.7rem;
     }
 
-    .btn-ice {
-      padding: 0.8rem 1.4rem;
+    .btn-primary-lux {
+      padding: 0.78rem 1.35rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, #f8fafc 0%, #bae6fd 65%, #ddd6fe 100%);
-      color: #050914;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 65%, #ddd6fe 100%);
+      color: #040712;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.24);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s ease;
     }
 
-    .btn-ice:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(103, 232, 249, 0.36);
-    }
+    .btn-primary-lux:hover { transform: translateY(-2px); }
 
-    .btn-glass {
-      padding: 0.8rem 1.3rem;
+    .btn-secondary-glass {
+      padding: 0.78rem 1.25rem;
       border-radius: 999px;
-      background: rgba(9, 15, 28, 0.66);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 15, 30, 0.72);
+      border: 1px solid var(--border-hairline);
       color: var(--text-primary);
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       cursor: pointer;
-      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-glass:hover {
-      border-color: var(--border-glow);
-      background: rgba(16, 26, 48, 0.84);
+    .btn-secondary-glass:hover {
+      border-color: var(--border-cyan);
       transform: translateY(-2px);
     }
 
-    .hero-stats {
-      margin-top: 1.1rem;
+    /* =====================================================================
+       5. MUSIC PLAYER USING /assets/thumbnail.jpg & /assets/music.mp3
+       ===================================================================== */
+    .music-deck {
+      padding: 1.15rem;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(11, 18, 36, 0.82), rgba(7, 11, 24, 0.88));
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .music-top-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .music-cover-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      background: #070c1a;
+      flex-shrink: 0;
+    }
+
+    .music-cover-img {
       width: 100%;
-      max-width: 640px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.68rem;
-      animation: revealUp 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
-    }
-
-    .stat-box {
-      padding: 0.82rem 0.65rem;
-      border-radius: 15px;
-      background: rgba(7, 12, 24, 0.56);
-      border: 1px solid rgba(148, 184, 255, 0.14);
-      backdrop-filter: blur(14px);
-    }
-
-    .stat-value {
+      height: 100%;
+      object-fit: cover;
       display: block;
+    }
+
+    .music-track-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .music-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .music-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1rem;
       font-weight: 700;
       color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .stat-caption {
-      display: block;
-      font-size: 0.68rem;
+    .music-sub {
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    @keyframes revealUp {
-      from { opacity: 0; transform: translate3d(0, 16px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    .visualizer-bars {
+      height: 28px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 0.25rem 0.5rem;
+      border-radius: 10px;
+      background: rgba(3, 6, 14, 0.7);
+      border: 1px solid rgba(147, 197, 253, 0.1);
+    }
+
+    .viz-bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--cyan), var(--violet));
+      transition: height 0.18s ease;
+    }
+
+    .music-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .ctrl-btn {
+      padding: 0.48rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      color: #ffffff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+    .vol-range {
+      flex: 1;
+      accent-color: var(--cyan);
+      cursor: pointer;
     }
 
     /* =====================================================================
-       5. DISTINCT SECTION CHARACTERS ACROSS FULL WEBSITE
+       6. SECTIONS & MEMBERSHIP (FREE / PAID / VIP COMING SOON)
        ===================================================================== */
-    .page-section {
-      position: relative;
-      max-width: 1020px;
+    .content-section {
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 4.2rem 1.25rem;
+      padding: 3.8rem 1.25rem;
     }
 
-    .section-header {
-      margin-bottom: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+    .sec-head {
+      margin-bottom: 1.5rem;
     }
 
-    .section-eyebrow {
+    .sec-kicker {
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--cyan-bright);
+      color: var(--cyan);
     }
 
-    .section-heading {
+    .sec-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.5rem, 4.6vw, 2.25rem);
+      font-size: clamp(1.5rem, 4.4vw, 2.2rem);
       font-weight: 700;
-      letter-spacing: -0.025em;
-      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-top: 0.25rem;
     }
 
-    .section-heading em {
-      font-family: "Cormorant Garamond", Georgia, serif;
+    .sec-title em {
+      font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
-      color: var(--soft-violet-light);
-      font-weight: 600;
+      color: var(--violet-soft);
+      font-weight: 400;
     }
 
-    .grid-2 {
+    .grid-cols-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.05rem;
+    }
+
+    .grid-cols-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.1rem;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .luxury-panel {
-      padding: 1.4rem;
+    .panel-card {
+      padding: 1.35rem;
       border-radius: 20px;
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hairline);
       backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      gap: 0.9rem;
+      transition: transform 0.24s ease, border-color 0.24s ease;
     }
 
-    .luxury-panel:hover {
+    .panel-card:hover {
       transform: translateY(-3px);
-      border-color: var(--border-glow);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      border-color: var(--border-cyan);
     }
 
-    /* Distinct accent on Updates & About */
-    .updates-panel {
-      border-left: 3px solid var(--soft-violet);
-    }
-
-    .code-snippet {
-      padding: 0.72rem 0.85rem;
-      border-radius: 12px;
-      background: rgba(4, 7, 15, 0.84);
-      border: 1px solid rgba(147, 197, 253, 0.14);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--cyan-bright);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .pill-tag {
+    .status-pill {
       display: inline-flex;
-      align-items: center;
       width: fit-content;
-      padding: 0.25rem 0.65rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 999px;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(103, 232, 249, 0.24);
-      color: var(--cyan-bright);
     }
 
-    .pill-tag.violet {
+    .status-active {
+      background: rgba(103, 232, 249, 0.14);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      color: var(--cyan);
+    }
+
+    .status-soon {
       background: rgba(167, 139, 250, 0.14);
-      border-color: rgba(167, 139, 250, 0.28);
-      color: var(--soft-violet-light);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: var(--violet-soft);
     }
 
-    .action-btn {
-      padding: 0.52rem 0.92rem;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(103, 232, 249, 0.34);
-      color: #ffffff;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .action-btn:hover {
-      background: rgba(56, 189, 248, 0.26);
-      transform: translateY(-1px);
+    .code-line {
+      padding: 0.68rem 0.8rem;
+      border-radius: 11px;
+      background: rgba(3, 6, 14, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.14);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      overflow-x: auto;
+      white-space: nowrap;
     }
 
     /* =====================================================================
-       6. HANX AI FUTURISTIC AVATAR & INTELLIGENT ASSISTANT INTERFACE
+       7. HANX AI FUTURISTIC AVATAR & INTELLIGENT ASSISTANT
        ===================================================================== */
-    .ai-orb-avatar {
+    .ai-avatar {
       position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.25), rgba(167, 139, 250, 0.14) 55%, #060a14 95%);
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: radial-gradient(circle at 30% 25%, rgba(103, 232, 249, 0.24), rgba(167, 139, 250, 0.16) 55%, #050814 95%);
       border: 1px solid rgba(103, 232, 249, 0.45);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.28), inset 0 0 12px rgba(167, 139, 250, 0.22);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.24);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       overflow: hidden;
     }
 
-    .ai-orb-avatar::before {
-      content: "";
-      position: absolute;
-      inset: -35%;
-      background: conic-gradient(from 0deg, transparent 0%, rgba(103, 232, 249, 0.42) 22%, transparent 48%, rgba(167, 139, 250, 0.38) 76%, transparent 100%);
-      animation: orbSpin 6.5s linear infinite;
-    }
-
-    .ai-orb-avatar svg {
-      position: relative;
-      z-index: 1;
-    }
-
-    .ai-orb-avatar.mini {
+    .ai-avatar.sm {
       width: 30px;
       height: 30px;
       border-radius: 9px;
     }
 
-    @keyframes orbSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    .ai-float-btn {
+    .ai-fab {
       position: fixed;
       right: 1.1rem;
       bottom: 1.1rem;
       z-index: 70;
       display: inline-flex;
       align-items: center;
-      gap: 0.68rem;
-      padding: 0.48rem 0.96rem 0.48rem 0.5rem;
+      gap: 0.65rem;
+      padding: 0.46rem 0.95rem 0.46rem 0.48rem;
       border-radius: 999px;
-      background: rgba(8, 13, 26, 0.88);
-      border: 1px solid rgba(103, 232, 249, 0.36);
+      background: rgba(7, 12, 24, 0.9);
+      border: 1px solid var(--border-cyan);
       backdrop-filter: blur(18px);
       color: #ffffff;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 24px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
       cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
-    .ai-float-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan-bright);
-    }
-
-    .ai-float-meta {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      line-height: 1.15;
-    }
-
-    .ai-float-name {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .ai-float-sub {
-      font-size: 0.64rem;
-      color: var(--cyan-bright);
-    }
-
-    .ai-drawer-window {
+    .ai-window {
       position: fixed;
       right: 1.1rem;
-      bottom: 4.9rem;
+      bottom: 4.8rem;
       z-index: 75;
-      width: min(410px, calc(100vw - 2.2rem));
-      height: min(560px, 76svh);
+      width: min(415px, calc(100vw - 2.2rem));
+      height: min(565px, 76svh);
       border-radius: 22px;
-      background: rgba(6, 10, 20, 0.95);
-      border: 1px solid rgba(103, 232, 249, 0.34);
+      background: rgba(5, 9, 19, 0.96);
+      border: 1px solid var(--border-cyan);
       backdrop-filter: blur(24px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       opacity: 0;
-      transform: translateY(16px) scale(0.97);
+      transform: translateY(14px) scale(0.97);
       pointer-events: none;
-      transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.24s ease, transform 0.24s ease;
     }
 
-    .ai-drawer-window.open {
+    .ai-window.open {
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
-    .ai-win-head {
-      padding: 0.9rem 1rem;
-      border-bottom: 1px solid rgba(148, 184, 255, 0.14);
+    .ai-head {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(12, 19, 36, 0.72);
-      flex-shrink: 0;
+      background: rgba(11, 18, 36, 0.75);
     }
 
-    .ai-win-body {
+    .ai-feed {
       flex: 1;
-      padding: 0.95rem;
+      padding: 0.9rem;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.78rem;
       -webkit-overflow-scrolling: touch;
     }
 
-    .ai-welcome-card {
+    .ai-welcome-box {
       padding: 0.85rem 0.95rem;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(16, 26, 48, 0.85), rgba(19, 17, 42, 0.75));
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(14, 24, 46, 0.88), rgba(20, 17, 44, 0.78));
       border: 1px solid rgba(103, 232, 249, 0.22);
       font-size: 0.82rem;
-      line-height: 1.6;
     }
 
-    .ai-welcome-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 0.25rem;
-    }
-
-    .suggestions-wrap {
+    .suggest-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.42rem;
-      margin-top: 0.2rem;
+      gap: 0.4rem;
     }
 
-    .suggest-chip {
-      padding: 0.42rem 0.72rem;
+    .suggest-btn {
+      padding: 0.4rem 0.7rem;
       border-radius: 999px;
-      background: rgba(14, 22, 42, 0.85);
+      background: rgba(12, 20, 38, 0.88);
       border: 1px solid rgba(147, 197, 253, 0.22);
       color: var(--ice-blue);
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .suggest-chip:hover {
-      border-color: var(--cyan-bright);
-      background: rgba(24, 38, 70, 0.95);
+    .suggest-btn:hover {
+      border-color: var(--cyan);
       color: #ffffff;
     }
 
-    .chat-msg {
+    .ai-msg {
       display: flex;
       align-items: flex-start;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
-    .chat-msg.user {
-      justify-content: flex-end;
-    }
+    .ai-msg.user { justify-content: flex-end; }
 
-    .bubble {
+    .ai-bubble {
       max-width: 82%;
-      padding: 0.72rem 0.9rem;
+      padding: 0.7rem 0.88rem;
       border-radius: 15px;
       font-size: 0.82rem;
-      line-height: 1.58;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 184, 255, 0.16);
+      line-height: 1.56;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(147, 197, 253, 0.16);
       color: var(--text-primary);
       word-break: break-word;
     }
 
-    .chat-msg.user .bubble {
-      background: linear-gradient(135deg, #2563eb, #6d28d9);
+    .ai-msg.user .ai-bubble {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
       border-color: transparent;
       color: #ffffff;
     }
 
-    .bubble ul {
-      padding-left: 1.15rem;
-      margin: 0.35rem 0;
-    }
-
-    .bubble code {
+    .ai-bubble ul { padding-left: 1.15rem; margin: 0.3rem 0; }
+    .ai-bubble code {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.74rem;
-      padding: 0.1rem 0.35rem;
+      padding: 0.1rem 0.34rem;
       border-radius: 5px;
       background: rgba(2, 5, 12, 0.72);
-      color: var(--cyan-bright);
+      color: var(--cyan);
     }
 
-    .typing-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 0;
-    }
-
-    .typing-dots span {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cyan-bright);
-      animation: typingBounce 1.2s infinite ease-in-out;
-    }
-
-    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
-    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
-
-    @keyframes typingBounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
-      40% { transform: translateY(-4px); opacity: 1; }
-    }
-
-    .ai-win-form {
+    .ai-form {
       padding: 0.75rem;
-      border-top: 1px solid rgba(148, 184, 255, 0.14);
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
       display: flex;
       gap: 0.5rem;
-      background: rgba(6, 9, 18, 0.94);
-      flex-shrink: 0;
+      background: rgba(5, 8, 17, 0.95);
     }
 
-    .ai-win-input {
+    .ai-input {
       flex: 1;
       min-height: 42px;
-      padding: 0.65rem 0.88rem;
+      padding: 0.65rem 0.85rem;
       border-radius: 12px;
-      background: rgba(15, 22, 40, 0.95);
-      border: 1px solid rgba(148, 184, 255, 0.18);
+      background: rgba(14, 21, 38, 0.95);
+      border: 1px solid rgba(147, 197, 253, 0.2);
       color: #ffffff;
-      font-family: inherit;
       font-size: 0.88rem;
       outline: none;
     }
 
-    .ai-win-input:focus {
-      border-color: var(--cyan-bright);
-    }
+    .ai-input:focus { border-color: var(--cyan); }
 
-    .ai-win-send {
+    .ai-send {
       min-height: 42px;
       padding: 0 1rem;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--cyan-bright), var(--soft-violet));
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
       border: none;
-      color: #050814;
+      color: #040712;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.8rem;
       font-weight: 700;
@@ -1014,16 +889,16 @@
       z-index: 10;
       text-align: center;
       padding: 2.5rem 1.25rem 5.8rem;
-      border-top: 1px solid rgba(148, 184, 255, 0.1);
+      border-top: 1px solid rgba(147, 197, 253, 0.12);
       color: var(--text-muted);
       font-size: 0.78rem;
     }
 
-    @media (max-width: 540px) {
-      .hero-stats {
+    @media (max-width: 820px) {
+      .hero-grid {
         grid-template-columns: 1fr;
       }
-      .nav-brand-sub {
+      .brand-sub {
         display: none;
       }
     }
@@ -1038,13 +913,13 @@
 </head>
 <body>
   <!-- ===================================================================
-       BACKGROUND VIDEO (Background.mp4) + GALAXY CANVAS ACROSS ENTIRE SITE
+       BACKGROUND VIDEO (/assets/background.mp4) + GALAXY LAYER
        =================================================================== -->
-  <div class="bg-media-layer" aria-hidden="true">
+  <div class="cinema-backdrop" aria-hidden="true">
     <video
       id="bgVideo"
-      class="bg-video"
-      src="Background.mp4"
+      class="bg-video-media"
+      src="/assets/background.mp4"
       autoplay
       muted
       loop
@@ -1052,51 +927,36 @@
       preload="auto"
     ></video>
     <canvas id="galaxyCanvas"></canvas>
-    <div class="bg-ambient-lighting"></div>
-    <div class="bg-scrim"></div>
+    <div class="nebula-layer"></div>
+    <div class="transparent-overlay"></div>
   </div>
 
-  <!-- Background Audio Element (auto-unlocked on first gesture if browser blocks autoplay) -->
-  <audio id="bgMusic" src="background-music.mp3" loop preload="auto"></audio>
+  <!-- Background Audio (/assets/music.mp3) -->
+  <audio id="bgAudio" src="/assets/music.mp3" loop preload="auto"></audio>
 
-  <div class="site-chrome">
+  <div class="site-layer">
     <!-- =================================================================
-         NAVBAR (SMALL HANX HUB LOGO TOP-LEFT + LANGUAGE + AUDIO + MENU)
+         NAVBAR (CONSISTENT /assets/logo.png + ID/EN + HAMBURGER MENU)
          ================================================================= -->
     <header class="navbar">
-      <a href="#home" class="nav-brand" aria-label="HANX HUB Home">
-        <div class="nav-logo-badge">
-          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="navBadgeGrad" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#67E8F9" />
-                <stop offset="55%" stop-color="#E2E8F0" />
-                <stop offset="100%" stop-color="#A78BFA" />
-              </linearGradient>
-            </defs>
-            <path d="M16 3L27.5 9.5V22.5L16 29L4.5 22.5V9.5L16 3Z" stroke="url(#navBadgeGrad)" stroke-width="1.8" />
-            <path d="M10.5 11V21M21.5 11V21M10.5 16H21.5" stroke="url(#navBadgeGrad)" stroke-width="2.2" stroke-linecap="round" />
-          </svg>
+      <a href="#home" class="brand-link" aria-label="HANX HUB Home">
+        <div class="brand-logo-wrap">
+          <img src="/assets/logo.png" alt="HANX HUB Logo" class="brand-logo-img" />
         </div>
-        <div class="nav-brand-copy">
-          <span class="nav-brand-name">HANX HUB</span>
-          <span class="nav-brand-sub">LUAU SCRIPT STUDIO</span>
+        <div class="brand-meta">
+          <span class="brand-name">HANX HUB</span>
+          <span class="brand-sub">LUAU SCRIPT STUDIO</span>
         </div>
       </a>
 
-      <div class="nav-actions">
-        <button type="button" class="icon-chip active-audio" id="musicToggleBtn" aria-label="Toggle Background Music" title="Music">
-          <span id="musicIcon">♪</span>
-          <span id="musicLabel">ON</span>
-        </button>
-
-        <button type="button" class="icon-chip lang-seg" id="langSwitchBtn" aria-label="Switch Language ID/EN">
-          <span id="lblId" class="active-lang">ID</span>
+      <div class="nav-right">
+        <button type="button" class="pill-btn" id="langBtn" aria-label="Switch Language ID/EN">
+          <span id="langCodeId" class="active-code">ID</span>
           <span>/</span>
-          <span id="lblEn">EN</span>
+          <span id="langCodeEn">EN</span>
         </button>
 
-        <button type="button" class="menu-trigger" id="hamburgerBtn" aria-label="Open Navigation Menu">
+        <button type="button" class="hamburger-trigger" id="hamburgerBtn" aria-label="Open Navigation Menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6.5" x2="21" y2="6.5" />
             <line x1="3" y1="12" x2="21" y2="12" />
@@ -1107,402 +967,358 @@
     </header>
 
     <!-- =================================================================
-         COMPLETE HAMBURGER MENU DRAWER (ALL REQUIRED ITEMS POPULATED)
+         HAMBURGER DRAWER (FULL NAVIGATION + CHANNELS + AUDIO QUICK SYNC)
          ================================================================= -->
-    <div class="drawer-scrim" id="drawerScrim"></div>
-    <aside class="drawer-aside" id="drawerAside" aria-label="HANX HUB Navigation">
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer-panel" id="drawerPanel" aria-label="HANX HUB Navigation Drawer">
       <div class="drawer-top">
-        <span class="drawer-top-title">HANX HUB MENU</span>
-        <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu">✕</button>
+        <div class="drawer-brand-row">
+          <div class="brand-logo-wrap" style="width: 30px; height: 30px;">
+            <img src="/assets/logo.png" alt="HANX HUB" class="brand-logo-img" />
+          </div>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; color: var(--cyan);">HANX HUB MENU</span>
+        </div>
+        <button type="button" class="close-icon-btn" id="drawerCloseBtn" aria-label="Close Menu">✕</button>
       </div>
 
-      <div class="drawer-scroll">
+      <div class="drawer-body">
         <div>
-          <div class="drawer-group-label" data-i18n="menuNav">Navigation</div>
-          <ul class="drawer-list">
-            <li>
-              <a href="#home" class="drawer-link nav-jump is-active" data-section="home">
-                <span class="drawer-link-left"><span>✦</span> <span data-i18n="mHome">Home</span></span>
-                <span>→</span>
-              </a>
-            </li>
-            <li>
-              <a href="#scripts" class="drawer-link nav-jump" data-section="scripts">
-                <span class="drawer-link-left"><span>◈</span> <span data-i18n="mScripts">Script Collection</span></span>
-                <span>→</span>
-              </a>
-            </li>
-            <li>
-              <a href="#projects" class="drawer-link nav-jump" data-section="projects">
-                <span class="drawer-link-left"><span>❖</span> <span data-i18n="mProjects">Projects</span></span>
-                <span>→</span>
-              </a>
-            </li>
-            <li>
-              <a href="#updates" class="drawer-link nav-jump" data-section="updates">
-                <span class="drawer-link-left"><span>⚡</span> <span data-i18n="mUpdates">Updates</span></span>
-                <span>→</span>
-              </a>
-            </li>
-            <li>
-              <a href="#social" class="drawer-link nav-jump" data-section="social">
-                <span class="drawer-link-left"><span>◎</span> <span data-i18n="mSocial">Social Media</span></span>
-                <span>→</span>
-              </a>
-            </li>
-            <li>
-              <a href="#about" class="drawer-link nav-jump" data-section="about">
-                <span class="drawer-link-left"><span>◇</span> <span data-i18n="mAbout">About HANX HUB</span></span>
-                <span>→</span>
-              </a>
-            </li>
-            <li>
-              <button type="button" class="drawer-link" id="menuOpenSupport">
-                <span class="drawer-link-left"><span>✦</span> <span data-i18n="mSupport">Support Chat</span></span>
-                <span>AI</span>
-              </button>
-            </li>
+          <div class="drawer-sec-label">Navigation</div>
+          <ul class="drawer-menu-list">
+            <li><a href="#home" class="drawer-item-link nav-link-item active"><span>Home</span><span>→</span></a></li>
+            <li><a href="#scripts" class="drawer-item-link nav-link-item"><span>Script Collection</span><span>→</span></a></li>
+            <li><a href="#projects" class="drawer-item-link nav-link-item"><span>Projects</span><span>→</span></a></li>
+            <li><a href="#updates" class="drawer-item-link nav-link-item"><span>Updates</span><span>→</span></a></li>
+            <li><a href="#membership" class="drawer-item-link nav-link-item"><span>Membership (Free / Paid / VIP)</span><span>→</span></a></li>
+            <li><a href="#social" class="drawer-item-link nav-link-item"><span>Social Media</span><span>→</span></a></li>
+            <li><a href="#about" class="drawer-item-link nav-link-item"><span>About HANX HUB</span><span>→</span></a></li>
+            <li><a href="#music-player" class="drawer-item-link nav-link-item"><span>Music Player</span><span>→</span></a></li>
+            <li><button type="button" class="drawer-item-link" id="drawerSupportBtn"><span>Support Chat (HANX AI)</span><span>AI</span></button></li>
           </ul>
         </div>
 
         <div>
-          <div class="drawer-group-label" data-i18n="menuChannels">Channels &amp; Support</div>
-          <ul class="drawer-list">
-            <li>
-              <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="drawer-link">
-                <span class="drawer-link-left"><span>#</span> <span>Discord</span></span>
-                <span>↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" class="drawer-link">
-                <span class="drawer-link-left"><span>▶</span> <span>YouTube</span></span>
-                <span>↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" class="drawer-link">
-                <span class="drawer-link-left"><span>♪</span> <span>TikTok</span></span>
-                <span>↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" class="drawer-link">
-                <span class="drawer-link-left"><span>♡</span> <span>Saweria</span></span>
-                <span>↗</span>
-              </a>
-            </li>
+          <div class="drawer-sec-label">Official Channels</div>
+          <ul class="drawer-menu-list">
+            <li><a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="drawer-item-link"><span>Discord</span><span>↗</span></a></li>
+            <li><a href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" class="drawer-item-link"><span>YouTube</span><span>↗</span></a></li>
+            <li><a href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" class="drawer-item-link"><span>TikTok</span><span>↗</span></a></li>
+            <li><a href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" class="drawer-item-link"><span>Saweria</span><span>↗</span></a></li>
           </ul>
-        </div>
-
-        <div class="drawer-audio-card">
-          <div class="drawer-audio-row">
-            <span style="font-size: 0.76rem; font-weight: 700; color: #ffffff;" data-i18n="audioTitle">Background Music</span>
-            <button type="button" class="action-btn" id="drawerMusicBtn" style="padding: 0.34rem 0.7rem; font-size: 0.7rem;">Mute / Unmute</button>
-          </div>
-          <input type="range" min="0" max="1" step="0.05" value="0.45" class="vol-slider" id="volumeSlider" aria-label="Music Volume" />
         </div>
       </div>
     </aside>
 
     <!-- =================================================================
-         MAIN CONTENT: HERO + ALL SECTIONS
+         HERO SECTION (NO CENTER LOGO + EDITORIAL TYPOGRAPHY + MUSIC DECK)
          ================================================================= -->
     <main>
-      <!-- HERO SECTION (NO CENTER LOGO, GALAXY + VIDEO + EDITORIAL TYPOGRAPHY) -->
       <section class="hero-section" id="home">
-        <div class="hero-container" id="parallaxHero">
-          <div class="hero-tag">
-            <span class="live-beacon" aria-hidden="true"></span>
-            <span data-i18n="heroTag">HANX HUB · LUAU ENGINEERING</span>
-          </div>
-
-          <h1 class="hero-title" data-i18n-html="heroTitle">
-            Crafting <span class="italic-accent">cinematic</span> Luau scripts across the galaxy.
-          </h1>
-
-          <p class="hero-subtitle" data-i18n="heroSub">
-            Independent Roblox script engineering built for crisp performance, clean modular logic, and consistent community upkeep.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#scripts" class="btn-ice" id="startExperienceBtn" data-i18n="ctaExplore">Explore Scripts</a>
-            <button type="button" class="btn-glass" id="heroAskAiBtn" data-i18n="ctaAskAi">Ask HANX AI</button>
-            <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="btn-glass">Discord ↗</a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat-box">
-              <span class="stat-value">Violence District</span>
-              <span class="stat-caption" data-i18n="stat1">Featured Luau Release</span>
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span>●</span>
+              <span data-i18n="heroKicker">HANX HUB · LUAU STUDIO</span>
             </div>
-            <div class="stat-box">
-              <span class="stat-value">Active Upkeep</span>
-              <span class="stat-caption" data-i18n="stat2">Continuous Studio Updates</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">Free Access</span>
-              <span class="stat-caption" data-i18n="stat3">No Paid Membership</span>
+
+            <h1 class="hero-h1" data-i18n-html="heroHeading">
+              Precision <em>Luau</em> craft across a living galaxy.
+            </h1>
+
+            <p class="hero-desc" data-i18n="heroDesc">
+              Independent Roblox script engineering built for crisp execution, structured modules, and ongoing community updates.
+            </p>
+
+            <div class="hero-btns">
+              <a href="#scripts" class="btn-primary-lux" data-i18n="btnScripts">Script Collection</a>
+              <button type="button" class="btn-secondary-glass" id="heroOpenAiBtn" data-i18n="btnAi">Ask HANX AI</button>
+              <a href="#membership" class="btn-secondary-glass" data-i18n="btnMembership">Membership</a>
             </div>
           </div>
+
+          <!-- MUSIC PLAYER DECK WITH /assets/thumbnail.jpg & /assets/music.mp3 -->
+          <div class="music-deck" id="music-player">
+            <div class="music-top-row">
+              <div class="music-cover-box">
+                <img src="/assets/thumbnail.jpg" alt="HANX HUB Music Cover" class="music-cover-img" />
+              </div>
+              <div class="music-track-info">
+                <div class="music-status-badge">
+                  <span>♪</span>
+                  <span id="audioStatusText">OFF</span>
+                </div>
+                <div class="music-title">HANX HUB Ambient Track</div>
+                <div class="music-sub">/assets/music.mp3</div>
+              </div>
+            </div>
+
+            <div class="visualizer-bars" id="visualizerBars" aria-hidden="true">
+              <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+              <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+              <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+            </div>
+
+            <div class="music-controls-row">
+              <button type="button" class="ctrl-btn" id="playPauseBtn">Play / ON</button>
+              <button type="button" class="ctrl-btn" id="muteToggleBtn">Mute</button>
+              <input type="range" min="0" max="1" step="0.05" value="0.45" class="vol-range" id="audioVolume" aria-label="Music Volume" />
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- SCRIPT COLLECTION & DETAILS -->
-      <section class="page-section" id="scripts">
-        <div class="section-header">
-          <span class="section-eyebrow">SCRIPT COLLECTION</span>
-          <h2 class="section-heading" data-i18n-html="scriptsHead">Curated <em>Luau</em> Releases</h2>
+      <!-- SCRIPT COLLECTION -->
+      <section class="content-section" id="scripts">
+        <div class="sec-head">
+          <span class="sec-kicker">SCRIPT COLLECTION</span>
+          <h2 class="sec-title">Featured <em>Luau</em> Releases</h2>
         </div>
 
-        <div class="grid-2">
-          <article class="luxury-panel">
+        <div class="grid-cols-2">
+          <article class="panel-card">
             <div>
-              <span class="pill-tag">FEATURED SCRIPT</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-top: 0.6rem;">HANX HUB — Violence District</h3>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.45rem;" data-i18n="vdBody">
-                Engineered for smooth gameplay flow, modular controls, and reliable execution through LuaProtect CDN delivery.
+              <span class="status-pill status-active">ACTIVE RELEASE</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-top: 0.55rem;">Violence District</h3>
+              <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">
+                Core HANX HUB Luau script distributed via loadstring with modular controls and active studio updates.
               </p>
             </div>
-            <div class="code-snippet" id="vdCode">loadstring(game:HttpGet("https://luaprotect.com/raw/hanxhub-vd"))()</div>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-              <span style="font-size: 0.74rem; color: var(--ice-blue);">Luau · Active</span>
-              <button type="button" class="action-btn" data-copy-target="vdCode" data-i18n="copyLoadstring">Copy Loadstring</button>
+            <div class="code-line" id="scriptSnippet">loadstring(game:HttpGet("https://luaprotect.com/raw/hanxhub-vd"))()</div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.74rem; color: var(--cyan);">Luau · Available</span>
+              <button type="button" class="ctrl-btn" id="copyScriptBtn">Copy Loadstring</button>
             </div>
           </article>
 
-          <article class="luxury-panel">
+          <article class="panel-card">
             <div>
-              <span class="pill-tag violet">SCRIPT ARCHITECTURE</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-top: 0.6rem;">Clean &amp; Lightweight Core</h3>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.45rem;" data-i18n="archBody">
-                Structured with lightweight loops, safe event handling, and clear module separation to stay responsive during long sessions.
+              <span class="status-pill status-soon">ARCHITECTURE</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-top: 0.55rem;">Modular Studio Core</h3>
+              <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">
+                Clean loop separation, responsive UI controls, and community-driven bug fixes across releases.
               </p>
             </div>
-            <div class="code-snippet">-- Community: https://discord.gg/Gz5pRBTUx</div>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-              <span style="font-size: 0.74rem; color: var(--text-muted);">Independent Studio</span>
-              <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="action-btn">Join Discord ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section class="page-section" id="projects">
-        <div class="section-header">
-          <span class="section-eyebrow">PROJECTS</span>
-          <h2 class="section-heading" data-i18n-html="projectsHead">Active <em>Studio</em> Initiatives</h2>
-        </div>
-
-        <div class="grid-3">
-          <article class="luxury-panel">
-            <div>
-              <span class="pill-tag">01 · SCRIPTING</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.55rem;">Violence District Suite</h3>
-              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.35rem;" data-i18n="p1Desc">
-                Core Luau script suite focused on stability, responsiveness, and regular refinement.
-              </p>
-            </div>
-          </article>
-
-          <article class="luxury-panel">
-            <div>
-              <span class="pill-tag violet">02 · WEB PORTAL</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.55rem;">HANX HUB Web &amp; AI</h3>
-              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.35rem;" data-i18n="p2Desc">
-                Official web hub featuring script access, updates, and HANX AI assistant support.
-              </p>
-            </div>
-          </article>
-
-          <article class="luxury-panel">
-            <div>
-              <span class="pill-tag">03 · COMMUNITY</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.55rem;">Player Feedback Loop</h3>
-              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.35rem;" data-i18n="p3Desc">
-                Continuous bug triage and feature tuning shaped directly by community reports.
-              </p>
+            <div class="code-line">-- Official Discord: https://discord.gg/Gz5pRBTUx</div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.74rem; color: var(--text-muted);">HANX HUB Studio</span>
+              <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="ctrl-btn" style="text-decoration: none;">Discord ↗</a>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- UPDATES & CHANGELOG -->
-      <section class="page-section" id="updates">
-        <div class="section-header">
-          <span class="section-eyebrow">UPDATES &amp; CHANGELOG</span>
-          <h2 class="section-heading" data-i18n-html="updatesHead">Latest <em>Release</em> Notes</h2>
+      <!-- PROJECTS & UPDATES -->
+      <section class="content-section" id="projects">
+        <div class="sec-head">
+          <span class="sec-kicker">PROJECTS</span>
+          <h2 class="sec-title">Studio <em>Initiatives</em></h2>
         </div>
-
-        <div class="grid-2">
-          <article class="luxury-panel updates-panel">
+        <div class="grid-cols-3">
+          <article class="panel-card">
             <div>
-              <span class="pill-tag violet">LATEST BUILD</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; margin-top: 0.55rem;">Performance &amp; Stability Pass</h3>
-              <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;" data-i18n="u1Desc">
-                Refined execution flow, improved UI clarity, and updated HANX AI assistance across the website.
-              </p>
+              <span class="status-pill status-active">01 · SCRIPTING</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-top: 0.5rem;">Violence District Suite</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">Ongoing Luau script development and stability improvements.</p>
             </div>
-            <span style="font-size: 0.72rem; color: var(--soft-violet-light);">HANX HUB · Official Channel</span>
           </article>
-
-          <article class="luxury-panel updates-panel">
+          <article class="panel-card">
             <div>
-              <span class="pill-tag">ANNOUNCEMENTS</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; margin-top: 0.55rem;">Discord &amp; Video Showcases</h3>
-              <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;" data-i18n="u2Desc">
-                Check Discord announcements for real-time patch notes and YouTube/TikTok for visual previews.
-              </p>
+              <span class="status-pill status-active">02 · ASSISTANT</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-top: 0.5rem;">HANX AI Knowledge</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">Bilingual assistant answering questions about HANX HUB scripts, updates, and membership status.</p>
             </div>
-            <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" style="font-size: 0.78rem; color: var(--cyan-bright); text-decoration: none; font-weight: 600;">See Updates on Discord ↗</a>
+          </article>
+          <article class="panel-card">
+            <div>
+              <span class="status-pill status-soon">03 · PLANNED</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-top: 0.5rem;">Paid &amp; VIP Expansion</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">Future membership tiers currently marked Coming Soon / Not Released.</p>
+            </div>
           </article>
         </div>
       </section>
 
-      <!-- SOCIAL MEDIA, ABOUT HANX HUB & SUPPORT -->
-      <section class="page-section" id="social">
-        <div class="section-header">
-          <span class="section-eyebrow">SOCIAL MEDIA</span>
-          <h2 class="section-heading" data-i18n-html="socialHead">Official <em>Channels</em></h2>
+      <section class="content-section" id="updates">
+        <div class="sec-head">
+          <span class="sec-kicker">UPDATES &amp; CHANGELOG</span>
+          <h2 class="sec-title">Recent <em>Changes</em></h2>
+        </div>
+        <div class="grid-cols-2">
+          <article class="panel-card">
+            <div>
+              <span class="status-pill status-active">ASSET &amp; UI UPDATE</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.5rem;">Asset Restoration &amp; Music Deck</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.3rem;">Restored /assets/logo.png, /assets/thumbnail.jpg, /assets/music.mp3, and /assets/background.mp4 integration.</p>
+            </div>
+          </article>
+          <article class="panel-card">
+            <div>
+              <span class="status-pill status-soon">MEMBERSHIP CLARITY</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.5rem;">Accurate Tier Status</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.3rem;">Separated Free Tier access from Paid Tier (Coming Soon) and VIP User (Coming Soon / Not Released).</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- MEMBERSHIP: FREE TIER / PAID TIER (COMING SOON) / VIP USER (COMING SOON / NOT RELEASED) -->
+      <section class="content-section" id="membership">
+        <div class="sec-head">
+          <span class="sec-kicker">HANX AI &amp; STUDIO MEMBERSHIP</span>
+          <h2 class="sec-title">Account &amp; <em>Membership</em> Status</h2>
         </div>
 
-        <div class="grid-3">
-          <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="luxury-panel" style="text-decoration: none; color: inherit;">
+        <div class="grid-cols-3">
+          <article class="panel-card">
             <div>
-              <span class="pill-tag">DISCORD</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.5rem;">HANX HUB Server</h3>
-              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">Community hub, support &amp; updates.</p>
+              <span class="status-pill status-active">AVAILABLE · FREE TIER</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-top: 0.55rem;">Free Tier</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.35rem;">
+                Standard open access to HANX HUB public script releases, community channels, and HANX AI information assistance.
+              </p>
             </div>
-            <span style="font-size: 0.78rem; color: var(--cyan-bright); font-weight: 600;">discord.gg/Gz5pRBTUx ↗</span>
+            <span style="font-size: 0.74rem; color: var(--cyan); font-weight: 600;">Status: Active</span>
+          </article>
+
+          <article class="panel-card">
+            <div>
+              <span class="status-pill status-soon">COMING SOON</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-top: 0.55rem;">Paid Tier</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.35rem;">
+                Planned tier not yet active. No checkout or payment system is enabled yet.
+              </p>
+            </div>
+            <span style="font-size: 0.74rem; color: var(--violet-soft); font-weight: 600;">Status: Coming Soon</span>
+          </article>
+
+          <article class="panel-card">
+            <div>
+              <span class="status-pill status-soon">COMING SOON · NOT RELEASED</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-top: 0.55rem;">VIP User</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.35rem;">
+                Planned VIP User category — Not Released yet. Not active for general users or purchase.
+              </p>
+            </div>
+            <span style="font-size: 0.74rem; color: var(--violet-soft); font-weight: 600;">Status: Coming Soon / Not Released</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- SOCIAL MEDIA & ABOUT HANX HUB -->
+      <section class="content-section" id="social">
+        <div class="sec-head">
+          <span class="sec-kicker">SOCIAL MEDIA</span>
+          <h2 class="sec-title">Official <em>Links</em></h2>
+        </div>
+        <div class="grid-cols-3">
+          <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="panel-card" style="text-decoration: none; color: inherit;">
+            <div>
+              <span class="status-pill status-active">DISCORD</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-top: 0.5rem;">HANX HUB Server</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Community support &amp; updates.</p>
+            </div>
+            <span style="font-size: 0.76rem; color: var(--cyan); font-weight: 600;">discord.gg/Gz5pRBTUx ↗</span>
           </a>
-
-          <a href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" class="luxury-panel" style="text-decoration: none; color: inherit;">
+          <a href="https://youtube.com/@hannxhub" target="_blank" rel="noopener" class="panel-card" style="text-decoration: none; color: inherit;">
             <div>
-              <span class="pill-tag violet">YOUTUBE</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.5rem;">@hannxhub</h3>
-              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">Script showcases &amp; guides.</p>
+              <span class="status-pill status-soon">YOUTUBE</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-top: 0.5rem;">@hannxhub</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Script previews &amp; showcases.</p>
             </div>
-            <span style="font-size: 0.78rem; color: var(--soft-violet-light); font-weight: 600;">youtube.com/@hannxhub ↗</span>
+            <span style="font-size: 0.76rem; color: var(--violet-soft); font-weight: 600;">youtube.com/@hannxhub ↗</span>
           </a>
-
-          <a href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" class="luxury-panel" style="text-decoration: none; color: inherit;">
+          <a href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" class="panel-card" style="text-decoration: none; color: inherit;">
             <div>
-              <span class="pill-tag">TIKTOK</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.5rem;">@whoohnbro_</h3>
-              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.3rem;">Short clips &amp; feature highlights.</p>
+              <span class="status-pill status-active">TIKTOK</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-top: 0.5rem;">@whoohnbro_</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Short clips &amp; updates.</p>
             </div>
-            <span style="font-size: 0.78rem; color: var(--cyan-bright); font-weight: 600;">tiktok.com/@whoohnbro_ ↗</span>
+            <span style="font-size: 0.76rem; color: var(--cyan); font-weight: 600;">tiktok.com/@whoohnbro_ ↗</span>
           </a>
         </div>
       </section>
 
-      <section class="page-section" id="about" style="padding-top: 1.5rem;">
-        <div class="grid-2">
-          <article class="luxury-panel">
-            <div>
-              <span class="section-eyebrow">ABOUT HANX HUB</span>
-              <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; margin-top: 0.35rem;" data-i18n="aboutTitle">Independent Luau Engineering</h2>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.55rem;" data-i18n="aboutBody">
-                HANX HUB is an independent Roblox script project and creator community dedicated to clean Luau scripts, steady maintenance, and open access with no paid tiers.
-              </p>
-            </div>
-          </article>
-
-          <article class="luxury-panel" id="support">
-            <div>
-              <span class="section-eyebrow">SUPPORT &amp; DONATION</span>
-              <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; margin-top: 0.35rem;" data-i18n="supportTitle">Optional Creator Support</h2>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.55rem;" data-i18n="supportBody">
-                Need help? Use HANX AI Support Chat or join Discord. Optional donations are available via Saweria without any paywall or premium tier.
-              </p>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-              <button type="button" class="action-btn" id="openChatFromSupport" data-i18n="openSupportChat">Open Support Chat</button>
-              <a href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" class="action-btn">Saweria ↗</a>
-            </div>
-          </article>
+      <section class="content-section" id="about" style="padding-top: 1rem;">
+        <div class="panel-card">
+          <div>
+            <span class="sec-kicker">ABOUT HANX HUB</span>
+            <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; margin-top: 0.35rem;">Independent Luau Engineering</h2>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.45rem;">
+              HANX HUB is an independent Roblox/Luau script studio and community. Optional creator donations are available via <a href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" style="color: var(--cyan);">Saweria</a>, while Paid Tier and VIP User remain Coming Soon / Not Released.
+            </p>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      HANX HUB — Independent Roblox/Luau Script Studio · Discord · YouTube · TikTok · Saweria
+      HANX HUB · Luau Engineering Studio · Discord · YouTube · TikTok · Saweria
     </footer>
   </div>
 
   <!-- ===================================================================
-       HANX AI — FUTURISTIC AVATAR & INTELLIGENT ASSISTANT INTERFACE
+       HANX AI ASSISTANT (FUTURISTIC AVATAR + KNOWLEDGE + TYPING + HISTORY)
        =================================================================== -->
-  <button type="button" class="ai-float-btn" id="aiToggleBtn" aria-label="Open HANX AI Assistant">
-    <div class="ai-orb-avatar" aria-hidden="true">
+  <button type="button" class="ai-fab" id="aiFabBtn" aria-label="Open HANX AI Assistant">
+    <div class="ai-avatar" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
-        <circle cx="18" cy="18" r="13" stroke="#67E8F9" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.8" />
+        <circle cx="18" cy="18" r="12.5" stroke="#67E8F9" stroke-width="1.3" stroke-dasharray="2.5 2.5" />
         <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#A78BFA" stroke-width="1.4" />
-        <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(26 18 18)" stroke="#67E8F9" stroke-width="1.2" />
         <path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC" />
       </svg>
     </div>
-    <div class="ai-float-meta">
-      <span class="ai-float-name">HANX AI</span>
-      <span class="ai-float-sub">Assistant · Online</span>
+    <div style="text-align: left; line-height: 1.15;">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;">HANX AI</div>
+      <div style="font-size: 0.64rem; color: var(--cyan);">Assistant · Ready</div>
     </div>
   </button>
 
-  <section class="ai-drawer-window" id="aiWindow" aria-label="HANX AI Assistant">
-    <div class="ai-win-head">
+  <section class="ai-window" id="aiWindow" aria-label="HANX AI Assistant">
+    <div class="ai-head">
       <div style="display: flex; align-items: center; gap: 0.65rem;">
-        <div class="ai-orb-avatar mini" aria-hidden="true">
+        <div class="ai-avatar sm" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 36 36" fill="none">
             <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#A78BFA" stroke-width="1.6" />
-            <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(26 18 18)" stroke="#67E8F9" stroke-width="1.4" />
             <path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC" />
           </svg>
         </div>
         <div>
           <div style="font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700;">HANX AI</div>
-          <div style="font-size: 0.66rem; color: var(--text-muted);" data-i18n="aiSubTitle">HANX HUB Knowledge Assistant</div>
+          <div style="font-size: 0.66rem; color: var(--text-muted);">HANX HUB Assistant</div>
         </div>
       </div>
-      <button type="button" class="drawer-close" id="aiCloseBtn" aria-label="Close HANX AI">✕</button>
+      <button type="button" class="close-icon-btn" id="aiCloseBtn" aria-label="Close HANX AI">✕</button>
     </div>
 
-    <div class="ai-win-body" id="aiBody">
-      <div class="ai-welcome-card">
-        <div class="ai-welcome-title" data-i18n="aiWelcomeTitle">Welcome to HANX AI</div>
-        <p style="color: var(--text-secondary);" data-i18n="aiWelcomeDesc">
-          Your intelligent assistant for everything about HANX HUB. Ask me about scripts, projects, updates, and more.
+    <div class="ai-feed" id="aiFeed">
+      <div class="ai-welcome-box">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">Welcome to HANX AI</div>
+        <p style="color: var(--text-secondary);">
+          Ask me about <strong>HANX HUB</strong> scripts, updates, projects, and membership status (<strong>Free Tier</strong>, <strong>Paid Tier</strong>, and <strong>VIP User</strong>).
         </p>
       </div>
 
-      <div class="suggestions-wrap" id="aiSuggestions">
-        <button type="button" class="suggest-chip" data-q="Apa itu HANX HUB dan fitur script Violence District?">HANX HUB &amp; Violence District</button>
-        <button type="button" class="suggest-chip" data-q="Apakah ada membership atau tier berbayar di HANX HUB?">Free / Paid Tier?</button>
-        <button type="button" class="suggest-chip" data-q="Di mana link resmi Discord, YouTube, TikTok, dan Saweria HANX HUB?">Official Links</button>
+      <div class="suggest-row">
+        <button type="button" class="suggest-btn" data-prompt="Apa status Free Tier, Paid Tier, dan VIP User di HANX HUB?">Free / Paid / VIP Status</button>
+        <button type="button" class="suggest-btn" data-prompt="Jelaskan script Violence District dan cara menggunakannya.">Violence District Script</button>
+        <button type="button" class="suggest-btn" data-prompt="Sebutkan semua kanal resmi HANX HUB.">Official Channels</button>
       </div>
     </div>
 
-    <form class="ai-win-form" id="aiForm">
-      <input
-        type="text"
-        class="ai-win-input"
-        id="aiInput"
-        placeholder="Ask HANX AI..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" class="ai-win-send" id="aiSendBtn">Send</button>
+    <form class="ai-form" id="aiForm">
+      <input type="text" class="ai-input" id="aiInput" placeholder="Ask HANX AI (ID / EN)..." autocomplete="off" required />
+      <button type="submit" class="ai-send">Send</button>
     </form>
   </section>
 
   <script>
     /* =====================================================================
-       1. BACKGROUND VIDEO (Background.mp4) + GALAXY & PARALLAX ENGINE
+       1. BACKGROUND VIDEO (/assets/background.mp4) + GALAXY & PARALLAX
        ===================================================================== */
     const bgVideo = document.getElementById("bgVideo");
     const galaxyCanvas = document.getElementById("galaxyCanvas");
 
-    function ensureVideoPlaying() {
+    function playBackgroundVideo() {
       if (!bgVideo) return;
       bgVideo.muted = true;
       bgVideo.playsInline = true;
@@ -1511,17 +1327,18 @@
       }
     }
 
-    ensureVideoPlaying();
+    playBackgroundVideo();
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) ensureVideoPlaying();
+      if (!document.hidden) playBackgroundVideo();
     });
 
-    (function initGalaxy() {
+    (function runGalaxy() {
       if (!galaxyCanvas) return;
       const ctx = galaxyCanvas.getContext("2d");
       let w = 0, h = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let particles = [];
+      let stars = [];
+      let shootingStar = null;
 
       function resize() {
         w = window.innerWidth;
@@ -1530,16 +1347,15 @@
         galaxyCanvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.min(130, Math.floor((w * h) / 9000));
-        particles = Array.from({ length: count }, (_, idx) => ({
+        const total = Math.min(120, Math.floor((w * h) / 9500));
+        stars = Array.from({ length: total }, (_, idx) => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.35 + 0.35,
-          alpha: Math.random() * 0.65 + 0.2,
-          vy: -(Math.random() * 0.14 + 0.04),
-          vx: (Math.random() - 0.5) * 0.08,
+          r: Math.random() * 1.3 + 0.35,
+          a: Math.random() * 0.65 + 0.2,
+          vy: -(Math.random() * 0.12 + 0.03),
           phase: Math.random() * Math.PI * 2,
-          tint: idx % 3 === 0 ? "103, 232, 249" : idx % 3 === 1 ? "167, 139, 250" : "226, 232, 240"
+          color: idx % 3 === 0 ? "103, 232, 249" : idx % 3 === 1 ? "167, 139, 250" : "226, 232, 240"
         }));
       }
 
@@ -1547,28 +1363,49 @@
       window.addEventListener("pointermove", (e) => {
         const nx = (e.clientX / Math.max(w, 1) - 0.5) * 2;
         const ny = (e.clientY / Math.max(h, 1) - 0.5) * 2;
-        px = nx * 18;
-        py = ny * 18;
+        px = nx * 16;
+        py = ny * 16;
         document.documentElement.style.setProperty("--px", px.toFixed(1) + "px");
         document.documentElement.style.setProperty("--py", py.toFixed(1) + "px");
       }, { passive: true });
 
       function tick() {
         ctx.clearRect(0, 0, w, h);
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.phase += 0.02;
-          if (p.y < -10) p.y = h + 10;
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
 
-          const twinkle = p.alpha * (0.68 + 0.32 * Math.sin(p.phase));
-          ctx.fillStyle = `rgba(${p.tint}, ${twinkle.toFixed(3)})`;
+        for (const s of stars) {
+          s.y += s.vy;
+          s.phase += 0.02;
+          if (s.y < -10) s.y = h + 10;
+          const alpha = s.a * (0.7 + 0.3 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(p.x + px * 0.2, p.y + py * 0.2, p.r, 0, Math.PI * 2);
+          ctx.arc(s.x + px * 0.2, s.y + py * 0.2, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
+
+        if (!shootingStar && Math.random() < 0.0025) {
+          shootingStar = {
+            x: Math.random() * w * 0.7,
+            y: Math.random() * h * 0.35,
+            vx: 6.5,
+            vy: 3.2,
+            life: 28
+          };
+        }
+
+        if (shootingStar) {
+          ctx.strokeStyle = `rgba(103, 232, 249, ${(shootingStar.life / 28).toFixed(2)})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(shootingStar.x, shootingStar.y);
+          ctx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
+          ctx.stroke();
+          shootingStar.x += shootingStar.vx;
+          shootingStar.y += shootingStar.vy;
+          shootingStar.life -= 1;
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
+
         requestAnimationFrame(tick);
       }
 
@@ -1578,327 +1415,248 @@
     })();
 
     /* =====================================================================
-       2. BACKGROUND MUSIC ENGINE (AUTOPLAY + FIRST-GESTURE UNLOCK + MUTE/VOL)
+       2. MUSIC PLAYER (/assets/music.mp3 + /assets/thumbnail.jpg)
        ===================================================================== */
-    const bgMusic = document.getElementById("bgMusic");
-    const musicToggleBtn = document.getElementById("musicToggleBtn");
-    const drawerMusicBtn = document.getElementById("drawerMusicBtn");
-    const volumeSlider = document.getElementById("volumeSlider");
-    const musicLabel = document.getElementById("musicLabel");
-    let musicEnabled = true;
+    const bgAudio = document.getElementById("bgAudio");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const muteToggleBtn = document.getElementById("muteToggleBtn");
+    const audioVolume = document.getElementById("audioVolume");
+    const audioStatusText = document.getElementById("audioStatusText");
+    const vizBars = Array.from(document.querySelectorAll(".viz-bar"));
+    let wantsMusic = true;
 
-    if (bgMusic) {
-      bgMusic.volume = 0.45;
+    if (bgAudio) {
+      bgAudio.volume = 0.45;
     }
 
-    function syncMusicUI(playing) {
-      musicEnabled = playing;
-      musicToggleBtn.classList.toggle("active-audio", playing);
-      musicLabel.textContent = playing ? "ON" : "MUTE";
-      drawerMusicBtn.textContent = playing ? "Mute Music" : "Unmute Music";
+    function updateAudioState() {
+      const playing = bgAudio && !bgAudio.paused && !bgAudio.muted;
+      audioStatusText.textContent = playing ? "ON" : "OFF";
+      playPauseBtn.textContent = playing ? "Pause / OFF" : "Play / ON";
+      muteToggleBtn.textContent = (bgAudio && bgAudio.muted) ? "Unmute" : "Mute";
     }
 
-    function attemptPlayMusic() {
-      if (!bgMusic || !musicEnabled) return;
-      bgMusic.muted = false;
-      bgMusic.play().then(() => {
-        syncMusicUI(true);
+    function tryPlayAudio() {
+      if (!bgAudio || !wantsMusic) return;
+      bgAudio.play().then(() => {
+        updateAudioState();
       }).catch(() => {
-        // Browser blocked autoplay before user gesture; will unlock on first interaction
+        updateAudioState();
       });
     }
 
-    attemptPlayMusic();
+    tryPlayAudio();
 
-    function unlockOnFirstGesture() {
-      ensureVideoPlaying();
-      if (musicEnabled && bgMusic && bgMusic.paused) {
-        attemptPlayMusic();
+    function unlockMediaOnce() {
+      playBackgroundVideo();
+      if (wantsMusic && bgAudio && bgAudio.paused) {
+        tryPlayAudio();
       }
-      ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
-        window.removeEventListener(evt, unlockOnFirstGesture);
+      ["pointerdown", "keydown", "touchstart"].forEach((ev) => {
+        window.removeEventListener(ev, unlockMediaOnce);
       });
     }
 
-    ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
-      window.addEventListener(evt, unlockOnFirstGesture, { passive: true });
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) => {
+      window.addEventListener(ev, unlockMediaOnce, { passive: true });
     });
 
-    function toggleMusicPlayback() {
-      if (!bgMusic) return;
-      if (!bgMusic.paused && !bgMusic.muted) {
-        bgMusic.pause();
-        syncMusicUI(false);
+    playPauseBtn.addEventListener("click", () => {
+      if (!bgAudio) return;
+      if (bgAudio.paused) {
+        wantsMusic = true;
+        bgAudio.muted = false;
+        bgAudio.play().then(updateAudioState).catch(updateAudioState);
       } else {
-        musicEnabled = true;
-        bgMusic.muted = false;
-        bgMusic.play().then(() => syncMusicUI(true)).catch(() => syncMusicUI(false));
-      }
-    }
-
-    musicToggleBtn.addEventListener("click", toggleMusicPlayback);
-    drawerMusicBtn.addEventListener("click", toggleMusicPlayback);
-    volumeSlider.addEventListener("input", (e) => {
-      if (!bgMusic) return;
-      const val = parseFloat(e.target.value);
-      bgMusic.volume = val;
-      if (val > 0 && bgMusic.paused && musicEnabled) {
-        attemptPlayMusic();
+        wantsMusic = false;
+        bgAudio.pause();
+        updateAudioState();
       }
     });
+
+    muteToggleBtn.addEventListener("click", () => {
+      if (!bgAudio) return;
+      bgAudio.muted = !bgAudio.muted;
+      if (!bgAudio.muted && bgAudio.paused && wantsMusic) {
+        bgAudio.play().then(updateAudioState).catch(updateAudioState);
+      } else {
+        updateAudioState();
+      }
+    });
+
+    audioVolume.addEventListener("input", (e) => {
+      if (!bgAudio) return;
+      bgAudio.volume = parseFloat(e.target.value);
+    });
+
+    setInterval(() => {
+      const active = bgAudio && !bgAudio.paused && !bgAudio.muted;
+      vizBars.forEach((bar, i) => {
+        bar.style.height = active
+          ? `${Math.floor(8 + Math.random() * 18)}px`
+          : `${4 + (i % 3) * 2}px`;
+      });
+    }, 160);
 
     /* =====================================================================
-       3. HAMBURGER DRAWER & ACTIVE SECTION TRACKING
+       3. HAMBURGER DRAWER, AI MODAL, COPY & ID/EN TOGGLE
        ===================================================================== */
-    const drawerAside = document.getElementById("drawerAside");
-    const drawerScrim = document.getElementById("drawerScrim");
+    const drawerPanel = document.getElementById("drawerPanel");
+    const drawerOverlay = document.getElementById("drawerOverlay");
     const aiWindow = document.getElementById("aiWindow");
 
-    function setDrawerOpen(open) {
-      drawerAside.classList.toggle("open", open);
-      drawerScrim.classList.toggle("open", open);
+    function setDrawer(open) {
+      drawerPanel.classList.toggle("open", open);
+      drawerOverlay.classList.toggle("open", open);
     }
 
-    function setAiOpen(open) {
+    function setAi(open) {
       aiWindow.classList.toggle("open", open);
       if (open) {
-        setTimeout(() => document.getElementById("aiInput").focus(), 140);
+        setTimeout(() => document.getElementById("aiInput").focus(), 120);
       }
     }
 
-    document.getElementById("hamburgerBtn").addEventListener("click", () => setDrawerOpen(true));
-    document.getElementById("drawerCloseBtn").addEventListener("click", () => setDrawerOpen(false));
-    drawerScrim.addEventListener("click", () => setDrawerOpen(false));
-
-    document.querySelectorAll(".nav-jump").forEach((link) => {
-      link.addEventListener("click", () => {
-        document.querySelectorAll(".nav-jump").forEach((item) => item.classList.remove("is-active"));
-        link.classList.add("is-active");
-        setDrawerOpen(false);
+    document.getElementById("hamburgerBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("drawerCloseBtn").addEventListener("click", () => setDrawer(false));
+    drawerOverlay.addEventListener("click", () => setDrawer(false));
+    document.querySelectorAll(".nav-link-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link-item").forEach((x) => x.classList.remove("active"));
+        el.classList.add("active");
+        setDrawer(false);
       });
     });
 
-    document.getElementById("menuOpenSupport").addEventListener("click", () => {
-      setDrawerOpen(false);
-      setAiOpen(true);
+    document.getElementById("drawerSupportBtn").addEventListener("click", () => {
+      setDrawer(false);
+      setAi(true);
     });
-    document.getElementById("aiToggleBtn").addEventListener("click", () => {
-      setAiOpen(!aiWindow.classList.contains("open"));
+    document.getElementById("aiFabBtn").addEventListener("click", () => {
+      setAi(!aiWindow.classList.contains("open"));
     });
-    document.getElementById("heroAskAiBtn").addEventListener("click", () => setAiOpen(true));
-    document.getElementById("openChatFromSupport").addEventListener("click", () => setAiOpen(true));
-    document.getElementById("aiCloseBtn").addEventListener("click", () => setAiOpen(false));
+    document.getElementById("heroOpenAiBtn").addEventListener("click", () => setAi(true));
+    document.getElementById("aiCloseBtn").addEventListener("click", () => setAi(false));
 
-    /* =====================================================================
-       4. COPY LOADSTRING
-       ===================================================================== */
-    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const el = document.getElementById(btn.getAttribute("data-copy-target"));
-        if (!el) return;
-        try {
-          await navigator.clipboard.writeText(el.textContent.trim());
-          const orig = btn.textContent;
-          btn.textContent = "Copied ✓";
-          setTimeout(() => { btn.textContent = orig; }, 1500);
-        } catch (_) {}
-      });
+    document.getElementById("copyScriptBtn").addEventListener("click", async () => {
+      const codeEl = document.getElementById("scriptSnippet");
+      if (!codeEl) return;
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent.trim());
+        const btn = document.getElementById("copyScriptBtn");
+        const prev = btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      } catch (_) {}
     });
 
-    /* =====================================================================
-       5. LANGUAGE TOGGLE (ID / EN)
-       ===================================================================== */
-    const translations = {
+    const langDict = {
       id: {
-        menuNav: "Navigasi",
-        mHome: "Home",
-        mScripts: "Script Collection",
-        mProjects: "Projects",
-        mUpdates: "Updates",
-        mSocial: "Social Media",
-        mAbout: "About HANX HUB",
-        mSupport: "Support Chat",
-        menuChannels: "Kanal & Dukungan",
-        audioTitle: "Musik Latar",
-        heroTag: "HANX HUB · REKAYASA LUAU",
-        heroTitle: 'Merancang skrip Luau yang <span class="italic-accent">sinematik</span> di semesta galaksi.',
-        heroSub: "Dikembangkan secara independen untuk performa yang rapi, logika modular yang bersih, dan perawatan berkala bagi komunitas.",
-        ctaExplore: "Jelajahi Script",
-        ctaAskAi: "Tanya HANX AI",
-        stat1: "Rilis Luau Unggulan",
-        stat2: "Pemeliharaan Rutin",
-        stat3: "Tanpa Tier Berbayar",
-        scriptsHead: 'Koleksi Skrip <em>Luau</em>',
-        vdBody: "Dirancang untuk alur permainan yang mulus, kontrol terukur, dan distribusi stabil melalui LuaProtect CDN.",
-        archBody: "Disusun dengan struktur ringan, penanganan event aman, dan pemisahan modul yang jelas agar tetap nyaman saat sesi panjang.",
-        copyLoadstring: "Salin Loadstring",
-        projectsHead: 'Proyek <em>Studio</em> Aktif',
-        p1Desc: "Rangkaian skrip Luau utama dengan fokus pada kestabilan, responsivitas, dan penyempurnaan rutin.",
-        p2Desc: "Portal web resmi HANX HUB dengan akses skrip, informasi update, dan asisten HANX AI.",
-        p3Desc: "Penyempurnaan bug dan fitur yang dibentuk langsung dari laporan serta masukan komunitas.",
-        updatesHead: 'Catatan <em>Update</em> Terbaru',
-        u1Desc: "Penyempurnaan alur eksekusi, kejelasan antarmuka, serta peningkatan asisten HANX AI di situs.",
-        u2Desc: "Pantau pengumuman Discord untuk catatan rilis terbaru serta YouTube dan TikTok untuk cuplikan fitur.",
-        socialHead: 'Kanal <em>Resmi</em>',
-        aboutTitle: "Rekayasa Luau Independen",
-        aboutBody: "HANX HUB adalah proyek skrip Roblox/Luau independen dan komunitas kreator yang berfokus pada kualitas skrip, pemeliharaan berkelanjutan, serta akses terbuka tanpa membership berbayar.",
-        supportTitle: "Dukungan Opsional Kreator",
-        supportBody: "Butuh bantuan? Gunakan Support Chat HANX AI atau bergabung ke Discord. Donasi opsional tersedia lewat Saweria tanpa mengunci fitur.",
-        openSupportChat: "Buka Support Chat",
-        aiSubTitle: "Asisten Pengetahuan HANX HUB",
-        aiWelcomeTitle: "Welcome to HANX AI",
-        aiWelcomeDesc: "Asisten cerdas untuk segala hal tentang HANX HUB. Tanyakan soal skrip, proyek, update, dan lainnya."
+        heroKicker: "HANX HUB · STUDIO LUAU",
+        heroHeading: "Karya <em>Luau</em> presisi di semesta galaksi.",
+        heroDesc: "Rekayasa skrip Roblox independen untuk performa stabil, modul terstruktur, dan pembaruan komunitas berkelanjutan.",
+        btnScripts: "Koleksi Script",
+        btnAi: "Tanya HANX AI",
+        btnMembership: "Membership"
       },
       en: {
-        menuNav: "Navigation",
-        mHome: "Home",
-        mScripts: "Script Collection",
-        mProjects: "Projects",
-        mUpdates: "Updates",
-        mSocial: "Social Media",
-        mAbout: "About HANX HUB",
-        mSupport: "Support Chat",
-        menuChannels: "Channels & Support",
-        audioTitle: "Background Music",
-        heroTag: "HANX HUB · LUAU ENGINEERING",
-        heroTitle: 'Crafting <span class="italic-accent">cinematic</span> Luau scripts across the galaxy.',
-        heroSub: "Independent Roblox script engineering built for crisp performance, clean modular logic, and consistent community upkeep.",
-        ctaExplore: "Explore Scripts",
-        ctaAskAi: "Ask HANX AI",
-        stat1: "Featured Luau Release",
-        stat2: "Continuous Studio Updates",
-        stat3: "No Paid Membership",
-        scriptsHead: 'Curated <em>Luau</em> Releases',
-        vdBody: "Engineered for smooth gameplay flow, modular controls, and reliable execution through LuaProtect CDN delivery.",
-        archBody: "Structured with lightweight loops, safe event handling, and clear module separation to stay responsive during long sessions.",
-        copyLoadstring: "Copy Loadstring",
-        projectsHead: 'Active <em>Studio</em> Initiatives',
-        p1Desc: "Core Luau script suite focused on stability, responsiveness, and regular refinement.",
-        p2Desc: "Official web hub featuring script access, updates, and HANX AI assistant support.",
-        p3Desc: "Continuous bug triage and feature tuning shaped directly by community reports.",
-        updatesHead: 'Latest <em>Release</em> Notes',
-        u1Desc: "Refined execution flow, improved UI clarity, and updated HANX AI assistance across the website.",
-        u2Desc: "Check Discord announcements for real-time patch notes and YouTube/TikTok for visual previews.",
-        socialHead: 'Official <em>Channels</em>',
-        aboutTitle: "Independent Luau Engineering",
-        aboutBody: "HANX HUB is an independent Roblox script project and creator community dedicated to clean Luau scripts, steady maintenance, and open access with no paid tiers.",
-        supportTitle: "Optional Creator Support",
-        supportBody: "Need help? Use HANX AI Support Chat or join Discord. Optional donations are available via Saweria without any paywall or premium tier.",
-        openSupportChat: "Open Support Chat",
-        aiSubTitle: "HANX HUB Knowledge Assistant",
-        aiWelcomeTitle: "Welcome to HANX AI",
-        aiWelcomeDesc: "Your intelligent assistant for everything about HANX HUB. Ask me about scripts, projects, updates, and more."
+        heroKicker: "HANX HUB · LUAU STUDIO",
+        heroHeading: "Precision <em>Luau</em> craft across a living galaxy.",
+        heroDesc: "Independent Roblox script engineering built for crisp execution, structured modules, and ongoing community updates.",
+        btnScripts: "Script Collection",
+        btnAi: "Ask HANX AI",
+        btnMembership: "Membership"
       }
     };
 
-    let lang = "id";
-    document.getElementById("langSwitchBtn").addEventListener("click", () => {
-      lang = lang === "id" ? "en" : "id";
-      document.getElementById("lblId").classList.toggle("active-lang", lang === "id");
-      document.getElementById("lblEn").classList.toggle("active-lang", lang === "en");
-      const dict = translations[lang];
+    let currentLang = "id";
+    document.getElementById("langBtn").addEventListener("click", () => {
+      currentLang = currentLang === "id" ? "en" : "id";
+      document.getElementById("langCodeId").classList.toggle("active-code", currentLang === "id");
+      document.getElementById("langCodeEn").classList.toggle("active-code", currentLang === "en");
+      const map = langDict[currentLang];
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
-        if (dict[k]) el.textContent = dict[k];
+        if (map[k]) el.textContent = map[k];
       });
       document.querySelectorAll("[data-i18n-html]").forEach((el) => {
         const k = el.getAttribute("data-i18n-html");
-        if (dict[k]) el.innerHTML = dict[k];
+        if (map[k]) el.innerHTML = map[k];
       });
     });
 
     /* =====================================================================
-       6. HANX AI ASSISTANT (KNOWLEDGE BASE, RICH FORMATTING, TYPING, /api/chat)
+       4. HANX AI ASSISTANT (KNOWLEDGE GROUNDING + FORMATTING + HISTORY)
        ===================================================================== */
-    const aiBody = document.getElementById("aiBody");
+    const aiFeed = document.getElementById("aiFeed");
     const aiForm = document.getElementById("aiForm");
     const aiInput = document.getElementById("aiInput");
-    const history = [];
+    const aiHistory = [];
 
-    const HANX_KNOWLEDGE_PROMPT = `You are HANX AI, the official assistant for HANX HUB.
-Reply in the same language as the user (Indonesian -> Indonesian, English -> English).
-Format answers cleanly using **bold** for key names/headings, bullet points when listing items, and inline code or code blocks for code/loadstrings.
-Ground all HANX HUB facts strictly in this knowledge base; if something is not stated here, state clearly that you don't have that information instead of inventing it:
-- HANX HUB: Independent Roblox/Luau script creator & community project.
-- Featured Script: Violence District (distributed via loadstring on LuaProtect CDN).
-- Pricing/Access: Open access; no paid/premium membership tier exists.
-- Official Discord: https://discord.gg/Gz5pRBTUx
-- YouTube: https://youtube.com/@hannxhub
-- TikTok: https://www.tiktok.com/@whoohnbro_
-- Optional Donations: https://saweria.co/HANXHUB`;
+    const SYSTEM_PROMPT = `You are HANX AI, the assistant for HANX HUB.
+Respond in the user's language (Indonesian or English).
+Use **bold** for important terms, bullet points when listing items, and inline code/code blocks for code.
+Ground answers strictly in HANX HUB facts; if information is unavailable, state clearly that it is not available without inventing details:
+- HANX HUB: Independent Roblox/Luau script studio and community.
+- Featured Script: Violence District via loadstring on LuaProtect CDN.
+- Membership Categories:
+  * Free Tier: Active standard access.
+  * Paid Tier: Coming Soon (not active yet; no payment system enabled).
+  * VIP User: Coming Soon / Not Released yet (planned only; not released or available to purchase).
+- Official Links: Discord (https://discord.gg/Gz5pRBTUx), YouTube (https://youtube.com/@hannxhub), TikTok (https://www.tiktok.com/@whoohnbro_), Saweria (https://saweria.co/HANXHUB).`;
 
-    function formatAssistantMarkdown(raw) {
-      const escaped = raw
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-      const lines = escaped.split("\n");
+    function renderFormattedText(raw) {
+      const safe = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const lines = safe.split("\\n");
       let html = "";
-      let inList = false;
+      let listOpen = false;
 
       for (const line of lines) {
-        const trimmed = line.trim();
-        const bulletMatch = trimmed.match(/^[-*]\s+(.*)$/);
-        if (bulletMatch) {
-          if (!inList) {
-            html += "<ul>";
-            inList = true;
-          }
-          const formattedItem = bulletMatch[1]
-            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-            .replace(/`([^`]+)`/g, "<code>$1</code>");
-          html += `<li>${formattedItem}</li>`;
+        const t = line.trim();
+        const m = t.match(/^[-*]\s+(.*)$/);
+        if (m) {
+          if (!listOpen) { html += "<ul>"; listOpen = true; }
+          html += `<li>${m[1].replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`;
         } else {
-          if (inList) {
-            html += "</ul>";
-            inList = false;
-          }
-          if (trimmed) {
-            const formattedLine = trimmed
-              .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-              .replace(/`([^`]+)`/g, "<code>$1</code>");
-            html += `<p>${formattedLine}</p>`;
+          if (listOpen) { html += "</ul>"; listOpen = false; }
+          if (t) {
+            html += `<p>${t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`;
           }
         }
       }
-      if (inList) html += "</ul>";
-      return html || `<p>${escaped}</p>`;
+      if (listOpen) html += "</ul>";
+      return html || `<p>${safe}</p>`;
     }
 
-    function addChatMessage(role, content, isTyping = false) {
+    function pushAiMessage(role, content, isTyping = false) {
       const row = document.createElement("div");
-      row.className = "chat-msg" + (role === "user" ? " user" : "");
-
+      row.className = "ai-msg" + (role === "user" ? " user" : "");
       if (role !== "user") {
-        const avatar = document.createElement("div");
-        avatar.className = "ai-orb-avatar mini";
-        avatar.innerHTML = '<svg width="18" height="18" viewBox="0 0 36 36" fill="none"><ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#A78BFA" stroke-width="1.6"/><path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC"/></svg>';
-        row.appendChild(avatar);
+        const av = document.createElement("div");
+        av.className = "ai-avatar sm";
+        av.innerHTML = '<svg width="18" height="18" viewBox="0 0 36 36" fill="none"><ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#A78BFA" stroke-width="1.6"/><path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC"/></svg>';
+        row.appendChild(av);
       }
-
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
+      const b = document.createElement("div");
+      b.className = "ai-bubble";
       if (isTyping) {
-        bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+        b.textContent = "...";
       } else if (role === "user") {
-        bubble.textContent = content;
+        b.textContent = content;
       } else {
-        bubble.innerHTML = formatAssistantMarkdown(content);
+        b.innerHTML = renderFormattedText(content);
       }
-
-      row.appendChild(bubble);
-      aiBody.appendChild(row);
-      aiBody.scrollTop = aiBody.scrollHeight;
-      return bubble;
+      row.appendChild(b);
+      aiFeed.appendChild(row);
+      aiFeed.scrollTop = aiFeed.scrollHeight;
+      return b;
     }
 
-    async function sendPromptToHanxAi(promptText) {
-      const clean = promptText.trim();
+    async function askHanxAi(prompt) {
+      const clean = prompt.trim();
       if (!clean) return;
-
-      addChatMessage("user", clean);
-      const typingBubble = addChatMessage("assistant", "", true);
+      pushAiMessage("user", clean);
+      const typing = pushAiMessage("assistant", "", true);
 
       try {
         const res = await fetch("/api/chat", {
@@ -1906,31 +1664,26 @@ Ground all HANX HUB facts strictly in this knowledge base; if something is not s
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: clean,
-            systemContext: HANX_KNOWLEDGE_PROMPT,
-            history: history.slice(-12)
+            systemContext: SYSTEM_PROMPT,
+            history: aiHistory.slice(-12)
           })
         });
-
         const data = await res.json();
         if (!res.ok) {
-          typingBubble.innerHTML = formatAssistantMarkdown(`**Error:** ${data.error || "Request failed"}`);
+          typing.innerHTML = renderFormattedText(`**Error:** ${data.error || "Request failed"}`);
           return;
         }
-
         const reply = (data.reply || "").trim();
         if (!reply) {
-          typingBubble.innerHTML = formatAssistantMarkdown("Maaf, saya tidak menerima balasan dari server saat ini.");
+          typing.innerHTML = renderFormattedText("Tidak ada respons yang diterima dari server.");
           return;
         }
-
-        typingBubble.innerHTML = formatAssistantMarkdown(reply);
-        history.push({ role: "user", content: clean }, { role: "assistant", content: reply });
+        typing.innerHTML = renderFormattedText(reply);
+        aiHistory.push({ role: "user", content: clean }, { role: "assistant", content: reply });
       } catch (_) {
-        typingBubble.innerHTML = formatAssistantMarkdown(
-          "**Connection Notice:** Tidak dapat menjangkau endpoint `/api/chat`. Silakan periksa koneksi atau coba lagi."
-        );
+        typing.innerHTML = renderFormattedText("**Connection Error:** Tidak dapat menghubungi `/api/chat`.");
       }
-      aiBody.scrollTop = aiBody.scrollHeight;
+      aiFeed.scrollTop = aiFeed.scrollHeight;
     }
 
     aiForm.addEventListener("submit", (e) => {
@@ -1938,12 +1691,12 @@ Ground all HANX HUB facts strictly in this knowledge base; if something is not s
       const val = aiInput.value.trim();
       if (!val) return;
       aiInput.value = "";
-      sendPromptToHanxAi(val);
+      askHanxAi(val);
     });
 
-    document.querySelectorAll(".suggest-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        sendPromptToHanxAi(chip.getAttribute("data-q") || chip.textContent);
+    document.querySelectorAll(".suggest-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        askHanxAi(btn.getAttribute("data-prompt") || btn.textContent);
       });
     });
   </script>
