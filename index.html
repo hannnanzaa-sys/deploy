@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HANX HUB — Luxury Luau Engineering &amp; Script Studio</title>
+  <title>HANX HUB — International Luau Engineering &amp; Script Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #030408;
-      --bg-midnight: #050812;
-      --bg-navy: #091022;
-      --surface-glass: rgba(9, 14, 28, 0.68);
-      --surface-elevated: rgba(14, 22, 42, 0.84);
-      --border-hairline: rgba(147, 197, 253, 0.16);
-      --border-cyan: rgba(103, 232, 249, 0.36);
-      --border-violet: rgba(167, 139, 250, 0.34);
+      --bg-void: #020308;
+      --bg-deep: #050814;
+      --surface-card: rgba(8, 13, 26, 0.78);
+      --surface-elevated: rgba(12, 19, 38, 0.9);
+      --border-subtle: rgba(148, 197, 255, 0.14);
+      --border-accent: rgba(103, 232, 249, 0.34);
+      --border-gold: rgba(245, 214, 158, 0.34);
 
-      --text-primary: #f5f8ff;
-      --text-secondary: rgba(218, 228, 248, 0.82);
-      --text-muted: rgba(156, 173, 208, 0.65);
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(222, 232, 248, 0.84);
+      --text-muted: rgba(154, 172, 206, 0.68);
 
-      --ice-blue: #93c5fd;
       --cyan: #67e8f9;
-      --cyan-mid: #38bdf8;
-      --silver: #e2e8f0;
+      --ice: #93c5fd;
+      --champagne: #f5deb3;
       --violet: #a78bfa;
       --violet-soft: #ddd6fe;
     }
@@ -54,29 +52,27 @@
     }
 
     /* =====================================================================
-       1. FULL-SCREEN BACKGROUND VIDEO (/assets/background.mp4) + GALAXY
+       1. CINEMATIC SPACE BACKDROP (/assets/background.mp4 + 3D SATURN CANVAS)
        ===================================================================== */
-        .cinema-backdrop {
+    .cinema-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background-color: #030408;
+      background-color: #020308;
       pointer-events: none;
     }
 
     .bg-video-media {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
-      min-width: 100%;
-      min-height: 100%;
       object-fit: cover;
-      opacity: 1;
+      opacity: 0.42;
       z-index: 1;
-      filter: saturate(1.18) contrast(1.05) brightness(0.95);
+      mix-blend-mode: screen;
+      filter: saturate(1.12) contrast(1.08) brightness(0.85);
       pointer-events: none;
     }
 
@@ -86,41 +82,18 @@
       width: 100vw;
       height: 100vh;
       display: block;
-      opacity: 0.96;
       z-index: 2;
       pointer-events: none;
     }
 
-    .nebula-layer {
-      position: fixed;
-      inset: -14%;
-      z-index: 2;
-      background:
-        radial-gradient(ellipse 70% 50% at 22% 28%, rgba(56, 189, 248, 0.16), transparent 62%),
-        radial-gradient(ellipse 65% 55% at 78% 36%, rgba(167, 139, 250, 0.16), transparent 64%),
-        radial-gradient(ellipse 75% 50% at 52% 80%, rgba(147, 197, 253, 0.12), transparent 65%);
-      
-      transform: translate3d(calc(var(--px, 0px) * -0.4), calc(var(--py, 0px) * -0.4), 0);
-      animation: nebulaDrift 20s ease-in-out infinite alternate;
-    }
-
-    /* Transparent overlay so video & galaxy remain clearly visible across all sections */
-    .transparent-overlay {
+    .vignette-overlay {
       position: fixed;
       inset: 0;
       z-index: 3;
       background:
-        linear-gradient(
-          180deg,
-          rgba(3, 4, 8, 0.14) 0%,
-          rgba(5, 8, 18, 0.06) 50%,
-          rgba(3, 4, 8, 0.18) 100%
-        );
-    }
-
-    @keyframes nebulaDrift {
-      0% { opacity: 0.82; }
-      100% { opacity: 1; }
+        radial-gradient(circle at 50% 42%, rgba(2, 3, 8, 0) 38%, rgba(2, 3, 8, 0.52) 100%),
+        linear-gradient(180deg, rgba(2, 3, 8, 0.48) 0%, rgba(2, 3, 8, 0.08) 38%, rgba(2, 3, 8, 0.25) 75%, rgba(2, 3, 8, 0.72) 100%);
+      pointer-events: none;
     }
 
     .site-layer {
@@ -129,7 +102,7 @@
     }
 
     /* =====================================================================
-       2. NAVBAR (CONSISTENT /assets/logo.png TOP-LEFT + LANG + MENU)
+       2. LUXURY INTERNATIONAL NAVBAR
        ===================================================================== */
     .navbar {
       position: fixed;
@@ -138,31 +111,30 @@
       right: 0;
       z-index: 60;
       height: 68px;
-      padding: 0 1.15rem;
+      padding: 0 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(4, 7, 16, 0.86);
-      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+      background: rgba(3, 5, 12, 0.82);
+      border-bottom: 1px solid rgba(148, 197, 255, 0.12);
       transform: translateZ(0);
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.68rem;
+      gap: 0.72rem;
       text-decoration: none;
       color: var(--text-primary);
-      flex-shrink: 0;
     }
 
     .brand-logo-wrap {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: rgba(10, 16, 32, 0.88);
-      border: 1px solid var(--border-cyan);
-      box-shadow: 0 0 16px rgba(103, 232, 249, 0.18);
+      border-radius: 11px;
+      background: rgba(8, 14, 28, 0.92);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 0 18px rgba(103, 232, 249, 0.2);
       overflow: hidden;
       display: grid;
       place-items: center;
@@ -183,32 +155,32 @@
 
     .brand-name {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.16em;
       color: #ffffff;
     }
 
     .brand-sub {
       font-size: 0.56rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
-      color: var(--ice-blue);
+      letter-spacing: 0.22em;
+      color: var(--champagne);
       margin-top: 2px;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.52rem;
+      gap: 0.55rem;
     }
 
     .pill-btn {
       height: 36px;
-      padding: 0 0.78rem;
+      padding: 0 0.82rem;
       border-radius: 999px;
-      background: rgba(11, 18, 36, 0.78);
-      border: 1px solid var(--border-hairline);
+      background: rgba(10, 16, 32, 0.86);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.72rem;
@@ -218,11 +190,11 @@
       align-items: center;
       gap: 0.35rem;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
     .pill-btn:hover {
-      border-color: var(--border-cyan);
+      border-color: var(--border-accent);
       color: #ffffff;
     }
 
@@ -235,32 +207,30 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: rgba(11, 18, 36, 0.82);
-      border: 1px solid var(--border-hairline);
+      background: rgba(10, 16, 32, 0.88);
+      border: 1px solid var(--border-subtle);
       color: #ffffff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     .hamburger-trigger:hover {
-      border-color: var(--border-cyan);
-      transform: scale(1.03);
+      border-color: var(--border-accent);
     }
 
     /* =====================================================================
-       3. FULL HAMBURGER MENU DRAWER (ALL SECTIONS & LINKS POPULATED)
+       3. HAMBURGER NAVIGATION DRAWER
        ===================================================================== */
     .drawer-overlay {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(2, 3, 8, 0.68);
-      
+      background: rgba(2, 3, 8, 0.72);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.26s ease;
+      transition: opacity 0.24s ease;
     }
 
     .drawer-overlay.open {
@@ -275,14 +245,13 @@
       bottom: 0;
       z-index: 90;
       width: min(345px, 88vw);
-      background: linear-gradient(170deg, rgba(8, 14, 28, 0.96), rgba(4, 7, 16, 0.98));
-      border-left: 1px solid var(--border-cyan);
-      box-shadow: -22px 0 64px rgba(0, 0, 0, 0.78);
-      
+      background: linear-gradient(175deg, rgba(7, 12, 24, 0.98), rgba(3, 6, 14, 0.99));
+      border-left: 1px solid var(--border-accent);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       transform: translateX(102%);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .drawer-panel.open {
@@ -291,11 +260,10 @@
 
     .drawer-top {
       padding: 1.1rem 1.2rem;
-      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+      border-bottom: 1px solid rgba(148, 197, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-shrink: 0;
     }
 
     .drawer-brand-row {
@@ -332,7 +300,7 @@
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: var(--champagne);
       padding: 0 0.45rem 0.38rem;
     }
 
@@ -340,79 +308,79 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.28rem;
     }
 
     .drawer-item-link {
       width: 100%;
-      padding: 0.72rem 0.85rem;
+      padding: 0.7rem 0.85rem;
       border-radius: 12px;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-secondary);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .drawer-item-link:hover,
     .drawer-item-link.active {
       background: rgba(103, 232, 249, 0.1);
-      border-color: rgba(103, 232, 249, 0.26);
+      border-color: rgba(103, 232, 249, 0.24);
       color: #ffffff;
     }
 
     /* =====================================================================
-       4. HERO SECTION (NO CENTER LOGO, EDITORIAL LUXURY + ASYMMETRIC STAGE)
+       4. OPENING HERO & ABOUT HANX HUB FOCUS (EDITORIAL LUXURY STAGE)
        ===================================================================== */
     .hero-section {
       min-height: 100svh;
-      padding: 6.4rem 1.25rem 3.4rem;
+      padding: 6.2rem 1.25rem 3.2rem;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
-    .hero-grid {
-      width: 100%;
-      max-width: 1060px;
+    .hero-top-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 1.6rem;
-      align-items: center;
-      transform: translate3d(calc(var(--px, 0px) * -0.22), calc(var(--py, 0px) * -0.22), 0);
+      grid-template-columns: 1.3fr 0.85fr;
+      gap: 1.8rem;
+      align-items: start;
+      margin-top: 0.6rem;
     }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.38rem 0.92rem;
+      padding: 0.38rem 0.95rem;
       border-radius: 999px;
-      background: rgba(8, 14, 28, 0.68);
-      border: 1px solid rgba(103, 232, 249, 0.26);
+      background: rgba(6, 11, 24, 0.78);
+      border: 1px solid var(--border-gold);
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 0.9rem;
+      color: var(--champagne);
+      margin-bottom: 1rem;
     }
 
     .hero-h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.15rem, 6.2vw, 3.85rem);
+      font-size: clamp(2.15rem, 5.8vw, 3.85rem);
       font-weight: 700;
-      line-height: 1.07;
+      line-height: 1.06;
       letter-spacing: -0.03em;
       color: #ffffff;
-      text-shadow: 0 12px 38px rgba(0, 0, 0, 0.72);
+      text-shadow: 0 10px 32px rgba(0, 0, 0, 0.85);
     }
 
     .hero-h1 em {
@@ -420,48 +388,50 @@
       font-style: italic;
       font-weight: 400;
       font-size: 1.15em;
-      background: linear-gradient(125deg, #ffffff 0%, #67e8f9 50%, #c4b5fd 100%);
+      background: linear-gradient(125deg, #ffffff 0%, #f5deb3 45%, #67e8f9 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .hero-desc {
-      margin-top: 0.95rem;
-      max-width: 46ch;
-      font-size: 0.95rem;
+      margin-top: 1rem;
+      max-width: 50ch;
+      font-size: 0.96rem;
       color: var(--text-secondary);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
     }
 
     .hero-btns {
-      margin-top: 1.35rem;
+      margin-top: 1.45rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.7rem;
+      gap: 0.72rem;
     }
 
     .btn-primary-lux {
-      padding: 0.78rem 1.35rem;
+      padding: 0.8rem 1.42rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 65%, #ddd6fe 100%);
-      color: #040712;
+      background: linear-gradient(135deg, #ffffff 0%, #f5deb3 55%, #bae6fd 100%);
+      color: #03050c;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.8rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 10px 28px rgba(245, 222, 179, 0.22);
       transition: transform 0.2s ease;
     }
 
     .btn-primary-lux:hover { transform: translateY(-2px); }
 
     .btn-secondary-glass {
-      padding: 0.78rem 1.25rem;
+      padding: 0.8rem 1.3rem;
       border-radius: 999px;
-      background: rgba(9, 15, 30, 0.72);
-      border: 1px solid var(--border-hairline);
+      background: rgba(8, 13, 26, 0.78);
+      border: 1px solid rgba(148, 197, 255, 0.24);
       color: var(--text-primary);
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.8rem;
@@ -475,23 +445,20 @@
     }
 
     .btn-secondary-glass:hover {
-      border-color: var(--border-cyan);
+      border-color: var(--border-accent);
       transform: translateY(-2px);
     }
 
-    /* =====================================================================
-       5. MUSIC PLAYER USING /assets/violence-district.jpg & /assets/music.mp3
-       ===================================================================== */
+    /* Compact Luxury Telemetry & Music Bar */
     .music-deck {
       padding: 1.15rem;
       border-radius: 22px;
-      background: linear-gradient(155deg, rgba(11, 18, 36, 0.82), rgba(7, 11, 24, 0.88));
-      border: 1px solid var(--border-cyan);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
-      background: rgba(9, 15, 30, 0.84);
+      background: linear-gradient(160deg, rgba(9, 15, 30, 0.86), rgba(5, 9, 20, 0.92));
+      border: 1px solid rgba(245, 222, 179, 0.24);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
     .music-top-row {
@@ -501,20 +468,14 @@
     }
 
     .music-cover-box {
-      width: 68px;
-      height: 68px;
+      width: 56px;
+      height: 56px;
       border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(103, 232, 249, 0.4);
-      background: #070c1a;
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      background: linear-gradient(145deg, rgba(16, 28, 56, 0.95), rgba(28, 18, 54, 0.95));
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
-    }
-
-    .music-cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .music-track-info {
@@ -527,16 +488,16 @@
       align-items: center;
       gap: 0.35rem;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: var(--champagne);
     }
 
     .music-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #ffffff;
       white-space: nowrap;
@@ -545,26 +506,26 @@
     }
 
     .music-sub {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
     .visualizer-bars {
-      height: 28px;
+      height: 24px;
       display: flex;
       align-items: flex-end;
       gap: 4px;
-      padding: 0.25rem 0.5rem;
+      padding: 0.22rem 0.5rem;
       border-radius: 10px;
-      background: rgba(3, 6, 14, 0.7);
-      border: 1px solid rgba(147, 197, 253, 0.1);
+      background: rgba(2, 4, 10, 0.75);
+      border: 1px solid rgba(148, 197, 255, 0.1);
     }
 
     .viz-bar {
       flex: 1;
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: linear-gradient(180deg, var(--cyan), var(--violet));
+      background: linear-gradient(180deg, var(--champagne), var(--cyan));
       transition: height 0.18s ease;
     }
 
@@ -575,10 +536,10 @@
     }
 
     .ctrl-btn {
-      padding: 0.48rem 0.85rem;
+      padding: 0.46rem 0.85rem;
       border-radius: 10px;
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(103, 232, 249, 0.35);
+      background: rgba(103, 232, 249, 0.14);
+      border: 1px solid rgba(103, 232, 249, 0.34);
       color: #ffffff;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.74rem;
@@ -586,21 +547,71 @@
       cursor: pointer;
     }
 
-    .ctrl-btn:hover { background: rgba(56, 189, 248, 0.28); }
+    .ctrl-btn:hover { background: rgba(103, 232, 249, 0.26); }
 
     .vol-range {
       flex: 1;
-      accent-color: var(--cyan);
+      accent-color: var(--champagne);
       cursor: pointer;
     }
 
+    /* Hero Bottom: Featured About HANX HUB Introduction Strip */
+    .hero-about-banner {
+      margin-top: 2.2rem;
+      padding: 1.45rem 1.55rem;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(7, 12, 24, 0.82), rgba(11, 17, 34, 0.86));
+      border: 1px solid rgba(245, 222, 179, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .pillar-box {
+      padding: 0.78rem 0.8rem;
+      border-radius: 14px;
+      background: rgba(3, 6, 15, 0.75);
+      border: 1px solid rgba(148, 197, 255, 0.12);
+    }
+
+    .pillar-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--champagne);
+    }
+
+    .pillar-label {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.2rem;
+    }
+
+    .pillar-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+      line-height: 1.4;
+    }
+
     /* =====================================================================
-       6. SECTIONS & MEMBERSHIP (FREE / PAID / VIP COMING SOON)
+       5. CONTENT SECTIONS & MEMBERSHIP
        ===================================================================== */
     .content-section {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 3.8rem 1.25rem;
+      padding: 3.6rem 1.25rem;
     }
 
     .sec-head {
@@ -613,12 +624,12 @@
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: var(--champagne);
     }
 
     .sec-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.5rem, 4.4vw, 2.2rem);
+      font-size: clamp(1.55rem, 4.2vw, 2.25rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-top: 0.25rem;
@@ -627,7 +638,7 @@
     .sec-title em {
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
-      color: var(--violet-soft);
+      color: var(--cyan);
       font-weight: 400;
     }
 
@@ -639,32 +650,31 @@
 
     .grid-cols-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.15rem;
     }
 
     .panel-card {
-      padding: 1.35rem;
+      padding: 1.4rem;
       border-radius: 20px;
-      background: var(--surface-glass);
-      border: 1px solid var(--border-hairline);
-      background: rgba(8, 13, 26, 0.82);
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.9rem;
-      transition: transform 0.24s ease, border-color 0.24s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .panel-card:hover {
       transform: translateY(-3px);
-      border-color: var(--border-cyan);
+      border-color: var(--border-accent);
     }
 
     .status-pill {
       display: inline-flex;
       width: fit-content;
-      padding: 0.24rem 0.65rem;
+      padding: 0.24rem 0.68rem;
       border-radius: 999px;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.64rem;
@@ -680,16 +690,16 @@
     }
 
     .status-soon {
-      background: rgba(167, 139, 250, 0.14);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      color: var(--violet-soft);
+      background: rgba(245, 222, 179, 0.14);
+      border: 1px solid rgba(245, 222, 179, 0.34);
+      color: var(--champagne);
     }
 
     .code-line {
-      padding: 0.68rem 0.8rem;
+      padding: 0.68rem 0.82rem;
       border-radius: 11px;
-      background: rgba(3, 6, 14, 0.85);
-      border: 1px solid rgba(147, 197, 253, 0.14);
+      background: rgba(2, 5, 12, 0.88);
+      border: 1px solid rgba(148, 197, 255, 0.14);
       font-family: "JetBrains Mono", monospace;
       font-size: 0.72rem;
       color: var(--cyan);
@@ -698,20 +708,19 @@
     }
 
     /* =====================================================================
-       7. HANX AI FUTURISTIC AVATAR & INTELLIGENT ASSISTANT
+       6. HANX AI ASSISTANT
        ===================================================================== */
     .ai-avatar {
       position: relative;
       width: 42px;
       height: 42px;
       border-radius: 13px;
-      background: radial-gradient(circle at 30% 25%, rgba(103, 232, 249, 0.24), rgba(167, 139, 250, 0.16) 55%, #050814 95%);
+      background: radial-gradient(circle at 30% 25%, rgba(103, 232, 249, 0.24), rgba(167, 139, 250, 0.16) 55%, #040712 95%);
       border: 1px solid rgba(103, 232, 249, 0.45);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.24);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
     .ai-avatar.sm {
@@ -730,11 +739,10 @@
       gap: 0.65rem;
       padding: 0.46rem 0.95rem 0.46rem 0.48rem;
       border-radius: 999px;
-      background: rgba(7, 12, 24, 0.9);
-      border: 1px solid var(--border-cyan);
-      background: rgba(8, 13, 26, 0.82);
+      background: rgba(6, 11, 22, 0.92);
+      border: 1px solid var(--border-accent);
       color: #ffffff;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
       cursor: pointer;
     }
 
@@ -742,15 +750,13 @@
       position: fixed;
       left: 50%;
       top: 4.6rem;
-      bottom: auto;
       z-index: 95;
       width: min(420px, calc(100vw - 1.6rem));
       height: min(470px, calc(var(--vh-real, 100dvh) - 5.4rem));
       border-radius: 20px;
-      background: rgba(6, 10, 22, 0.98);
-      border: 1px solid var(--border-cyan);
-      
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      background: rgba(5, 9, 20, 0.98);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -768,11 +774,11 @@
 
     .ai-head {
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+      border-bottom: 1px solid rgba(148, 197, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(11, 18, 36, 0.75);
+      background: rgba(10, 16, 32, 0.88);
     }
 
     .ai-feed {
@@ -788,7 +794,7 @@
     .ai-welcome-box {
       padding: 0.85rem 0.95rem;
       border-radius: 15px;
-      background: linear-gradient(145deg, rgba(14, 24, 46, 0.88), rgba(20, 17, 44, 0.78));
+      background: linear-gradient(145deg, rgba(14, 24, 46, 0.9), rgba(20, 17, 44, 0.82));
       border: 1px solid rgba(103, 232, 249, 0.22);
       font-size: 0.82rem;
     }
@@ -802,9 +808,9 @@
     .suggest-btn {
       padding: 0.4rem 0.7rem;
       border-radius: 999px;
-      background: rgba(12, 20, 38, 0.88);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      color: var(--ice-blue);
+      background: rgba(12, 20, 38, 0.9);
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      color: var(--ice);
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
@@ -829,8 +835,8 @@
       border-radius: 15px;
       font-size: 0.82rem;
       line-height: 1.56;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(147, 197, 253, 0.16);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 197, 255, 0.16);
       color: var(--text-primary);
       word-break: break-word;
     }
@@ -847,18 +853,18 @@
       font-size: 0.74rem;
       padding: 0.1rem 0.34rem;
       border-radius: 5px;
-      background: rgba(2, 5, 12, 0.72);
+      background: rgba(2, 5, 12, 0.75);
       color: var(--cyan);
     }
 
     .ai-form {
       flex-shrink: 0;
       padding: 0.68rem 0.75rem;
-      border-top: 1px solid rgba(147, 197, 253, 0.18);
+      border-top: 1px solid rgba(148, 197, 255, 0.18);
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(5, 8, 17, 0.99);
+      background: rgba(4, 7, 15, 0.99);
     }
 
     .ai-input {
@@ -867,7 +873,7 @@
       padding: 0.65rem 0.85rem;
       border-radius: 12px;
       background: rgba(14, 21, 38, 0.95);
-      border: 1px solid rgba(147, 197, 253, 0.2);
+      border: 1px solid rgba(148, 197, 255, 0.2);
       color: #ffffff;
       font-size: 0.88rem;
       outline: none;
@@ -879,9 +885,9 @@
       min-height: 42px;
       padding: 0 1rem;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      background: linear-gradient(135deg, var(--champagne), var(--cyan));
       border: none;
-      color: #040712;
+      color: #03050c;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.8rem;
       font-weight: 700;
@@ -893,13 +899,17 @@
       z-index: 10;
       text-align: center;
       padding: 2.5rem 1.25rem 5.8rem;
-      border-top: 1px solid rgba(147, 197, 253, 0.12);
+      border-top: 1px solid rgba(148, 197, 255, 0.12);
       color: var(--text-muted);
       font-size: 0.78rem;
     }
 
-    @media (max-width: 820px) {
-      .hero-grid {
+    @media (max-width: 860px) {
+      .hero-top-grid,
+      .hero-about-banner {
+        grid-template-columns: 1fr;
+      }
+      .about-pillars {
         grid-template-columns: 1fr;
       }
       .brand-sub {
@@ -917,7 +927,7 @@
 </head>
 <body>
   <!-- ===================================================================
-       BACKGROUND VIDEO (/assets/background.mp4) + GALAXY LAYER
+       CINEMATIC REALTIME 3D SATURN & COSMOS BACKDROP
        =================================================================== -->
   <div class="cinema-backdrop" aria-hidden="true">
     <video
@@ -932,8 +942,7 @@
       preload="auto"
     ></video>
     <canvas id="galaxyCanvas"></canvas>
-    <div class="nebula-layer"></div>
-    <div class="transparent-overlay"></div>
+    <div class="vignette-overlay"></div>
   </div>
 
   <!-- Background Audio (/assets/music.mp3) -->
@@ -941,7 +950,7 @@
 
   <div class="site-layer">
     <!-- =================================================================
-         NAVBAR (CONSISTENT /assets/logo.png + ID/EN + HAMBURGER MENU)
+         NAVBAR
          ================================================================= -->
     <header class="navbar">
       <a href="#home" class="brand-link" aria-label="HANX HUB Home">
@@ -950,7 +959,7 @@
         </div>
         <div class="brand-meta">
           <span class="brand-name">HANX HUB</span>
-          <span class="brand-sub">LUAU SCRIPT STUDIO</span>
+          <span class="brand-sub">INTERNATIONAL LUAU STUDIO</span>
         </div>
       </a>
 
@@ -972,7 +981,7 @@
     </header>
 
     <!-- =================================================================
-         HAMBURGER DRAWER (FULL NAVIGATION + CHANNELS + AUDIO QUICK SYNC)
+         HAMBURGER DRAWER
          ================================================================= -->
     <div class="drawer-overlay" id="drawerOverlay"></div>
     <aside class="drawer-panel" id="drawerPanel" aria-label="HANX HUB Navigation Drawer">
@@ -981,7 +990,7 @@
           <div class="brand-logo-wrap" style="width: 30px; height: 30px;">
             <img src="assets/logo.png" alt="HANX HUB" class="brand-logo-img" />
           </div>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; color: var(--cyan);">HANX HUB MENU</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; color: var(--champagne);">HANX HUB</span>
         </div>
         <button type="button" class="close-icon-btn" id="drawerCloseBtn" aria-label="Close Menu">✕</button>
       </div>
@@ -990,13 +999,12 @@
         <div>
           <div class="drawer-sec-label">Navigation</div>
           <ul class="drawer-menu-list">
-            <li><a href="#home" class="drawer-item-link nav-link-item active"><span>Home</span><span>→</span></a></li>
+            <li><a href="#home" class="drawer-item-link nav-link-item active"><span>Introduction &amp; About</span><span>→</span></a></li>
             <li><a href="#scripts" class="drawer-item-link nav-link-item"><span>Script Collection</span><span>→</span></a></li>
             <li><a href="#projects" class="drawer-item-link nav-link-item"><span>Projects</span><span>→</span></a></li>
             <li><a href="#updates" class="drawer-item-link nav-link-item"><span>Updates</span><span>→</span></a></li>
             <li><a href="#membership" class="drawer-item-link nav-link-item"><span>Membership (Free / Paid / VIP)</span><span>→</span></a></li>
             <li><a href="#social" class="drawer-item-link nav-link-item"><span>Social Media</span><span>→</span></a></li>
-            <li><a href="#about" class="drawer-item-link nav-link-item"><span>About HANX HUB</span><span>→</span></a></li>
             <li><a href="#music-player" class="drawer-item-link nav-link-item"><span>Music Player</span><span>→</span></a></li>
             <li><button type="button" class="drawer-item-link" id="drawerSupportBtn"><span>Support Chat (HANX AI)</span><span>AI</span></button></li>
           </ul>
@@ -1015,37 +1023,37 @@
     </aside>
 
     <!-- =================================================================
-         HERO SECTION (NO CENTER LOGO + EDITORIAL TYPOGRAPHY + MUSIC DECK)
+         OPENING SECTION: INTRODUCTION & ABOUT HANX HUB
          ================================================================= -->
     <main>
       <section class="hero-section" id="home">
-        <div class="hero-grid">
+        <div class="hero-top-grid">
           <div>
             <div class="hero-eyebrow">
-              <span>●</span>
-              <span data-i18n="heroKicker">HANX HUB · LUAU STUDIO</span>
+              <span>✦</span>
+              <span data-i18n="heroKicker">WELCOME TO HANX HUB · LUAU STUDIO</span>
             </div>
 
             <h1 class="hero-h1" data-i18n-html="heroHeading">
-              Precision <em>Luau</em> craft across a living galaxy.
+              Perkenalkan <em>HANX HUB</em> — Arsitektur Skrip Luau Generasi Baru.
             </h1>
 
             <p class="hero-desc" data-i18n="heroDesc">
-              Independent Roblox script engineering built for crisp execution, structured modules, and ongoing community updates.
+              HANX HUB adalah studio pengembangan skrip Roblox/Luau independen yang merancang modul eksekusi presisi tinggi, antarmuka modern, dan pembaruan berkelanjutan bagi komunitas global.
             </p>
 
             <div class="hero-btns">
-              <a href="#scripts" class="btn-primary-lux" data-i18n="btnScripts">Script Collection</a>
+              <a href="#about" class="btn-primary-lux" data-i18n="btnAbout">Tentang HANX HUB</a>
+              <a href="#scripts" class="btn-secondary-glass" data-i18n="btnScripts">Script Collection</a>
               <button type="button" class="btn-secondary-glass" id="heroOpenAiBtn" data-i18n="btnAi">Ask HANX AI</button>
-              <a href="#membership" class="btn-secondary-glass" data-i18n="btnMembership">Membership</a>
             </div>
           </div>
 
-          <!-- MUSIC PLAYER DECK WITH /assets/violence-district.jpg & /assets/music.mp3 -->
+          <!-- AMBIENT SPACE AUDIO DECK -->
           <div class="music-deck" id="music-player">
             <div class="music-top-row">
-              <div class="music-cover-box" style="display: grid; place-items: center; background: linear-gradient(145deg, rgba(16, 28, 56, 0.92), rgba(28, 18, 54, 0.92));" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <div class="music-cover-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5deb3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M9 18V5l12-2v13" />
                   <circle cx="6" cy="18" r="3" />
                   <circle cx="18" cy="16" r="3" />
@@ -1053,7 +1061,8 @@
               </div>
               <div class="music-track-info">
                 <div class="music-status-badge">
-                  <span>♪</span>
+                  <span>●</span>
+                  <span data-i18n="audioBadge">COSMIC AMBIENT AUDIO</span>
                   <span id="audioStatusText" style="display:none;">OFF</span>
                 </div>
                 <div class="music-title">HANX HUB Ambient Track</div>
@@ -1071,6 +1080,37 @@
               <button type="button" class="ctrl-btn" id="playPauseBtn">Play / ON</button>
               <button type="button" class="ctrl-btn" id="muteToggleBtn">Mute</button>
               <input type="range" min="0" max="1" step="0.05" value="0.45" class="vol-range" id="audioVolume" aria-label="Music Volume" />
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED ABOUT HANX HUB INTRODUCTION BANNER -->
+        <div class="hero-about-banner" id="about">
+          <div>
+            <span class="sec-kicker" data-i18n="aboutKicker">TENTANG HANX HUB · STUDIO IDENTITY</span>
+            <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.35rem, 3.2vw, 1.85rem); font-weight: 700; margin-top: 0.25rem; line-height: 1.2;" data-i18n="aboutTitle">
+              Dibangun untuk Stabilitas, Kecepatan, dan Keindahan Kode Luau.
+            </h2>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.45rem;" data-i18n="aboutDesc">
+              Berfokus pada rekayasa skrip yang ringan, modular, dan mudah diakses oleh pemain maupun pengembang. Setiap rilis melalui pengujian performa dan dukungan langsung melalui Discord resmi serta asisten HANX AI.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <div class="pillar-box">
+              <div class="pillar-num">01 · CORE</div>
+              <div class="pillar-label" data-i18n="pillar1Title">Luau Precision</div>
+              <div class="pillar-sub" data-i18n="pillar1Sub">Eksekusi ringan dengan arsitektur loop terpisah.</div>
+            </div>
+            <div class="pillar-box">
+              <div class="pillar-num">02 · ACCESS</div>
+              <div class="pillar-label" data-i18n="pillar2Title">Open &amp; Clear</div>
+              <div class="pillar-sub" data-i18n="pillar2Sub">Akses Free Tier aktif; Paid &amp; VIP berstatus Coming Soon.</div>
+            </div>
+            <div class="pillar-box">
+              <div class="pillar-num">03 · SUPPORT</div>
+              <div class="pillar-label" data-i18n="pillar3Title">HANX AI &amp; Discord</div>
+              <div class="pillar-sub" data-i18n="pillar3Sub">Bantuan real-time dan pembaruan komunitas aktif.</div>
             </div>
           </div>
         </div>
@@ -1158,9 +1198,9 @@
         <div class="grid-cols-2">
           <article class="panel-card">
             <div>
-              <span class="status-pill status-active">ASSET &amp; UI UPDATE</span>
-              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.5rem;">Asset Restoration &amp; Music Deck</h3>
-              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.3rem;">Restored /assets/logo.png, /assets/violence-district.jpg, /assets/music.mp3, and /assets/background.mp4 integration.</p>
+              <span class="status-pill status-active">COSMOS ENGINE</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; margin-top: 0.5rem;">Photorealistic 3D Saturn &amp; Moons</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.3rem;">Real-time planetary shadows, Cassini division ring system, orbiting cratered moons, and 60fps mobile performance.</p>
             </div>
           </article>
           <article class="panel-card">
@@ -1173,7 +1213,7 @@
         </div>
       </section>
 
-      <!-- MEMBERSHIP: FREE TIER / PAID TIER (COMING SOON) / VIP USER (COMING SOON / NOT RELEASED) -->
+      <!-- MEMBERSHIP -->
       <section class="content-section" id="membership">
         <div class="sec-head">
           <span class="sec-kicker">HANX AI &amp; STUDIO MEMBERSHIP</span>
@@ -1200,7 +1240,7 @@
                 Planned tier not yet active. No checkout or payment system is enabled yet.
               </p>
             </div>
-            <span style="font-size: 0.74rem; color: var(--violet-soft); font-weight: 600;">Status: Coming Soon</span>
+            <span style="font-size: 0.74rem; color: var(--champagne); font-weight: 600;">Status: Coming Soon</span>
           </article>
 
           <article class="panel-card">
@@ -1211,16 +1251,16 @@
                 Planned VIP User category — Not Released yet. Not active for general users or purchase.
               </p>
             </div>
-            <span style="font-size: 0.74rem; color: var(--violet-soft); font-weight: 600;">Status: Coming Soon / Not Released</span>
+            <span style="font-size: 0.74rem; color: var(--champagne); font-weight: 600;">Status: Coming Soon / Not Released</span>
           </article>
         </div>
       </section>
 
-      <!-- SOCIAL MEDIA & ABOUT HANX HUB -->
+      <!-- SOCIAL MEDIA -->
       <section class="content-section" id="social">
         <div class="sec-head">
-          <span class="sec-kicker">SOCIAL MEDIA</span>
-          <h2 class="sec-title">Official <em>Links</em></h2>
+          <span class="sec-kicker">SOCIAL MEDIA &amp; COMMUNITY</span>
+          <h2 class="sec-title">Official <em>Channels</em></h2>
         </div>
         <div class="grid-cols-3">
           <a href="https://discord.gg/Gz5pRBTUx" target="_blank" rel="noopener" class="panel-card" style="text-decoration: none; color: inherit;">
@@ -1237,7 +1277,7 @@
               <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-top: 0.5rem;">@hannxhub</h3>
               <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Script previews &amp; showcases.</p>
             </div>
-            <span style="font-size: 0.76rem; color: var(--violet-soft); font-weight: 600;">youtube.com/@hannxhub ↗</span>
+            <span style="font-size: 0.76rem; color: var(--champagne); font-weight: 600;">youtube.com/@hannxhub ↗</span>
           </a>
           <a href="https://www.tiktok.com/@whoohnbro_" target="_blank" rel="noopener" class="panel-card" style="text-decoration: none; color: inherit;">
             <div>
@@ -1249,33 +1289,21 @@
           </a>
         </div>
       </section>
-
-      <section class="content-section" id="about" style="padding-top: 1rem;">
-        <div class="panel-card">
-          <div>
-            <span class="sec-kicker">ABOUT HANX HUB</span>
-            <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; margin-top: 0.35rem;">Independent Luau Engineering</h2>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.45rem;">
-              HANX HUB is an independent Roblox/Luau script studio and community. Optional creator donations are available via <a href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" style="color: var(--cyan);">Saweria</a>, while Paid Tier and VIP User remain Coming Soon / Not Released.
-            </p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
-      HANX HUB · Luau Engineering Studio · Discord · YouTube · TikTok · Saweria
+      HANX HUB · International Luau Engineering Studio · <a href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" style="color: var(--champagne); text-decoration: none;">Saweria Support</a>
     </footer>
   </div>
 
   <!-- ===================================================================
-       HANX AI ASSISTANT (FUTURISTIC AVATAR + KNOWLEDGE + TYPING + HISTORY)
+       HANX AI ASSISTANT
        =================================================================== -->
   <button type="button" class="ai-fab" id="aiFabBtn" aria-label="Open HANX AI Assistant">
     <div class="ai-avatar" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
         <circle cx="18" cy="18" r="12.5" stroke="#67E8F9" stroke-width="1.3" stroke-dasharray="2.5 2.5" />
-        <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#A78BFA" stroke-width="1.4" />
+        <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#f5deb3" stroke-width="1.4" />
         <path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC" />
       </svg>
     </div>
@@ -1290,7 +1318,7 @@
       <div style="display: flex; align-items: center; gap: 0.65rem;">
         <div class="ai-avatar sm" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 36 36" fill="none">
-            <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#A78BFA" stroke-width="1.6" />
+            <ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#f5deb3" stroke-width="1.6" />
             <path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC" />
           </svg>
         </div>
@@ -1325,7 +1353,7 @@
 
   <script>
     /* =====================================================================
-       1. BACKGROUND VIDEO (/assets/background.mp4) + SMOOTH 60FPS COSMOS CANVAS
+       1. REALTIME PHOTOREALISTIC 3D SATURN, RINGS, SHADOWS & ORBITING MOONS
        ===================================================================== */
     const bgVideo = document.getElementById("bgVideo");
     const galaxyCanvas = document.getElementById("galaxyCanvas");
@@ -1337,248 +1365,255 @@
       bgVideo.playsInline = true;
       bgVideo.setAttribute("playsinline", "");
       bgVideo.setAttribute("webkit-playsinline", "");
-      if (bgVideo.readyState === 0) {
-        bgVideo.load();
-      }
+      if (bgVideo.readyState === 0) bgVideo.load();
       const p = bgVideo.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {});
-      }
+      if (p && typeof p.catch === "function") p.catch(() => {});
     }
 
     if (bgVideo) {
       bgVideo.addEventListener("canplay", playBackgroundVideo, { once: true });
       bgVideo.addEventListener("loadeddata", playBackgroundVideo, { once: true });
     }
-
     playBackgroundVideo();
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) playBackgroundVideo();
     });
 
-    (function runPhotorealSaturn3D() {
+    (function runCinematicSaturnEngine() {
       if (!galaxyCanvas) return;
       const ctx = galaxyCanvas.getContext("2d", { alpha: false });
       let w = 0, h = 0;
-      const isMobile = window.matchMedia("(max-width: 820px)").matches || ("ontouchstart" in window);
+      const isMobile = window.matchMedia("(max-width: 860px)").matches || ("ontouchstart" in window);
       const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
-      let deepStars = [];
-      let starClusters = [];
-      let ringGrooves = [];
-      let ringBoulders = [];
-      let ringSparkles = [];
-      let outerMoons = [];
+      let spaceBackdrop = null;
+      let saturnSphereTex = null;
+      let ringDiscTex = null;
+      let stars = [];
+      let ringParticles = [];
+      let ringRocks = [];
+      let moons = [];
       let shootingStar = null;
       let lastTime = performance.now();
       let time = 0;
-      let saturnTexCanvas = null;
-      let spaceBackdropCanvas = null;
-      let isScrolling = false;
-      let scrollTimer = null;
 
-      window.addEventListener("scroll", () => {
-        isScrolling = true;
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => { isScrolling = false; }, 110);
-      }, { passive: true });
-
+      // Pre-render deep space Milky Way, distant nebulae & spiral galaxies onto offscreen canvas (0ms per-frame cost)
       function buildSpaceBackdrop(bw, bh) {
         const c = document.createElement("canvas");
         c.width = Math.max(1, bw);
         c.height = Math.max(1, bh);
-        const bctx = c.getContext("2d");
+        const b = c.getContext("2d");
 
-        bctx.fillStyle = "#020307";
-        bctx.fillRect(0, 0, bw, bh);
+        const bg = b.createRadialGradient(bw * 0.42, bh * 0.45, 20, bw * 0.5, bh * 0.5, Math.max(bw, bh) * 0.85);
+        bg.addColorStop(0, "#080d1c");
+        bg.addColorStop(0.5, "#04060e");
+        bg.addColorStop(1, "#010205");
+        b.fillStyle = bg;
+        b.fillRect(0, 0, bw, bh);
 
-        bctx.save();
-        bctx.translate(bw * 0.52, bh * 0.48);
-        bctx.rotate(-0.46);
-        const mwGrad = bctx.createLinearGradient(0, -bh * 0.42, 0, bh * 0.42);
-        mwGrad.addColorStop(0.0, "rgba(4, 6, 12, 0)");
-        mwGrad.addColorStop(0.28, "rgba(18, 26, 46, 0.28)");
-        mwGrad.addColorStop(0.45, "rgba(44, 54, 78, 0.34)");
-        mwGrad.addColorStop(0.50, "rgba(22, 18, 24, 0.42)");
-        mwGrad.addColorStop(0.56, "rgba(58, 62, 86, 0.32)");
-        mwGrad.addColorStop(0.75, "rgba(16, 22, 38, 0.22)");
-        mwGrad.addColorStop(1.0, "rgba(4, 6, 12, 0)");
-        bctx.fillStyle = mwGrad;
-        bctx.fillRect(-bw, -bh * 0.45, bw * 2, bh * 0.9);
+        // Diagonal Milky Way dust lane
+        b.save();
+        b.translate(bw * 0.52, bh * 0.48);
+        b.rotate(-0.44);
+        const mw = b.createLinearGradient(0, -bh * 0.36, 0, bh * 0.36);
+        mw.addColorStop(0.0, "rgba(4, 6, 14, 0)");
+        mw.addColorStop(0.26, "rgba(22, 34, 62, 0.24)");
+        mw.addColorStop(0.45, "rgba(56, 68, 98, 0.28)");
+        mw.addColorStop(0.50, "rgba(18, 15, 22, 0.38)");
+        mw.addColorStop(0.56, "rgba(66, 68, 94, 0.26)");
+        mw.addColorStop(0.76, "rgba(18, 26, 48, 0.20)");
+        mw.addColorStop(1.0, "rgba(4, 6, 14, 0)");
+        b.fillStyle = mw;
+        b.fillRect(-bw, -bh * 0.4, bw * 2, bh * 0.8);
+        b.restore();
 
-        for (let i = 0; i < 16; i++) {
-          const gx = ((i * 197) % (bw * 1.4)) - bw * 0.7;
-          const gy = Math.sin(i * 1.9) * bh * 0.09;
-          const gr = bw * (0.08 + (i % 4) * 0.035);
-          const cloud = bctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-          cloud.addColorStop(0, i % 2 === 0 ? "rgba(165, 190, 235, 0.08)" : "rgba(235, 205, 165, 0.07)");
-          cloud.addColorStop(1, "rgba(2, 3, 7, 0)");
-          bctx.fillStyle = cloud;
-          bctx.beginPath();
-          bctx.arc(gx, gy, gr, 0, Math.PI * 2);
-          bctx.fill();
-        }
-        bctx.restore();
+        // Subtle cool blue & warm champagne cosmic nebula clouds
+        const n1 = b.createRadialGradient(bw * 0.78, bh * 0.2, 8, bw * 0.78, bh * 0.2, bw * 0.36);
+        n1.addColorStop(0, "rgba(56, 132, 214, 0.14)");
+        n1.addColorStop(1, "rgba(2, 3, 8, 0)");
+        b.fillStyle = n1;
+        b.fillRect(0, 0, bw, bh);
 
-        const neb1 = bctx.createRadialGradient(bw * 0.78, bh * 0.22, 10, bw * 0.78, bh * 0.22, bw * 0.38);
-        neb1.addColorStop(0, "rgba(56, 112, 184, 0.16)");
-        neb1.addColorStop(0.5, "rgba(28, 52, 104, 0.07)");
-        neb1.addColorStop(1, "rgba(2, 3, 7, 0)");
-        bctx.fillStyle = neb1;
-        bctx.fillRect(0, 0, bw, bh);
+        const n2 = b.createRadialGradient(bw * 0.22, bh * 0.74, 8, bw * 0.22, bh * 0.74, bw * 0.34);
+        n2.addColorStop(0, "rgba(184, 142, 92, 0.11)");
+        n2.addColorStop(1, "rgba(2, 3, 8, 0)");
+        b.fillStyle = n2;
+        b.fillRect(0, 0, bw, bh);
 
-        const galaxies = [
-          { x: bw * 0.79, y: bh * 0.19, rx: 30, ry: 10, rot: -0.48, tint: "215, 228, 255" },
-          { x: bw * 0.16, y: bh * 0.24, rx: 20, ry: 7, rot: 0.62, tint: "255, 232, 198" }
-        ];
-        for (const g of galaxies) {
-          bctx.save();
-          bctx.translate(g.x, g.y);
-          bctx.rotate(g.rot);
-          bctx.scale(1, g.ry / g.rx);
-          const gGrad = bctx.createRadialGradient(0, 0, 1, 0, 0, g.rx);
-          gGrad.addColorStop(0, "rgba(255, 252, 244, 0.55)");
-          gGrad.addColorStop(0.25, `rgba(${g.tint}, 0.24)`);
-          gGrad.addColorStop(0.65, `rgba(${g.tint}, 0.07)`);
-          gGrad.addColorStop(1, "rgba(2, 3, 7, 0)");
-          bctx.fillStyle = gGrad;
-          bctx.beginPath();
-          bctx.arc(0, 0, g.rx, 0, Math.PI * 2);
-          bctx.fill();
-          bctx.restore();
-        }
-
-        spaceBackdropCanvas = c;
+        spaceBackdrop = c;
       }
 
+      // Pre-render high-detail Saturn atmospheric cloud bands & zonal storms
       function buildSaturnTexture() {
-        const tw = 256;
-        const th = 256;
+        const tw = 512, th = 512;
         const c = document.createElement("canvas");
         c.width = tw;
         c.height = th;
-        const tctx = c.getContext("2d");
+        const t = c.getContext("2d");
 
-        const grad = tctx.createLinearGradient(0, 0, 0, th);
-        grad.addColorStop(0.00, "#3b2f23");
-        grad.addColorStop(0.08, "#7d684c");
-        grad.addColorStop(0.16, "#c7ab7c");
-        grad.addColorStop(0.24, "#ebd5ad");
-        grad.addColorStop(0.31, "#b89662");
-        grad.addColorStop(0.38, "#f7e7c4");
-        grad.addColorStop(0.45, "#d8bc8c");
-        grad.addColorStop(0.51, "#fff3d6");
-        grad.addColorStop(0.58, "#c9a671");
-        grad.addColorStop(0.66, "#eed8b0");
-        grad.addColorStop(0.74, "#9f7f50");
-        grad.addColorStop(0.83, "#d5b887");
-        grad.addColorStop(0.92, "#6c573c");
-        grad.addColorStop(1.00, "#2b2117");
-        tctx.fillStyle = grad;
-        tctx.fillRect(0, 0, tw, th);
+        const grad = t.createLinearGradient(0, 0, 0, th);
+        grad.addColorStop(0.00, "#2f261c");
+        grad.addColorStop(0.08, "#6f5d44");
+        grad.addColorStop(0.16, "#bfa376");
+        grad.addColorStop(0.24, "#ead3aa");
+        grad.addColorStop(0.31, "#b49260");
+        grad.addColorStop(0.38, "#f8e8c8");
+        grad.addColorStop(0.45, "#d8bc8e");
+        grad.addColorStop(0.51, "#fff5dc");
+        grad.addColorStop(0.58, "#c7a470");
+        grad.addColorStop(0.66, "#eed8b2");
+        grad.addColorStop(0.74, "#9a7b4e");
+        grad.addColorStop(0.83, "#d3b685");
+        grad.addColorStop(0.92, "#655138");
+        grad.addColorStop(1.00, "#241b13");
+        t.fillStyle = grad;
+        t.fillRect(0, 0, tw, th);
 
+        // Micro atmospheric bands & subtle turbulence
         for (let y = 0; y < th; y++) {
           const ny = y / th;
-          const fineWave =
-            Math.sin(ny * 85) * 0.08 +
-            Math.sin(ny * 210 + 1.3) * 0.05 +
-            Math.cos(ny * 42) * 0.07;
-
-          if (fineWave > 0) {
-            tctx.fillStyle = `rgba(255, 248, 228, ${(fineWave * 0.65).toFixed(3)})`;
-          } else {
-            tctx.fillStyle = `rgba(48, 34, 18, ${(-fineWave * 0.72).toFixed(3)})`;
-          }
-          tctx.fillRect(0, y, tw, 1);
+          const wave =
+            Math.sin(ny * 95) * 0.06 +
+            Math.sin(ny * 230 + 1.1) * 0.04 +
+            Math.cos(ny * 46) * 0.05;
+          t.fillStyle = wave > 0
+            ? `rgba(255, 250, 234, ${(wave * 0.55).toFixed(3)})`
+            : `rgba(38, 26, 14, ${(-wave * 0.62).toFixed(3)})`;
+          t.fillRect(0, y, tw, 1);
         }
-        saturnTexCanvas = c;
-      }
 
-      function projectCamera3D(x, y, z, cx, cy, cosX, sinX, cosZ, sinZ, fov) {
-        const y1 = y * cosX - z * sinX;
-        const z1 = y * sinX + z * cosX;
-        const x2 = x * cosZ - y1 * sinZ;
-        const y2 = x * sinZ + y1 * cosZ;
-        const denom = fov + z1 < 140 ? 140 : fov + z1;
-        const scale = fov / denom;
-        return {
-          x: cx + x2 * scale,
-          y: cy + y2 * scale,
-          z: z1,
-          scale
-        };
-      }
-
-      function createSpaceRock3D(seed) {
-        // Lightweight 8-face octahedron-style displaced 3D rock for super fast 60fps rendering
-        const rawVerts = [
-          [ 0,  1.1,  0],
-          [ 0, -1.05, 0],
-          [ 1.0,  0.1,  0.2],
-          [-0.95, -0.1,  0.3],
-          [ 0.15, 0.2,  1.05],
-          [-0.2, -0.15, -1.0]
-        ].map(([vx, vy, vz], idx) => {
-          const crag = 0.78 + 0.32 * Math.sin(seed * 2.9 + idx * 1.7);
-          return { x: vx * crag, y: vy * crag, z: vz * crag };
-        });
-
-        const faces = [
-          [0, 4, 2], [0, 2, 5], [0, 5, 3], [0, 3, 4],
-          [1, 2, 4], [1, 5, 2], [1, 3, 5], [1, 4, 3]
+        // Subtle oval storm vortices along equatorial/temperate belts
+        const storms = [
+          { x: 140, y: 195, rx: 18, ry: 7, a: 0.14 },
+          { x: 370, y: 262, rx: 22, ry: 8, a: 0.16 },
+          { x: 255, y: 335, rx: 15, ry: 6, a: 0.12 }
         ];
-        return { verts: rawVerts, faces };
-      }
-
-      function drawSpaceRock3D(rockMesh, cx, cy, radius, rx, ry, baseTint) {
-        const cyx = Math.cos(rx), syx = Math.sin(rx);
-        const cyy = Math.cos(ry), syy = Math.sin(ry);
-        const lx = 0.62, ly = -0.58, lz = -0.52;
-
-        const tVerts = new Array(6);
-        for (let i = 0; i < 6; i++) {
-          const v = rockMesh.verts[i];
-          const y1 = v.y * cyx - v.z * syx;
-          const z1 = v.y * syx + v.z * cyx;
-          const x2 = v.x * cyy + z1 * syy;
-          const z2 = -v.x * syy + z1 * cyy;
-          tVerts[i] = { x: x2, y: y1, z: z2 };
+        for (const s of storms) {
+          const sg = t.createRadialGradient(s.x, s.y, 1, s.x, s.y, s.rx);
+          sg.addColorStop(0, `rgba(255, 252, 242, ${s.a})`);
+          sg.addColorStop(1, "rgba(255, 252, 242, 0)");
+          t.fillStyle = sg;
+          t.beginPath();
+          t.ellipse(s.x, s.y, s.rx, s.ry, 0, 0, Math.PI * 2);
+          t.fill();
         }
 
-        for (let i = 0; i < 8; i++) {
-          const [ia, ib, ic] = rockMesh.faces[i];
-          const a = tVerts[ia], b = tVerts[ib], c = tVerts[ic];
-
-          const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
-          const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
-          const nx = uy * vz - uz * vy;
-          const ny = uz * vx - ux * vz;
-          const nz = ux * vy - uy * vx;
-
-          if (nz >= 0) continue;
-
-          const nLen = Math.hypot(nx, ny, nz) || 1;
-          const dot = (nx / nLen) * lx + (ny / nLen) * ly + (nz / nLen) * lz;
-          const light = Math.max(0.12, Math.min(1.0, dot * 0.72 + 0.34));
-
-          ctx.beginPath();
-          ctx.moveTo(cx + a.x * radius, cy + a.y * radius);
-          ctx.lineTo(cx + b.x * radius, cy + b.y * radius);
-          ctx.lineTo(cx + c.x * radius, cy + c.y * radius);
-          ctx.closePath();
-
-          ctx.fillStyle = `rgb(${(baseTint[0] * light) | 0}, ${(baseTint[1] * light) | 0}, ${(baseTint[2] * light) | 0})`;
-          ctx.fill();
-        }
+        saturnSphereTex = c;
       }
 
-      function drawCrateredMoon3D(x, y, r, spinAngle, litRGB, darkRGB, glowColor) {
-        const halo = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * 2.3);
-        halo.addColorStop(0, `rgba(${glowColor}, 0.32)`);
-        halo.addColorStop(1, "rgba(2, 3, 7, 0)");
+      // Pre-render ultra-fine photorealistic ring disc texture (C, B, Cassini Division, A, Encke Gap, F ring)
+      // Eliminates chunky line artifacts and renders at 60fps in a single drawImage call!
+      function buildRingDiscTexture() {
+        const size = 1024;
+        const half = size / 2;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const rctx = c.getContext("2d");
+
+        // Outer ring radius = 490px, Inner C-ring = 212px (planet radius ~ 168px in this normalized space)
+        const maxR = 492;
+        const minR = 208;
+        const steps = 380;
+
+        for (let i = 0; i < steps; i++) {
+          const t = i / (steps - 1);
+          const rad = minR + t * (maxR - minR);
+          const norm = rad / 168; // 1.24 to 2.93
+
+          // Cassini Division (2.02 - 2.11) & Encke Gap (2.56 - 2.59)
+          if ((norm > 2.02 && norm < 2.11) || (norm > 2.56 && norm < 2.59)) continue;
+
+          const fine =
+            Math.sin(t * 140) * 0.25 +
+            Math.sin(t * 360 + 0.7) * 0.20 +
+            Math.cos(t * 62) * 0.18;
+
+          let alpha = 0.22;
+          let rgb = "236, 210, 168";
+
+          if (norm < 1.52) {
+            // Inner translucent C Ring
+            alpha = 0.08 + Math.max(0, fine) * 0.06;
+            rgb = "164, 138, 102";
+          } else if (norm < 2.02) {
+            // Dense luminous B Ring
+            alpha = 0.34 + fine * 0.14;
+            rgb = fine > 0.12 ? "255, 246, 224" : fine > -0.1 ? "236, 206, 158" : "178, 144, 98";
+          } else if (norm < 2.66) {
+            // Silky A Ring
+            alpha = 0.24 + fine * 0.10;
+            rgb = fine > 0.08 ? "244, 226, 192" : "196, 166, 122";
+          } else if (norm > 2.86) {
+            // Thin outer F Ring
+            alpha = 0.32;
+            rgb = "255, 245, 220";
+          } else {
+            continue;
+          }
+
+          rctx.beginPath();
+          rctx.arc(half, half, rad, 0, Math.PI * 2);
+          rctx.strokeStyle = `rgba(${rgb}, ${Math.max(0.03, Math.min(0.62, alpha)).toFixed(3)})`;
+          rctx.lineWidth = ((maxR - minR) / steps) * 1.35;
+          rctx.stroke();
+        }
+
+        // Subtle azimuthal sheen / radial glow across the ring plane
+        const sheen = rctx.createRadialGradient(half, half, minR, half, half, maxR);
+        sheen.addColorStop(0.0, "rgba(255, 244, 220, 0)");
+        sheen.addColorStop(0.35, "rgba(255, 244, 220, 0.08)");
+        sheen.addColorStop(0.75, "rgba(210, 228, 255, 0.05)");
+        sheen.addColorStop(1.0, "rgba(255, 244, 220, 0)");
+        rctx.globalCompositeOperation = "lighter";
+        rctx.fillStyle = sheen;
+        rctx.beginPath();
+        rctx.arc(half, half, maxR, 0, Math.PI * 2);
+        rctx.fill();
+        rctx.globalCompositeOperation = "source-over";
+
+        ringDiscTex = c;
+      }
+
+      // Draw a faceted, sunlit 3D crystalline ice/rock fragment inside Saturn's ring plane
+      function drawRingRock(x, y, size, angle, lit) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        // Lit face
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.lineTo(size * 0.88, -size * 0.22);
+        ctx.lineTo(size * 0.55, size * 0.78);
+        ctx.lineTo(-size * 0.65, size * 0.62);
+        ctx.lineTo(-size * 0.85, -size * 0.35);
+        ctx.closePath();
+        const b = Math.round(185 + lit * 70);
+        ctx.fillStyle = `rgb(${b}, ${Math.round(b * 0.93)}, ${Math.round(b * 0.82)})`;
+        ctx.fill();
+
+        // Shadowed facet
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.lineTo(-size * 0.85, -size * 0.35);
+        ctx.lineTo(-size * 0.65, size * 0.62);
+        ctx.lineTo(0, size * 0.15);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(18, 20, 28, 0.55)";
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Draw realistic 3D cratered moon with atmospheric rim glow & solar terminator shadow
+      function drawMoon3D(x, y, r, spin, litRGB, darkRGB, glowRGB) {
+        const halo = ctx.createRadialGradient(x, y, r * 0.4, x, y, r * 2.4);
+        halo.addColorStop(0, `rgba(${glowRGB}, 0.28)`);
+        halo.addColorStop(1, "rgba(2, 3, 8, 0)");
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(x, y, r * 2.3, 0, Math.PI * 2);
+        ctx.arc(x, y, r * 2.4, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.save();
@@ -1586,45 +1621,56 @@
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.clip();
 
-        const sphereGrad = ctx.createRadialGradient(
-          x + r * 0.38, y - r * 0.36, r * 0.08,
-          x - r * 0.1, y + r * 0.1, r * 1.15
+        // Sunlit spherical gradient (sun from upper-right)
+        const grad = ctx.createRadialGradient(
+          x + r * 0.36, y - r * 0.34, r * 0.08,
+          x - r * 0.12, y + r * 0.12, r * 1.18
         );
-        sphereGrad.addColorStop(0.0, `rgb(${litRGB[0]}, ${litRGB[1]}, ${litRGB[2]})`);
-        sphereGrad.addColorStop(0.62, `rgb(${(litRGB[0] * 0.72) | 0}, ${(litRGB[1] * 0.72) | 0}, ${(litRGB[2] * 0.74) | 0})`);
-        sphereGrad.addColorStop(1.0, `rgb(${darkRGB[0]}, ${darkRGB[1]}, ${darkRGB[2]})`);
-        ctx.fillStyle = sphereGrad;
+        grad.addColorStop(0.0, `rgb(${litRGB[0]}, ${litRGB[1]}, ${litRGB[2]})`);
+        grad.addColorStop(0.60, `rgb(${(litRGB[0] * 0.72) | 0}, ${(litRGB[1] * 0.72) | 0}, ${(litRGB[2] * 0.75) | 0})`);
+        grad.addColorStop(1.0, `rgb(${darkRGB[0]}, ${darkRGB[1]}, ${darkRGB[2]})`);
+        ctx.fillStyle = grad;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
 
+        // Rotating surface craters
         const craters = [
-          { lon: 0.0, lat: -0.18, cr: 0.26 },
-          { lon: 1.5, lat: 0.24, cr: 0.22 },
-          { lon: 3.1, lat: -0.10, cr: 0.28 },
-          { lon: 4.7, lat: 0.22, cr: 0.20 }
+          { lon: 0.2, lat: -0.22, cr: 0.25 },
+          { lon: 1.7, lat: 0.20, cr: 0.21 },
+          { lon: 3.3, lat: -0.08, cr: 0.27 },
+          { lon: 4.9, lat: 0.25, cr: 0.19 }
         ];
-
         for (const c of craters) {
-          const a = c.lon + spinAngle;
+          const a = c.lon + spin;
           const cz = Math.cos(a);
-          if (cz <= -0.1) continue;
-          const cxOff = Math.sin(a) * Math.cos(c.lat) * r * 0.86;
-          const cyOff = Math.sin(c.lat) * r * 0.86;
-          const foreshorten = Math.max(0.24, cz);
-          ctx.fillStyle = `rgba(22, 20, 18, ${(0.24 * foreshorten).toFixed(2)})`;
+          if (cz <= 0) continue;
+          const cxOff = Math.sin(a) * Math.cos(c.lat) * r * 0.84;
+          const cyOff = Math.sin(c.lat) * r * 0.84;
+          ctx.fillStyle = `rgba(18, 18, 24, ${(0.22 * cz).toFixed(2)})`;
           ctx.beginPath();
-          ctx.ellipse(x + cxOff, y + cyOff, r * c.cr * foreshorten, r * c.cr, 0, 0, Math.PI * 2);
+          ctx.ellipse(x + cxOff, y + cyOff, r * c.cr * Math.max(0.25, cz), r * c.cr, 0, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        const shadow = ctx.createLinearGradient(x + r * 0.45, y - r * 0.35, x - r * 0.85, y + r * 0.55);
-        shadow.addColorStop(0.0, "rgba(0, 0, 0, 0)");
-        shadow.addColorStop(0.55, "rgba(4, 5, 10, 0.32)");
-        shadow.addColorStop(0.82, "rgba(2, 3, 7, 0.86)");
-        shadow.addColorStop(1.0, "rgba(1, 2, 5, 0.97)");
-        ctx.fillStyle = shadow;
+        // Day-night terminator shadow
+        const term = ctx.createLinearGradient(x + r * 0.42, y - r * 0.32, x - r * 0.85, y + r * 0.52);
+        term.addColorStop(0.0, "rgba(0, 0, 0, 0)");
+        term.addColorStop(0.52, "rgba(4, 5, 10, 0.28)");
+        term.addColorStop(0.80, "rgba(2, 3, 8, 0.88)");
+        term.addColorStop(1.0, "rgba(1, 2, 5, 0.98)");
+        ctx.fillStyle = term;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
 
         ctx.restore();
+      }
+
+      function project3D(x, y, z, cx, cy, cosX, sinX, cosZ, sinZ, fov) {
+        const y1 = y * cosX - z * sinX;
+        const z1 = y * sinX + z * cosX;
+        const x2 = x * cosZ - y1 * sinZ;
+        const y2 = x * sinZ + y1 * cosZ;
+        const denom = Math.max(150, fov + z1);
+        const scale = fov / denom;
+        return { x: cx + x2 * scale, y: cy + y2 * scale, z: z1, scale };
       }
 
       function resize() {
@@ -1635,328 +1681,264 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         buildSpaceBackdrop(w, h);
-        if (!saturnTexCanvas) buildSaturnTexture();
+        if (!saturnSphereTex) buildSaturnTexture();
+        if (!ringDiscTex) buildRingDiscTexture();
 
-        const starCount = isMobile ? 140 : Math.min(240, Math.floor((w * h) / 3400));
-        deepStars = Array.from({ length: starCount }, (_, idx) => {
-          const z = Math.random() * 0.85 + 0.15;
-          const tintPick = idx % 8;
-          const color =
-            tintPick === 0 ? "186, 220, 255" :
-            tintPick === 1 ? "255, 236, 198" :
-            tintPick === 2 ? "255, 214, 178" : "255, 255, 255";
+        const starCount = isMobile ? 160 : 280;
+        stars = Array.from({ length: starCount }, (_, idx) => {
+          const tint = idx % 7 === 0 ? "186, 224, 255" : idx % 7 === 1 ? "255, 236, 200" : "255, 255, 255";
           return {
             x: Math.random() * w,
             y: Math.random() * h,
-            z,
-            r: (Math.random() * 1.2 + 0.28) * z,
-            a: Math.min(0.95, 0.3 + Math.random() * 0.65),
-            twinkleSpeed: Math.random() * 1.8 + 0.6,
+            r: Math.random() * 1.15 + 0.25,
+            a: 0.3 + Math.random() * 0.65,
+            speed: 0.7 + Math.random() * 1.8,
             phase: Math.random() * Math.PI * 2,
-            flare: idx % 32 === 0,
-            color
+            flare: idx % 35 === 0,
+            tint
           };
         });
 
-        starClusters = Array.from({ length: isMobile ? 90 : 150 }, () => {
-          const t = Math.random();
-          const spread = (Math.random() - 0.5) * (Math.random() - 0.5) * h * 0.55;
-          return {
-            x: t * w,
-            y: h * (0.76 - t * 0.54) + spread,
-            r: Math.random() * 0.75 + 0.22,
-            a: 0.22 + Math.random() * 0.45
-          };
-        });
+        const saturnR = isMobile ? Math.max(118, w * 0.33) : Math.max(155, Math.min(w, h) * 0.27);
 
-        const saturnR = Math.max(115, Math.min(w, h) * 0.28);
-
-        ringGrooves = [];
-        const grooveSteps = isMobile ? 64 : 96;
-        for (let i = 0; i < grooveSteps; i++) {
-          const t = i / (grooveSteps - 1);
-          const normR = 1.26 + t * 1.66;
-          if ((normR > 2.04 && normR < 2.13) || (normR > 2.58 && normR < 2.61)) continue;
-
-          const harmonic =
-            Math.sin(t * 68) * 0.35 +
-            Math.sin(t * 175 + 0.8) * 0.28 +
-            Math.cos(t * 31) * 0.22;
-
-          let baseAlpha = 0.28;
-          let color = "235, 206, 158";
-          if (normR < 1.54) {
-            baseAlpha = 0.16 + harmonic * 0.05;
-            color = "168, 134, 88";
-          } else if (normR < 2.04) {
-            baseAlpha = 0.38 + harmonic * 0.16;
-            color = harmonic > 0.15 ? "255, 243, 214" : harmonic > -0.1 ? "232, 198, 142" : "150, 114, 68";
-          } else if (normR < 2.68) {
-            baseAlpha = 0.30 + harmonic * 0.13;
-            color = harmonic > 0.1 ? "245, 224, 184" : "188, 152, 102";
-          } else {
-            baseAlpha = 0.45;
-            color = "255, 245, 220";
-          }
-
-          ringGrooves.push({
-            radius: saturnR * normR,
-            alpha: Math.max(0.06, Math.min(0.66, baseAlpha)),
-            lineWidth: Math.max(1.4, (saturnR * 1.66) / grooveSteps * 1.45),
-            color
-          });
-        }
-
-        const boulderCount = isMobile ? 65 : 120;
-        ringBoulders = Array.from({ length: boulderCount }, (_, i) => {
-          let normR = 1.48 + Math.random() * 1.42;
-          if (normR > 2.04 && normR < 2.13) normR += 0.11;
-          const tintPalette = [
-            [248, 242, 230],
-            [224, 202, 168],
-            [188, 162, 128]
-          ];
+        // Orbiting ice crystals & micro-rocks in Saturn's rings (like the crisp rock particles in 8408.jpg)
+        const rockCount = isMobile ? 55 : 95;
+        ringRocks = Array.from({ length: rockCount }, () => {
+          let normR = 1.45 + Math.random() * 1.42;
+          if (normR > 2.02 && normR < 2.11) normR += 0.1;
           return {
             normR,
             angle: Math.random() * Math.PI * 2,
-            angVel: (0.42 / Math.pow(normR, 1.15)) * (0.92 + Math.random() * 0.16),
-            yOffset: (Math.random() - 0.5) * 6.0,
-            baseSize: Math.pow(Math.random(), 2.0) * 4.4 + 1.4,
-            rx: Math.random() * Math.PI * 2,
-            ry: Math.random() * Math.PI * 2,
-            vx: (Math.random() - 0.5) * 1.6,
-            vy: (Math.random() - 0.5) * 1.8,
-            mesh: createSpaceRock3D(i + 1),
-            tint: tintPalette[i % tintPalette.length]
+            vel: (0.34 / Math.pow(normR, 1.15)) * (0.9 + Math.random() * 0.2),
+            yOff: (Math.random() - 0.5) * 4.5,
+            size: Math.pow(Math.random(), 2.2) * 3.4 + 1.3,
+            rot: Math.random() * Math.PI * 2,
+            rotVel: (Math.random() - 0.5) * 1.4,
+            lit: 0.4 + Math.random() * 0.6
           };
         });
 
-        const sparkleCount = isMobile ? 120 : 240;
-        ringSparkles = Array.from({ length: sparkleCount }, () => {
-          let normR = 1.35 + Math.random() * 1.54;
-          if (normR > 2.04 && normR < 2.13) normR += 0.1;
+        const sparkleCount = isMobile ? 110 : 210;
+        ringParticles = Array.from({ length: sparkleCount }, () => {
+          let normR = 1.32 + Math.random() * 1.56;
+          if (normR > 2.02 && normR < 2.11) normR += 0.1;
           return {
             normR,
             angle: Math.random() * Math.PI * 2,
-            angVel: 0.46 / Math.pow(normR, 1.15),
-            yOffset: (Math.random() - 0.5) * 3.0,
-            r: Math.random() * 1.1 + 0.4,
+            vel: 0.38 / Math.pow(normR, 1.15),
+            yOff: (Math.random() - 0.5) * 2.5,
+            r: Math.random() * 1.0 + 0.35,
             phase: Math.random() * Math.PI * 2,
-            twinkle: 2.5 + Math.random() * 3.5
+            twinkle: 2.2 + Math.random() * 3.2
           };
         });
 
-        outerMoons = [
+        moons = [
           {
             name: "Enceladus",
-            normR: 3.18,
-            angle: 0.55,
-            angVel: 0.36,
-            spin: 0.2,
-            spinVel: 0.85,
-            inclination: 0.05,
-            baseR: Math.max(5.2, saturnR * 0.042),
+            normR: 3.12,
+            angle: 0.6,
+            vel: 0.32,
+            spin: 0.3,
+            spinVel: 0.8,
+            inc: 0.04,
+            baseR: Math.max(5.5, saturnR * 0.042),
             litRGB: [252, 254, 255],
-            darkRGB: [24, 28, 38],
-            glowColor: "235, 244, 255"
+            darkRGB: [20, 24, 34],
+            glowRGB: "224, 242, 255"
           },
           {
             name: "Titan",
-            normR: 3.55,
-            angle: 2.65,
-            angVel: 0.26,
-            spin: 1.4,
-            spinVel: 0.55,
-            inclination: -0.07,
-            baseR: Math.max(8.4, saturnR * 0.068),
-            litRGB: [255, 236, 198],
-            darkRGB: [36, 26, 18],
-            glowColor: "245, 208, 148"
+            normR: 3.48,
+            angle: 2.55,
+            vel: 0.22,
+            spin: 1.5,
+            spinVel: 0.5,
+            inc: -0.06,
+            baseR: Math.max(8.8, saturnR * 0.068),
+            litRGB: [255, 234, 192],
+            darkRGB: [32, 22, 16],
+            glowRGB: "245, 206, 144"
           },
           {
             name: "Rhea",
-            normR: 3.92,
-            angle: 4.75,
-            angVel: 0.20,
-            spin: 2.7,
-            spinVel: 0.65,
-            inclination: 0.04,
-            baseR: Math.max(5.8, saturnR * 0.048),
-            litRGB: [244, 246, 250],
-            darkRGB: [22, 24, 30],
-            glowColor: "240, 244, 252"
+            normR: 3.84,
+            angle: 4.65,
+            vel: 0.17,
+            spin: 2.8,
+            spinVel: 0.6,
+            inc: 0.03,
+            baseR: Math.max(6.0, saturnR * 0.046),
+            litRGB: [242, 245, 252],
+            darkRGB: [20, 22, 28],
+            glowRGB: "235, 240, 252"
           }
         ];
       }
 
-      let px = 0, py = 0, targetPx = 0, targetPy = 0;
-      if (!isMobile) {
-        window.addEventListener("pointermove", (e) => {
-          const nx = (e.clientX / Math.max(w, 1) - 0.5) * 2;
-          const ny = (e.clientY / Math.max(h, 1) - 0.5) * 2;
-          targetPx = nx * 18;
-          targetPy = ny * 18;
-        }, { passive: true });
-      }
-
-      function drawPhotorealSaturn(cx, cy, R, rollZ, spinOffset) {
+      function drawSaturnBody(cx, cy, R, rollZ, spinOffset) {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(rollZ);
 
-        const limbAura = ctx.createRadialGradient(R * 0.08, -R * 0.08, R * 0.88, R * 0.08, -R * 0.08, R * 1.24);
-        limbAura.addColorStop(0, "rgba(255, 236, 196, 0.25)");
-        limbAura.addColorStop(0.55, "rgba(214, 174, 114, 0.11)");
-        limbAura.addColorStop(1, "rgba(3, 4, 8, 0)");
-        ctx.fillStyle = limbAura;
+        // Subtle atmospheric limb scattering halo
+        const aura = ctx.createRadialGradient(R * 0.1, -R * 0.1, R * 0.88, R * 0.1, -R * 0.1, R * 1.24);
+        aura.addColorStop(0, "rgba(255, 238, 202, 0.22)");
+        aura.addColorStop(0.55, "rgba(214, 178, 124, 0.09)");
+        aura.addColorStop(1, "rgba(2, 3, 8, 0)");
+        ctx.fillStyle = aura;
         ctx.beginPath();
         ctx.arc(0, 0, R * 1.24, 0, Math.PI * 2);
         ctx.fill();
 
+        // Oblate spheroid clip (Saturn is visibly flattened at the poles)
         ctx.save();
-        ctx.scale(1.04, 0.94);
+        ctx.scale(1.045, 0.935);
         ctx.beginPath();
         ctx.arc(0, 0, R, 0, Math.PI * 2);
         ctx.clip();
 
-        if (saturnTexCanvas) {
-          const texW = saturnTexCanvas.width;
-          const scrollX = ((spinOffset * 28) % texW + texW) % texW;
-          ctx.drawImage(saturnTexCanvas, -R - scrollX, -R, R * 2 + texW, R * 2);
-          ctx.drawImage(saturnTexCanvas, -R - scrollX + texW, -R, R * 2 + texW, R * 2);
+        if (saturnSphereTex) {
+          const tw = saturnSphereTex.width;
+          const sx = ((spinOffset * 22) % tw + tw) % tw;
+          ctx.drawImage(saturnSphereTex, -R - sx, -R, R * 2 + tw, R * 2);
+          ctx.drawImage(saturnSphereTex, -R - sx + tw, -R, R * 2 + tw, R * 2);
         }
 
-        const sunLight = ctx.createRadialGradient(R * 0.34, -R * 0.28, R * 0.06, R * 0.12, -R * 0.08, R * 1.15);
-        sunLight.addColorStop(0.0, "rgba(255, 250, 236, 0.42)");
-        sunLight.addColorStop(0.45, "rgba(255, 238, 200, 0.12)");
-        sunLight.addColorStop(0.75, "rgba(20, 14, 8, 0.38)");
-        sunLight.addColorStop(1.0, "rgba(2, 3, 6, 0.94)");
-        ctx.fillStyle = sunLight;
+        // Ring shadow cast across Saturn's northern/southern cloud deck
+        ctx.save();
+        ctx.rotate(0.04);
+        const ringShadowOnPlanet = ctx.createLinearGradient(0, R * 0.08, 0, R * 0.42);
+        ringShadowOnPlanet.addColorStop(0.0, "rgba(2, 3, 7, 0.0)");
+        ringShadowOnPlanet.addColorStop(0.32, "rgba(2, 3, 7, 0.56)");
+        ringShadowOnPlanet.addColorStop(0.68, "rgba(2, 3, 7, 0.42)");
+        ringShadowOnPlanet.addColorStop(1.0, "rgba(2, 3, 7, 0.0)");
+        ctx.fillStyle = ringShadowOnPlanet;
+        ctx.fillRect(-R, R * 0.06, R * 2, R * 0.38);
+        ctx.restore();
+
+        // 3D spherical solar illumination (sun upper-right)
+        const sun = ctx.createRadialGradient(R * 0.36, -R * 0.30, R * 0.05, R * 0.12, -R * 0.08, R * 1.15);
+        sun.addColorStop(0.0, "rgba(255, 252, 240, 0.40)");
+        sun.addColorStop(0.42, "rgba(255, 240, 206, 0.10)");
+        sun.addColorStop(0.75, "rgba(18, 13, 8, 0.42)");
+        sun.addColorStop(1.0, "rgba(2, 3, 6, 0.95)");
+        ctx.fillStyle = sun;
         ctx.fillRect(-R, -R, R * 2, R * 2);
 
-        const terminator = ctx.createLinearGradient(R * 0.48, -R * 0.22, -R * 0.72, R * 0.35);
-        terminator.addColorStop(0.0, "rgba(0, 0, 0, 0)");
-        terminator.addColorStop(0.42, "rgba(6, 5, 4, 0.18)");
-        terminator.addColorStop(0.68, "rgba(3, 3, 5, 0.78)");
-        terminator.addColorStop(1.0, "rgba(1, 2, 4, 0.98)");
-        ctx.fillStyle = terminator;
+        // Deep night-side crescent terminator shadow
+        const term = ctx.createLinearGradient(R * 0.46, -R * 0.24, -R * 0.74, R * 0.36);
+        term.addColorStop(0.0, "rgba(0, 0, 0, 0)");
+        term.addColorStop(0.42, "rgba(5, 4, 4, 0.16)");
+        term.addColorStop(0.68, "rgba(2, 3, 6, 0.80)");
+        term.addColorStop(1.0, "rgba(1, 2, 5, 0.98)");
+        ctx.fillStyle = term;
         ctx.fillRect(-R, -R, R * 2, R * 2);
 
         ctx.restore();
         ctx.restore();
       }
 
-      function drawRingGroovesHalf(cx, cy, saturnR, cosX, sinX, cosZ, sinZ, rollZ, fov, isFrontHalf) {
-        const segs = isMobile ? 48 : 72;
-        const startA = isFrontHalf ? Math.PI : 0;
-        const endA = isFrontHalf ? Math.PI * 2 : Math.PI;
-        const alphaBoost = isFrontHalf ? 1.28 : 0.78;
-        const widthBoost = isFrontHalf ? 1.42 : 0.85;
+      // Render either the back half (behind Saturn) or front half (in front of Saturn) of the smooth ring disc
+      function drawRingHalf(cx, cy, saturnR, tiltSin, rollZ, isFront) {
+        if (!ringDiscTex) return;
+        const discRadius = saturnR * 2.93;
 
-        for (let i = 0; i < ringGrooves.length; i++) {
-          const g = ringGrooves[i];
-          ctx.beginPath();
-          for (let s = 0; s <= segs; s++) {
-            const a = startA + (s / segs) * (endA - startA);
-            const x3 = Math.cos(a) * g.radius;
-            const z3 = Math.sin(a) * g.radius;
-            const p = projectCamera3D(x3, 0, z3, cx, cy, cosX, sinX, cosZ, sinZ, fov);
-            if (s === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          }
-          ctx.strokeStyle = `rgba(${g.color}, ${Math.min(0.85, g.alpha * alphaBoost).toFixed(2)})`;
-          ctx.lineWidth = g.lineWidth * widthBoost;
-          ctx.stroke();
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rollZ);
+
+        // Clip to upper half (back of planet) or lower half (front of planet)
+        ctx.beginPath();
+        if (isFront) {
+          ctx.rect(-discRadius * 1.2, 0, discRadius * 2.4, discRadius * 1.2);
+        } else {
+          ctx.rect(-discRadius * 1.2, -discRadius * 1.2, discRadius * 2.4, discRadius * 1.2);
         }
+        ctx.clip();
 
-        if (!isFrontHalf) {
+        ctx.save();
+        ctx.scale(1, tiltSin);
+        ctx.globalAlpha = isFront ? 0.96 : 0.78;
+        ctx.drawImage(ringDiscTex, -discRadius, -discRadius, discRadius * 2, discRadius * 2);
+
+        // Cast Saturn's dramatic umbral shadow onto the back-left portion of the rings!
+        if (!isFront) {
           ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(rollZ);
-          const shadowAngle = ctx.createRadialGradient(-saturnR * 0.65, -saturnR * 0.25, saturnR * 0.1, -saturnR * 0.65, -saturnR * 0.25, saturnR * 1.55);
-          shadowAngle.addColorStop(0, "rgba(2, 3, 6, 0.88)");
-          shadowAngle.addColorStop(0.55, "rgba(2, 3, 6, 0.55)");
-          shadowAngle.addColorStop(1, "rgba(2, 3, 6, 0)");
-          ctx.fillStyle = shadowAngle;
-          ctx.beginPath();
-          ctx.ellipse(-saturnR * 0.55, -saturnR * 0.22, saturnR * 1.45, saturnR * 0.52, -0.15, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.rotate(-0.42);
+          const umbralGrad = ctx.createLinearGradient(-saturnR * 0.2, 0, -saturnR * 2.8, 0);
+          umbralGrad.addColorStop(0.0, "rgba(1, 2, 5, 0.96)");
+          umbralGrad.addColorStop(0.65, "rgba(1, 2, 5, 0.92)");
+          umbralGrad.addColorStop(1.0, "rgba(1, 2, 5, 0.0)");
+          ctx.fillStyle = umbralGrad;
+          ctx.fillRect(-saturnR * 2.95, -saturnR * 0.92, saturnR * 2.95, saturnR * 1.84);
           ctx.restore();
         }
+        ctx.restore();
+
+        ctx.restore();
       }
 
       function tick(now) {
         requestAnimationFrame(tick);
 
-        const rawDt = (now - lastTime) / 1000;
-        // Throttle canvas slightly during active finger scroll on mobile so UI scrolling stays 100% lag-free
-        if (isMobile && isScrolling && rawDt < 0.032) return;
-
-        const dt = Math.min(0.05, Math.max(0.004, rawDt));
+        const dt = Math.min(0.05, Math.max(0.004, (now - lastTime) / 1000));
         lastTime = now;
         time += dt;
 
-        px += (targetPx - px) * (1 - Math.exp(-dt * 5));
-        py += (targetPy - py) * (1 - Math.exp(-dt * 5));
-
-        if (spaceBackdropCanvas) {
-          ctx.drawImage(spaceBackdropCanvas, 0, 0, w, h);
+        if (spaceBackdrop) {
+          ctx.drawImage(spaceBackdrop, 0, 0, w, h);
         } else {
-          ctx.fillStyle = "#020307";
+          ctx.fillStyle = "#020308";
           ctx.fillRect(0, 0, w, h);
         }
 
-        ctx.fillStyle = "rgba(225, 236, 255, 0.42)";
-        for (let i = 0; i < starClusters.length; i++) {
-          const c = starClusters[i];
-          ctx.fillRect(c.x, c.y, c.r, c.r);
-        }
-
-        for (let i = 0; i < deepStars.length; i++) {
-          const s = deepStars[i];
-          s.phase += s.twinkleSpeed * dt;
-          const twinkle = 0.72 + 0.28 * Math.sin(s.phase);
-          const alpha = s.a * twinkle;
-
-          ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(2)})`;
+        // Twinkling deep-field stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed * dt;
+          const a = s.a * (0.72 + 0.28 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(${s.tint}, ${a.toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
 
           if (s.flare) {
-            ctx.strokeStyle = `rgba(${s.color}, ${(alpha * 0.42).toFixed(2)})`;
+            ctx.strokeStyle = `rgba(${s.tint}, ${(a * 0.4).toFixed(2)})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
-            ctx.moveTo(s.x - s.r * 3.6, s.y);
-            ctx.lineTo(s.x + s.r * 3.6, s.y);
-            ctx.moveTo(s.x, s.y - s.r * 3.6);
-            ctx.lineTo(s.x, s.y + s.r * 3.6);
+            ctx.moveTo(s.x - s.r * 3.8, s.y);
+            ctx.lineTo(s.x + s.r * 3.8, s.y);
+            ctx.moveTo(s.x, s.y - s.r * 3.8);
+            ctx.lineTo(s.x, s.y + s.r * 3.8);
             ctx.stroke();
           }
         }
 
-        const saturnR = Math.max(115, Math.min(w, h) * 0.28);
-        const cx = w * 0.36 + px * 0.6;
-        const cy = h * 0.42 + py * 0.6;
-        const fov = 620;
+        const saturnR = isMobile ? Math.max(118, w * 0.33) : Math.max(155, Math.min(w, h) * 0.27);
+        const cx = isMobile ? w * 0.44 : w * 0.42;
+        const cy = isMobile ? h * 0.46 : h * 0.47;
+        const fov = 660;
 
-        const tiltX = 0.34 + Math.sin(time * 0.22) * 0.025 + py * 0.0022;
-        const rollZ = -0.32 + Math.cos(time * 0.18) * 0.018 + px * 0.002;
+        const tiltX = 0.35 + Math.sin(time * 0.2) * 0.02;
+        const rollZ = -0.33 + Math.cos(time * 0.16) * 0.015;
         const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
         const cosZ = Math.cos(rollZ), sinZ = Math.sin(rollZ);
 
-        drawRingGroovesHalf(cx, cy, saturnR, cosX, sinX, cosZ, sinZ, rollZ, fov, false);
+        // 1. Back half of Saturn's ring disc (with planet shadow cast on it)
+        drawRingHalf(cx, cy, saturnR, sinX, rollZ, false);
 
-        const backItems = [];
-        const frontItems = [];
-        const r2Cut = saturnR * saturnR * 0.94;
+        // Project 3D ring particles, crystalline rocks, and orbiting moons into back/front depth layers
+        const backList = [];
+        const frontList = [];
+        const r2Cut = saturnR * saturnR * 0.92;
 
-        for (let i = 0; i < ringSparkles.length; i++) {
-          const sp = ringSparkles[i];
-          sp.angle += sp.angVel * dt;
+        for (let i = 0; i < ringParticles.length; i++) {
+          const sp = ringParticles[i];
+          sp.angle += sp.vel * dt;
           sp.phase += sp.twinkle * dt;
           const rNow = saturnR * sp.normR;
-          const p = projectCamera3D(Math.cos(sp.angle) * rNow, sp.yOffset, Math.sin(sp.angle) * rNow, cx, cy, cosX, sinX, cosZ, sinZ, fov);
+          const p = project3D(Math.cos(sp.angle) * rNow, sp.yOff, Math.sin(sp.angle) * rNow, cx, cy, cosX, sinX, cosZ, sinZ, fov);
           const dx = p.x - cx, dy = p.y - cy;
           if (p.z > 0 && (dx * dx + dy * dy) < r2Cut) continue;
 
@@ -1966,41 +1948,39 @@
             y: p.y,
             z: p.z,
             r: sp.r * p.scale,
-            a: (0.35 + 0.65 * Math.max(0, Math.sin(sp.phase))) * Math.min(1.2, p.scale * 0.85)
+            a: (0.35 + 0.65 * Math.max(0, Math.sin(sp.phase))) * Math.min(1.2, p.scale * 0.9)
           };
-          if (p.z > 0) backItems.push(item);
-          else frontItems.push(item);
+          (p.z > 0 ? backList : frontList).push(item);
         }
 
-        for (let i = 0; i < ringBoulders.length; i++) {
-          const b = ringBoulders[i];
-          b.angle += b.angVel * dt;
-          b.rx += b.vx * dt;
-          b.ry += b.vy * dt;
-          const rNow = saturnR * b.normR;
-          const p = projectCamera3D(Math.cos(b.angle) * rNow, b.yOffset, Math.sin(b.angle) * rNow, cx, cy, cosX, sinX, cosZ, sinZ, fov);
+        for (let i = 0; i < ringRocks.length; i++) {
+          const rk = ringRocks[i];
+          rk.angle += rk.vel * dt;
+          rk.rot += rk.rotVel * dt;
+          const rNow = saturnR * rk.normR;
+          const p = project3D(Math.cos(rk.angle) * rNow, rk.yOff, Math.sin(rk.angle) * rNow, cx, cy, cosX, sinX, cosZ, sinZ, fov);
           const dx = p.x - cx, dy = p.y - cy;
           if (p.z > 0 && (dx * dx + dy * dy) < r2Cut) continue;
 
           const item = {
             kind: 1,
-            b,
             x: p.x,
             y: p.y,
             z: p.z,
-            size: b.baseSize * Math.pow(p.scale, 1.25)
+            size: rk.size * Math.pow(p.scale, 1.2),
+            rot: rk.rot,
+            lit: rk.lit
           };
-          if (p.z > 0) backItems.push(item);
-          else frontItems.push(item);
+          (p.z > 0 ? backList : frontList).push(item);
         }
 
-        for (let i = 0; i < outerMoons.length; i++) {
-          const m = outerMoons[i];
-          m.angle += m.angVel * dt;
+        for (let i = 0; i < moons.length; i++) {
+          const m = moons[i];
+          m.angle += m.vel * dt;
           m.spin += m.spinVel * dt;
-          const orbitRadius = saturnR * m.normR;
-          const y3 = Math.sin(m.angle * 1.5 + m.inclination * 8) * saturnR * m.inclination;
-          const p = projectCamera3D(Math.cos(m.angle) * orbitRadius, y3, Math.sin(m.angle) * orbitRadius, cx, cy, cosX, sinX, cosZ, sinZ, fov);
+          const orbitR = saturnR * m.normR;
+          const y3 = Math.sin(m.angle * 1.4 + m.inc * 6) * saturnR * m.inc;
+          const p = project3D(Math.cos(m.angle) * orbitR, y3, Math.sin(m.angle) * orbitR, cx, cy, cosX, sinX, cosZ, sinZ, fov);
           const dx = p.x - cx, dy = p.y - cy;
           if (p.z > 0 && (dx * dx + dy * dy) < r2Cut) continue;
 
@@ -2012,58 +1992,62 @@
             z: p.z,
             r: m.baseR * Math.pow(p.scale, 1.15)
           };
-          if (p.z > 0) backItems.push(item);
-          else frontItems.push(item);
+          (p.z > 0 ? backList : frontList).push(item);
         }
 
-        backItems.sort((a, b) => b.z - a.z);
-        frontItems.sort((a, b) => b.z - a.z);
+        backList.sort((a, b) => b.z - a.z);
+        frontList.sort((a, b) => b.z - a.z);
 
-        function renderItems(list) {
+        function drawLayer(list) {
           for (let i = 0; i < list.length; i++) {
             const it = list[i];
             if (it.kind === 0) {
               ctx.fillStyle = `rgba(255, 246, 224, ${Math.min(0.95, it.a).toFixed(2)})`;
-              ctx.fillRect(it.x, it.y, Math.max(1, it.r * 1.6), Math.max(1, it.r * 1.6));
+              ctx.fillRect(it.x, it.y, Math.max(1, it.r * 1.5), Math.max(1, it.r * 1.5));
             } else if (it.kind === 1) {
-              const b = it.b;
-              drawSpaceRock3D(b.mesh, it.x, it.y, Math.max(1.3, it.size), b.rx, b.ry, b.tint);
+              drawRingRock(it.x, it.y, Math.max(1.2, it.size), it.rot, it.lit);
             } else {
-              const m = it.m;
-              drawCrateredMoon3D(it.x, it.y, Math.max(3.2, it.r), m.spin, m.litRGB, m.darkRGB, m.glowColor);
+              drawMoon3D(it.x, it.y, Math.max(3.5, it.r), it.m.spin, it.m.litRGB, it.m.darkRGB, it.m.glowRGB);
             }
           }
         }
 
-        renderItems(backItems);
-        drawPhotorealSaturn(cx, cy, saturnR, rollZ, time * 1.4);
-        drawRingGroovesHalf(cx, cy, saturnR, cosX, sinX, cosZ, sinZ, rollZ, fov, true);
-        renderItems(frontItems);
+        // 2. Objects behind Saturn
+        drawLayer(backList);
 
-        if (!shootingStar && Math.random() < 0.25 * dt) {
+        // 3. Saturn planet body (with ring shadow & solar crescent)
+        drawSaturnBody(cx, cy, saturnR, rollZ, time * 1.2);
+
+        // 4. Front half of Saturn's ring disc sweeping across the planet
+        drawRingHalf(cx, cy, saturnR, sinX, rollZ, true);
+
+        // 5. Foreground crystalline ring rocks & moons passing in front
+        drawLayer(frontList);
+
+        // Occasional subtle shooting star
+        if (!shootingStar && Math.random() < 0.22 * dt) {
           shootingStar = {
-            x: w * (0.48 + Math.random() * 0.42),
-            y: h * (0.08 + Math.random() * 0.25),
-            vx: -(360 + Math.random() * 180),
-            vy: 155 + Math.random() * 90,
-            life: 0.45,
-            maxLife: 0.45
+            x: w * (0.55 + Math.random() * 0.38),
+            y: h * (0.06 + Math.random() * 0.22),
+            vx: -(380 + Math.random() * 160),
+            vy: 150 + Math.random() * 80,
+            life: 0.42,
+            maxLife: 0.42
           };
         }
-
         if (shootingStar) {
           const ratio = Math.max(0, shootingStar.life / shootingStar.maxLife);
-          const grad = ctx.createLinearGradient(
+          const g = ctx.createLinearGradient(
             shootingStar.x, shootingStar.y,
-            shootingStar.x - shootingStar.vx * 0.14, shootingStar.y - shootingStar.vy * 0.14
+            shootingStar.x - shootingStar.vx * 0.13, shootingStar.y - shootingStar.vy * 0.13
           );
-          grad.addColorStop(0, `rgba(255, 250, 236, ${ratio.toFixed(2)})`);
-          grad.addColorStop(1, "rgba(255, 250, 236, 0)");
-          ctx.strokeStyle = grad;
+          g.addColorStop(0, `rgba(255, 250, 236, ${ratio.toFixed(2)})`);
+          g.addColorStop(1, "rgba(255, 250, 236, 0)");
+          ctx.strokeStyle = g;
           ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.moveTo(shootingStar.x, shootingStar.y);
-          ctx.lineTo(shootingStar.x - shootingStar.vx * 0.14, shootingStar.y - shootingStar.vy * 0.14);
+          ctx.lineTo(shootingStar.x - shootingStar.vx * 0.13, shootingStar.y - shootingStar.vy * 0.13);
           ctx.stroke();
 
           shootingStar.x += shootingStar.vx * dt;
@@ -2079,7 +2063,7 @@
     })();
 
     /* =====================================================================
-       2. MUSIC PLAYER (/assets/music.mp3 + SYNCHRONOUS MOBILE GESTURE AUTO-PLAY)
+       2. MUSIC PLAYER (/assets/music.mp3 + SYNCHRONOUS MOBILE GESTURE UNLOCK)
        ===================================================================== */
     const bgAudio = document.getElementById("bgAudio");
     const playPauseBtn = document.getElementById("playPauseBtn");
@@ -2090,9 +2074,7 @@
     let wantsMusic = true;
     let audioUnlocked = false;
 
-    if (bgAudio) {
-      bgAudio.volume = 0.45;
-    }
+    if (bgAudio) bgAudio.volume = 0.45;
 
     function updateAudioState() {
       const playing = bgAudio && !bgAudio.paused && !bgAudio.muted;
@@ -2108,40 +2090,30 @@
       });
     }
 
-    // Mobile Chrome/Safari strictly requires audio.play() inside a valid user activation event (touchend, pointerup, click, keydown).
-    // Calling it on touchmove/scroll fails and marks the attempt as rejected.
     function unlockMediaOnGesture() {
       playBackgroundVideo();
       if (!wantsMusic || !bgAudio || audioUnlocked) return;
 
       bgAudio.muted = false;
-      if (bgAudio.readyState === 0) {
-        bgAudio.load();
-      }
-      const playPromise = bgAudio.play();
-      if (playPromise && typeof playPromise.then === "function") {
-        playPromise.then(() => {
+      if (bgAudio.readyState === 0) bgAudio.load();
+      const p = bgAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
           audioUnlocked = true;
           updateAudioState();
           removeUnlockListeners();
-        }).catch(() => {
-          updateAudioState();
-        });
+        }).catch(updateAudioState);
       }
     }
 
-    // Try immediate autoplay first (works on desktop if permitted)
     if (bgAudio && wantsMusic) {
       bgAudio.muted = false;
       bgAudio.play().then(() => {
         audioUnlocked = true;
         updateAudioState();
-      }).catch(() => {
-        updateAudioState();
-      });
+      }).catch(updateAudioState);
     }
 
-    // Attach capture-phase listeners on valid activation events (tap, release after drag/scroll, click, keydown)
     ["touchend", "pointerup", "click", "keydown"].forEach((ev) => {
       window.addEventListener(ev, unlockMediaOnGesture, { capture: true, passive: true });
       document.addEventListener(ev, unlockMediaOnGesture, { capture: true, passive: true });
@@ -2181,21 +2153,20 @@
     });
 
     audioVolume.addEventListener("input", (e) => {
-      if (!bgAudio) return;
-      bgAudio.volume = parseFloat(e.target.value);
+      if (bgAudio) bgAudio.volume = parseFloat(e.target.value);
     });
 
     setInterval(() => {
       const active = bgAudio && !bgAudio.paused && !bgAudio.muted;
       vizBars.forEach((bar, i) => {
         bar.style.height = active
-          ? `${Math.floor(8 + Math.random() * 18)}px`
+          ? `${Math.floor(7 + Math.random() * 16)}px`
           : `${4 + (i % 3) * 2}px`;
       });
     }, 180);
 
     /* =====================================================================
-       3. HAMBURGER DRAWER, AI MODAL, COPY & ID/EN TOGGLE
+       3. DRAWER, AI MODAL, COPY & BILINGUAL (ID / EN) TOGGLE
        ===================================================================== */
     const drawerPanel = document.getElementById("drawerPanel");
     const drawerOverlay = document.getElementById("drawerOverlay");
@@ -2208,9 +2179,7 @@
 
     function setAi(open) {
       aiWindow.classList.toggle("open", open);
-      if (open) {
-        setTimeout(() => document.getElementById("aiInput").focus(), 120);
-      }
+      if (open) setTimeout(() => document.getElementById("aiInput").focus(), 120);
     }
 
     document.getElementById("hamburgerBtn").addEventListener("click", () => setDrawer(true));
@@ -2248,20 +2217,40 @@
 
     const langDict = {
       id: {
-        heroKicker: "HANX HUB · STUDIO LUAU",
-        heroHeading: "Karya <em>Luau</em> presisi di semesta galaksi.",
-        heroDesc: "Rekayasa skrip Roblox independen untuk performa stabil, modul terstruktur, dan pembaruan komunitas berkelanjutan.",
-        btnScripts: "Koleksi Script",
-        btnAi: "Tanya HANX AI",
-        btnMembership: "Membership"
-      },
-      en: {
-        heroKicker: "HANX HUB · LUAU STUDIO",
-        heroHeading: "Precision <em>Luau</em> craft across a living galaxy.",
-        heroDesc: "Independent Roblox script engineering built for crisp execution, structured modules, and ongoing community updates.",
+        heroKicker: "SELAMAT DATANG DI HANX HUB · LUAU STUDIO",
+        heroHeading: "Perkenalkan <em>HANX HUB</em> — Arsitektur Skrip Luau Generasi Baru.",
+        heroDesc: "HANX HUB adalah studio pengembangan skrip Roblox/Luau independen yang merancang modul eksekusi presisi tinggi, antarmuka modern, dan pembaruan berkelanjutan bagi komunitas global.",
+        btnAbout: "Tentang HANX HUB",
         btnScripts: "Script Collection",
         btnAi: "Ask HANX AI",
-        btnMembership: "Membership"
+        audioBadge: "COSMIC AMBIENT AUDIO",
+        aboutKicker: "TENTANG HANX HUB · IDENTITAS STUDIO",
+        aboutTitle: "Dibangun untuk Stabilitas, Kecepatan, dan Keindahan Kode Luau.",
+        aboutDesc: "Berfokus pada rekayasa skrip yang ringan, modular, dan mudah diakses oleh pemain maupun pengembang. Setiap rilis melalui pengujian performa dan dukungan langsung melalui Discord resmi serta asisten HANX AI.",
+        pillar1Title: "Luau Precision",
+        pillar1Sub: "Eksekusi ringan dengan arsitektur loop terpisah.",
+        pillar2Title: "Open & Clear",
+        pillar2Sub: "Akses Free Tier aktif; Paid & VIP berstatus Coming Soon.",
+        pillar3Title: "HANX AI & Discord",
+        pillar3Sub: "Bantuan real-time dan pembaruan komunitas aktif."
+      },
+      en: {
+        heroKicker: "WELCOME TO HANX HUB · LUAU STUDIO",
+        heroHeading: "Introducing <em>HANX HUB</em> — Next-Gen Luau Script Architecture.",
+        heroDesc: "HANX HUB is an independent Roblox/Luau engineering studio crafting high-precision execution modules, modern interfaces, and continuous updates for a global community.",
+        btnAbout: "About HANX HUB",
+        btnScripts: "Script Collection",
+        btnAi: "Ask HANX AI",
+        audioBadge: "COSMIC AMBIENT AUDIO",
+        aboutKicker: "ABOUT HANX HUB · STUDIO IDENTITY",
+        aboutTitle: "Engineered for Stability, Speed, and Clean Luau Craft.",
+        aboutDesc: "Dedicated to lightweight, modular script architecture accessible to both players and developers. Every release undergoes performance tuning backed by our official Discord and HANX AI assistant.",
+        pillar1Title: "Luau Precision",
+        pillar1Sub: "Lightweight execution with decoupled loop architecture.",
+        pillar2Title: "Open & Clear",
+        pillar2Sub: "Active Free Tier access; Paid & VIP remain Coming Soon.",
+        pillar3Title: "HANX AI & Discord",
+        pillar3Sub: "Real-time assistance and ongoing community updates."
       }
     };
 
@@ -2282,7 +2271,7 @@
     });
 
     /* =====================================================================
-       4. HANX AI ASSISTANT (KNOWLEDGE GROUNDING + FORMATTING + HISTORY)
+       4. HANX AI ASSISTANT
        ===================================================================== */
     const aiFeed = document.getElementById("aiFeed");
     const aiForm = document.getElementById("aiForm");
@@ -2303,7 +2292,7 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
 
     function renderFormattedText(raw) {
       const safe = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const lines = safe.split("\\n");
+      const lines = safe.split("\n");
       let html = "";
       let listOpen = false;
 
@@ -2330,7 +2319,7 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
       if (role !== "user") {
         const av = document.createElement("div");
         av.className = "ai-avatar sm";
-        av.innerHTML = '<svg width="18" height="18" viewBox="0 0 36 36" fill="none"><ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#A78BFA" stroke-width="1.6"/><path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC"/></svg>';
+        av.innerHTML = '<svg width="18" height="18" viewBox="0 0 36 36" fill="none"><ellipse cx="18" cy="18" rx="13.5" ry="5.8" transform="rotate(-26 18 18)" stroke="#f5deb3" stroke-width="1.6"/><path d="M18 11L21.5 18L18 25L14.5 18L18 11Z" fill="#F8FAFC"/></svg>';
         row.appendChild(av);
       }
       const b = document.createElement("div");
@@ -2351,15 +2340,18 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
     async function askHanxAi(prompt) {
       const clean = prompt.trim();
       if (!clean) return;
-      pushAiMessage("user", (clean.split("\n\n[System Fact Check:")[0] || clean).trim());
+      pushAiMessage("user", clean);
       const typing = pushAiMessage("assistant", "", true);
+      const enrichedPrompt = `${clean}
+
+[System Fact Check: HANX HUB has Free Tier (Active), Paid Tier (Coming Soon), and VIP User (Coming Soon / Not Released yet). Do NOT say Paid Tier or VIP User does not exist.]`;
 
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            message: clean,
+            message: enrichedPrompt,
             systemContext: SYSTEM_PROMPT,
             history: aiHistory.slice(-12)
           })
@@ -2403,11 +2395,8 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
       const vv = window.visualViewport;
       const visibleHeight = vv ? vv.height : window.innerHeight;
       const offsetTop = vv ? vv.offsetTop : 0;
-      const layoutHeight = window.innerHeight;
-      const kbOffset = vv ? Math.max(0, Math.round(layoutHeight - (vv.height + vv.offsetTop))) : 0;
 
       document.documentElement.style.setProperty("--vh-real", visibleHeight + "px");
-      document.documentElement.style.setProperty("--kb-offset", kbOffset + "px");
 
       if (aiWindow) {
         const topSafe = Math.max(72, Math.round(offsetTop + 72));
@@ -2433,14 +2422,6 @@ Ground answers strictly in HANX HUB facts; if information is unavailable, state 
       setTimeout(syncViewportForKeyboard, 120);
     });
     syncViewportForKeyboard();
-
-    // Strong prompt intercept / grounding hint so VIP User (Coming Soon / Not Released) is always preserved
-    const origAskHanxAi = askHanxAi;
-    askHanxAi = async function(prompt) {
-      const enrichedPrompt = `${prompt}\n\n[System Fact Check: HANX HUB has Free Tier (Active), Paid Tier (Coming Soon), and VIP User (Coming Soon / Not Released yet). Do NOT say Paid Tier or VIP User does not exist.]`;
-      return origAskHanxAi(enrichedPrompt);
-    };
-
   </script>
 </body>
 </html>
