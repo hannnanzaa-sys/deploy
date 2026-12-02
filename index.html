@@ -12,11 +12,13 @@
 
   <style>
     :root {
-      --bg-void: #040208;
-      --purple-deep: #130724;
-      --purple-glow: #8b5cf6;
-      --purple-bright: #c084fc;
-      --border-glass: rgba(168, 85, 247, 0.22);
+      --bg-void: #030408;
+      --surface-dark: rgba(10, 13, 22, 0.72);
+      --border-subtle: rgba(226, 206, 172, 0.16);
+      --border-hover: rgba(243, 222, 184, 0.42);
+      --accent-sand: #e8cfa4;
+      --accent-gold: #c8a268;
+      --accent-ice: #cbd5e1;
     }
 
     * {
@@ -27,7 +29,7 @@
     body {
       margin: 0;
       background-color: var(--bg-void);
-      color: #f3e8ff;
+      color: #f4f1ea;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
     }
@@ -40,39 +42,19 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Latar Belakang Luar Angkasa Hitam-Ungu + Bintang Kelap-Kelip */
+    /* Latar Belakang Luar Angkasa Hitam Pejal + Efek Galaxy Halus */
     #space-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 18% 22%, rgba(126, 34, 206, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 82% 68%, rgba(88, 28, 135, 0.26) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, #090314 0%, #030106 100%);
+        radial-gradient(ellipse at 72% 24%, rgba(56, 74, 110, 0.16) 0%, transparent 52%),
+        radial-gradient(ellipse at 24% 78%, rgba(120, 92, 56, 0.11) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, #070911 0%, #020306 100%);
     }
 
-    .nebula-aura {
-      position: fixed;
-      width: 75vw;
-      height: 75vw;
-      max-width: 750px;
-      max-height: 750px;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.28;
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(circle, #9333ea 0%, #4c1d95 55%, transparent 75%);
-      animation: driftAura 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes driftAura {
-      0% { transform: translate(-15%, -10%) scale(1); }
-      100% { transform: translate(20%, 15%) scale(1.18); }
-    }
-
-    /* Kanvas Bintang Kelap-Kelip */
+    /* Kanvas Galaxy & Bintang Kelap-Kelip */
     #starfield {
       position: fixed;
       inset: 0;
@@ -80,7 +62,7 @@
       pointer-events: none;
     }
 
-    /* Kanvas 3D Saturnus & Cincin Batu Asteroid */
+    /* Kanvas 3D Saturnus & Cincin Batu Asteroid Realistis */
     #saturn-3d-container {
       position: fixed;
       inset: 0;
@@ -88,56 +70,56 @@
       pointer-events: none;
     }
 
-    /* Kartu Kaca Ungu Gelap Mewah */
-    .obsidian-card {
-      background: linear-gradient(145deg, rgba(17, 8, 32, 0.72), rgba(7, 3, 15, 0.85));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
+    /* Kartu Kaca Gelap Elegan (Tanpa Warna Norak) */
+    .space-card {
+      background: linear-gradient(150deg, rgba(13, 16, 26, 0.74), rgba(6, 8, 14, 0.86));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(216, 180, 254, 0.14);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        0 20px 48px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 248, 232, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .obsidian-card:hover {
-      border-color: rgba(192, 132, 252, 0.5);
+    .space-card:hover {
+      border-color: var(--border-hover);
       box-shadow:
-        0 24px 60px rgba(88, 28, 135, 0.32),
-        inset 0 1px 0 rgba(233, 213, 255, 0.25);
+        0 24px 56px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 248, 232, 0.16);
     }
 
-    /* Tombol Utama Berkilau */
+    /* Tombol Utama Hangat-Kosmik Elegan */
     .btn-hanx {
-      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
-      color: #ffffff;
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      box-shadow: 0 0 25px rgba(147, 51, 234, 0.45);
-      transition: all 0.25s ease;
+      background: linear-gradient(135deg, #e6cca0 0%, #b89258 100%);
+      color: #090b10;
+      border: 1px solid rgba(255, 242, 214, 0.55);
+      box-shadow: 0 8px 24px rgba(184, 146, 88, 0.22);
+      transition: all 0.22s ease;
     }
 
     .btn-hanx:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 36px rgba(192, 132, 252, 0.75);
-      border-color: #e9d5ff;
+      background: linear-gradient(135deg, #f3dec0 0%, #cfa76a 100%);
+      box-shadow: 0 12px 30px rgba(218, 182, 124, 0.34);
     }
 
     .btn-ghost {
-      background: rgba(15, 7, 28, 0.72);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      color: #e9d5ff;
+      background: rgba(12, 15, 24, 0.72);
+      border: 1px solid rgba(214, 198, 170, 0.24);
+      color: #efeae0;
       backdrop-filter: blur(12px);
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(88, 28, 135, 0.35);
-      border-color: rgba(192, 132, 252, 0.65);
+      background: rgba(28, 33, 48, 0.85);
+      border-color: rgba(232, 207, 164, 0.52);
     }
 
-    /* Teks Gradasi Ungu Kosmik */
-    .text-cosmic {
-      background: linear-gradient(to right, #ffffff 15%, #d8b4fe 55%, #a855f7 100%);
+    /* Gradasi Teks Saturnian */
+    .text-saturn {
+      background: linear-gradient(to right, #ffffff 15%, #f2dec0 58%, #cbb084 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -147,50 +129,47 @@
       display: none !important;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #040208;
+      background: #030408;
     }
     ::-webkit-scrollbar-thumb {
-      background: #4c1d95;
+      background: #333a4d;
       border-radius: 99px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-purple-600 selection:text-white">
+<body class="antialiased selection:bg-amber-200 selection:text-black">
 
-  <!-- Latar Luar Angkasa Hitam-Ungu -->
+  <!-- Latar Luar Angkasa & Efek Galaxy -->
   <div id="space-bg"></div>
-  <div class="nebula-aura" style="top: -10%; left: -10%;"></div>
-  <div class="nebula-aura" style="bottom: -15%; right: -10%; animation-delay: -7s;"></div>
 
-  <!-- Bintang Kelap-Kelip -->
+  <!-- Kanvas Galaxy & Bintang Kelap-Kelip -->
   <canvas id="starfield"></canvas>
 
-  <!-- 3D Saturnus & Cincin Batu Asteroid -->
+  <!-- Kanvas 3D Saturnus & Cincin Batu Asteroid -->
   <div id="saturn-3d-container"></div>
 
   <!-- Konten Utama -->
   <div class="relative z-10 min-h-screen flex flex-col">
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-40 border-b border-purple-500/15 bg-[#040208]/75 backdrop-blur-xl">
+    <header class="sticky top-0 z-40 border-b border-amber-100/10 bg-[#030408]/75 backdrop-blur-xl">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a href="#" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-950 border border-purple-400/40 flex items-center justify-center shadow-[0_0_18px_rgba(168,85,247,0.45)]">
-            <span class="font-display font-bold text-sm tracking-wider text-white">HX</span>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2a2f42] to-[#0b0d14] border border-amber-200/35 flex items-center justify-center shadow-md">
+            <span class="font-display font-bold text-sm tracking-wider text-amber-100">HX</span>
           </div>
           <div>
             <div class="font-display font-bold text-base tracking-wide text-white leading-none">HANX HUB</div>
-            <div class="font-mono text-[10px] tracking-[0.22em] text-purple-300/75 mt-1">ROBLOX SCRIPT HUB</div>
+            <div class="font-mono text-[10px] tracking-[0.22em] text-amber-200/70 mt-1">ROBLOX SCRIPT HUB</div>
           </div>
         </a>
 
         <div class="flex items-center gap-2.5">
-          <button id="lang-toggle" class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold tracking-wider bg-purple-950/60 border border-purple-500/30 text-purple-200 hover:border-purple-400 transition">
+          <button id="lang-toggle" class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold tracking-wider bg-white/5 border border-amber-100/20 text-amber-100 hover:border-amber-200/50 transition">
             ID / EN
           </button>
           <a href="#scripts" class="hidden sm:inline-flex px-4 py-1.5 rounded-lg text-xs font-semibold btn-hanx" data-i18n="nav_get">
@@ -200,25 +179,25 @@
       </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Main Content -->
     <main class="flex-1">
       <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-16 sm:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Kolom Kiri: Fokus HANX HUB -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/65 border border-purple-400/30 backdrop-blur-md">
-              <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
-              <span class="font-mono text-[11px] tracking-[0.18em] text-purple-200 uppercase" data-i18n="badge">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-amber-200/25 backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+              <span class="font-mono text-[11px] tracking-[0.18em] text-amber-100/90 uppercase" data-i18n="badge">
                 HANX HUB • DELTA & PC EXECUTOR READY
               </span>
             </div>
 
-            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08] text-cosmic" data-i18n="hero_title">
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08] text-saturn" data-i18n="hero_title">
               HANX HUB — Script Roblox Ringan, Cepat & Tanpa Ribet.
             </h1>
 
-            <p class="text-sm sm:text-base text-purple-100/80 max-w-xl leading-relaxed" data-i18n="hero_desc">
+            <p class="text-sm sm:text-base text-slate-200/80 max-w-xl leading-relaxed" data-i18n="hero_desc">
               Kumpulan script buatan HANX HUB dengan fitur lengkap mulai dari ESP, Auto Parry, hingga Silent Aim Veil. Dirancang ringan biar lancar dijalankan di HP maupun PC.
             </p>
 
@@ -231,22 +210,23 @@
                 <span id="copy-label" data-i18n="btn_copy">Salin Loadstring</span>
               </button>
               <button onclick="toggleAIChat()" class="px-5 py-3 rounded-xl text-sm font-semibold btn-ghost flex items-center gap-2">
-                <span>✦ HANX AI</span>
+                <span class="text-amber-200">✦</span>
+                <span>HANX AI</span>
               </button>
             </div>
           </div>
 
           <!-- Kolom Kanan: Ambient Player & Status Hub -->
           <div class="lg:col-span-5 lg:mt-4">
-            <div class="obsidian-card rounded-2xl p-5 space-y-4">
+            <div class="space-card rounded-2xl p-5 space-y-4">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-400/30 flex items-center justify-center text-purple-300">
+                  <div class="w-10 h-10 rounded-xl bg-amber-200/10 border border-amber-200/25 flex items-center justify-center text-amber-200">
                     ♫
                   </div>
                   <div>
-                    <div class="font-mono text-[10px] tracking-[0.2em] text-purple-400 uppercase">COSMIC AMBIENT</div>
-                    <div class="text-sm font-semibold text-white">HANX HUB Void Resonance</div>
+                    <div class="font-mono text-[10px] tracking-[0.2em] text-amber-200/75 uppercase">COSMIC AMBIENT</div>
+                    <div class="text-sm font-semibold text-white">HANX HUB Orbit Resonance</div>
                   </div>
                 </div>
                 <span class="px-2.5 py-1 rounded-md text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
@@ -256,21 +236,21 @@
 
               <!-- Visualizer Bar -->
               <div id="audio-bars" class="flex items-end gap-1.5 h-7 px-1">
-                <span class="flex-1 bg-purple-400/40 rounded-full h-2 transition-all duration-200"></span>
-                <span class="flex-1 bg-purple-400/60 rounded-full h-4 transition-all duration-200"></span>
-                <span class="flex-1 bg-purple-300/80 rounded-full h-6 transition-all duration-200"></span>
-                <span class="flex-1 bg-purple-400/50 rounded-full h-3 transition-all duration-200"></span>
-                <span class="flex-1 bg-purple-300/90 rounded-full h-7 transition-all duration-200"></span>
-                <span class="flex-1 bg-purple-400/60 rounded-full h-4 transition-all duration-200"></span>
-                <span class="flex-1 bg-purple-400/40 rounded-full h-2 transition-all duration-200"></span>
-                <span class="flex-1 bg-purple-300/75 rounded-full h-5 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-200/40 rounded-full h-2 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-200/60 rounded-full h-4 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-100/80 rounded-full h-6 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-200/50 rounded-full h-3 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-100/90 rounded-full h-7 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-200/60 rounded-full h-4 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-200/40 rounded-full h-2 transition-all duration-200"></span>
+                <span class="flex-1 bg-amber-100/75 rounded-full h-5 transition-all duration-200"></span>
               </div>
 
               <div class="flex items-center justify-between gap-3 pt-1">
-                <button id="audio-play-btn" onclick="toggleAmbientAudio()" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/35 text-white transition">
+                <button id="audio-play-btn" onclick="toggleAmbientAudio()" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/10 hover:bg-white/15 border border-amber-200/25 text-amber-100 transition">
                   ▶ Play Space Audio
                 </button>
-                <div class="text-right font-mono text-[11px] text-purple-300/70">
+                <div class="text-right font-mono text-[11px] text-slate-300/70">
                   v2026 • Anti-Lag UI
                 </div>
               </div>
@@ -279,40 +259,40 @@
 
         </div>
 
-        <!-- Ruang Visual Saturnus 3D di Tengah Layar -->
+        <!-- Ruang Visual Saturnus 3D & Cincin Batu di Tengah Layar -->
         <div class="h-[34vh] sm:h-[42vh] pointer-events-none flex items-end justify-center pb-4">
-          <div class="px-4 py-1.5 rounded-full bg-black/50 border border-purple-500/20 backdrop-blur-md font-mono text-[11px] tracking-[0.22em] text-purple-300/75 uppercase" data-i18n="orbit_caption">
-            ORBIT SATURNUS 3D • CINCIN ASTEROID AKTIF
+          <div class="px-4 py-1.5 rounded-full bg-black/55 border border-amber-200/15 backdrop-blur-md font-mono text-[11px] tracking-[0.22em] text-amber-100/75 uppercase" data-i18n="orbit_caption">
+            SATURN 3D • ROCK RING & GALAXY FIELD
           </div>
         </div>
 
-        <!-- Section Script HANX HUB (Langsung fokus ke HANX HUB) -->
+        <!-- Section Script HANX HUB -->
         <div id="scripts" class="space-y-6 pt-4">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <div class="font-mono text-xs tracking-[0.22em] text-purple-400 uppercase" data-i18n="sec_sub">
+              <div class="font-mono text-xs tracking-[0.22em] text-amber-200/75 uppercase" data-i18n="sec_sub">
                 KOLEKSI SCRIPT RESMI
               </div>
               <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="sec_title">
                 Pilih Script HANX HUB
               </h2>
             </div>
-            <p class="text-xs sm:text-sm text-purple-200/70 max-w-md" data-i18n="sec_note">
+            <p class="text-xs sm:text-sm text-slate-300/75 max-w-md" data-i18n="sec_note">
               Semua script sudah dioptimalkan untuk executor mobile seperti Delta maupun PC tanpa bikin FPS drop.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <!-- Card 1 -->
-            <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+            <div class="space-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs text-purple-400">01 • UNIVERSAL & COMBAT</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/20 text-purple-200 border border-purple-400/30">MAIN HUB</span>
+                  <span class="font-mono text-xs text-amber-200/80">01 • UNIVERSAL & COMBAT</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-200/15 text-amber-100 border border-amber-200/25">MAIN HUB</span>
                 </div>
                 <h3 class="text-xl font-bold text-white">HANX HUB Main Loader</h3>
-                <p class="text-xs sm:text-sm text-purple-100/75 leading-relaxed" data-i18n="card1_desc">
-                  Script utama HANX HUB dengan antarmuka Obsidian Purple, tab Survivor, Killer, Visuals ESP, Misc, dan Config lengkap.
+                <p class="text-xs sm:text-sm text-slate-200/75 leading-relaxed" data-i18n="card1_desc">
+                  Script utama HANX HUB dengan antarmuka gelap responsif, tab Survivor, Killer, Visuals ESP, Misc, dan Config lengkap.
                 </p>
               </div>
               <button onclick="copyCustomScript('HANX HUB Main')" class="w-full py-2.5 rounded-xl text-xs font-mono font-semibold btn-hanx" data-i18n="copy_btn">
@@ -321,14 +301,14 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+            <div class="space-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs text-purple-400">02 • VIOLENCE DISTRICT</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/20 text-purple-200 border border-purple-400/30">UPDATED</span>
+                  <span class="font-mono text-xs text-amber-200/80">02 • VIOLENCE DISTRICT</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-200/15 text-amber-100 border border-amber-200/25">UPDATED</span>
                 </div>
                 <h3 class="text-xl font-bold text-white">Auto Parry & Silent Veil</h3>
-                <p class="text-xs sm:text-sm text-purple-100/75 leading-relaxed" data-i18n="card2_desc">
+                <p class="text-xs sm:text-sm text-slate-200/75 leading-relaxed" data-i18n="card2_desc">
                   Dilengkapi Auto Parry V7, prediksi lemparan proyektil Silent Aim Veil, Hitbox Expander, dan indikator jarak real-time.
                 </p>
               </div>
@@ -338,14 +318,14 @@
             </div>
 
             <!-- Card 3 -->
-            <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+            <div class="space-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs text-purple-400">03 • COMMUNITY & SUPPORT</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/20 text-purple-200 border border-purple-400/30">DISCORD</span>
+                  <span class="font-mono text-xs text-amber-200/80">03 • COMMUNITY & SUPPORT</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-200/15 text-amber-100 border border-amber-200/25">DISCORD</span>
                 </div>
                 <h3 class="text-xl font-bold text-white">Update & Keyless Access</h3>
-                <p class="text-xs sm:text-sm text-purple-100/75 leading-relaxed" data-i18n="card3_desc">
+                <p class="text-xs sm:text-sm text-slate-200/75 leading-relaxed" data-i18n="card3_desc">
                   Pantau pembaruan fitur terbaru HANX HUB, laporkan bug script, atau minta dukungan langsung lewat komunitas Discord.
                 </p>
               </div>
@@ -357,16 +337,14 @@
         </div>
 
         <!-- BAGIAN ASSETS (DI-HIDE SESUAI PERMINTAAN) -->
-        <section id="assets-section" aria-hidden="true">
-          <!-- Disembunyikan -->
-        </section>
+        <section id="assets-section" aria-hidden="true"></section>
 
       </section>
     </main>
 
     <!-- Footer Singkat -->
-    <footer class="border-t border-purple-500/15 bg-[#030106]/85 backdrop-blur-md py-6">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-purple-300/60 font-mono">
+    <footer class="border-t border-amber-100/10 bg-[#020306]/85 backdrop-blur-md py-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-mono">
         <div>© 2026 HANX HUB • All Rights Reserved.</div>
         <div data-i18n="footer_tag">Dibuat khusus untuk komunitas HANX HUB.</div>
       </div>
@@ -375,21 +353,21 @@
 
   <!-- Floating HANX AI Assistant -->
   <div class="fixed bottom-5 right-5 z-50">
-    <div id="ai-panel" class="hidden mb-3 w-80 sm:w-96 obsidian-card rounded-2xl overflow-hidden shadow-2xl">
-      <div class="px-4 py-3 bg-purple-950/80 border-b border-purple-500/25 flex items-center justify-between">
+    <div id="ai-panel" class="hidden mb-3 w-80 sm:w-96 space-card rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 bg-[#101422]/90 border-b border-amber-100/15 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+          <span class="w-2 h-2 rounded-full bg-amber-300"></span>
           <span class="font-display font-bold text-sm text-white">HANX AI Helper</span>
         </div>
-        <button onclick="toggleAIChat()" class="text-purple-300 hover:text-white text-sm">✕</button>
+        <button onclick="toggleAIChat()" class="text-slate-300 hover:text-white text-sm">✕</button>
       </div>
-      <div id="ai-messages" class="p-4 h-56 overflow-y-auto space-y-3 text-xs text-purple-100/90">
-        <div class="p-3 rounded-xl bg-purple-900/30 border border-purple-500/20">
+      <div id="ai-messages" class="p-4 h-56 overflow-y-auto space-y-3 text-xs text-slate-200">
+        <div class="p-3 rounded-xl bg-white/[0.04] border border-amber-100/15">
           Halo! Ada yang bisa dibantu soal script HANX HUB, cara pasang di Delta, atau fitur ESP & Auto Parry?
         </div>
       </div>
-      <form onsubmit="sendAIMessage(event)" class="p-2.5 border-t border-purple-500/20 flex gap-2 bg-black/50">
-        <input id="ai-input" type="text" placeholder="Tanya seputar HANX HUB..." class="flex-1 bg-purple-950/40 border border-purple-500/25 rounded-lg px-3 py-2 text-xs text-white placeholder-purple-300/40 focus:outline-none focus:border-purple-400" />
+      <form onsubmit="sendAIMessage(event)" class="p-2.5 border-t border-amber-100/15 flex gap-2 bg-black/55">
+        <input id="ai-input" type="text" placeholder="Tanya seputar HANX HUB..." class="flex-1 bg-white/[0.05] border border-amber-100/20 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-200/60" />
         <button type="submit" class="px-3.5 py-2 rounded-lg text-xs font-semibold btn-hanx">Kirim</button>
       </form>
     </div>
@@ -400,40 +378,77 @@
     </button>
   </div>
 
-  <!-- SCRIPT 1: BINTANG KELAP-KELIP LUAR ANGKASA -->
+  <!-- SCRIPT 1: EFEK GALAXY & BINTANG KELAP-KELIP -->
   <script>
-    (function initStarfield() {
+    (function initGalaxyAndStars() {
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
       let stars = [];
+      let galaxyDust = [];
       let w, h;
 
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
-        const count = Math.min(260, Math.floor((w * h) / 4800));
-        stars = Array.from({ length: count }, () => ({
+
+        const starCount = Math.min(280, Math.floor((w * h) / 4500));
+        stars = Array.from({ length: starCount }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.6 + 0.3,
+          r: Math.random() * 1.5 + 0.25,
           alpha: Math.random(),
-          speed: Math.random() * 0.025 + 0.006,
-          purpleTint: Math.random() > 0.65
+          speed: Math.random() * 0.02 + 0.005,
+          warm: Math.random() > 0.65
         }));
+
+        // Partikel debu galaksi spiral lembut di latar belakang
+        const dustCount = 140;
+        const gcx = w * 0.72;
+        const gcy = h * 0.28;
+        galaxyDust = Array.from({ length: dustCount }, (_, idx) => {
+          const arm = idx % 2 === 0 ? 0 : Math.PI;
+          const dist = Math.pow(Math.random(), 0.75) * Math.min(w, h) * 0.48;
+          const angle = arm + dist * 0.016 + (Math.random() - 0.5) * 0.65;
+          return {
+            cx: gcx,
+            cy: gcy,
+            dist,
+            angle,
+            r: Math.random() * 1.4 + 0.3,
+            alpha: Math.random() * 0.35 + 0.06,
+            warm: Math.random() > 0.45
+          };
+        });
       }
 
       function draw() {
         ctx.clearRect(0, 0, w, h);
+
+        // Gambar spiral galaxy halus di kejauhan
+        for (const d of galaxyDust) {
+          d.angle += 0.00045;
+          const x = d.cx + Math.cos(d.angle) * d.dist * 1.25;
+          const y = d.cy + Math.sin(d.angle) * d.dist * 0.52;
+          ctx.beginPath();
+          ctx.arc(x, y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = d.warm
+            ? `rgba(235, 212, 174, ${d.alpha})`
+            : `rgba(176, 198, 232, ${d.alpha})`;
+          ctx.fill();
+        }
+
+        // Bintang kelap-kelip
         for (const s of stars) {
           s.alpha += s.speed;
           if (s.alpha > 1 || s.alpha < 0.12) s.speed = -s.speed;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = s.purpleTint
-            ? `rgba(216, 180, 254, ${s.alpha})`
-            : `rgba(255, 255, 255, ${s.alpha * 0.85})`;
+          ctx.fillStyle = s.warm
+            ? `rgba(255, 244, 220, ${s.alpha * 0.9})`
+            : `rgba(226, 236, 255, ${s.alpha * 0.85})`;
           ctx.fill();
         }
+
         requestAnimationFrame(draw);
       }
 
@@ -443,183 +458,231 @@
     })();
   </script>
 
-  <!-- SCRIPT 2: 3D SATURNUS ASLI + CINCIN BATU ASTEROID 3D (THREE.JS) -->
+  <!-- SCRIPT 2: 3D SATURNUS ASLI + CINCIN FULL BATU ASTEROID & PARTIKEL ES (THREE.JS) -->
   <script>
-    (function init3DSaturn() {
+    (function initRealistic3DSaturn() {
       const container = document.getElementById('saturn-3d-container');
       if (!container || typeof THREE === 'undefined') return;
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.set(0, 1.35, 11.5);
-      camera.lookAt(0, -0.3, 0);
+      const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 1.55, 11.8);
+      camera.lookAt(0, -0.35, 0);
 
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);
 
-      // Grup Utama Saturnus (dimiringkan seperti Saturnus asli 26.7 derajat)
+      // Kemiringan alami Saturnus (~26.7 deg)
       const saturnSystem = new THREE.Group();
-      saturnSystem.position.set(0, -0.35, 0);
-      saturnSystem.rotation.z = THREE.MathUtils.degToRad(24);
-      saturnSystem.rotation.x = THREE.MathUtils.degToRad(14);
+      saturnSystem.position.set(0, -0.38, 0);
+      saturnSystem.rotation.z = THREE.MathUtils.degToRad(26.7);
+      saturnSystem.rotation.x = THREE.MathUtils.degToRad(15);
       scene.add(saturnSystem);
 
-      // Buat Tekstur Permukaan Planet 3D Berpita Kosmik Gelap-Ungu-Emas Redup
-      function createPlanetTexture() {
+      // Tekstur Atmosfer Saturnus Asli (Krem, Emas Pucat, Pasir Hangat, Abu-Cokelat Lembut)
+      function createSaturnTexture() {
         const c = document.createElement('canvas');
         c.width = 1024;
         c.height = 512;
         const g = c.getContext('2d');
+
         const grad = g.createLinearGradient(0, 0, 0, c.height);
-        grad.addColorStop(0.00, '#120822');
-        grad.addColorStop(0.15, '#2b1647');
-        grad.addColorStop(0.28, '#4c2c72');
-        grad.addColorStop(0.38, '#231138');
-        grad.addColorStop(0.50, '#6b469c');
-        grad.addColorStop(0.62, '#2d1847');
-        grad.addColorStop(0.75, '#47286b');
-        grad.addColorStop(0.88, '#1b0c30');
-        grad.addColorStop(1.00, '#0d051a');
+        grad.addColorStop(0.00, '#49505c'); // Kutub utara kebiruan/abu gelap
+        grad.addColorStop(0.14, '#8a7c66');
+        grad.addColorStop(0.26, '#cbb38a');
+        grad.addColorStop(0.36, '#e6d2ae');
+        grad.addColorStop(0.45, '#b99d72');
+        grad.addColorStop(0.51, '#f3e5c8'); // Sabuk ekuator terang
+        grad.addColorStop(0.58, '#c8ae82');
+        grad.addColorStop(0.70, '#dfcaa4');
+        grad.addColorStop(0.84, '#8d7b60');
+        grad.addColorStop(1.00, '#3e434d'); // Kutub selatan
         g.fillStyle = grad;
         g.fillRect(0, 0, c.width, c.height);
 
-        // Garis atmosfer halus
-        for (let i = 0; i < 65; i++) {
+        // Pita awan & turbulensi halus
+        for (let i = 0; i < 110; i++) {
           const y = Math.random() * c.height;
-          const hLine = Math.random() * 6 + 1;
-          g.fillStyle = i % 2 === 0 ? 'rgba(216, 180, 254, 0.06)' : 'rgba(9, 3, 20, 0.14)';
-          g.fillRect(0, y, c.width, hLine);
+          const hBand = Math.random() * 5 + 1;
+          g.fillStyle = i % 2 === 0 ? 'rgba(255, 248, 232, 0.055)' : 'rgba(28, 23, 18, 0.08)';
+          g.fillRect(0, y, c.width, hBand);
         }
+
+        // Badai oval kecil alami
+        for (let s = 0; s < 8; s++) {
+          const sx = Math.random() * c.width;
+          const sy = c.height * (0.28 + Math.random() * 0.44);
+          const rx = 14 + Math.random() * 24;
+          const ry = 4 + Math.random() * 6;
+          g.fillStyle = 'rgba(255, 250, 238, 0.11)';
+          g.beginPath();
+          g.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2);
+          g.fill();
+        }
+
         return new THREE.CanvasTexture(c);
       }
 
-      // Bola Planet Saturnus 3D
-      const planetGeo = new THREE.SphereGeometry(2.15, 64, 64);
+      // Bola Planet 3D (sedikit oblate seperti Saturnus asli)
+      const planetGeo = new THREE.SphereGeometry(2.1, 64, 64);
+      planetGeo.scale(1.04, 0.94, 1.04);
       const planetMat = new THREE.MeshStandardMaterial({
-        map: createPlanetTexture(),
-        roughness: 0.72,
-        metalness: 0.15,
+        map: createSaturnTexture(),
+        roughness: 0.78,
+        metalness: 0.06
       });
       const planetMesh = new THREE.Mesh(planetGeo, planetMat);
       saturnSystem.add(planetMesh);
 
-      // Efek Atmosfer Rim-Light Ungu di Tepian Bola
-      const atmosGeo = new THREE.SphereGeometry(2.24, 48, 48);
-      const atmosMat = new THREE.MeshBasicMaterial({
-        color: 0xa855f7,
+      // Bayangan Cincin di Permukaan Bola Planet (Ring Shadow Realistis)
+      const ringShadowGeo = new THREE.RingGeometry(2.14, 5.9, 96, 1);
+      ringShadowGeo.rotateX(Math.PI / 2);
+      const ringShadowMat = new THREE.MeshBasicMaterial({
+        color: 0x030407,
         transparent: true,
-        opacity: 0.12,
-        side: THREE.BackSide
+        opacity: 0.24,
+        side: THREE.DoubleSide
       });
-      saturnSystem.add(new THREE.Mesh(atmosGeo, atmosMat));
+      const ringShadowMesh = new THREE.Mesh(ringShadowGeo, ringShadowMat);
+      ringShadowMesh.position.y = 0.06;
+      saturnSystem.add(ringShadowMesh);
 
-      // CINCIN 100% BATU ASTEROID 3D (InstancedMesh agar ringan di Android tapi tetap 3D asli)
-      const rockCount = 2600;
-      const rockGeo = new THREE.DodecahedronGeometry(1, 0); // Bentuk bongkahan batu bersudut 3D
+      // CINCIN FULL BATU 3D (Bongkahan Batu Realistis Berbagai Ukuran + Debu Cincin Halus)
+      const rockCount = 3200;
+      const rockGeo = new THREE.IcosahedronGeometry(1, 0); // Bentuk batu berfaset alami
       const rockMat = new THREE.MeshStandardMaterial({
-        color: 0xd8c7f0,
-        roughness: 0.85,
-        metalness: 0.2,
+        color: 0xe2d5be,
+        roughness: 0.9,
+        metalness: 0.08
       });
 
       const asteroidRing = new THREE.InstancedMesh(rockGeo, rockMat, rockCount);
       const dummy = new THREE.Object3D();
-      const color = new THREE.Color();
-      const rockData = [];
+      const rockColor = new THREE.Color();
+      const rocks = [];
 
       for (let i = 0; i < rockCount; i++) {
-        // Bagi cincin jadi beberapa sabuk (Cincin Dalam, Cassini Division gap, Cincin Luar)
         let radius;
-        const band = Math.random();
-        if (band < 0.45) {
-          radius = 2.85 + Math.random() * 1.15; // Sabuk dalam padat
-        } else if (band < 0.88) {
-          radius = 4.22 + Math.random() * 1.35; // Sabuk luar (setelah celah Cassini)
+        const zone = Math.random();
+        if (zone < 0.16) {
+          // C Ring (dalam, tipis)
+          radius = 2.55 + Math.random() * 0.45;
+        } else if (zone < 0.58) {
+          // B Ring (padat & terang)
+          radius = 3.05 + Math.random() * 1.05;
+        } else if (zone < 0.94) {
+          // A Ring (setelah Cassini Division gap 4.10 - 4.28)
+          radius = 4.28 + Math.random() * 1.28;
         } else {
-          radius = 5.75 + Math.random() * 0.45; // Sabuk tipis terluar
+          // F Ring (luar)
+          radius = 5.75 + Math.random() * 0.25;
         }
 
         const angle = Math.random() * Math.PI * 2;
-        const yOffset = (Math.random() - 0.5) * 0.11; // Ketebalan vertikal cincin batu
-        const scale = Math.random() * 0.048 + 0.014;
-        const rotSpeed = (Math.random() - 0.5) * 0.03;
-        const orbitSpeed = (0.18 / Math.sqrt(radius)) * 0.012;
+        const ySpread = (Math.random() - 0.5) * 0.095;
+        // Sebagian besar kerikil/batu kecil & beberapa bongkahan batu lebih besar
+        const isBoulder = Math.random() > 0.92;
+        const baseSize = isBoulder
+          ? (Math.random() * 0.055 + 0.032)
+          : (Math.random() * 0.024 + 0.008);
 
-        rockData.push({
+        const orbitSpeed = (0.16 / Math.sqrt(radius)) * 0.011;
+        const tumbleSpeed = (Math.random() - 0.5) * 0.025;
+
+        rocks.push({
           radius,
           angle,
-          yOffset,
-          scaleX: scale * (0.7 + Math.random() * 0.8),
-          scaleY: scale * (0.6 + Math.random() * 0.7),
-          scaleZ: scale * (0.7 + Math.random() * 0.8),
-          rx: Math.random() * Math.PI,
-          ry: Math.random() * Math.PI,
-          rotSpeed,
-          orbitSpeed
+          ySpread,
+          sx: baseSize * (0.75 + Math.random() * 0.7),
+          sy: baseSize * (0.55 + Math.random() * 0.65),
+          sz: baseSize * (0.75 + Math.random() * 0.7),
+          rx: Math.random() * Math.PI * 2,
+          ry: Math.random() * Math.PI * 2,
+          rz: Math.random() * Math.PI * 2,
+          orbitSpeed,
+          tumbleSpeed
         });
 
-        // Variasi warna batu kosmik (abu-abu meteor, ungu gelap, perak es)
-        const shade = Math.random();
-        if (shade < 0.4) {
-          color.setHex(0x9ca3af);
-        } else if (shade < 0.78) {
-          color.setHex(0xc4b5fd);
+        // Warna batu & es alami (abu batu, krem keemasan, pasir gelap)
+        const tone = Math.random();
+        if (tone < 0.42) {
+          rockColor.setHex(0xb8aea0); // Batu abu-hangat
+        } else if (tone < 0.78) {
+          rockColor.setHex(0xd8c39e); // Batu/es berdebu krem Saturnus
         } else {
-          color.setHex(0x6b21a8);
+          rockColor.setHex(0x7c7468); // Batu gelap
         }
-        asteroidRing.setColorAt(i, color);
+        asteroidRing.setColorAt(i, rockColor);
       }
       asteroidRing.instanceColor.needsUpdate = true;
       saturnSystem.add(asteroidRing);
 
-      // Pencahayaan Luar Angkasa Dramatis (Matahari Kiri Atas + Cahaya Pantul Ungu Bawah)
-      const sunLight = new THREE.DirectionalLight(0xf5f3ff, 2.3);
-      sunLight.position.set(-7, 6, 8);
+      // Partikel Debu & Kristal Es Halus di Bidang Cincin (Points)
+      const dustCount = 2400;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        let r = 2.52 + Math.random() * 3.5;
+        if (r > 4.10 && r < 4.28) r += 0.2;
+        const a = Math.random() * Math.PI * 2;
+        dustPos[i * 3] = Math.cos(a) * r;
+        dustPos[i * 3 + 1] = (Math.random() - 0.5) * 0.06;
+        dustPos[i * 3 + 2] = Math.sin(a) * r;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustMat = new THREE.PointsMaterial({
+        color: 0xe6d6bc,
+        size: 0.024,
+        transparent: true,
+        opacity: 0.55
+      });
+      const dustPoints = new THREE.Points(dustGeo, dustMat);
+      saturnSystem.add(dustPoints);
+
+      // Pencahayaan Matahari Realistis (Sinar hangat dari kiri atas + cahaya redup sekitar)
+      const sunLight = new THREE.DirectionalLight(0xfff6e5, 2.45);
+      sunLight.position.set(-8, 6, 7);
       scene.add(sunLight);
 
-      const purpleRimLight = new THREE.PointLight(0x9333ea, 3.2, 25);
-      purpleRimLight.position.set(6, -4, 4);
-      scene.add(purpleRimLight);
+      const fillLight = new THREE.DirectionalLight(0x9fb4d6, 0.45);
+      fillLight.position.set(7, -4, -5);
+      scene.add(fillLight);
 
-      const ambientLight = new THREE.AmbientLight(0x2e1065, 0.75);
+      const ambientLight = new THREE.AmbientLight(0x282c38, 0.65);
       scene.add(ambientLight);
 
-      // Interaksi paralaks halus saat scroll / gerak sentuh
-      let targetScrollY = 0;
+      let targetScroll = 0;
       window.addEventListener('scroll', () => {
-        targetScrollY = window.scrollY * 0.0008;
+        targetScroll = window.scrollY * 0.0006;
       }, { passive: true });
 
       function animate() {
         requestAnimationFrame(animate);
 
-        // Rotasi planet Saturnus
-        planetMesh.rotation.y += 0.0022;
+        planetMesh.rotation.y += 0.0018;
+        dustPoints.rotation.y += 0.0014;
 
-        // Orbit setiap bongkahan batu asteroid di cincin
         for (let i = 0; i < rockCount; i++) {
-          const d = rockData[i];
-          d.angle += d.orbitSpeed;
-          d.rx += d.rotSpeed;
-          d.ry += d.rotSpeed;
+          const rItem = rocks[i];
+          rItem.angle += rItem.orbitSpeed;
+          rItem.rx += rItem.tumbleSpeed;
+          rItem.ry += rItem.tumbleSpeed * 0.8;
 
           dummy.position.set(
-            Math.cos(d.angle) * d.radius,
-            d.yOffset,
-            Math.sin(d.angle) * d.radius
+            Math.cos(rItem.angle) * rItem.radius,
+            rItem.ySpread,
+            Math.sin(rItem.angle) * rItem.radius
           );
-          dummy.rotation.set(d.rx, d.ry, 0);
-          dummy.scale.set(d.scaleX, d.scaleY, d.scaleZ);
+          dummy.rotation.set(rItem.rx, rItem.ry, rItem.rz);
+          dummy.scale.set(rItem.sx, rItem.sy, rItem.sz);
           dummy.updateMatrix();
           asteroidRing.setMatrixAt(i, dummy.matrix);
         }
         asteroidRing.instanceMatrix.needsUpdate = true;
 
-        // Sedikit pergerakan kamera saat halaman di-scroll
-        saturnSystem.rotation.y = targetScrollY;
-
+        saturnSystem.rotation.y = targetScroll;
         renderer.render(scene, camera);
       }
 
@@ -643,11 +706,11 @@
         hero_desc: "Kumpulan script buatan HANX HUB dengan fitur lengkap mulai dari ESP, Auto Parry, hingga Silent Aim Veil. Dirancang ringan biar lancar dijalankan di HP maupun PC.",
         btn_scripts: "Daftar Script HANX HUB",
         btn_copy: "Salin Loadstring",
-        orbit_caption: "ORBIT SATURNUS 3D • CINCIN ASTEROID AKTIF",
+        orbit_caption: "SATURN 3D • ROCK RING & GALAXY FIELD",
         sec_sub: "KOLEKSI SCRIPT RESMI",
         sec_title: "Pilih Script HANX HUB",
         sec_note: "Semua script sudah dioptimalkan untuk executor mobile seperti Delta maupun PC tanpa bikin FPS drop.",
-        card1_desc: "Script utama HANX HUB dengan antarmuka Obsidian Purple, tab Survivor, Killer, Visuals ESP, Misc, dan Config lengkap.",
+        card1_desc: "Script utama HANX HUB dengan antarmuka gelap responsif, tab Survivor, Killer, Visuals ESP, Misc, dan Config lengkap.",
         card2_desc: "Dilengkapi Auto Parry V7, prediksi lemparan proyektil Silent Aim Veil, Hitbox Expander, dan indikator jarak real-time.",
         card3_desc: "Pantau pembaruan fitur terbaru HANX HUB, laporkan bug script, atau minta dukungan langsung lewat komunitas Discord.",
         copy_btn: "Salin Script Loader",
@@ -661,11 +724,11 @@
         hero_desc: "Official script collection built by HANX HUB featuring ESP, Auto Parry, and Silent Aim Veil. Optimized for smooth execution on both mobile and PC.",
         btn_scripts: "Browse HANX Scripts",
         btn_copy: "Copy Loadstring",
-        orbit_caption: "3D SATURN ORBIT • ASTEROID ROCK RING ACTIVE",
+        orbit_caption: "3D SATURN • ROCK RING & GALAXY FIELD",
         sec_sub: "OFFICIAL SCRIPT COLLECTION",
         sec_title: "Choose Your HANX HUB Script",
         sec_note: "Every script is tuned for mobile executors like Delta and PC without causing frame drops.",
-        card1_desc: "The flagship HANX HUB script with Obsidian Purple UI, Survivor, Killer, Visuals ESP, Misc, and Config tabs.",
+        card1_desc: "The flagship HANX HUB script with a clean dark UI, Survivor, Killer, Visuals ESP, Misc, and Config tabs.",
         card2_desc: "Equipped with Auto Parry V7, Silent Aim Veil projectile prediction, Hitbox Expander, and real-time distance indicators.",
         card3_desc: "Track the latest HANX HUB updates, report script issues, or get direct support via our Discord community.",
         copy_btn: "Copy Script Loader",
@@ -695,12 +758,12 @@
     }
 
     function copyCustomScript(name) {
-      const code = `-- ${name}\nloadstring(game:HttpGet("https://raw.githubusercontent.com/hannnanzaa-sys/HANX-HUB/main/loader.lua"))()`;
+      const code = `-- ${name}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/hannnanzaa-sys/HANX-HUB/main/loader.lua"))()`;
       navigator.clipboard.writeText(code);
       alert((currentLang === 'id' ? 'Script berhasil disalin: ' : 'Copied script: ') + name);
     }
 
-    // Web Audio API Cosmic Ambient Synth (Tanpa butuh file MP3 eksternal)
     let audioCtx = null;
     let isPlaying = false;
     let osc1, osc2, gainNode, barInterval;
@@ -719,8 +782,8 @@
         osc2 = audioCtx.createOscillator();
         osc1.type = 'sine';
         osc2.type = 'triangle';
-        osc1.frequency.setValueAtTime(65.41, audioCtx.currentTime); // C2 Deep Space Drone
-        osc2.frequency.setValueAtTime(98.00, audioCtx.currentTime); // G2 Harmonic
+        osc1.frequency.setValueAtTime(65.41, audioCtx.currentTime);
+        osc2.frequency.setValueAtTime(98.00, audioCtx.currentTime);
 
         osc1.connect(gainNode);
         osc2.connect(gainNode);
@@ -744,7 +807,6 @@
       }
     }
 
-    // HANX AI Chat Toggle & Reply
     function toggleAIChat() {
       document.getElementById('ai-panel').classList.toggle('hidden');
     }
@@ -756,7 +818,7 @@
       const text = input.value.trim();
       if (!text) return;
 
-      box.innerHTML += `<div class="p-3 rounded-xl bg-purple-600/30 border border-purple-400/30 ml-6 text-right">${text}</div>`;
+      box.innerHTML += `<div class="p-3 rounded-xl bg-amber-200/15 border border-amber-200/30 ml-6 text-right">${text}</div>`;
       input.value = '';
 
       setTimeout(() => {
@@ -764,7 +826,7 @@
         if (text.toLowerCase().includes('parry') || text.toLowerCase().includes('veil')) {
           reply = "Fitur Auto Parry V7 dan Silent Aim Veil sudah terintegrasi di dalam HANX HUB dan bisa diatur lewat tab Killer & Visuals.";
         }
-        box.innerHTML += `<div class="p-3 rounded-xl bg-purple-950/70 border border-purple-500/20 mr-6">${reply}</div>`;
+        box.innerHTML += `<div class="p-3 rounded-xl bg-white/[0.05] border border-amber-100/15 mr-6">${reply}</div>`;
         box.scrollTop = box.scrollHeight;
       }, 450);
     }
