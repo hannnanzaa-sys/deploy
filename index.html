@@ -13,9 +13,9 @@
     --gold: #a86cff;
     --gold2: #f0e4ff;
     --text: #f5f2ea;
-    --muted: #9a9a9f;
+    --muted: #b5b0c4;
     --line: rgba(177, 116, 255, 0.28);
-    --glass: rgba(40, 16, 80, 0.35);
+    --glass: rgba(24, 10, 52, 0.48);
     --accent: #a86cff;
     --accent-glow: rgba(168, 108, 255, 0.5);
 }
@@ -51,8 +51,8 @@ button { font: inherit; color: inherit; }
     z-index: -2;
     pointer-events: none;
     background: linear-gradient(180deg,
-        rgba(5, 2, 13, 0.45) 0%,
-        rgba(5, 2, 13, 0.12) 40%,
+        rgba(5, 2, 13, 0.55) 0%,
+        rgba(5, 2, 13, 0.25) 45%,
         rgba(5, 2, 13, 0.85) 85%,
         rgba(5, 2, 13, 1) 100%
     );
@@ -75,19 +75,24 @@ button { font: inherit; color: inherit; }
 }
 .topbar.scrolled {
     border-color: var(--line);
-    background: rgba(4, 2, 12, 0.9);
+    background: rgba(4, 2, 12, 0.92);
 }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 11px; }
 .brand .hx {
     width: 42px; height: 42px;
     display: grid; place-items: center;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: linear-gradient(145deg, #2a1250, #0b0715);
-    color: var(--gold2);
-    font-weight: 700;
-    font-size: 15px;
     box-shadow: 0 0 22px rgba(157, 76, 255, 0.25);
+    overflow: hidden;
+    padding: 4px;
+}
+.brand .hx img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 .brand .bt b {
     display: block;
@@ -135,7 +140,7 @@ button { font: inherit; color: inherit; }
 /* ========= DRAWER ========= */
 .overlay {
     position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(6px);
     z-index: 28;
     opacity: 0;
@@ -147,12 +152,12 @@ button { font: inherit; color: inherit; }
 .drawer {
     position: fixed;
     top: 0; right: 0; bottom: 0;
-    width: min(400px, 88vw);
+    width: min(410px, 90vw);
     z-index: 29;
-    background: rgba(7, 3, 16, 0.97);
-    backdrop-filter: blur(20px);
+    background: rgba(7, 3, 16, 0.98);
+    backdrop-filter: blur(22px);
     border-left: 1px solid var(--line);
-    padding: calc(92px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
+    padding: calc(92px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
     transform: translateX(105%);
     transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
     visibility: hidden;
@@ -178,46 +183,118 @@ button { font: inherit; color: inherit; }
     color: var(--muted);
 }
 .drawer nav { display: block; border-top: 1px solid rgba(167, 139, 255, 0.12); }
-.drawer nav a {
+.drawer nav button.nav-item {
     position: relative;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
     display: grid;
     grid-template-columns: 36px 1fr auto;
     align-items: center;
-    padding: 18px 26px;
+    padding: 17px 26px;
     border-bottom: 1px solid rgba(167, 139, 255, 0.12);
-    font-size: 22px;
+    font-size: 21px;
     opacity: 0;
     transform: translateX(24px);
-    transition: opacity 0.4s calc(0.08s * var(--i)), transform 0.4s calc(0.08s * var(--i));
+    transition: opacity 0.4s calc(0.06s * var(--i)), transform 0.4s calc(0.06s * var(--i)), background 0.2s;
+    -webkit-tap-highlight-color: transparent;
 }
-.drawer.show nav a { opacity: 1; transform: none; }
-.drawer nav a em {
+.drawer.show nav button.nav-item { opacity: 1; transform: none; }
+.drawer nav button.nav-item em {
     font: 500 11px 'JetBrains Mono', monospace;
     color: var(--gold);
     font-style: normal;
     letter-spacing: 1px;
 }
-.drawer nav a b {
+.drawer nav button.nav-item b {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
 }
-.drawer nav a span { color: var(--muted); transition: 0.2s; }
-.drawer nav a:hover { background: rgba(167, 139, 255, 0.05); }
-.drawer nav a:hover b { color: var(--gold2); }
-.drawer nav a:hover span { transform: translateX(5px); color: var(--gold); }
-.drawer nav a.cur:before {
+.drawer nav button.nav-item span { color: var(--muted); transition: 0.2s; }
+.drawer nav button.nav-item:hover,
+.drawer nav button.nav-item.active { background: rgba(167, 139, 255, 0.08); }
+.drawer nav button.nav-item:hover b,
+.drawer nav button.nav-item.active b { color: var(--gold2); }
+.drawer nav button.nav-item:hover span,
+.drawer nav button.nav-item.active span { transform: translateX(5px); color: var(--gold); }
+.drawer nav button.nav-item.active:before {
     content: "";
     position: absolute;
     left: 0; top: 0; bottom: 0;
     width: 2px;
     background: var(--gold);
 }
-.d-cta { padding: 22px 26px 0; }
+
+.d-panel {
+    margin: 18px 26px 0;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(24, 10, 52, 0.55);
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+.d-panel.open { display: flex; }
+.d-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.d-panel-head strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    color: var(--gold2);
+}
+.d-panel-close {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font: 500 11px 'JetBrains Mono', monospace;
+    color: var(--muted);
+    cursor: pointer;
+}
+.d-item {
+    padding: 13px;
+    border-radius: 14px;
+    border: 1px solid rgba(177, 116, 255, 0.2);
+    background: rgba(10, 4, 24, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.d-item b {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+}
+.d-item p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+.d-tag {
+    align-self: flex-start;
+    font: 500 10px/1 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    color: var(--gold2);
+}
+.d-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+.d-cta { padding: 20px 26px 0; }
 .d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 .d-soc {
     display: flex;
     gap: 10px;
-    padding: 18px 26px 0;
+    padding: 16px 26px 0;
     flex-wrap: wrap;
 }
 .d-soc a {
@@ -229,7 +306,7 @@ button { font: inherit; color: inherit; }
     color: var(--gold2);
     transition: 0.2s;
 }
-.d-soc a:hover { border-color: var(--gold); background: rgba(167, 139, 255, 0.07); }
+.d-soc a:hover { border-color: var(--gold); background: rgba(167, 139, 255, 0.08); }
 .d-soc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .d-foot {
     margin-top: auto;
@@ -239,43 +316,20 @@ button { font: inherit; color: inherit; }
     color: var(--muted);
 }
 
-/* ========= LAYOUT ========= */
+/* ========= LAYOUT & HERO ========= */
 main {
     max-width: 1180px;
     margin: auto;
     padding: 0 clamp(18px, 4vw, 26px);
 }
-.section { padding: 100px 0; }
-.section-head { margin-bottom: 32px; }
-.kicker {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-.section h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 6vw, 58px);
-    letter-spacing: -0.04em;
-    margin: 10px 0 0;
-}
-.section-head p {
-    max-width: 520px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin: 14px 0 0;
-}
-
-/* ========= HERO ========= */
 .hero {
     min-height: 100svh;
     display: flex;
     align-items: center;
     position: relative;
-    padding: 130px 0 90px;
+    padding: 130px 0 80px;
 }
-.hero-content { max-width: 640px; position: relative; z-index: 2; }
+.hero-content { max-width: 660px; position: relative; z-index: 2; }
 .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -283,11 +337,12 @@ main {
     border: 1px solid var(--line);
     border-radius: 100px;
     padding: 8px 14px;
-    color: #cfc8b6;
+    color: #e6def8;
     font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     background: var(--glass);
+    backdrop-filter: blur(10px);
 }
 .dot {
     width: 7px; height: 7px;
@@ -311,11 +366,26 @@ main {
     filter: drop-shadow(0 0 25px rgba(139, 66, 255, 0.5));
 }
 .hero p {
-    max-width: 520px;
+    max-width: 540px;
     font-size: clamp(15px, 2vw, 18px);
     line-height: 1.8;
     color: var(--muted);
-    margin: 0 0 30px;
+    margin: 0 0 28px;
+}
+.intro-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.intro-pill {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(177, 116, 255, 0.24);
+    background: rgba(14, 6, 30, 0.58);
+    backdrop-filter: blur(10px);
+    font: 500 12px/1.2 'JetBrains Mono', monospace;
+    color: var(--gold2);
 }
 .actions {
     display: flex;
@@ -326,10 +396,10 @@ main {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    padding: 14px 18px;
+    padding: 13px 18px;
     border-radius: 14px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13.5px;
     border: 1px solid var(--line);
     background: var(--glass);
     backdrop-filter: blur(10px);
@@ -337,204 +407,40 @@ main {
     transition: 0.2s;
     -webkit-tap-highlight-color: transparent;
 }
-.btn:hover { transform: translateY(-3px); border-color: var(--gold); }
+.btn.sm {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 10px;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--gold); }
 .btn.primary {
     background: linear-gradient(120deg, var(--gold2), var(--gold));
     color: #0d0818;
     border: 0;
-    box-shadow: 0 10px 30px rgba(167, 139, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(167, 139, 255, 0.22);
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
 }
 .btn.primary:hover {
     box-shadow: 0 12px 40px rgba(143, 65, 255, 0.5);
-    filter: brightness(1.1);
+    filter: brightness(1.08);
 }
 .btn.ghost {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(167, 139, 255, 0.3);
-    color: #e2d8ff;
+    background: rgba(12, 5, 26, 0.55);
+    border: 1px solid rgba(167, 139, 255, 0.32);
+    color: #ebe2ff;
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
 }
 .btn.ghost:hover {
-    background: rgba(167, 139, 255, 0.1);
+    background: rgba(167, 139, 255, 0.14);
     border-color: rgba(167, 139, 255, 0.8);
 }
-
-/* ========= CARDS (Projects) ========= */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 16px;
-}
-.card {
-    padding: 24px;
-    border: 1px solid rgba(205, 180, 255, 0.2);
-    border-radius: 22px;
-    background: rgba(20, 10, 40, 0.4);
-    backdrop-filter: blur(10px);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: 0.25s;
-    position: relative;
-    overflow: hidden;
-}
-.card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(167, 139, 255, 0.6);
-    box-shadow: 0 20px 40px rgba(100, 50, 200, 0.15);
-}
-.card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 21px;
-    margin: 0;
-}
-.card p {
-    color: var(--muted);
-    line-height: 1.65;
-    margin: 0;
-    font-size: 14.5px;
-}
-.status {
-    align-self: flex-start;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 5px 10px;
-    border-radius: 100px;
-    border: 1px solid var(--line);
-    color: var(--gold2);
-    font-family: 'JetBrains Mono', monospace;
-}
-.status:before {
-    content: "";
-    display: inline-block;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    margin-right: 7px;
-    background: var(--gold);
-    box-shadow: 0 0 8px var(--gold);
-}
-.card .row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: auto;
-}
-.card .btn {
-    padding: 10px 14px;
-    font-size: 13px;
-    border-radius: 12px;
-    flex: 1;
-    justify-content: center;
-}
-
-/* ========= ABOUT ========= */
-.about-card {
-    padding: clamp(24px, 5vw, 48px);
-    border: 1px solid var(--line);
-    border-radius: 26px;
-    background: rgba(20, 10, 40, 0.4);
-    backdrop-filter: blur(10px);
-    position: relative;
-    overflow: hidden;
-}
-.about-card p {
-    max-width: 760px;
-    color: #cfc9ba;
-    font-size: clamp(16px, 2.2vw, 20px);
-    line-height: 1.8;
-    margin: 0 0 16px;
-}
-.about-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin-top: 26px;
-}
-.about-grid div {
-    padding: 18px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: rgba(160, 100, 255, 0.08);
-}
-.about-grid b {
-    display: block;
-    color: var(--gold2);
-    font-family: 'Space Grotesk', sans-serif;
-    margin-bottom: 6px;
-}
-.about-grid span {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* ========= SOCIAL ========= */
-.social-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px;
-}
-.social-card {
-    min-height: 150px;
-    padding: 22px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: rgba(20, 10, 40, 0.4);
-    backdrop-filter: blur(10px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: 0.25s;
-}
-.social-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(167, 139, 255, 0.6);
-    background: rgba(167, 139, 255, 0.06);
-}
-.social-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.social-icon {
-    width: 44px; height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
-    background: rgba(167, 139, 255, 0.12);
-    color: var(--gold2);
-}
-.social-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.social-card strong {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px;
-    display: block;
-}
-.social-card small { color: var(--muted); }
-
-/* ========= CONTACT ========= */
-.contact-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: clamp(24px, 5vw, 46px);
-    border-radius: 26px;
-    background: linear-gradient(120deg, rgba(167, 139, 255, 0.12), rgba(255, 255, 255, 0.03));
-    border: 1px solid var(--line);
-    flex-wrap: wrap;
-}
-.contact-box h2 { margin: 10px 0 0; }
-.contact-box p { color: var(--muted); line-height: 1.7; margin: 10px 0 0; }
 
 /* ========= FOOTER ========= */
 .footer {
     border-top: 1px solid var(--line);
-    padding: 26px 0 calc(90px + env(safe-area-inset-bottom));
+    padding: 24px 0 calc(90px + env(safe-area-inset-bottom));
     color: var(--muted);
     font-size: 13px;
     display: flex;
@@ -581,14 +487,14 @@ main {
     }
     .bgshade {
         background: linear-gradient(180deg,
-            rgba(5, 2, 13, 0.2) 0%,
-            rgba(5, 2, 13, 0.32) 48%,
-            rgba(5, 2, 13, 0.85) 80%,
+            rgba(5, 2, 13, 0.25) 0%,
+            rgba(5, 2, 13, 0.35) 48%,
+            rgba(5, 2, 13, 0.86) 80%,
             rgba(5, 2, 13, 0.98) 100%
         );
     }
+    .hero { padding-top: calc(18vh + 76px); }
 }
-
 </style>
 </head>
 <body>
@@ -606,14 +512,14 @@ main {
 
 <!-- ================= NAVBAR ================= -->
 <header class="topbar" id="topbar">
-    <a href="#" class="brand">
-        <div class="hx">HX</div>
+    <a href="#home" class="brand">
+        <div class="hx"><img src="asssets/logo.png" alt="HANX HUB Logo" /></div>
         <div class="bt">
             <b>HANX HUB</b>
             <small>ROBLOX SCRIPT HUB</small>
         </div>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">
         <i></i><i></i><i></i>
     </button>
 </header>
@@ -628,15 +534,122 @@ main {
         <span>01 / 06</span>
     </div>
     <nav>
-        <a href="#home" style="--i:1"><em>01</em><b>Home</b><span>→</span></a>
-        <a href="#projects" style="--i:2"><em>02</em><b>Projects</b><span>→</span></a>
-        <a href="#buy" style="--i:3"><em>03</em><b>Buy Key</b><span>→</span></a>
-        <a href="#social" style="--i:4"><em>04</em><b>Social Media</b><span>→</span></a>
-        <a href="#about" style="--i:5"><em>05</em><b>About</b><span>→</span></a>
-        <a href="#contact" style="--i:6"><em>06</em><b>Contact</b><span>→</span></a>
+        <button type="button" class="nav-item active" data-panel="home" style="--i:1"><em>01</em><b>Home</b><span>→</span></button>
+        <button type="button" class="nav-item" data-panel="projects" style="--i:2"><em>02</em><b>Projects / Script</b><span>→</span></button>
+        <button type="button" class="nav-item" data-panel="buy" style="--i:3"><em>03</em><b>Buy Key</b><span>→</span></button>
+        <button type="button" class="nav-item" data-panel="social" style="--i:4"><em>04</em><b>Social Media</b><span>→</span></button>
+        <button type="button" class="nav-item" data-panel="about" style="--i:5"><em>05</em><b>About</b><span>→</span></button>
+        <button type="button" class="nav-item" data-panel="contact" style="--i:6"><em>06</em><b>Contact</b><span>→</span></button>
     </nav>
+
+    <!-- PANEL KONTEN DI DALAM DRAWER -->
+    <div class="d-panel" id="panel-projects">
+        <div class="d-panel-head">
+            <strong>Scripts & Tools</strong>
+            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
+        </div>
+        <div class="d-item">
+            <span class="d-tag">ACTIVE</span>
+            <b>HANX Hub V5</b>
+            <p>Script hub dark purple yang dioptimalkan untuk mobile executor dan desktop.</p>
+            <div class="d-row">
+                <button type="button" class="btn sm ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy Loadstring</button>
+            </div>
+        </div>
+        <div class="d-item">
+            <span class="d-tag">ACTIVE</span>
+            <b>Auto Parry Pro</b>
+            <p>Modul reaksi cepat dengan deteksi serangan rapi untuk gameplay.</p>
+            <div class="d-row">
+                <button type="button" class="btn sm ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy Loadstring</button>
+            </div>
+        </div>
+        <div class="d-item">
+            <span class="d-tag">ACTIVE</span>
+            <b>Auto Skillcheck</b>
+            <p>Bantuan skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
+            <div class="d-row">
+                <button type="button" class="btn sm ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy Loadstring</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-panel" id="panel-buy">
+        <div class="d-panel-head">
+            <strong>Buy VIP Key</strong>
+            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
+        </div>
+        <div class="d-item">
+            <span class="d-tag">FREE</span>
+            <b>Free Tier</b>
+            <p>Akses fitur dasar dan visual ringan untuk mencoba performa skrip.</p>
+        </div>
+        <div class="d-item">
+            <span class="d-tag">VIP • RP 30.000</span>
+            <b>VIP 30 Hari</b>
+            <p>Semua fitur Free + modul VIP, otomatisasi lanjutan, dan prioritas support.</p>
+            <div class="d-row">
+                <button type="button" class="btn sm primary" data-jump-panel="contact">Order VIP 30 Hari</button>
+            </div>
+        </div>
+        <div class="d-item">
+            <span class="d-tag">VIP+ • RP 150.000</span>
+            <b>VIP Lifetime</b>
+            <p>Akses semua fitur VIP selamanya + update terbaru tanpa batas waktu.</p>
+            <div class="d-row">
+                <button type="button" class="btn sm primary" data-jump-panel="contact">Order Lifetime</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-panel" id="panel-social">
+        <div class="d-panel-head">
+            <strong>Social Media</strong>
+            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
+        </div>
+        <div class="d-item">
+            <b>YouTube</b>
+            <p>Showcase update script dan panduan penggunaan HANX HUB.</p>
+            <div class="d-row"><a href="#" class="btn sm ghost">Buka YouTube</a></div>
+        </div>
+        <div class="d-item">
+            <b>Discord</b>
+            <p>Server komunitas, info rilis terbaru, dan bantuan tiket.</p>
+            <div class="d-row"><a href="#" class="btn sm ghost">Buka Discord</a></div>
+        </div>
+        <div class="d-item">
+            <b>TikTok</b>
+            <p>Cuplikan fitur, gameplay, dan pengumuman cepat.</p>
+            <div class="d-row"><a href="#" class="btn sm ghost">Buka TikTok</a></div>
+        </div>
+    </div>
+
+    <div class="d-panel" id="panel-about">
+        <div class="d-panel-head">
+            <strong>Tentang HANX HUB</strong>
+            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
+        </div>
+        <div class="d-item">
+            <p>HANX HUB berfokus pada antarmuka dark purple yang bersih, performa ringan di HP, dan pemeliharaan fitur bertahap.</p>
+        </div>
+    </div>
+
+    <div class="d-panel" id="panel-contact">
+        <div class="d-panel-head">
+            <strong>Contact & Support</strong>
+            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
+        </div>
+        <div class="d-item">
+            <b>Pembelian Key & Bantuan</b>
+            <p>Hubungi admin resmi lewat komunitas HANX HUB untuk proses aktivasi akun/key dan laporan kendala.</p>
+            <div class="d-row">
+                <button type="button" class="btn sm ghost" data-jump-panel="social">Saluran Resmi</button>
+            </div>
+        </div>
+    </div>
+
     <div class="d-cta">
-        <a href="#buy" class="btn primary">BUY VIP KEY</a>
+        <button type="button" class="btn primary" id="drawerBuyBtn">BUY VIP KEY</button>
     </div>
     <div class="d-soc">
         <a href="#" title="YouTube">
@@ -652,10 +665,8 @@ main {
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
 
-<!-- ================= MAIN ================= -->
+<!-- ================= MAIN (FOKUS PERKENALAN) ================= -->
 <main>
-
-    <!-- HERO -->
     <section class="hero" id="home">
         <div class="hero-content">
             <div class="eyebrow">
@@ -663,180 +674,25 @@ main {
                 <span>PREMIUM SCRIPT HUB</span>
             </div>
             <h1 class="logo">HANX <span>HUB.</span></h1>
-            <p>Welcome to my corner of the internet. Tempat buat kenalan, berbagi script premium, dan terhubung dengan orang-orang yang punya energi positif.</p>
+            <p>Ruang utama HANX HUB untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas. Semua daftar script, paket key, dan kanal info bisa kamu buka langsung dari menu tiga garis di pojok kanan atas.</p>
+            <div class="intro-highlights">
+                <span class="intro-pill">Mobile & Desktop Ready</span>
+                <span class="intro-pill">Dark Purple UI</span>
+                <span class="intro-pill">Active Updates</span>
+            </div>
             <div class="actions">
-                <a href="#projects" class="btn primary">Daftar Script HANX HUB →</a>
+                <button type="button" class="btn primary" id="openScriptsBtn">Buka Menu Script & Key →</button>
                 <button type="button" class="btn ghost" id="copyBtn">📋 Salin Loadstring</button>
-                <a href="#contact" class="btn ghost">✦ HANX AI</a>
             </div>
         </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-        <div class="section-head">
-            <span class="kicker">Projects</span>
-            <h2>Scripts & Tools</h2>
-            <p>Kumpulan script premium yang sudah teruji dan aman digunakan.</p>
-        </div>
-        <div class="grid">
-            <div class="card">
-                <span class="status">ACTIVE</span>
-                <h3>HANX Hub V5</h3>
-                <p>Script hub premium dengan UI dark purple dan optimasi untuk Delta Mobile & PC.</p>
-                <div class="row">
-                    <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy</button>
-                    <a href="#buy" class="btn primary">Detail</a>
-                </div>
-            </div>
-            <div class="card">
-                <span class="status">ACTIVE</span>
-                <h3>Auto Parry Pro</h3>
-                <p>Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.</p>
-                <div class="row">
-                    <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy</button>
-                    <a href="#buy" class="btn primary">Detail</a>
-                </div>
-            </div>
-            <div class="card">
-                <span class="status">ACTIVE</span>
-                <h3>Auto Skillcheck</h3>
-                <p>Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
-                <div class="row">
-                    <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy</button>
-                    <a href="#buy" class="btn primary">Detail</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- BUY KEY -->
-    <section class="section" id="buy">
-        <div class="section-head">
-            <span class="kicker">Pricing</span>
-            <h2>Buy VIP Key</h2>
-            <p>Upgrade ke VIP dan dapatkan akses ke semua fitur premium HANX HUB.</p>
-        </div>
-        <div class="grid">
-            <div class="card">
-                <span class="status">FREE</span>
-                <h3>Free Tier</h3>
-                <p>Akses fitur dasar dan visual ringan untuk mencoba performa skrip.</p>
-                <div class="row">
-                    <a href="#projects" class="btn primary">Gunakan Sekarang</a>
-                </div>
-            </div>
-            <div class="card">
-                <span class="status">VIP</span>
-                <h3>VIP 30 Hari</h3>
-                <p>Semua fitur Free + modul VIP, otomatisasi lanjutan, dan prioritas support.</p>
-                <div class="row">
-                    <a href="#contact" class="btn primary">Beli Rp 30.000</a>
-                </div>
-            </div>
-            <div class="card">
-                <span class="status">VIP+</span>
-                <h3>VIP Lifetime</h3>
-                <p>Akses semua fitur VIP selamanya + update terbaru tanpa batas waktu.</p>
-                <div class="row">
-                    <a href="#contact" class="btn primary">Beli Rp 150.000</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SOCIAL -->
-    <section class="section" id="social">
-        <div class="section-head">
-            <span class="kicker">Social</span>
-            <h2>Connect With Us</h2>
-            <p>Gabung komunitas dan ikuti update terbaru dari HANX HUB.</p>
-        </div>
-        <div class="social-grid">
-            <a href="#" class="social-card">
-                <div class="social-top">
-                    <div class="social-icon">
-                        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.16 1 12 1 12s0 3.84.46 5.58a2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.84 23 12 23 12s0-3.84-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg>
-                    </div>
-                </div>
-                <div>
-                    <strong>YouTube</strong>
-                    <small>Showcase & Update Script</small>
-                </div>
-            </a>
-            <a href="#" class="social-card">
-                <div class="social-top">
-                    <div class="social-icon">
-                        <svg viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05a19.74 19.74 0 0 0-4.93 1.52A20.26 20.26 0 0 0 .1 19.06a19.9 19.9 0 0 0 6.07 3.06 14.42 14.42 0 0 0 1.3-2.11 12.88 12.88 0 0 1-2.05-.99c.17-.12.34-.25.5-.38a14.12 14.12 0 0 0 12.16 0c.17.13.33.26.5.38a12.86 12.86 0 0 1-2.05.99 14.1 14.1 0 0 0 1.3 2.11 19.84 19.84 0 0 0 6.07-3.06 20.18 20.18 0 0 0-2.88-14.69z"/></svg>
-                    </div>
-                </div>
-                <div>
-                    <strong>Discord</strong>
-                    <small>Komunitas & Support</small>
-                </div>
-            </a>
-            <a href="#" class="social-card">
-                <div class="social-top">
-                    <div class="social-icon">
-                        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.66a8.16 8.16 0 0 0 4.77 1.52V6.69z"/></svg>
-                    </div>
-                </div>
-                <div>
-                    <strong>TikTok</strong>
-                    <small>Clips & Info Terbaru</small>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-        <div class="section-head">
-            <span class="kicker">About</span>
-            <h2>Tentang HANX HUB</h2>
-            <p>Dikembangkan dengan fokus pada performa mobile, antarmuka dark purple, dan update berkala.</p>
-        </div>
-        <div class="about-card">
-            <p>HANX HUB dirancang agar pengguna bisa menjalankan skrip dengan ringan, rapi, dan konsisten baik di perangkat mobile maupun desktop.</p>
-            <div class="about-grid">
-                <div>
-                    <b>Mobile Optimized</b>
-                    <span>Disesuaikan untuk alur kerja ringan di HP dan executor populer.</span>
-                </div>
-                <div>
-                    <b>Dark Purple UI</b>
-                    <span>Tampilan modern dengan aksen ungu gelap dan kontrol yang mudah diakses.</span>
-                </div>
-                <div>
-                    <b>Regular Updates</b>
-                    <span>Perbaikan bug dan penyesuaian fitur secara bertahap.</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-        <div class="contact-box">
-            <div>
-                <span class="kicker">Contact</span>
-                <h2>Butuh Bantuan atau Key VIP?</h2>
-                <p>Hubungi saluran resmi komunitas HANX HUB untuk pembelian key, laporan bug, atau saran fitur.</p>
-            </div>
-            <div class="actions">
-                <a href="#buy" class="btn primary">Lihat Paket Key →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
     <footer class="footer">
         <div><b>HANX HUB</b> © 2026</div>
         <div>
             Background video by <a href="https://pixabay.com/users/u_o9w5mh9pae-59012354/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">u_o9w5mh9pae</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">Pixabay</a>
         </div>
     </footer>
-
 </main>
 
 <!-- ================= MUSIC BUTTON ================= -->
@@ -848,19 +704,58 @@ const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const topbar = document.getElementById('topbar');
 const copyBtn = document.getElementById('copyBtn');
+const openScriptsBtn = document.getElementById('openScriptsBtn');
+const drawerBuyBtn = document.getElementById('drawerBuyBtn');
 const musicBtn = document.getElementById('musicBtn');
 const audio = document.getElementById('hanxAudio');
+const navItems = Array.from(document.querySelectorAll('.drawer nav .nav-item'));
+const panels = Array.from(document.querySelectorAll('.d-panel'));
 
-function toggleMenu(force) {
+function showPanel(panelName) {
+    navItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.panel === panelName);
+    });
+    panels.forEach(p => {
+        p.classList.toggle('open', p.id === 'panel-' + panelName);
+    });
+}
+
+function toggleMenu(force, panelToOpen = null) {
     const open = typeof force === 'boolean' ? force : !drawer.classList.contains('show');
     drawer.classList.toggle('show', open);
     overlay.classList.toggle('show', open);
     menuBtn.classList.toggle('open', open);
+    if (open && panelToOpen) {
+        showPanel(panelToOpen);
+    } else if (!open) {
+        showPanel('home');
+    }
 }
 
 menuBtn?.addEventListener('click', () => toggleMenu());
 overlay?.addEventListener('click', () => toggleMenu(false));
-drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+openScriptsBtn?.addEventListener('click', () => toggleMenu(true, 'projects'));
+drawerBuyBtn?.addEventListener('click', () => showPanel('buy'));
+
+navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const target = btn.dataset.panel;
+        if (target === 'home') {
+            showPanel('home');
+            toggleMenu(false);
+        } else {
+            showPanel(target);
+        }
+    });
+});
+
+document.querySelectorAll('[data-close-panel]').forEach(btn => {
+    btn.addEventListener('click', () => showPanel('home'));
+});
+
+document.querySelectorAll('[data-jump-panel]').forEach(btn => {
+    btn.addEventListener('click', () => showPanel(btn.dataset.jumpPanel));
+});
 
 window.addEventListener('scroll', () => {
     topbar?.classList.toggle('scrolled', window.scrollY > 20);
@@ -883,7 +778,7 @@ copyBtn?.addEventListener('click', () => {
 document.querySelectorAll('.copy-script').forEach(btn => {
     btn.addEventListener('click', () => {
         const raw = btn.getAttribute('data-script') || '';
-        copyText(raw, btn, 'Copy');
+        copyText(raw, btn, 'Copy Loadstring');
     });
 });
 
