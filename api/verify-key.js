@@ -1,74 +1,22 @@
+const { createClient } = require("@supabase/supabase-js");
 const crypto = require("crypto");
+
+const supabase = createClient(
+  process.env.SUPABASE_URL,          // https://hmfmhraaoowaclkjgoyo.supabase.co
+  process.env.SUPABASE_SERVICE_ROLE  // service role key (jangan pakai anon key)
+);
 
 function getDurationSeconds(daysValue, secondsValue) {
   const sec = Number(secondsValue);
-  if (Number.isFinite(sec) && sec > 0) {
-    return Math.floor(sec);
-  }
+  if (Number.isFinite(sec) && sec > 0) return Math.floor(sec);
   const days = Number(daysValue);
-  if (Number.isFinite(days) && days > 0) {
-    return Math.floor(days * 86400);
-  }
-  return 86400; // Default 1 hari (86400 detik)
-}
-
-function getConfiguredKeysMap() {
-  // Format opsional di Environment Variable Vercel:
-  // HANX_VALID_KEYS='{"HANX-1D-9BB08460":{"days":1,"singleUse":true}}'
-  // atau daftar key dipisah koma: HANX_VALID_KEYS="KEY1:1,KEY2:7"
-  const raw = process.env.HANX_VALID_KEYS || "";
-  const map = new Map();
-
-  if (!raw.trim()) {
-    return map;
-  }
-
-  try {
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-      for (const [k, v] of Object.entries(parsed)) {
-        const norm = String(k || "").trim().toUpperCase();
-        if (!norm) continue;
-        if (typeof v === "number") {
-          map.set(norm, { days: v, singleUse: true });
-        } else if (v && typeof v === "object") {
-          map.set(norm, {
-            days: v.days,
-            durationSeconds: v.durationSeconds || v.duration_seconds,
-            singleUse: v.singleUse !== false,
-          });
-        } else {
-          map.set(norm, { days: 1, singleUse: true });
-        }
-      }
-      return map;
-    }
-  } catch (_) {
-    // Fallback ke format string koma: KEYA:1,KEYB:7
-  }
-
-  for (const item of raw.split(",")) {
-    const trimmed = item.trim();
-    if (!trimmed) continue;
-    const [rawKey, rawDays] = trimmed.split(":");
-    const norm = String(rawKey || "").trim().toUpperCase();
-    if (!norm) continue;
-    const parsedDays = Number(rawDays);
-    map.set(norm, {
-      days: Number.isFinite(parsedDays) && parsedDays > 0 ? parsedDays : 1,
-      singleUse: true,
-    });
-  }
-
-  return map;
+  if (Number.isFinite(days) && days > 0) return Math.floor(days * 86400);
+  return 86400;
 }
 
 function signToken(payloadObj, secret) {
   const payloadB64 = Buffer.from(JSON.stringify(payloadObj)).toString("base64url");
-  const sig = crypto
-    .createHmac("sha256", secret)
-    .update(payloadB64)
-    .digest("base64url");
+  const sig = crypto.createHmac("sha256", secret).update(payloadB64).digest("base64url");
   return `${payloadB64}.${sig}`;
 }
 
@@ -77,10 +25,7 @@ module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Hanx-Hub, X-Hanx-UserId");
 
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-
+  if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") {
     return res.status(405).json({
       valid: false,
@@ -91,15 +36,11 @@ module.exports = async (req, res) => {
 
   try {
     let body = req.body;
-    if (typeof body === "string") {
-      body = body.trim() ? JSON.parse(body) : {};
-    }
-    if (!body || typeof body !== "object") {
-      body = {};
-    }
+    if (typeof body === "string") body = body.trim() ? JSON.parse(body) : {};
+    if (!body || typeof body !== "object") body = {};
 
     const rawKey = String(body.key || "").trim().toUpperCase();
-    const userId = body.userId ?? null;
+    const userId = body.userId != null ? String(body.userId) : null;
     const username = String(body.username || "");
     const placeId = body.placeId ?? null;
 
@@ -111,10 +52,22 @@ module.exports = async (req, res) => {
       });
     }
 
-    const keysMap = getConfiguredKeysMap();
-    const matched = keysMap.get(rawKey);
+    // Ambil key dari database
+    const { data: row, error } = await supabase
+      .from("vip_keys")
+      .select("*")
+      .eq("key_code", rawKey)
+      .maybeSingle();
 
-    if (!matched) {
+    if (error) {
+      return res.status(500).json({
+        valid: false,
+        success: false,
+        message: "Gagal cek key di database.",
+      });
+    }
+
+    if (!row) {
       return res.status(404).json({
         valid: false,
         success: false,
@@ -122,20 +75,53 @@ module.exports = async (req, res) => {
       });
     }
 
-    const durationSeconds = getDurationSeconds(
-      matched.days ?? body.requestedDays,
-      matched.durationSeconds
-    );
-    const expiresAt = Math.floor(Date.now() / 1000) + durationSeconds;
+    if (row.status !== "active") {
+      return res.status(404).json({
+        valid: false,
+        success: false,
+        message: "Key sudah dipakai / expired / dicabut.",
+      });
+    }
+
+    // Cek expires_at kalau sudah pernah di-set
+    if (row.expires_at) {
+      const exp = new Date(row.expires_at).getTime();
+      if (Number.isFinite(exp) && Date.now() > exp) {
+        await supabase.from("vip_keys").update({ status: "expired" }).eq("id", row.id);
+        return res.status(404).json({
+          valid: false,
+          success: false,
+          message: "Key sudah expired.",
+        });
+      }
+    }
+
+    const durationSeconds = getDurationSeconds(row.days, row.duration_seconds);
+    const expiresAtUnix = Math.floor(Date.now() / 1000) + durationSeconds;
+    const expiresAtIso = new Date(expiresAtUnix * 1000).toISOString();
+
+    // Single-use: tandai dipakai saat pertama kali verify berhasil
+    if (row.single_use) {
+      await supabase
+        .from("vip_keys")
+        .update({
+          status: "used",
+          used_by_user_id: userId,
+          used_at: new Date().toISOString(),
+          expires_at: expiresAtIso,
+        })
+        .eq("id", row.id)
+        .eq("status", "active");
+    } else if (!row.expires_at) {
+      await supabase
+        .from("vip_keys")
+        .update({ expires_at: expiresAtIso })
+        .eq("id", row.id);
+    }
+
     const secret = process.env.HANX_KEY_SECRET || "hanx-hub-default-secret";
     const token = signToken(
-      {
-        key: rawKey,
-        userId,
-        username,
-        placeId,
-        expiresAt,
-      },
+      { key: rawKey, userId, username, placeId, expiresAt: expiresAtUnix },
       secret
     );
 
@@ -145,7 +131,7 @@ module.exports = async (req, res) => {
       key: rawKey,
       durationSeconds,
       days: Number((durationSeconds / 86400).toFixed(4)),
-      expiresAt,
+      expiresAt: expiresAtUnix,
       token,
       message: "Key valid! Akses VIP aktif.",
     });
