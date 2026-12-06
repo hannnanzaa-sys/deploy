@@ -676,8 +676,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 .qris-box.show { display: flex; }
 .qris-box img {
-    width: 190px;
-    height: 190px;
+    width: 196px;
+    height: 196px;
     object-fit: contain;
     border-radius: 12px;
     background: #ffffff;
@@ -771,9 +771,9 @@ button, input, select { font: inherit; color: inherit; }
             <span class="hx-fallback">HX</span>
             <img
                 id="brandImg"
-                src="deploy/assets/logo.png"
+                src="assets/logo.png"
                 alt="HANX HUB Logo"
-                data-alt="assets/logo.png"
+                data-alt="deploy/assets/logo.png"
                 onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}else{this.style.display='none';}"
             />
         </div>
@@ -1135,10 +1135,16 @@ button, input, select { font: inherit; color: inherit; }
         <button type="button" class="btn primary" id="txCreateOrderBtn">Buat Tagihan & Tampilkan QRIS DANA</button>
 
         <div class="qris-box" id="qrisDanaBox">
-            <img id="qrisDanaImg" src="" alt="QRIS DANA HANX HUB" />
+            <img
+                id="qrisDanaImg"
+                src="assets/qris-dana.png"
+                data-alt="deploy/assets/qris-dana.png"
+                alt="QRIS DANA HANX HUB"
+                onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}"
+            />
             <div>Scan QRIS DANA lalu bayar pas: <b id="qrisPayAmount">-</b></div>
             <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING (Menunggu PAID...)</div>
-            <a id="qrisOpenLink" href="#" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 12px;font-size:11px;">Buka Gambar / Link QRIS DANA</a>
+            <a id="qrisOpenLink" href="assets/qris-dana.png" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 12px;font-size:11px;">Buka Gambar QRIS DANA</a>
         </div>
 
         <div class="tx-result" id="txResultBox"></div>
@@ -1155,8 +1161,8 @@ button, input, select { font: inherit; color: inherit; }
 <button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio">♪</button>
 
 <script>
-// GANTI URL INI DENGAN URL GAMBAR/LINK QRIS DANA KAMU
-const QRIS_DANA_URL = 'deploy/assets/qris-dana.png';
+const QRIS_DANA_URL = 'assets/qris-dana.png';
+const QRIS_DANA_FALLBACK_URL = 'deploy/assets/qris-dana.png';
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
@@ -1522,7 +1528,7 @@ document.querySelectorAll('.copy-script').forEach(btn => {
 });
 
 // ========= AUDIO =========
-const AUDIO_CANDIDATES = ['deploy/assets/music.mp3', 'assets/music.mp3', './music.mp3'];
+const AUDIO_CANDIDATES = ['assets/music.mp3', 'deploy/assets/music.mp3', './music.mp3'];
 let audioCandidateIdx = 0;
 let userMutedMusic = false;
 
@@ -2160,7 +2166,10 @@ txCreateOrderBtn?.addEventListener('click', async () => {
         });
     } catch (_) {}
 
-    if (qrisDanaImg) qrisDanaImg.src = QRIS_DANA_URL;
+    if (qrisDanaImg) {
+        delete qrisDanaImg.dataset.altTried;
+        qrisDanaImg.src = QRIS_DANA_URL;
+    }
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(currentDraftOrder.price);
     if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu pembayaran PAID...';
     if (qrisOpenLink) qrisOpenLink.href = QRIS_DANA_URL;
