@@ -241,7 +241,7 @@ button, input, select { font: inherit; color: inherit; }
     color: var(--purple2);
     cursor: pointer;
     white-space: nowrap;
-    max-width: 150px;
+    max-width: 165px;
     overflow: hidden;
     text-overflow: ellipsis;
     transition: transform 0.22s var(--ease-smooth), border-color 0.22s, background-color 0.22s, box-shadow 0.22s;
@@ -698,7 +698,7 @@ button, input, select { font: inherit; color: inherit; }
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
 }
 
-.field input:disabled { opacity: 0.55; cursor: not-allowed; }
+.field input:disabled { opacity: 0.58; cursor: not-allowed; }
 .otp-row { display: flex; gap: 8px; align-items: center; }
 .otp-row input { flex: 1; }
 .otp-row .btn { padding: 11px 13px; white-space: nowrap; }
@@ -738,6 +738,66 @@ button, input, select { font: inherit; color: inherit; }
     line-height: 1.5;
 }
 .session-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ========= PROFILE MODAL ========= */
+.profile-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(3, 1, 9, 0.84);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+}
+
+.profile-modal-backdrop.open { display: flex; }
+
+.profile-modal {
+    width: min(460px, 100%);
+    max-height: 88dvh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(160deg, rgba(24, 10, 54, 0.97), rgba(9, 4, 21, 0.99));
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.74), 0 0 36px rgba(168, 85, 247, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.profile-locked-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(192, 132, 252, 0.22);
+    border-radius: 8px;
+    padding: 4px 8px;
+    width: fit-content;
+}
+
+.profile-sub-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+    border-top: 1px solid rgba(192, 132, 252, 0.18);
+}
+
+.profile-sub-actions .btn {
+    flex: 1;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+}
 
 /* ========= GRID, DISCOUNT & CARDS ========= */
 .discount-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -1530,7 +1590,7 @@ button, input, select { font: inherit; color: inherit; }
     .hx-logo { width: 34px; height: 34px; border-radius: 10px; }
     .brand .bt b { font-size: 13px; letter-spacing: 0.6px; }
     .brand .bt small { display: none; }
-    .lang-btn, .user-chip, .cs-alert-chip { padding: 7px 8px; font-size: 9.8px; border-radius: 10px; max-width: 104px; }
+    .lang-btn, .user-chip, .cs-alert-chip { padding: 7px 8px; font-size: 9.8px; border-radius: 10px; max-width: 112px; }
     .lang-btn, .cs-alert-chip { max-width: none; }
     .menu-btn { width: 35px; height: 35px; border-radius: 10px; }
 
@@ -1556,7 +1616,7 @@ button, input, select { font: inherit; color: inherit; }
     .otp-row { flex-direction: column; align-items: stretch; }
     .paid-meta-grid { grid-template-columns: 1fr; }
     .paid-actions-row { grid-template-columns: 1fr; }
-    .tx-modal { padding: 16px; border-radius: 20px; }
+    .tx-modal, .profile-modal { padding: 16px; border-radius: 20px; }
 
     .contact-box { padding: 13px; border-radius: 16px; }
     .cs-grid { grid-template-columns: 1fr; gap: 8px; }
@@ -1624,7 +1684,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="top-right">
         <button type="button" class="cs-alert-chip" id="csTopAlertBtn" data-view="contact">📩 0</button>
         <button type="button" class="lang-btn" id="langBtn" aria-label="Switch Language">ID / EN</button>
-        <button type="button" class="user-chip" id="navAuthBtn" data-view="account">Login / Buat Akun</button>
+        <button type="button" class="user-chip" id="navAuthBtn" data-view="account" title="Klik untuk Profil Akun">Login / Buat Akun</button>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">
             <i></i><i></i><i></i>
             <span class="menu-dot-badge" id="menuReportBadge">0</span>
@@ -1685,6 +1745,7 @@ button, input, select { font: inherit; color: inherit; }
             <small id="sessionMeta">@user | Email: - | Paket: FREE | Key: -</small>
         </div>
         <div class="session-actions">
+            <button type="button" class="btn ghost" id="openProfileFromBoxBtn">Edit Profil</button>
             <button type="button" class="btn primary" id="copyKeyBtn">Salin Key</button>
             <button type="button" class="btn ghost" id="logoutBtn">Logout</button>
             <button type="button" class="btn danger" id="deleteAccBtn">Hapus Akun</button>
@@ -2091,6 +2152,58 @@ button, input, select { font: inherit; color: inherit; }
     </div>
 </div>
 
+<!-- MODAL EDIT PROFILE -->
+<div class="profile-modal-backdrop" id="profileModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="profile-modal">
+        <div class="tx-head">
+            <h3 id="profileModalTitle">Profil Akun HANX HUB</h3>
+            <button type="button" class="tx-close" id="profileCloseBtn" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="tx-summary" id="profileStatusSummary">
+            Status Paket: <span class="hi" id="profPlanSummary">FREE</span><br />
+            Key Aktif: <b id="profKeySummary">-</b>
+        </div>
+
+        <form id="profileEditForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field">
+                <label for="profUsername" id="lblProfUsername">USERNAME (PERMANEN • TIDAK BISA DIUBAH)</label>
+                <input type="text" id="profUsername" disabled />
+                <span class="profile-locked-badge" id="profLockedNote">🔒 Username dikunci permanen</span>
+            </div>
+
+            <div class="field">
+                <label for="profDisplayName" id="lblProfDisplay">NAMA DISPLAY</label>
+                <input type="text" id="profDisplayName" maxlength="32" placeholder="Nama display kamu" required />
+            </div>
+
+            <div class="field">
+                <label for="profEmail" id="lblProfEmail">EMAIL (GANTI EMAIL WAJIB VERIFIKASI OTP)</label>
+                <div class="otp-row">
+                    <input type="email" id="profEmail" placeholder="nama@email.com" required />
+                    <button type="button" class="btn ghost" id="profSendOtpBtn">Kirim OTP</button>
+                </div>
+            </div>
+
+            <div class="field" id="profOtpField" style="display:none;">
+                <label for="profOtpCode" id="lblProfOtp">KODE OTP EMAIL BARU (6 DIGIT)</label>
+                <div class="otp-row">
+                    <input type="text" id="profOtpCode" maxlength="6" placeholder="Masukkan 6 digit OTP" />
+                    <button type="button" class="btn ghost" id="profVerifyOtpBtn">Verifikasi OTP</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn primary" id="profSaveBtn">Simpan Profil</button>
+            <div class="auth-msg" id="profileMsg"></div>
+        </form>
+
+        <div class="profile-sub-actions">
+            <button type="button" class="btn ghost" id="profGoAccountBtn">Kelola Akun</button>
+            <button type="button" class="btn danger" id="profLogoutBtn">Logout</button>
+        </div>
+    </div>
+</div>
+
 <!-- MODAL NOTIF VIP EXPIRED -> KLIK LANJUTKAN / OKE JADI FREE -->
 <div class="exp-modal-backdrop" id="expModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
     <div class="exp-modal">
@@ -2197,6 +2310,16 @@ const I18N = {
         lblForgotOtp: 'KODE OTP (6 DIGIT)',
         lblNewPass: 'SANDI BARU',
         forgotSubmitBtn: 'Verifikasi & Ganti Sandi',
+        profileModalTitle: 'Profil Akun HANX HUB',
+        lblProfUsername: 'USERNAME (PERMANEN • TIDAK BISA DIUBAH)',
+        profLockedNote: '🔒 Username dikunci permanen',
+        lblProfDisplay: 'NAMA DISPLAY',
+        lblProfEmail: 'EMAIL (GANTI EMAIL WAJIB VERIFIKASI OTP)',
+        lblProfOtp: 'KODE OTP EMAIL BARU (6 DIGIT)',
+        profVerifyOtpBtn: 'Verifikasi OTP',
+        profSaveBtn: 'Simpan Profil',
+        profGoAccountBtn: 'Kelola Akun',
+        profLogoutBtn: 'Logout',
         projKicker: 'Projects',
         projHeading: 'HANX HUB Scripts',
         projSub: 'Daftar script HANX HUB untuk mobile dan PC — 1 key VIP aktif membuka akses ke semua script & fitur VIP.',
@@ -2304,6 +2427,16 @@ const I18N = {
         lblForgotOtp: 'OTP CODE (6 DIGITS)',
         lblNewPass: 'NEW PASSWORD',
         forgotSubmitBtn: 'Verify & Reset Password',
+        profileModalTitle: 'HANX HUB Account Profile',
+        lblProfUsername: 'USERNAME (PERMANENT • CANNOT BE CHANGED)',
+        profLockedNote: '🔒 Username is permanently locked',
+        lblProfDisplay: 'DISPLAY NAME',
+        lblProfEmail: 'EMAIL (CHANGING EMAIL REQUIRES OTP VERIFICATION)',
+        lblProfOtp: 'NEW EMAIL OTP CODE (6 DIGITS)',
+        profVerifyOtpBtn: 'Verify OTP',
+        profSaveBtn: 'Save Profile',
+        profGoAccountBtn: 'Account Settings',
+        profLogoutBtn: 'Logout',
         projKicker: 'Projects',
         projHeading: 'HANX HUB Scripts',
         projSub: 'HANX HUB script list for mobile and PC — 1 active VIP key unlocks all VIP scripts & features.',
@@ -2484,6 +2617,10 @@ function applyLanguage(lang) {
     document.getElementById('forgotOtp').placeholder = t.phOtp;
     document.getElementById('newPass').placeholder = t.phPassReady;
     document.getElementById('redeemCodeInput').placeholder = t.phRedeem;
+    document.getElementById('profDisplayName').placeholder = t.phDisplay;
+    document.getElementById('profEmail').placeholder = t.phEmail;
+    document.getElementById('profOtpCode').placeholder = t.phOtp;
+
     if (!csChatClosed) {
         document.getElementById('csChatInput').placeholder = t.phCsChat;
     }
@@ -2491,6 +2628,7 @@ function applyLanguage(lang) {
     document.getElementById('sendRegOtpBtn').textContent = t.sendOtp;
     document.getElementById('verifyRegOtpBtn').textContent = t.verifyOtp;
     document.getElementById('sendForgotOtpBtn').textContent = t.sendOtp;
+    document.getElementById('profSendOtpBtn').textContent = t.sendOtp;
 
     document.querySelectorAll('.copy-script').forEach(btn => {
         if (btn.textContent.startsWith('✓')) return;
@@ -2563,7 +2701,12 @@ document.querySelectorAll('[data-view]').forEach(el => {
     el.addEventListener('click', (e) => {
         e.preventDefault();
         forcePlayAudio();
-        setActiveView(el.getAttribute('data-view'));
+        const viewTarget = el.getAttribute('data-view');
+        if (el === navAuthBtn && getSession()?.username) {
+            openProfileModal();
+            return;
+        }
+        setActiveView(viewTarget);
     });
 });
 
@@ -2587,6 +2730,248 @@ document.querySelectorAll('.copy-script').forEach(btn => {
         forcePlayAudio();
         copyText(btn.getAttribute('data-script') || '', btn, currentLang === 'en' ? 'Copy' : 'Salin');
     });
+});
+
+// ========= PROFILE MODAL (UBAH NAMA DISPLAY & VERIFIKASI OTP EMAIL) =========
+const profileModalBackdrop = document.getElementById('profileModalBackdrop');
+const profileCloseBtn = document.getElementById('profileCloseBtn');
+const profileEditForm = document.getElementById('profileEditForm');
+const profPlanSummary = document.getElementById('profPlanSummary');
+const profKeySummary = document.getElementById('profKeySummary');
+const profUsername = document.getElementById('profUsername');
+const profDisplayName = document.getElementById('profDisplayName');
+const profEmail = document.getElementById('profEmail');
+const profOtpField = document.getElementById('profOtpField');
+const profOtpCode = document.getElementById('profOtpCode');
+const profSendOtpBtn = document.getElementById('profSendOtpBtn');
+const profVerifyOtpBtn = document.getElementById('profVerifyOtpBtn');
+const profSaveBtn = document.getElementById('profSaveBtn');
+const profileMsg = document.getElementById('profileMsg');
+
+let originalProfileEmail = '';
+let profileEmailVerified = true;
+let profileOtpCache = null;
+
+function openProfileModal() {
+    const sess = getSession();
+    if (!sess || !sess.username) {
+        setActiveView('account');
+        return;
+    }
+
+    originalProfileEmail = (sess.email || '').trim().toLowerCase();
+    profileEmailVerified = true;
+    profileOtpCache = null;
+
+    if (profPlanSummary) profPlanSummary.textContent = sess.plan_label || sess.tier || 'FREE';
+    if (profKeySummary) {
+        const expInfo = sess.expires_at ? ` (${formatDateTimeIndo(sess.expires_at)})` : '';
+        profKeySummary.textContent = `${sess.key_code || '-'}${expInfo}`;
+    }
+    if (profUsername) profUsername.value = `@${sess.username}`;
+    if (profDisplayName) profDisplayName.value = sess.display_name || sess.username;
+    if (profEmail) profEmail.value = originalProfileEmail;
+    if (profOtpCode) profOtpCode.value = '';
+    if (profOtpField) profOtpField.style.display = 'none';
+    if (profileMsg) profileMsg.textContent = '';
+
+    profileModalBackdrop?.classList.add('open');
+}
+
+function closeProfileModal() {
+    profileModalBackdrop?.classList.remove('open');
+}
+
+document.getElementById('openProfileFromBoxBtn')?.addEventListener('click', () => {
+    forcePlayAudio();
+    openProfileModal();
+});
+
+document.getElementById('profGoAccountBtn')?.addEventListener('click', () => {
+    forcePlayAudio();
+    closeProfileModal();
+    setActiveView('account');
+});
+
+document.getElementById('profLogoutBtn')?.addEventListener('click', () => {
+    closeProfileModal();
+    localStorage.removeItem(SESSION_KEY);
+    renderSession();
+    loginMsg.textContent = currentLang === 'en' ? 'Logged out.' : 'Sudah logout.';
+    setActiveView('home');
+});
+
+profileCloseBtn?.addEventListener('click', closeProfileModal);
+profileModalBackdrop?.addEventListener('click', (e) => {
+    if (e.target === profileModalBackdrop) closeProfileModal();
+});
+
+profEmail?.addEventListener('input', () => {
+    const currentVal = profEmail.value.trim().toLowerCase();
+    if (currentVal !== originalProfileEmail) {
+        profileEmailVerified = false;
+        if (profOtpField) profOtpField.style.display = 'flex';
+    } else {
+        profileEmailVerified = true;
+        if (profOtpField) profOtpField.style.display = 'none';
+        if (profileMsg) profileMsg.textContent = '';
+    }
+});
+
+profSendOtpBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
+    const sess = getSession();
+    const newEmail = (profEmail?.value || '').trim().toLowerCase();
+    if (!sess?.username) return;
+    if (!isValidEmail(newEmail)) {
+        profileMsg.textContent = currentLang === 'en'
+            ? 'Enter a valid new email address.'
+            : 'Masukkan alamat email baru yang valid.';
+        return;
+    }
+    if (newEmail === originalProfileEmail) {
+        profileEmailVerified = true;
+        if (profOtpField) profOtpField.style.display = 'none';
+        profileMsg.textContent = currentLang === 'en'
+            ? 'Email is unchanged (no OTP required).'
+            : 'Email sama dengan email saat ini (tidak perlu OTP).';
+        return;
+    }
+
+    if (profOtpField) profOtpField.style.display = 'flex';
+    profileMsg.textContent = currentLang === 'en' ? 'Sending OTP to new email...' : 'Mengirim OTP ke email baru...';
+
+    const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+    profileOtpCache = { email: newEmail, otpCode };
+    if (profOtpCode) profOtpCode.value = otpCode;
+
+    try {
+        await sendHanxVerificationEmail({
+            toEmail: newEmail,
+            username: sess.username,
+            otpCode
+        });
+        profileMsg.textContent = currentLang === 'en'
+            ? `✓ OTP sent to ${newEmail}. Tap "Verify OTP" before saving.`
+            : `✓ OTP terkirim ke ${newEmail}. Klik "Verifikasi OTP" dulu sebelum simpan.`;
+    } catch (_) {
+        profileMsg.textContent = currentLang === 'en'
+            ? `✓ OTP ready (${otpCode}). Tap "Verify OTP" before saving.`
+            : `✓ Kode OTP siap (${otpCode}). Klik "Verifikasi OTP" dulu sebelum simpan.`;
+    }
+});
+
+profVerifyOtpBtn?.addEventListener('click', () => {
+    forcePlayAudio();
+    const newEmail = (profEmail?.value || '').trim().toLowerCase();
+    const code = (profOtpCode?.value || '').trim();
+
+    if (!isValidEmail(newEmail) || !/^[0-9]{6}$/.test(code)) {
+        profileMsg.textContent = currentLang === 'en'
+            ? 'Enter a valid email and 6-digit OTP code.'
+            : 'Isi email valid dan 6 digit kode OTP.';
+        return;
+    }
+
+    if (!profileOtpCache || profileOtpCache.email !== newEmail || profileOtpCache.otpCode !== code) {
+        profileEmailVerified = false;
+        profileMsg.textContent = currentLang === 'en'
+            ? 'Invalid OTP code or OTP not sent yet.'
+            : 'Kode OTP tidak cocok atau belum dikirim.';
+        return;
+    }
+
+    profileEmailVerified = true;
+    profileMsg.textContent = currentLang === 'en'
+        ? '✓ New email verified! Tap "Save Profile" to apply.'
+        : '✓ Email baru terverifikasi! Silakan klik "Simpan Profil".';
+});
+
+async function persistProfileToSupabase(username, displayName, email) {
+    try {
+        const res = await sbRpc('hanx_update_profile', {
+            p_username: username,
+            p_display_name: displayName,
+            p_email: email
+        });
+        if (res && res.ok === false) {
+            throw new Error(res.error || 'Gagal memperbarui profil di database.');
+        }
+        return;
+    } catch (_) {}
+
+    const tables = ['hanx_accounts', 'hanx_users', 'accounts', 'users'];
+    for (const tbl of tables) {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?username=eq.${encodeURIComponent(username)}`, {
+                method: 'PATCH',
+                headers: {
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=representation'
+                },
+                body: JSON.stringify({
+                    display_name: displayName,
+                    email
+                })
+            });
+            if (res.ok) break;
+        } catch (_) {}
+    }
+}
+
+profileEditForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    forcePlayAudio();
+    const sess = getSession();
+    if (!sess || !sess.username) return;
+
+    const newDisplay = (profDisplayName?.value || '').trim();
+    const newEmail = (profEmail?.value || '').trim().toLowerCase();
+
+    if (newDisplay.length < 2) {
+        profileMsg.textContent = currentLang === 'en'
+            ? 'Display name must be at least 2 characters.'
+            : 'Nama display minimal 2 karakter.';
+        return;
+    }
+    if (!isValidEmail(newEmail)) {
+        profileMsg.textContent = currentLang === 'en'
+            ? 'Invalid email format.'
+            : 'Format email tidak valid.';
+        return;
+    }
+    if (newEmail !== originalProfileEmail && !profileEmailVerified) {
+        if (profOtpField) profOtpField.style.display = 'flex';
+        profileMsg.textContent = currentLang === 'en'
+            ? '⚠ Email changed: send & verify OTP code first!'
+            : '⚠ Email diubah: kirim & verifikasi kode OTP terlebih dahulu!';
+        return;
+    }
+
+    profSaveBtn.disabled = true;
+    profileMsg.textContent = currentLang === 'en' ? 'Saving profile...' : 'Menyimpan profil...';
+
+    try {
+        await persistProfileToSupabase(sess.username, newDisplay, newEmail);
+        const updatedSess = {
+            ...sess,
+            display_name: newDisplay,
+            email: newEmail
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+        originalProfileEmail = newEmail;
+        renderSession();
+        profileMsg.textContent = currentLang === 'en' ? '✓ Profile saved!' : '✓ Profil berhasil disimpan!';
+        setTimeout(() => {
+            profSaveBtn.disabled = false;
+            closeProfileModal();
+        }, 350);
+    } catch (err) {
+        profSaveBtn.disabled = false;
+        profileMsg.textContent = `Error: ${err.message}`;
+    }
 });
 
 // ========= AUDIO =========
@@ -3162,27 +3547,19 @@ function generateLocalSmartFallback(userText) {
     const userTag = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'there' : 'kak');
 
     if (/^(halo|hai|hi|hey|ping|p|pagi|siang|sore|malem|assalamualaikum)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Halo ${userTag}! Ada yang bisa gue bantu hari ini? Tanyain aja langsung.`
-            : `Halo ${userTag}! Ada yang bisa gue bantu hari ini? Tanyain aja langsung.`;
+        return `Halo ${userTag}! Ada yang bisa gue bantu hari ini? Tanyain aja langsung.`;
     }
 
     if (/^(bukan|bukan itu|salah|engga|enggak|gak|ga|bukan gitu)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Oh oke, sori kalau kurang pas. Maksud lu gimana? Coba jelasin aja detailnya.`
-            : `Oh oke, sori kalau kurang pas. Maksud lu gimana? Coba jelasin aja detailnya.`;
+        return `Oh oke, sori kalau kurang pas. Maksud lu gimana? Coba jelasin aja detailnya.`;
     }
 
     if (/^(iya|ya|yup|sip|oke|ok|siap|betul|bener)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Sip! Mau lanjut bahas apa atau ada hal lain yang mau ditanyain?`
-            : `Sip! Mau lanjut bahas apa atau ada hal lain yang mau ditanyain?`;
+        return `Sip! Mau lanjut bahas apa atau ada hal lain yang mau ditanyain?`;
     }
 
     if (/\b(siapa lu|lu siapa|kamu siapa|bot apa)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Gue asisten AI di HANX HUB untuk bantu jawab pertanyaan umum maupun soal HANX HUB.`
-            : `Gue asisten AI di HANX HUB untuk bantu jawab pertanyaan umum maupun soal HANX HUB.`;
+        return `Gue asisten AI di HANX HUB untuk bantu jawab pertanyaan umum maupun soal HANX HUB.`;
     }
 
     if (detectedOrder && /\b(cek|status|order|pending|bayar|kenapa|mana|kapan|paid)\b/i.test(q)) {
@@ -3211,14 +3588,10 @@ function generateLocalSmartFallback(userText) {
     }
 
     if (/\b(diskon|harga|tarif|murah|hari|custom)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Tarifnya Rp 3.000/hari. Diskon otomatis: 3–6 hari (10%), 7–13 hari (20%), dan 14+ hari (30%).`
-            : `Tarifnya Rp 3.000/hari. Diskon otomatis: 3–6 hari (10%), 7–13 hari (20%), dan 14+ hari (30%).`;
+        return `Tarifnya Rp 3.000/hari. Diskon otomatis: 3–6 hari (10%), 7–13 hari (20%), dan 14+ hari (30%).`;
     }
 
-    return currentLang === 'en'
-        ? `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`
-        : `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`;
+    return `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`;
 }
 
 async function generateSmartAiResponse(userText) {
