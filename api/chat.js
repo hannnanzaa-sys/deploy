@@ -10,9 +10,21 @@ export default async function handler(req, res) {
 
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-        const contents = Array.isArray(body.contents) ? body.contents : [];
-        const systemInstruction = body.systemInstruction || undefined;
-        const model = body.model || 'gemini-2.5-flash';
+        const rawContents = Array.isArray(body.contents) ? body.contents : [];
+        const systemInstruction = body.systemInstruction && typeof body.systemInstruction === 'object'
+            ? body.systemInstruction
+            : undefined;
+        const model = typeof body.model === 'string' && body.model.trim()
+            ? body.model.trim()
+            : 'gemini-2.5-flash';
+
+        const contents = rawContents
+            .filter(item => item && Array.isArray(item.parts) && item.parts.length > 0)
+            .map(item => ({
+                role: item.role === 'model' ? 'model' : 'user',
+                parts: item.parts.map(p => ({ text: String(p?.text ?? '') })).filter(p => p.text.length > 0)
+            }))
+            .filter(item => item.parts.length > 0);
 
         if (contents.length === 0) {
             return res.status(400).json({ error: 'Contents kosong.' });
@@ -26,8 +38,8 @@ export default async function handler(req, res) {
                 systemInstruction,
                 contents,
                 generationConfig: {
-                    temperature: 0.7,
-                    maxOutputTokens: 600
+                    temperature: 0.75,
+                    maxOutputTokens: 1200
                 }
             })
         });
@@ -40,7 +52,7 @@ export default async function handler(req, res) {
         }
 
         const reply = data?.candidates?.[0]?.content?.parts
-            ?.map(p => p.text || '')
+            ?.map(p => p?.text || '')
             .join('')
             .trim() || '';
 
