@@ -839,9 +839,14 @@ button, input { font: inherit; color: inherit; }
 <button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio">♪</button>
 
 <script>
+// ========= KONFIGURASI SUPABASE & EMAILJS =========
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
 const SESSION_KEY = 'hanx_supabase_session';
+
+const EMAILJS_PUBLIC_KEY = 'mz3CcPz209Rk1eXX_';
+const EMAILJS_SERVICE_ID = 'service_ce9iq1y';
+const EMAILJS_TEMPLATE_ID = 'nunpqkt';
 
 const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
@@ -1008,6 +1013,32 @@ async function sbRpc(fnName, payload) {
     return data;
 }
 
+async function sendHanxVerificationEmail({ toEmail, username, otpCode }) {
+    if (!toEmail || !toEmail.includes('@')) {
+        return { sent: false, reason: 'Kontak bukan alamat email.' };
+    }
+    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            service_id: EMAILJS_SERVICE_ID,
+            template_id: EMAILJS_TEMPLATE_ID,
+            user_id: EMAILJS_PUBLIC_KEY,
+            template_params: {
+                from_name: 'HANX HUB Verification',
+                to_email: toEmail,
+                username: username,
+                otp_code: otpCode
+            }
+        })
+    });
+    if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || `EmailJS HTTP ${res.status}`);
+    }
+    return { sent: true };
+}
+
 function getSession() {
     try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { return null; }
 }
@@ -1075,7 +1106,21 @@ sendRegOtpBtn?.addEventListener('click', async () => {
             key_code: res.key_code
         };
         document.getElementById('regOtp').value = res.otp_code || '';
-        regMsg.textContent = `Kode verifikasi dikirim ke ${res.contact}: ${res.otp_code} (otomatis terisi, klik Verifikasi & Buat Akun).`;
+
+        try {
+            const mail = await sendHanxVerificationEmail({
+                toEmail: res.contact,
+                username: res.username,
+                otpCode: res.otp_code
+            });
+            if (mail.sent) {
+                regMsg.textContent = `✓ Email HANX HUB Verification terkirim ke ${res.contact}. Cek Inbox/Spam lalu klik Verifikasi & Buat Akun.`;
+            } else {
+                regMsg.textContent = `Kode verifikasi dibuat: ${res.otp_code} (${mail.reason}). Klik Verifikasi & Buat Akun.`;
+            }
+        } catch (mailErr) {
+            regMsg.textContent = `Kode ${res.otp_code} terisi, namun kirim email gagal: ${mailErr.message}`;
+        }
     } catch (err) {
         regMsg.textContent = `Error: ${err.message}`;
     }
@@ -1175,7 +1220,18 @@ sendForgotOtpBtn?.addEventListener('click', async () => {
             return;
         }
         document.getElementById('forgotOtp').value = res.otp_code || '';
-        forgotMsg.textContent = `Kode reset dikirim ke ${contact}: ${res.otp_code}`;
+        try {
+            const mail = await sendHanxVerificationEmail({
+                toEmail: contact,
+                username: username,
+                otpCode: res.otp_code
+            });
+            forgotMsg.textContent = mail.sent
+                ? `✓ Kode reset terkirim ke ${contact}. Cek Inbox/Spam lalu klik Verifikasi & Ganti Sandi.`
+                : `Kode reset dibuat: ${res.otp_code} (${mail.reason}).`;
+        } catch (mailErr) {
+            forgotMsg.textContent = `Kode ${res.otp_code} terisi, namun kirim email gagal: ${mailErr.message}`;
+        }
     } catch (err) {
         forgotMsg.textContent = `Error: ${err.message}`;
     }
