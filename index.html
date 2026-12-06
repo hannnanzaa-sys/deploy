@@ -1389,6 +1389,19 @@ function isValidEmail(val) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((val || '').trim());
 }
 
+function calculatePricing(days) {
+    const safeDays = Math.max(1, Math.min(365, parseInt(days, 10) || 1));
+    const normalTotal = safeDays * DAILY_RATE;
+    let discountPercent = 0;
+    if (safeDays >= 14) discountPercent = 30;
+    else if (safeDays >= 7) discountPercent = 20;
+    else if (safeDays >= 3) discountPercent = 10;
+
+    const discountAmount = Math.round((normalTotal * discountPercent) / 100);
+    const finalTotal = normalTotal - discountAmount;
+    return { days: safeDays, normalTotal, discountPercent, discountAmount, finalTotal };
+}
+
 function updateCustomPreview() {
     const inp = document.getElementById('customDaysInput');
     const preview = document.getElementById('customPreviewPrice');
@@ -1597,6 +1610,11 @@ audio?.addEventListener('canplay', () => {
     if (!userMutedMusic && audio.paused) audio.play().then(syncMusicUi).catch(syncMusicUi);
 });
 
+window.addEventListener('DOMContentLoaded', () => {
+    initAudioSource();
+    syncMusicUi();
+    forcePlayAudio();
+});
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
 // ========= AUTH, OTP & ACCOUNT =========
@@ -2122,19 +2140,8 @@ function handlePaidOrderDetected(orderRow, draftInfo) {
 }
 
 async function pollSingleOrder(orderId, draftInfo) {
-    const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&select=order_id,status,key_code,days,amount,expires_at`,
-        {
-            headers: {
-                'apikey': SUPABASE_ANON_KEY,
-                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-            }
-        }
-    );
-    if (!res.ok) return;
-    const rows = await res.json();
-    const row = Array.isArray(rows) ? rows[0] : null;
-    if (row && String(row.status).toUpperCase() === 'PAID' && row.key_code) {
+    const row = await sbRpc('hanx_check_order_status', { p_order_id: orderId });
+    if (row && row.ok && String(row.status).toUpperCase() === 'PAID' && row.key_code) {
         setActiveOrder(null);
         handlePaidOrderDetected(row, draftInfo || row);
     }
