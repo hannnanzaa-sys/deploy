@@ -1101,6 +1101,175 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     line-height: 1.48;
 }
 
+/* ========= OWNER ALL-IN-ONE COMMAND CENTER ========= */
+.owner-all-in-one {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(216, 180, 254, 0.55);
+    background: linear-gradient(155deg, rgba(46, 16, 101, 0.45), rgba(7, 3, 18, 0.97));
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), 0 0 24px rgba(168, 85, 247, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.owner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.owner-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.owner-title-wrap b {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.owner-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(192, 132, 252, 0.48);
+    background: rgba(168, 85, 247, 0.2);
+    color: var(--purple2);
+}
+
+.owner-pill.unlocked {
+    border-color: rgba(52, 211, 153, 0.65);
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+}
+
+.owner-lock-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.owner-lock-bar input {
+    flex: 1;
+    min-width: 190px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(192, 132, 252, 0.36);
+    background: rgba(5, 2, 13, 0.95);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.owner-console-body {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.owner-console-body.unlocked {
+    display: flex;
+    animation: pageEnter 0.2s var(--ease-smooth) both;
+}
+
+.owner-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.owner-subcard {
+    padding: 13px;
+    border-radius: 16px;
+    border: 1px solid rgba(192, 132, 252, 0.28);
+    background: rgba(6, 2, 15, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.owner-subcard h4 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14.5px;
+    color: #ffffff;
+}
+
+.owner-subcard small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.owner-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.owner-row input, .owner-row select {
+    flex: 1;
+    min-width: 110px;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(192, 132, 252, 0.34);
+    background: rgba(14, 6, 30, 0.96);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+}
+
+.owner-row .btn {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 10.5px;
+    border-radius: 10px;
+}
+
+.owner-status-log {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(5, 2, 13, 0.92);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #a7f3d0;
+    word-break: break-word;
+}
+
+.banned-list-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.banned-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 113, 133, 0.5);
+    background: rgba(190, 18, 60, 0.22);
+    color: #fecdd3;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+}
+
 /* ========= CS BOT NOTIFICATION & SMART LIVE CHAT BOX ========= */
 .cs-notif-banner {
     display: none;
@@ -1805,7 +1974,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 @media (max-width: 768px) {
     .grid-mesh { display: none; }
     .bgvid { filter: brightness(0.64) contrast(1.06); }
-    .topbar, .drawer, .view-page, .footer, .card, .auth-panel, .contact-box, .reports-inbox {
+    .topbar, .drawer, .view-page, .footer, .card, .auth-panel, .contact-box, .reports-inbox, .owner-all-in-one {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
     }
@@ -1935,7 +2104,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     .cs-input-bar { padding: 10px 11px; gap: 6px; }
     .cs-input-bar input { min-height: 44px; padding: 9px 11px; font-size: 16px; }
     .cs-input-bar .btn { min-height: 44px; padding: 9px 12px; font-size: 11.5px; }
-    .reports-inbox { padding: 12px; border-radius: 16px; }
+    .reports-inbox, .owner-all-in-one { padding: 12px; border-radius: 16px; }
     .reports-list { max-height: 360px; }
     .footer { font-size: 10px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
 }
@@ -2279,7 +2448,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     </div>
 </section>
 
-<!-- 6. CUSTOMER SERVICE / CONTACT + SMART LIVE CHAT + REPORT INBOX -->
+<!-- 6. CUSTOMER SERVICE / CONTACT + SMART LIVE CHAT + OWNER ALL-IN-ONE + REPORT INBOX -->
 <section class="view-page" id="view-contact">
     <div class="page-head">
         <span class="kicker" id="contactKicker">Customer Service</span>
@@ -2342,6 +2511,60 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
                 <input type="text" id="csChatInput" placeholder="Tanya apa saja atau tulis alasan laporan dulu sebelum klik Kirim Laporan..." autocomplete="off" required />
                 <button type="submit" class="btn primary" id="csSendBtn">Kirim</button>
             </form>
+        </div>
+
+        <!-- AKUN OWNER ALL-IN-ONE (BAN, TAMBAH WAKTU VIP, DELETE AKUN, ACC ORDER) -->
+        <div class="owner-all-in-one" id="ownerAllInOneBox">
+            <div class="owner-head">
+                <div class="owner-title-wrap">
+                    <span>👑</span>
+                    <b>Akun Owner All-in-One</b>
+                    <span class="owner-pill" id="ownerLockBadge">TERKUNCI (PEMBELI TIDAK BISA AKSES)</span>
+                </div>
+                <button type="button" class="btn ghost" id="ownerLockBtn" style="display:none;min-height:34px;padding:5px 10px;font-size:10.5px;">Kunci Mode Owner</button>
+            </div>
+
+            <div class="owner-lock-bar" id="ownerUnlockBar">
+                <input type="password" id="ownerPinInput" placeholder="Masukkan PIN Owner (default: HANXOWNER2026)" autocomplete="off" />
+                <button type="button" class="btn primary" id="ownerUnlockBtn">Buka Akun Owner</button>
+            </div>
+
+            <div class="owner-console-body" id="ownerConsoleBody">
+                <div class="owner-grid-2">
+                    <div class="owner-subcard">
+                        <h4>🛡️ Ban / Unban & Hapus Akun (ID / Username)</h4>
+                        <small>Cek ID atau username target lalu Ban (blokir akses) atau Delete akun secara permanen.</small>
+                        <div class="owner-row">
+                            <input type="text" id="ownerTargetUserInput" placeholder="Username / ID (misal: @user atau user123)" />
+                            <input type="text" id="ownerTargetIdInput" placeholder="User/Discord ID (opsional)" />
+                        </div>
+                        <input type="text" id="ownerBanReasonInput" placeholder="Alasan ban / hapus (misal: pelanggaran / manipulasi key)..." style="min-height:36px;padding:7px 10px;border-radius:10px;border:1px solid rgba(192,132,252,0.34);background:rgba(14,6,30,0.96);color:var(--text);font-size:13px;outline:none;" />
+                        <div class="owner-row">
+                            <button type="button" class="btn danger" id="ownerBanAccountBtn">🚫 Ban Akun</button>
+                            <button type="button" class="btn ghost" id="ownerUnbanAccountBtn">✓ Unban</button>
+                            <button type="button" class="btn danger" id="ownerDeleteAccountBtn">🗑️ Delete Akun</button>
+                        </div>
+                        <div class="banned-list-box" id="ownerBannedList"></div>
+                    </div>
+
+                    <div class="owner-subcard">
+                        <h4>⏱️ Tambah / Kurangi Waktu VIP & ACC Order</h4>
+                        <small>Tambah durasi hari VIP akun atau ACC order (misal kasus key belum muncul / HXORD-...).</small>
+                        <div class="owner-row">
+                            <input type="text" id="ownerVipUserInput" placeholder="Username target (kosongkan = akun login)" />
+                            <input type="number" id="ownerAddDaysInput" value="3" min="-365" max="365" style="max-width:95px;" />
+                            <button type="button" class="btn primary" id="ownerApplyDaysBtn">+/- Hari VIP</button>
+                        </div>
+                        <div class="owner-row">
+                            <input type="text" id="ownerOrderIdInput" placeholder="Order ID (misal: HXORD-...)" />
+                            <input type="number" id="ownerOrderDaysInput" value="1" min="1" max="365" style="max-width:90px;" />
+                            <button type="button" class="btn primary" id="ownerAccOrderBtn">✓ ACC & Kirim Key</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="owner-status-log" id="ownerActionLog">👑 Mode Owner aktif. Semua aksi ban, waktu VIP, delete akun, dan ACC laporan siap digunakan.</div>
+            </div>
         </div>
 
         <div class="reports-inbox" id="reportsInbox">
@@ -2542,6 +2765,7 @@ const QRIS_DANA_URL = 'assets/qris-dana.png';
 const CS_DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579049470270775318/d60BXPaGdFoO_lslUQRwPQhCPmyCWUCOvxJtYNTtbFeHhRQ6Ssrn7bK7lGoSVRT1O_B9';
 const GEMINI_CHAT_ENDPOINT = '/api/chat';
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const OWNER_ACCESS_PIN = 'HANXOWNER2026';
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
@@ -2553,6 +2777,8 @@ const REDEEMED_REGISTRY_STORAGE = 'hanx_redeemed_keys_registry';
 const CS_CHAT_STORAGE = 'hanx_cs_chat_history';
 const CS_CHAT_CLOSED_STORAGE = 'hanx_cs_chat_closed';
 const CS_REPORTS_STORAGE = 'hanx_cs_reports';
+const BANNED_ACCOUNTS_STORAGE = 'hanx_owner_banned_accounts';
+const OWNER_UNLOCKED_KEY = 'hanx_owner_mode_unlocked';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
 
@@ -2821,6 +3047,7 @@ let pendingExpiredSess = null;
 let csNotifCount = 1;
 let csChatClosed = localStorage.getItem(CS_CHAT_CLOSED_STORAGE) === '1';
 let toastHideTimer = null;
+let isOwnerUnlocked = sessionStorage.getItem(OWNER_UNLOCKED_KEY) === '1';
 
 function stopPolling() {
     if (pollTimerId) {
@@ -2876,6 +3103,299 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 }
+
+// ========= OWNER BANNED ACCOUNTS & ALL-IN-ONE ACTIONS =========
+function getBannedAccountsMap() {
+    try { return JSON.parse(localStorage.getItem(BANNED_ACCOUNTS_STORAGE) || '{}'); } catch (_) { return {}; }
+}
+
+function saveBannedAccountsMap(map) {
+    localStorage.setItem(BANNED_ACCOUNTS_STORAGE, JSON.stringify(map));
+}
+
+function normalizeTargetKey(raw) {
+    return String(raw || '').trim().replace(/^@+/, '').toLowerCase();
+}
+
+function findBanRecord(usernameOrId) {
+    const target = normalizeTargetKey(usernameOrId);
+    if (!target) return null;
+    const map = getBannedAccountsMap();
+    if (map[target]) return { key: target, ...map[target] };
+    for (const [k, v] of Object.entries(map)) {
+        if (k === target || (v.external_id && String(v.external_id).toLowerCase() === target)) {
+            return { key: k, ...v };
+        }
+    }
+    return null;
+}
+
+function setOwnerActionLog(msg) {
+    const el = document.getElementById('ownerActionLog');
+    if (el) el.textContent = msg;
+}
+
+function renderBannedAccountsChips() {
+    const box = document.getElementById('ownerBannedList');
+    if (!box) return;
+    const map = getBannedAccountsMap();
+    const entries = Object.entries(map);
+    if (!entries.length) {
+        box.innerHTML = `<span class="report-meta">Belum ada akun yang di-ban.</span>`;
+        return;
+    }
+    box.innerHTML = '';
+    entries.forEach(([uname, info]) => {
+        const chip = document.createElement('span');
+        chip.className = 'banned-chip';
+        const idPart = info.external_id ? ` [ID:${info.external_id}]` : '';
+        chip.textContent = `@${uname}${idPart} • ${info.reason || 'Banned'}`;
+        box.appendChild(chip);
+    });
+}
+
+function applyOwnerLockUi() {
+    const badge = document.getElementById('ownerLockBadge');
+    const lockBtn = document.getElementById('ownerLockBtn');
+    const unlockBar = document.getElementById('ownerUnlockBar');
+    const body = document.getElementById('ownerConsoleBody');
+
+    if (badge) {
+        badge.textContent = isOwnerUnlocked
+            ? 'OWNER MODE AKTIF • FULL ACCESS'
+            : 'TERKUNCI (PEMBELI TIDAK BISA AKSES)';
+        badge.classList.toggle('unlocked', isOwnerUnlocked);
+    }
+    if (lockBtn) lockBtn.style.display = isOwnerUnlocked ? 'inline-flex' : 'none';
+    if (unlockBar) unlockBar.style.display = isOwnerUnlocked ? 'none' : 'flex';
+    if (body) body.classList.toggle('unlocked', isOwnerUnlocked);
+    renderBannedAccountsChips();
+    renderReportsInbox();
+}
+
+document.getElementById('ownerUnlockBtn')?.addEventListener('click', () => {
+    const pinInp = document.getElementById('ownerPinInput');
+    const pinVal = (pinInp?.value || '').trim();
+    if (pinVal !== OWNER_ACCESS_PIN) {
+        setOwnerActionLog('✕ PIN Owner salah! Masukkan PIN Owner yang valid.');
+        return;
+    }
+    isOwnerUnlocked = true;
+    sessionStorage.setItem(OWNER_UNLOCKED_KEY, '1');
+    if (pinInp) pinInp.value = '';
+    applyOwnerLockUi();
+    setOwnerActionLog('✓ Akun Owner terbuka! Bisa ban/unban, tambah/kurangi waktu VIP, delete akun, dan ACC laporan/order.');
+});
+
+document.getElementById('ownerLockBtn')?.addEventListener('click', () => {
+    isOwnerUnlocked = false;
+    sessionStorage.removeItem(OWNER_UNLOCKED_KEY);
+    applyOwnerLockUi();
+});
+
+document.getElementById('ownerBanAccountBtn')?.addEventListener('click', () => {
+    if (!isOwnerUnlocked) return;
+    const target = normalizeTargetKey(document.getElementById('ownerTargetUserInput')?.value || '');
+    const extId = String(document.getElementById('ownerTargetIdInput')?.value || '').trim();
+    const reason = String(document.getElementById('ownerBanReasonInput')?.value || '').trim() || 'Melanggar aturan HANX HUB';
+    if (!target) {
+        setOwnerActionLog('⚠ Masukkan username atau ID akun yang ingin di-ban.');
+        return;
+    }
+
+    const map = getBannedAccountsMap();
+    map[target] = {
+        external_id: extId,
+        reason,
+        banned_at: new Date().toISOString()
+    };
+    saveBannedAccountsMap(map);
+
+    const sess = getSession();
+    if (sess && (normalizeTargetKey(sess.username) === target || (extId && String(sess.id || '') === extId))) {
+        localStorage.removeItem(SESSION_KEY);
+        renderSession();
+    }
+
+    fetch(`${SUPABASE_URL}/rest/v1/hanx_accounts?username=eq.${encodeURIComponent(target)}`, {
+        method: 'PATCH',
+        headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ is_banned: true, ban_reason: reason })
+    }).catch(() => {});
+
+    renderBannedAccountsChips();
+    setOwnerActionLog(`🚫 Akun @${target}${extId ? ` (ID: ${extId})` : ''} berhasil di-BAN. Alasan: ${reason}`);
+});
+
+document.getElementById('ownerUnbanAccountBtn')?.addEventListener('click', () => {
+    if (!isOwnerUnlocked) return;
+    const target = normalizeTargetKey(document.getElementById('ownerTargetUserInput')?.value || '');
+    if (!target) {
+        setOwnerActionLog('⚠ Masukkan username atau ID akun yang ingin di-unban.');
+        return;
+    }
+    const map = getBannedAccountsMap();
+    delete map[target];
+    saveBannedAccountsMap(map);
+
+    fetch(`${SUPABASE_URL}/rest/v1/hanx_accounts?username=eq.${encodeURIComponent(target)}`, {
+        method: 'PATCH',
+        headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ is_banned: false, ban_reason: null })
+    }).catch(() => {});
+
+    renderBannedAccountsChips();
+    setOwnerActionLog(`✓ Akun @${target} berhasil di-UNBAN.`);
+});
+
+document.getElementById('ownerDeleteAccountBtn')?.addEventListener('click', async () => {
+    if (!isOwnerUnlocked) return;
+    const target = normalizeTargetKey(document.getElementById('ownerTargetUserInput')?.value || '');
+    const extId = String(document.getElementById('ownerTargetIdInput')?.value || '').trim();
+    if (!target) {
+        setOwnerActionLog('⚠ Masukkan username target sebelum menghapus akun.');
+        return;
+    }
+    if (!window.confirm(`Hapus permanen akun @${target}${extId ? ` (ID: ${extId})` : ''}?`)) return;
+
+    await deleteAccountFromSupabase(target, '');
+    const map = getBannedAccountsMap();
+    delete map[target];
+    saveBannedAccountsMap(map);
+
+    const sess = getSession();
+    if (sess && normalizeTargetKey(sess.username) === target) {
+        localStorage.removeItem(SESSION_KEY);
+        renderSession();
+    }
+    renderBannedAccountsChips();
+    setOwnerActionLog(`🗑️ Akun @${target} telah dihapus.`);
+});
+
+document.getElementById('ownerApplyDaysBtn')?.addEventListener('click', () => {
+    if (!isOwnerUnlocked) return;
+    const sess = getSession();
+    const targetUser = normalizeTargetKey(document.getElementById('ownerVipUserInput')?.value || '') || normalizeTargetKey(sess?.username || '');
+    const deltaDays = parseInt(document.getElementById('ownerAddDaysInput')?.value || '0', 10);
+
+    if (!targetUser || !deltaDays) {
+        setOwnerActionLog('⚠ Isi username target & jumlah hari (bisa positif untuk tambah, negatif untuk kurangi).');
+        return;
+    }
+
+    const baseExpMs = (sess && normalizeTargetKey(sess.username) === targetUser && sess.expires_at && !isExpiredIso(sess.expires_at))
+        ? new Date(sess.expires_at).getTime()
+        : Date.now();
+    const newExpMs = baseExpMs + deltaDays * 86400000;
+    const stillActive = newExpMs > Date.now();
+    const newExpIso = stillActive ? new Date(newExpMs).toISOString() : null;
+    const totalDays = stillActive ? Math.max(1, Math.ceil((newExpMs - Date.now()) / 86400000)) : 0;
+    const keyCode = (sess && sess.key_code && sess.key_code !== '-') ? sess.key_code : generateFallbackVipKey(Math.max(1, totalDays || 1));
+
+    if (sess && normalizeTargetKey(sess.username) === targetUser) {
+        const updatedSess = {
+            ...sess,
+            tier: stillActive ? 'VIP' : 'FREE',
+            plan_label: stillActive ? `VIP ${totalDays} Hari` : 'FREE',
+            all_vip_scripts: stillActive,
+            key_code: stillActive ? keyCode : '-',
+            expires_at: newExpIso
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+        renderSession();
+    }
+
+    if (stillActive) {
+        savePurchasedRecord({
+            order_id: 'OWNER-ADJ',
+            key_code: keyCode,
+            days: totalDays,
+            plan_label: `VIP ${totalDays} Hari`,
+            discount_percent: 0,
+            price: 0,
+            method: 'OWNER_PANEL',
+            all_vip_scripts: true,
+            activated_at: new Date().toISOString(),
+            expires_at: newExpIso
+        });
+        renderLastDeliveredBox();
+    }
+
+    const signTxt = deltaDays > 0 ? `+${deltaDays}` : `${deltaDays}`;
+    setOwnerActionLog(
+        stillActive
+            ? `⏱️ Waktu VIP @${targetUser} diupdate (${signTxt} hari). Key: ${keyCode} • Berakhir: ${formatDateTimeIndo(newExpIso)}`
+            : `⏱️ Masa VIP @${targetUser} direset ke FREE.`
+    );
+});
+
+document.getElementById('ownerAccOrderBtn')?.addEventListener('click', () => {
+    if (!isOwnerUnlocked) return;
+    const ordId = String(document.getElementById('ownerOrderIdInput')?.value || '').trim().toUpperCase();
+    const days = Math.max(1, Math.min(365, parseInt(document.getElementById('ownerOrderDaysInput')?.value || '1', 10) || 1));
+    if (!ordId) {
+        setOwnerActionLog('⚠ Masukkan Order ID (misal HXORD-...) untuk di-ACC.');
+        return;
+    }
+
+    const keyCode = generateFallbackVipKey(days);
+    const nowIso = new Date().toISOString();
+    const expIso = new Date(Date.now() + days * 86400000).toISOString();
+    const sess = getSession();
+
+    savePurchasedRecord({
+        order_id: ordId,
+        key_code: keyCode,
+        days,
+        plan_label: `${days} Hari`,
+        discount_percent: calculatePricing(days).discountPercent,
+        price: calculatePricing(days).finalTotal,
+        method: 'OWNER_ACC',
+        all_vip_scripts: true,
+        activated_at: nowIso,
+        expires_at: expIso
+    });
+    renderLastDeliveredBox();
+
+    if (sess && sess.username) {
+        const updatedSess = {
+            ...sess,
+            tier: 'VIP',
+            plan_label: `VIP ${days} Hari`,
+            all_vip_scripts: true,
+            key_code: keyCode,
+            expires_at: expIso
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+        renderSession();
+    }
+
+    fetch(`${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(ordId)}`, {
+        method: 'PATCH',
+        headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            status: 'PAID',
+            key_code: keyCode,
+            days,
+            paid_at: nowIso,
+            expires_at: expIso
+        })
+    }).catch(() => {});
+
+    setOwnerActionLog(`✓ Order ${ordId} di-ACC (PAID)! Key VIP ${days} hari: ${keyCode} (berakhir ${formatDateTimeIndo(expIso)}).`);
+});
 
 function updateCustomPreview() {
     const inp = document.getElementById('customDaysInput');
@@ -3006,6 +3526,7 @@ function setActiveView(viewName) {
             ensureInitialBotGreeting(true);
             syncAndRenderReports();
             renderBuyerConfirmationBanner();
+            applyOwnerLockUi();
         }
     });
 }
@@ -3654,6 +4175,10 @@ function renderBuyerConfirmationBanner() {
 }
 
 function saveAdminConfirmationAndNote(ticketId, adminMsg, ownerNote) {
+    if (!isOwnerUnlocked) {
+        setOwnerActionLog('⚠ Buka Mode Owner dulu untuk mengonfirmasi laporan.');
+        return null;
+    }
     const cleanAdmin = String(adminMsg || '').trim();
     const cleanNote = String(ownerNote || '').trim();
     const finalAdminMsg = cleanAdmin || (currentLang === 'en'
@@ -3703,6 +4228,7 @@ function saveAdminConfirmationAndNote(ticketId, adminMsg, ownerNote) {
     }).catch(() => {});
 
     sendDiscordReportAlert(updatedItem);
+    setOwnerActionLog(`✓ Laporan ${ticketId} dikonfirmasi & ditandai kelar.`);
     return updatedItem;
 }
 
@@ -3741,20 +4267,25 @@ function renderReportsInbox() {
             </div>
         ` : '';
 
-        const composeFormHtml = !r.resolved ? `
-            <div class="report-compose-panel">
-                <input type="text" class="admin-msg-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.admin_reply || '')}" placeholder="${currentLang === 'en' ? 'Admin confirmation message (e.g. Payment verified, key active)...' : 'Pesan konfirmasi admin (misal: Laporan sudah dikonfirmasi admin)...'}" />
-                <input type="text" class="owner-note-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.owner_note || '')}" placeholder="${currentLang === 'en' ? 'Your note: issue resolved / summary...' : 'Note dari kamu: masalah kelar / catatan selesai...'}" />
-                <div class="report-card-actions">
-                    <button type="button" class="btn primary confirm-resolve-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? '✓ Confirm & Mark Resolved' : '✓ Konfirmasi & Tandai Kelar'}</button>
-                    <button type="button" class="btn ghost quick-paid-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Quick: PAID & Kelar' : 'Cepat: PAID & Kelar'}</button>
+        let composeFormHtml = '';
+        if (isOwnerUnlocked) {
+            composeFormHtml = !r.resolved ? `
+                <div class="report-compose-panel">
+                    <input type="text" class="admin-msg-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.admin_reply || '')}" placeholder="${currentLang === 'en' ? 'Admin confirmation message (e.g. Payment verified, key active)...' : 'Pesan konfirmasi admin (misal: Laporan sudah dikonfirmasi admin)...'}" />
+                    <input type="text" class="owner-note-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.owner_note || '')}" placeholder="${currentLang === 'en' ? 'Your note: issue resolved / summary...' : 'Note dari kamu: masalah kelar / catatan selesai...'}" />
+                    <div class="report-card-actions">
+                        <button type="button" class="btn primary confirm-resolve-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? '✓ Confirm & Mark Resolved' : '✓ Konfirmasi & Tandai Kelar'}</button>
+                        <button type="button" class="btn ghost quick-paid-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Quick: PAID & Kelar' : 'Cepat: PAID & Kelar'}</button>
+                    </div>
                 </div>
-            </div>
-        ` : `
-            <div class="report-card-actions">
-                <button type="button" class="btn ghost reopen-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Edit Note / Reopen' : 'Edit Note / Buka Lagi'}</button>
-            </div>
-        `;
+            ` : `
+                <div class="report-card-actions">
+                    <button type="button" class="btn ghost reopen-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Edit Note / Reopen' : 'Edit Note / Buka Lagi'}</button>
+                </div>
+            `;
+        }
+
+        const cleanUserForPrefill = normalizeTargetKey(r.user_label);
 
         card.innerHTML = `
             <div class="report-card-top">
@@ -3768,10 +4299,26 @@ function renderReportsInbox() {
             ${composeFormHtml}
             <div class="report-card-actions">
                 <button type="button" class="btn ghost copy-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Copy Summary' : 'Salin Laporan'}</button>
-                ${!r.read ? `<button type="button" class="btn ghost read-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Mark Read' : 'Tandai Dibaca'}</button>` : ''}
+                ${isOwnerUnlocked && cleanUserForPrefill && cleanUserForPrefill !== 'guest' ? `<button type="button" class="btn ghost prefill-mod-btn" data-user="${escapeHtml(cleanUserForPrefill)}" data-order="${escapeHtml(r.order_id)}">🎯 Isi ke Panel Owner</button>` : ''}
+                ${isOwnerUnlocked && !r.read ? `<button type="button" class="btn ghost read-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Mark Read' : 'Tandai Dibaca'}</button>` : ''}
             </div>
         `;
         reportsList.appendChild(card);
+    });
+
+    reportsList.querySelectorAll('.prefill-mod-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const u = btn.getAttribute('data-user') || '';
+            const o = btn.getAttribute('data-order') || '';
+            const tInp = document.getElementById('ownerTargetUserInput');
+            const vInp = document.getElementById('ownerVipUserInput');
+            const oInp = document.getElementById('ownerOrderIdInput');
+            if (tInp) tInp.value = u;
+            if (vInp) vInp.value = u;
+            if (oInp && o && o !== '-') oInp.value = o;
+            setOwnerActionLog(`🎯 Data target @${u}${o && o !== '-' ? ` & order ${o}` : ''} dimuat ke Panel Owner.`);
+            document.getElementById('ownerAllInOneBox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
     });
 
     reportsList.querySelectorAll('.confirm-resolve-btn').forEach((btn) => {
@@ -3798,6 +4345,7 @@ function renderReportsInbox() {
 
     reportsList.querySelectorAll('.reopen-report-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+            if (!isOwnerUnlocked) return;
             const tid = btn.getAttribute('data-ticket');
             const updated = getStoredReports().map(x => x.ticket_id === tid ? { ...x, resolved: false, admin_confirmed: false } : x);
             saveStoredReports(updated);
@@ -3823,6 +4371,7 @@ function renderReportsInbox() {
 
     reportsList.querySelectorAll('.read-report-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
+            if (!isOwnerUnlocked) return;
             const tid = btn.getAttribute('data-ticket');
             const updated = getStoredReports().map(x => x.ticket_id === tid ? { ...x, read: true } : x);
             saveStoredReports(updated);
@@ -3871,7 +4420,6 @@ document.getElementById('clearReportsBtn')?.addEventListener('click', () => {
 const csMessagesList = document.getElementById('csMessagesList');
 const csChatForm = document.getElementById('csChatForm');
 const csChatInput = document.getElementById('csChatInput');
-const csBotNotifBanner = document.getElementById('csBotNotifBanner');
 const csNotifBadge = document.getElementById('csNotifBadge');
 const csFocusInputBtn = document.getElementById('csFocusInputBtn');
 const csResetChatBtn = document.getElementById('csResetChatBtn');
@@ -4667,6 +5215,12 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
     const otp = regOtpInput.value.trim();
     const password = regPassInput.value;
 
+    const banHit = findBanRecord(username);
+    if (banHit) {
+        regMsg.textContent = `✕ Akun @${username} dibanned (${banHit.reason || 'Pelanggaran'}).`;
+        return;
+    }
+
     if (!otpVerifiedForReg) {
         regMsg.textContent = currentLang === 'en' ? 'Verify OTP first.' : 'Verifikasi OTP terlebih dahulu.';
         return;
@@ -4750,6 +5304,13 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     forcePlayAudio();
     const identifier = document.getElementById('loginUser').value.trim().toLowerCase();
     const password = document.getElementById('loginPass').value;
+
+    const banHit = findBanRecord(identifier);
+    if (banHit) {
+        loginMsg.textContent = `✕ Akun ini dibanned oleh Owner (${banHit.reason || 'Pelanggaran'}).`;
+        return;
+    }
+
     loginMsg.textContent = currentLang === 'en' ? 'Signing in...' : 'Memproses login...';
     try {
         const password_hash = await sha256Hex(`${identifier}:${password}`);
@@ -4758,6 +5319,14 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
             loginMsg.textContent = res?.error || (currentLang === 'en' ? 'Invalid credentials.' : 'Username/email atau sandi salah.');
             return;
         }
+
+        const resolvedUser = normalizeTargetKey(res.username || identifier);
+        const banResolved = findBanRecord(resolvedUser);
+        if (banResolved || res.is_banned) {
+            loginMsg.textContent = `✕ Akun @${resolvedUser} dibanned oleh Owner.`;
+            return;
+        }
+
         e.target.reset();
         const expired = res.expires_at && isExpiredIso(res.expires_at);
         const tierVal = expired ? 'FREE' : (res.tier || 'FREE');
@@ -4867,7 +5436,14 @@ const activateDeliveredKeyBtn = document.getElementById('activateDeliveredKeyBtn
 
 function requireAccountForBuy() {
     const sess = getSession();
-    if (sess && sess.username) return sess;
+    if (sess && sess.username) {
+        if (findBanRecord(sess.username)) {
+            loginMsg.textContent = `✕ Akun @${sess.username} dibanned oleh Owner.`;
+            setActiveView('account');
+            return null;
+        }
+        return sess;
+    }
     loginMsg.textContent = currentLang === 'en'
         ? 'You must register or login first before buying a key.'
         : 'Akun wajib dibuat / di-login terlebih dahulu sebelum membeli key.';
@@ -4910,288 +5486,49 @@ activateDeliveredKeyBtn?.addEventListener('click', () => {
     setActiveView('redeem');
 });
 
-function generateFallbackVipKey(days) {
-    const rand = Math.random().toString(36).substring(2, 10).toUpperCase();
-    return `HANX-${days}D-${rand}`;
-}
-
-async function handlePaidOrderDetected(orderRow, draftInfo) {
-    if (!orderRow || orderRow._paidHandled) return;
-    orderRow._paidHandled = true;
-    stopPolling();
-
-    const days = Number(orderRow.days || draftInfo?.days || 1);
-    const calc = calculatePricing(days);
-    const keyCode = String(orderRow.key_code || generateFallbackVipKey(days)).toUpperCase();
-    const activatedAt = orderRow.paid_at || orderRow.updated_at || new Date().toISOString();
-    const expiresAt = orderRow.expires_at || new Date(new Date(activatedAt).getTime() + days * 86400000).toISOString();
-    const planLabel = `${days} ${currentLang === 'en' ? (days > 1 ? 'Days' : 'Day') : 'Hari'}`;
-    const orderId = orderRow.order_id || draftInfo?.order_id || '-';
-    const paidAmount = Number(orderRow.amount || draftInfo?.price || calc.finalTotal);
-
-    const record = {
-        order_id: orderId,
-        key_code: keyCode,
-        days,
-        plan_label: planLabel,
-        discount_percent: calc.discountPercent,
-        price: paidAmount,
-        method: orderRow.method || 'QRIS_DANA',
-        all_vip_scripts: true,
-        activated_at: activatedAt,
-        expires_at: expiresAt
-    };
-    savePurchasedRecord(record);
-    renderLastDeliveredBox();
-
-    const sess = getSession();
-    if (sess && sess.username) {
-        const updatedSess = {
-            ...sess,
-            tier: 'VIP',
-            plan_label: `VIP ${days} Hari`,
-            all_vip_scripts: true,
-            key_code: keyCode,
-            expires_at: expiresAt
-        };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
-        renderSession();
-    }
-
-    createOwnerReportNotification(
-        `Dana masuk terdeteksi (PAID) sebesar ${formatRp(paidAmount)} untuk paket ${planLabel}. Key VIP: ${keyCode}`,
-        { prefix: 'DANA', orderId, isPaymentAlert: true, skipExternal: true }
-    );
-
-    const redeemInput = document.getElementById('redeemCodeInput');
-    if (redeemInput) redeemInput.value = keyCode;
-
-    if (qrisDanaBox) qrisDanaBox.classList.remove('show');
-    if (txCreateOrderBtn) txCreateOrderBtn.style.display = 'none';
-    if (txBuyerEmail?.parentElement) txBuyerEmail.parentElement.style.display = 'none';
-    if (txSummaryBox) txSummaryBox.style.display = 'none';
-
-    const badgeTxt = currentLang === 'en' ? '✓ PAYMENT SUCCESS (PAID)' : '✓ PEMBAYARAN BERHASIL (PAID)';
-    const allVipTxt = currentLang === 'en' ? 'ALL VIP SCRIPTS' : 'SEMUA SCRIPT VIP';
-    const keyCapTxt = currentLang === 'en' ? 'YOUR VIP KEY CODE' : 'KODE KEY VIP KAMU';
-    const pkgLbl = currentLang === 'en' ? 'VIP PACKAGE' : 'PAKET VIP';
-    const accLbl = currentLang === 'en' ? 'ACCESS SCOPE' : 'HAK AKSES';
-    const expLbl = currentLang === 'en' ? 'VALID UNTIL' : 'BERLAKU SAMPAI';
-    const copyBtnTxt = currentLang === 'en' ? '📋 Copy Key' : '📋 Salin Key';
-    const redeemNowTxt = currentLang === 'en' ? 'Redeem Key →' : 'Redeem Key →';
-
-    if (txResultBox) {
-        txResultBox.classList.add('show');
-        txResultBox.style.padding = '0';
-        txResultBox.style.border = '0';
-        txResultBox.style.background = 'transparent';
-        txResultBox.innerHTML = `
-            <div class="paid-success-card">
-                <div class="paid-top-row">
-                    <div class="paid-badge-ok">${badgeTxt}</div>
-                    <div class="paid-all-vip-tag">${allVipTxt}</div>
-                </div>
-                <div class="paid-key-box">
-                    <span class="paid-key-caption">${keyCapTxt}</span>
-                    <div class="paid-key-hero">${keyCode}</div>
-                </div>
-                <div class="paid-meta-grid">
-                    <div class="paid-meta-item">
-                        <span>${pkgLbl}</span>
-                        <b>${planLabel} (${formatRp(record.price)})</b>
-                    </div>
-                    <div class="paid-meta-item">
-                        <span>${accLbl}</span>
-                        <b>${allVipTxt}</b>
-                    </div>
-                    <div class="paid-meta-item full">
-                        <span>${expLbl}</span>
-                        <b>${formatDateTimeIndo(expiresAt)}</b>
-                    </div>
-                </div>
-                <div class="paid-actions-row">
-                    <button type="button" class="btn ghost" id="modalCopyKeyBtn">${copyBtnTxt}</button>
-                    <button type="button" class="btn primary" id="goRedeemDirectBtn">${redeemNowTxt}</button>
-                </div>
-            </div>
-        `;
-
-        document.getElementById('modalCopyKeyBtn')?.addEventListener('click', (ev) => {
-            copyText(keyCode, ev.currentTarget, copyBtnTxt);
-        });
-        document.getElementById('goRedeemDirectBtn')?.addEventListener('click', () => {
-            closeTransactionModal();
-            setActiveView('redeem');
-        });
-    }
-}
-
-function isOrderPaidRow(row) {
-    if (!row) return false;
-    const st = String(row.status || row.payment_status || '').toUpperCase().trim();
-    return st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED' || Boolean(row.paid_at);
-}
-
-async function pollSingleOrder(orderId, draftInfo) {
-    if (!orderId) return false;
-    let row = null;
-
-    try {
-        const rpcRes = await sbRpc('hanx_check_order_status', { p_order_id: orderId });
-        if (rpcRes && (isOrderPaidRow(rpcRes) || rpcRes.key_code)) {
-            row = Array.isArray(rpcRes) ? rpcRes[0] : rpcRes;
-        }
-    } catch (_) {}
-
-    if (!row || !isOrderPaidRow(row)) {
-        try {
-            const res = await fetch(
-                `${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&limit=1`,
-                {
-                    headers: {
-                        'apikey': SUPABASE_ANON_KEY,
-                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-                        'Cache-Control': 'no-cache'
-                    }
-                }
-            );
-            if (res.ok) {
-                const list = await res.json();
-                if (Array.isArray(list) && list[0]) {
-                    row = list[0];
-                }
-            }
-        } catch (_) {}
-    }
-
-    if (row && isOrderPaidRow(row)) {
-        setActiveOrder(null);
-        await handlePaidOrderDetected(row, draftInfo || row);
-        return true;
-    }
-
-    if (qrisPollStatus) {
-        qrisPollStatus.textContent = `Status: PENDING (${formatClockNow()}) — Menunggu DANA masuk / PAID...`;
-    }
-    return false;
-}
-
-function subscribeRealtimeOrder(orderId, draftInfo) {
-    if (realtimeSocket) {
-        try { realtimeSocket.close(); } catch (_) {}
-        realtimeSocket = null;
-    }
-    try {
-        const wsUrl = SUPABASE_URL.replace(/^https?:\/\//, 'wss://') +
-            `/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}&vsn=1.0.0`;
-        const ws = new WebSocket(wsUrl);
-        realtimeSocket = ws;
-
-        ws.onopen = () => {
-            ws.send(JSON.stringify({
-                topic: 'realtime:public:hanx_orders',
-                event: 'phx_join',
-                payload: {
-                    config: {
-                        postgres_changes: [{
-                            event: 'UPDATE',
-                            schema: 'public',
-                            table: 'hanx_orders',
-                            filter: `order_id=eq.${orderId}`
-                        }]
-                    }
-                },
-                ref: '1'
-            }));
-        };
-
-        ws.onmessage = (evt) => {
-            try {
-                const msg = JSON.parse(evt.data);
-                const rec = msg?.payload?.data?.record || msg?.payload?.record;
-                if (rec && String(rec.order_id || '').toUpperCase() === String(orderId).toUpperCase() && isOrderPaidRow(rec)) {
-                    setActiveOrder(null);
-                    handlePaidOrderDetected(rec, draftInfo || rec);
-                }
-            } catch (_) {}
-        };
-    } catch (_) {}
-}
-
-function startOrderPolling(orderId, draftInfo) {
-    stopPolling();
-    setActiveOrder({ ...(draftInfo || {}), order_id: orderId });
-    subscribeRealtimeOrder(orderId, draftInfo);
-    pollSingleOrder(orderId, draftInfo).catch(() => {});
-    pollTimerId = setInterval(() => {
-        pollSingleOrder(orderId, draftInfo).catch(() => {});
-    }, 2500);
-}
-
-txManualCheckBtn?.addEventListener('click', async () => {
-    forcePlayAudio();
-    const activeOrd = currentDraftOrder || getActiveOrder();
-    if (!activeOrd?.order_id) return;
-    txManualCheckBtn.disabled = true;
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Mengecek status pembayaran ke server...';
-    const paid = await pollSingleOrder(activeOrd.order_id, activeOrd).catch(() => false);
-    if (!paid && qrisPollStatus) {
-        qrisPollStatus.textContent = `Status masih PENDING (${formatClockNow()}). Jika sudah bayar pas, tunggu beberapa detik lalu klik Cek lagi.`;
-    }
-    txManualCheckBtn.disabled = false;
-});
-
-document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-        const activeOrd = currentDraftOrder || getActiveOrder();
-        if (activeOrd?.order_id) {
-            pollSingleOrder(activeOrd.order_id, activeOrd).catch(() => {});
-        }
-    }
-});
-
 function openTransactionModal(days) {
-    forcePlayAudio();
     const sess = requireAccountForBuy();
     if (!sess) return;
 
     stopPolling();
     const calc = calculatePricing(days);
-    const orderId = 'HXORD-' + Date.now().toString(36).toUpperCase();
+    const planLabel = `${calc.days} ${calc.days > 1 ? 'Hari' : 'Hari'}`;
+    const orderId = 'HXORD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase();
 
     currentDraftOrder = {
         order_id: orderId,
         days: calc.days,
-        plan_label: `${calc.days} ${currentLang === 'en' ? (calc.days > 1 ? 'Days' : 'Day') : 'Hari'}`,
-        normal_price: calc.normalTotal,
+        plan_label: planLabel,
+        normal_total: calc.normalTotal,
         discount_percent: calc.discountPercent,
         discount_amount: calc.discountAmount,
-        price: calc.finalTotal
+        price: calc.finalTotal,
+        username: sess.username,
+        email: sess.email || ''
     };
 
     if (txOrderIdLabel) txOrderIdLabel.textContent = orderId;
-    if (txPlanLabel) txPlanLabel.textContent = currentDraftOrder.plan_label;
+    if (txPlanLabel) txPlanLabel.textContent = planLabel;
     if (txNormalLabel) txNormalLabel.textContent = formatRp(calc.normalTotal);
     if (txDiscountLabel) {
         txDiscountLabel.textContent = calc.discountPercent > 0
             ? `${calc.discountPercent}% (-${formatRp(calc.discountAmount)})`
-            : (currentLang === 'en' ? '0% (Min 3 days for discount)' : '0% (Minimal 3 hari dapat diskon)');
+            : '0% (Rp 0)';
     }
     if (txTotalLabel) txTotalLabel.textContent = formatRp(calc.finalTotal);
-    if (txAccountLabel) txAccountLabel.textContent = `@${sess.username}`;
+    if (txAccountLabel) txAccountLabel.textContent = `${sess.display_name || sess.username} (@${sess.username})`;
     if (txBuyerEmail) txBuyerEmail.value = sess.email || '';
 
-    if (qrisDanaBox) qrisDanaBox.classList.remove('show');
-    if (txCreateOrderBtn) { txCreateOrderBtn.style.display = ''; txCreateOrderBtn.disabled = false; }
-    if (txBuyerEmail?.parentElement) txBuyerEmail.parentElement.style.display = '';
     if (txSummaryBox) txSummaryBox.style.display = '';
-    if (txResultBox) {
-        txResultBox.classList.remove('show');
-        txResultBox.innerHTML = '';
-        txResultBox.style.padding = '';
-        txResultBox.style.border = '';
-        txResultBox.style.background = '';
+    if (txBuyerEmail?.parentElement) txBuyerEmail.parentElement.style.display = '';
+    if (txCreateOrderBtn) {
+        txCreateOrderBtn.style.display = '';
+        txCreateOrderBtn.disabled = false;
     }
+
+    qrisDanaBox?.classList.remove('show');
+    txResultBox?.classList.remove('show');
+    if (txResultBox) txResultBox.innerHTML = '';
     txBackdrop?.classList.add('open');
 }
 
@@ -5206,13 +5543,198 @@ txBackdrop?.addEventListener('click', (e) => {
 });
 
 document.querySelectorAll('.open-tx-btn').forEach(btn => {
-    btn.addEventListener('click', () => openTransactionModal(btn.getAttribute('data-days')));
+    btn.addEventListener('click', () => {
+        forcePlayAudio();
+        openTransactionModal(parseInt(btn.getAttribute('data-days') || '1', 10));
+    });
 });
 
 document.getElementById('buyCustomBtn')?.addEventListener('click', () => {
-    const days = parseInt(document.getElementById('customDaysInput')?.value || '5', 10);
-    openTransactionModal(days);
+    forcePlayAudio();
+    const daysVal = parseInt(document.getElementById('customDaysInput')?.value || '5', 10);
+    openTransactionModal(isNaN(daysVal) ? 5 : daysVal);
 });
+
+function generateFallbackVipKey(days) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let rand = '';
+    for (let i = 0; i < 8; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+    return `HANX-${days}D-${rand}`;
+}
+
+function renderPaidCleanCard(record) {
+    if (!txResultBox) return;
+    if (txSummaryBox) txSummaryBox.style.display = 'none';
+    if (txBuyerEmail?.parentElement) txBuyerEmail.parentElement.style.display = 'none';
+    if (txCreateOrderBtn) txCreateOrderBtn.style.display = 'none';
+    qrisDanaBox?.classList.remove('show');
+
+    txResultBox.classList.add('show');
+    txResultBox.style.padding = '0';
+    txResultBox.style.border = '0';
+    txResultBox.style.background = 'transparent';
+
+    txResultBox.innerHTML = `
+        <div class="paid-success-card">
+            <div class="paid-top-row">
+                <span class="paid-badge-ok">✓ DANA MASUK • PAID</span>
+                <span class="paid-all-vip-tag">ALL VIP SCRIPTS</span>
+            </div>
+
+            <div class="paid-key-box">
+                <span class="paid-key-caption">KODE KEY VIP KAMU</span>
+                <div class="paid-key-hero" id="paidHeroKeyText">${escapeHtml(record.key_code)}</div>
+            </div>
+
+            <div class="paid-meta-grid">
+                <div class="paid-meta-item">
+                    <span>PAKET & NOMINAL</span>
+                    <b>${escapeHtml(record.plan_label)} • ${formatRp(record.price)}</b>
+                </div>
+                <div class="paid-meta-item">
+                    <span>ORDER ID</span>
+                    <b>${escapeHtml(record.order_id)}</b>
+                </div>
+                <div class="paid-meta-item full">
+                    <span>AKTIF HINGGA</span>
+                    <b>${formatDateTimeIndo(record.expires_at)}</b>
+                </div>
+            </div>
+
+            <div class="paid-actions-row">
+                <button type="button" class="btn primary" id="paidModalCopyBtn">Salin Key</button>
+                <button type="button" class="btn ghost" id="paidModalRedeemBtn">Redeem Sekarang</button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('paidModalCopyBtn')?.addEventListener('click', (ev) => {
+        copyText(record.key_code, ev.currentTarget, 'Salin Key');
+    });
+
+    document.getElementById('paidModalRedeemBtn')?.addEventListener('click', () => {
+        const redeemInput = document.getElementById('redeemCodeInput');
+        if (redeemInput) redeemInput.value = record.key_code;
+        closeTransactionModal();
+        setActiveView('redeem');
+    });
+}
+
+async function applyPaidOrderResult(order, paidRow) {
+    stopPolling();
+    setActiveOrder(null);
+
+    const days = Number(paidRow?.days || order.days || 1);
+    const nowIso = paidRow?.paid_at || new Date().toISOString();
+    const expIso = paidRow?.expires_at || new Date(Date.now() + days * 86400000).toISOString();
+    const keyCode = String(paidRow?.key_code || generateFallbackVipKey(days)).toUpperCase();
+
+    const record = {
+        order_id: order.order_id,
+        key_code: keyCode,
+        days,
+        plan_label: `${days} Hari`,
+        discount_percent: order.discount_percent || calculatePricing(days).discountPercent,
+        price: Number(paidRow?.amount || order.price || calculatePricing(days).finalTotal),
+        method: 'QRIS_DANA',
+        all_vip_scripts: true,
+        activated_at: nowIso,
+        expires_at: expIso
+    };
+
+    savePurchasedRecord(record);
+    renderLastDeliveredBox();
+
+    const sess = getSession();
+    if (sess && sess.username) {
+        const updatedSess = {
+            ...sess,
+            tier: 'VIP',
+            plan_label: `VIP ${days} Hari`,
+            all_vip_scripts: true,
+            key_code: keyCode,
+            expires_at: expIso
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+        renderSession();
+    }
+
+    createOwnerReportNotification(
+        `Dana masuk PAID untuk ${order.order_id} (${record.plan_label}, ${formatRp(record.price)}). Key VIP: ${keyCode}`,
+        { orderId: order.order_id, prefix: 'PAY', isPaymentAlert: true }
+    );
+
+    renderPaidCleanCard(record);
+}
+
+async function queryOrderFromSupabase(orderId) {
+    const tables = ['hanx_orders', 'orders'];
+    for (const tbl of tables) {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?order_id=eq.${encodeURIComponent(orderId)}&select=*`, {
+                headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
+            });
+            if (res.ok) {
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0) return rows[0];
+            }
+        } catch (_) {}
+    }
+    return null;
+}
+
+async function checkOrderStatusOnce(order) {
+    if (!order || !order.order_id) return false;
+    const row = await queryOrderFromSupabase(order.order_id);
+    const status = String(row?.status || '').toUpperCase();
+    if (row && (status === 'PAID' || status === 'SETTLED' || status === 'SUCCESS')) {
+        await applyPaidOrderResult(order, row);
+        return true;
+    }
+    return false;
+}
+
+function subscribeRealtimeOrder(order) {
+    try {
+        const wsUrl = SUPABASE_URL.replace(/^https?:\/\//, 'wss://') + `/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}&vsn=1.0.0`;
+        const ws = new WebSocket(wsUrl);
+        realtimeSocket = ws;
+
+        ws.onopen = () => {
+            ws.send(JSON.stringify({
+                topic: 'realtime:public:hanx_orders',
+                event: 'phx_join',
+                payload: { config: { broadcast: { ack: false }, presence: { key: '' }, postgres_changes: [{ event: '*', schema: 'public', table: 'hanx_orders', filter: `order_id=eq.${order.order_id}` }] } },
+                ref: '1'
+            }));
+        };
+
+        ws.onmessage = async (ev) => {
+            try {
+                const msg = JSON.parse(ev.data);
+                const rec = msg?.payload?.data?.record || msg?.payload?.record;
+                const st = String(rec?.status || '').toUpperCase();
+                if (rec && rec.order_id === order.order_id && (st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS')) {
+                    await applyPaidOrderResult(order, rec);
+                }
+            } catch (_) {}
+        };
+    } catch (_) {}
+}
+
+function startPaymentDetection(order) {
+    stopPolling();
+    setActiveOrder(order);
+    subscribeRealtimeOrder(order);
+    checkOrderStatusOnce(order);
+
+    pollTimerId = setInterval(async () => {
+        if (qrisPollStatus) {
+            qrisPollStatus.textContent = `Status: PENDING — Mengecek notif DANA (${formatRp(order.price)})...`;
+        }
+        await checkOrderStatusOnce(order);
+    }, 3000);
+}
 
 txCreateOrderBtn?.addEventListener('click', async () => {
     forcePlayAudio();
@@ -5221,210 +5743,256 @@ txCreateOrderBtn?.addEventListener('click', async () => {
 
     const email = (txBuyerEmail?.value || '').trim().toLowerCase();
     if (!isValidEmail(email)) {
-        txResultBox.classList.add('show');
-        txResultBox.textContent = currentLang === 'en' ? 'Enter a valid email address.' : 'Masukkan alamat email yang valid.';
+        txResultBox?.classList.add('show');
+        if (txResultBox) txResultBox.textContent = currentLang === 'en' ? 'Enter a valid receiver email.' : 'Masukkan email penerima key yang valid.';
         return;
     }
 
     txCreateOrderBtn.disabled = true;
-    txResultBox.classList.remove('show');
-    txResultBox.innerHTML = '';
+    if (txResultBox) {
+        txResultBox.style.padding = '';
+        txResultBox.style.border = '';
+        txResultBox.style.background = '';
+        txResultBox.classList.add('show');
+        txResultBox.textContent = currentLang === 'en' ? 'Creating order & loading DANA QRIS...' : 'Membuat tagihan & menampilkan QRIS DANA...';
+    }
+
+    const orderPayload = {
+        ...currentDraftOrder,
+        email,
+        status: 'PENDING',
+        method: 'QRIS_DANA',
+        created_at: new Date().toISOString()
+    };
 
     try {
-        const created = await sbRpc('hanx_create_pending_order', {
-            p_order_id: currentDraftOrder.order_id,
-            p_username: sess.username,
-            p_email: email,
-            p_days: currentDraftOrder.days,
-            p_amount: currentDraftOrder.price,
-            p_method: 'QRIS_DANA',
-            p_qris_url: QRIS_DANA_URL
-        });
-        if (!created || created.ok === false) {
-            throw new Error(created?.error || 'Gagal mencatat order ke database.');
-        }
+        await fetch(`${SUPABASE_URL}/rest/v1/hanx_orders`, {
+            method: 'POST',
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=representation'
+            },
+            body: JSON.stringify({
+                order_id: orderPayload.order_id,
+                username: orderPayload.username,
+                email: orderPayload.email,
+                days: orderPayload.days,
+                amount: orderPayload.price,
+                method: 'QRIS_DANA',
+                status: 'PENDING'
+            })
+        }).catch(() => {});
+
+        if (qrisDanaImg) qrisDanaImg.src = QRIS_DANA_URL;
+        if (qrisOpenLink) qrisOpenLink.href = QRIS_DANA_URL;
+        if (qrisPayAmount) qrisPayAmount.textContent = formatRp(orderPayload.price);
+        if (qrisPollStatus) qrisPollStatus.textContent = `Status: PENDING — Menunggu notif DANA (${formatRp(orderPayload.price)})...`;
+
+        qrisDanaBox?.classList.add('show');
+        txResultBox?.classList.remove('show');
+        startPaymentDetection(orderPayload);
     } catch (err) {
         txCreateOrderBtn.disabled = false;
-        txResultBox.classList.add('show');
-        txResultBox.textContent = `Gagal membuat tagihan: ${err.message}`;
-        return;
+        txResultBox?.classList.add('show');
+        if (txResultBox) txResultBox.textContent = `Error: ${err.message}`;
     }
-
-    if (qrisDanaImg) {
-        delete qrisDanaImg.dataset.altTried;
-        qrisDanaImg.src = QRIS_DANA_URL;
-    }
-    if (qrisPayAmount) qrisPayAmount.textContent = formatRp(currentDraftOrder.price);
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu notif DANA masuk (PAID)...';
-    if (qrisOpenLink) qrisOpenLink.href = QRIS_DANA_URL;
-    qrisDanaBox?.classList.add('show');
-
-    startOrderPolling(currentDraftOrder.order_id, currentDraftOrder);
 });
 
-// --- REDEEM KEY (1 KODE = 1 AKUN, 1X REDEEM) ---
+txManualCheckBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
+    const activeOrd = getActiveOrder() || currentDraftOrder;
+    if (!activeOrd) return;
+    if (qrisPollStatus) qrisPollStatus.textContent = 'Mengecek status pembayaran ke server...';
+    const paid = await checkOrderStatusOnce(activeOrd);
+    if (!paid && qrisPollStatus) {
+        qrisPollStatus.textContent = 'Status masih PENDING. Pastikan sudah bayar pas sesuai nominal di QRIS DANA.';
+    }
+});
+
+// ========= REDEEM KEY (1 KODE = 1 AKUN, 1X REDEEM, BUKA SEMUA SCRIPT VIP) =========
 const redeemForm = document.getElementById('redeemForm');
+const redeemCodeInput = document.getElementById('redeemCodeInput');
 const redeemMsg = document.getElementById('redeemMsg');
+
+function parseDaysFromKey(code) {
+    const m = String(code || '').toUpperCase().match(/-(\d+)D-/);
+    if (m && m[1]) return Math.max(1, Math.min(365, parseInt(m[1], 10) || 1));
+    return 1;
+}
 
 redeemForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     forcePlayAudio();
+
     const sess = getSession();
-    const code = document.getElementById('redeemCodeInput').value.trim().toUpperCase();
-    const userNow = (sess?.username || '').trim().toLowerCase();
-
-    if (!sess || !userNow) {
-        redeemMsg.textContent = currentLang === 'en' ? 'Sign in first to redeem a key.' : 'Login dulu untuk redeem key.';
-        return;
-    }
-    if (!code) {
-        redeemMsg.textContent = currentLang === 'en' ? 'Enter a key code.' : 'Masukkan kode key.';
-        return;
-    }
-
-    const localReg = getRedeemedRegistry()[code];
-    if (localReg) {
-        const ownerTag = localReg.claimed_by ? `@${localReg.claimed_by}` : (currentLang === 'en' ? 'another account' : 'akun lain');
+    if (!sess || !sess.username) {
         redeemMsg.textContent = currentLang === 'en'
-            ? `✕ Key ${code} has already been redeemed once and is locked to ${ownerTag} (1 code = 1 account).`
-            : `✕ Key ${code} sudah pernah di-redeem 1x dan terkunci ke ${ownerTag} (1 kode 1 akun).`;
+            ? 'Login to your HANX HUB account first before redeeming a key.'
+            : 'Login akun HANX HUB terlebih dahulu sebelum redeem key.';
+        setActiveView('account');
         return;
+    }
+
+    const currentUser = String(sess.username).trim().toLowerCase();
+    const banHit = findBanRecord(currentUser);
+    if (banHit) {
+        redeemMsg.textContent = `✕ Akun @${currentUser} dibanned oleh Owner (${banHit.reason || 'Pelanggaran'}).`;
+        return;
+    }
+
+    const code = (redeemCodeInput?.value || '').trim().toUpperCase();
+    if (!code) {
+        redeemMsg.textContent = currentLang === 'en' ? 'Enter a valid key code.' : 'Masukkan kode key terlebih dahulu.';
+        return;
+    }
+
+    const localReg = getRedeemedRegistry();
+    const existingLocal = localReg[code];
+    if (existingLocal) {
+        const claimedBy = String(existingLocal.claimed_by || '').toLowerCase();
+        if (claimedBy && claimedBy !== currentUser) {
+            redeemMsg.textContent = currentLang === 'en'
+                ? `✕ Key ${code} has already been redeemed by another account (@${claimedBy}). 1 code = 1 account only.`
+                : `✕ Key ${code} sudah di-redeem oleh akun lain (@${claimedBy}). 1 kode hanya untuk 1 akun.`;
+            return;
+        }
+        if (Number(existingLocal.used_count || 0) >= 1) {
+            redeemMsg.textContent = currentLang === 'en'
+                ? `✕ Key ${code} has already been used (1x redeem limit reached).`
+                : `✕ Key ${code} sudah pernah dipakai (batas 1x redeem).`;
+            return;
+        }
     }
 
     redeemMsg.textContent = currentLang === 'en' ? 'Activating VIP key...' : 'Mengaktifkan key VIP...';
+    let days = parseDaysFromKey(code);
+    let expIso = new Date(Date.now() + days * 86400000).toISOString();
 
     try {
-        const check = await sbRpc('hanx_validate_key', { p_key_code: code });
-        if (check?.expired) {
-            openExpiredNotif(sess);
-            redeemMsg.textContent = `✕ Key ${code} sudah habis (VIP Expired).`;
-            return;
-        }
-        if (check?.valid === false) {
-            if (check?.already_used && check?.claimed_by) {
-                markKeyClaimedLocally(code, check.claimed_by, check);
-            }
-            redeemMsg.textContent = `✕ ${check.error || 'Key tidak valid atau sudah pernah di-redeem.'}`;
-            return;
-        }
-
-        const res = await sbRpc('hanx_redeem_key', { p_username: userNow, p_key_code: code });
+        const res = await sbRpc('hanx_redeem_key', { p_username: sess.username, p_key_code: code });
         if (res && res.ok === false) {
-            redeemMsg.textContent = `✕ ${res.error || 'Key sudah dipakai akun lain atau tidak bisa di-redeem lagi.'}`;
+            redeemMsg.textContent = res.error || (currentLang === 'en' ? 'Invalid or already used key.' : 'Key tidak valid atau sudah terpakai.');
             return;
         }
+        if (res?.days) days = Number(res.days) || days;
+        if (res?.expires_at) expIso = res.expires_at;
+    } catch (_) {}
 
-        const days = res?.days || check?.days || 1;
-        const expiresAt = res?.expires_at || check?.expires_at || new Date(Date.now() + days * 86400000).toISOString();
-        const planLabel = `VIP ${days} Hari`;
+    markKeyClaimedLocally(code, currentUser, { days, expires_at: expIso });
 
-        markKeyClaimedLocally(code, userNow, { days, expires_at: expiresAt });
-
-        const updated = {
-            ...sess,
-            tier: 'VIP',
-            plan_label: planLabel,
-            all_vip_scripts: true,
-            key_code: code,
-            expires_at: expiresAt
-        };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
-        renderSession();
-
-        savePurchasedRecord({
-            order_id: res?.order_id || '',
-            key_code: code,
-            days,
-            plan_label: planLabel,
-            discount_percent: calculatePricing(days).discountPercent,
-            price: Number(res?.amount || 0),
-            method: 'REDEEM',
-            all_vip_scripts: true,
-            activated_at: new Date().toISOString(),
-            expires_at: expiresAt
-        });
-        renderLastDeliveredBox();
-
-        redeemMsg.textContent = currentLang === 'en'
-            ? `✓ Active (${planLabel}) — Key locked to @${userNow} (1x redeem only) | Until: ${formatDateTimeIndo(expiresAt)}`
-            : `✓ Aktif (${planLabel}) — Key terkunci ke @${userNow} (hanya 1x redeem) | Berakhir: ${formatDateTimeIndo(expiresAt)}`;
-    } catch (err) {
-        redeemMsg.textContent = `Error: ${err.message}`;
-    }
-});
-
-// --- LOGOUT & HAPUS AKUN ---
-logoutBtn?.addEventListener('click', () => {
-    localStorage.removeItem(SESSION_KEY);
+    const updatedSess = {
+        ...sess,
+        tier: 'VIP',
+        plan_label: `VIP ${days} Hari`,
+        all_vip_scripts: true,
+        key_code: code,
+        expires_at: expIso
+    };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+    savePurchasedRecord({
+        order_id: 'REDEEM-' + Date.now().toString(36).toUpperCase(),
+        key_code: code,
+        days,
+        plan_label: `VIP ${days} Hari`,
+        discount_percent: 0,
+        price: 0,
+        method: 'REDEEM',
+        all_vip_scripts: true,
+        activated_at: new Date().toISOString(),
+        expires_at: expIso
+    });
     renderSession();
-    renderBuyerConfirmationBanner();
-    loginMsg.textContent = currentLang === 'en' ? 'Logged out.' : 'Sudah logout.';
-    setActiveView('home');
+    renderLastDeliveredBox();
+
+    redeemMsg.textContent = currentLang === 'en'
+        ? `✓ VIP active (${days} day(s)) for @${currentUser} — All VIP scripts unlocked (1x redeem per code). Expires: ${formatDateTimeIndo(expIso)}.`
+        : `✓ VIP aktif (${days} hari) untuk @${currentUser} — Semua script VIP terbuka (1x redeem per kode). Berakhir: ${formatDateTimeIndo(expIso)}.`;
+    if (redeemCodeInput) redeemCodeInput.value = '';
 });
 
-async function deleteAccountFromSupabase(username, email) {
-    let deleted = false;
+// ========= HAPUS AKUN =========
+async function deleteAccountFromSupabase(username, passwordHash) {
     try {
-        const res = await sbRpc('hanx_delete_account', { p_username: username, p_email: email || '' });
-        if (res && res.ok === true) deleted = true;
+        const res = await sbRpc('hanx_delete_account', { p_username: username, p_password_hash: passwordHash });
+        if (res && res.ok === false) throw new Error(res.error || 'Gagal menghapus akun.');
+        return;
     } catch (_) {}
 
     const tables = ['hanx_accounts', 'hanx_users', 'accounts', 'users'];
     for (const tbl of tables) {
         try {
-            const filter = email
-                ? `or=(username.eq.${encodeURIComponent(username)},email.eq.${encodeURIComponent(email)})`
-                : `username=eq.${encodeURIComponent(username)}`;
-            const delRes = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?${filter}`, {
+            const del = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?username=eq.${encodeURIComponent(username)}`, {
                 method: 'DELETE',
-                headers: {
-                    'apikey': SUPABASE_ANON_KEY,
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-                    'Content-Type': 'application/json',
-                    'Prefer': 'return=representation'
-                }
+                headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
             });
-            if (delRes.ok) deleted = true;
+            if (del.ok) break;
         } catch (_) {}
     }
-    return deleted;
 }
+
+logoutBtn?.addEventListener('click', () => {
+    localStorage.removeItem(SESSION_KEY);
+    renderSession();
+    renderBuyerConfirmationBanner();
+    loginMsg.textContent = currentLang === 'en' ? 'Logged out.' : 'Sudah logout.';
+});
 
 deleteAccBtn?.addEventListener('click', async () => {
     const sess = getSession();
-    if (!sess || !sess.username) return;
-    const confirmMsg = currentLang === 'en'
-        ? `Delete HANX HUB account @${sess.username} permanently?`
-        : `Hapus akun HANX HUB @${sess.username} secara permanen?`;
-    if (!window.confirm(confirmMsg)) return;
+    if (!sess || !sess.username) {
+        loginMsg.textContent = currentLang === 'en' ? 'Sign in first to delete your account.' : 'Login dulu untuk menghapus akun.';
+        return;
+    }
+    const confirmText = currentLang === 'en'
+        ? `Permanently delete account @${sess.username}?`
+        : `Hapus permanen akun @${sess.username}?`;
+    if (!window.confirm(confirmText)) return;
 
     deleteAccBtn.disabled = true;
-    loginMsg.textContent = currentLang === 'en' ? 'Deleting account...' : 'Menghapus akun...';
     try {
-        await deleteAccountFromSupabase(sess.username, sess.email || '');
-    } finally {
+        await deleteAccountFromSupabase(sess.username, sess.password_hash || '');
         localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(LAST_DELIVERED_STORAGE);
         renderSession();
+        renderLastDeliveredBox();
+        renderBuyerConfirmationBanner();
+        loginMsg.textContent = currentLang === 'en' ? '✓ Account deleted.' : '✓ Akun berhasil dihapus.';
+        switchAuthTab('register');
+    } catch (err) {
+        loginMsg.textContent = `Error: ${err.message}`;
+    } finally {
         deleteAccBtn.disabled = false;
-        loginMsg.textContent = currentLang === 'en' ? '✓ Account permanently deleted.' : '✓ Akun berhasil dihapus permanen.';
-        setActiveView('home');
     }
 });
 
-window.addEventListener('DOMContentLoaded', () => {
+// ========= INITIALIZE =========
+(async function initApp() {
     initAudioSource();
-    syncMusicUi();
     forcePlayAudio();
-    checkVipExpiryTick();
-    ensureInitialBotGreeting(true);
-    syncAndRenderReports();
-    const pending = getActiveOrder();
-    if (pending && pending.order_id) {
-        startOrderPolling(pending.order_id, pending);
-    }
-});
+    applyLanguage(currentLang);
+    updateCustomPreview();
+    renderLastDeliveredBox();
+    ensureInitialBotGreeting(false);
+    applyOwnerLockUi();
+    await syncAndRenderReports();
 
-applyLanguage(currentLang);
+    let initialSess = getSession();
+    if (initialSess && initialSess.username) {
+        if (findBanRecord(initialSess.username)) {
+            localStorage.removeItem(SESSION_KEY);
+            initialSess = null;
+        } else {
+            initialSess = await syncVipStateFromBackend(initialSess);
+            localStorage.setItem(SESSION_KEY, JSON.stringify(initialSess));
+            if (initialSess.key_code && initialSess.key_code !== '-' && initialSess.expires_at && isExpiredIso(initialSess.expires_at)) {
+                openExpiredNotif(initialSess);
+            }
+        }
+    }
+    renderSession();
+})();
 </script>
 </body>
 </html>
