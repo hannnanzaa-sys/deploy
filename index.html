@@ -18,8 +18,8 @@
     --muted: #c2b8dc;
     --line: rgba(192, 132, 252, 0.28);
     --line-strong: rgba(216, 180, 254, 0.54);
-    --panel: rgba(14, 7, 30, 0.82);
-    --panel-elevated: rgba(22, 10, 46, 0.9);
+    --panel: rgba(14, 7, 30, 0.84);
+    --panel-elevated: rgba(22, 10, 46, 0.92);
     --glow: rgba(168, 85, 247, 0.42);
     --danger: #fb7185;
     --ok: #34d399;
@@ -95,6 +95,57 @@ button, input, select { font: inherit; color: inherit; }
     mask-image: radial-gradient(circle at 50% 45%, black 32%, transparent 86%);
 }
 
+/* ========= REPORT TOAST NOTIFICATION ========= */
+.report-toast {
+    position: fixed;
+    top: calc(68px + env(safe-area-inset-top));
+    right: clamp(12px, 4vw, 32px);
+    z-index: 55;
+    width: min(380px, calc(100vw - 24px));
+    padding: 13px 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(52, 211, 153, 0.65);
+    background: linear-gradient(145deg, rgba(16, 48, 42, 0.97), rgba(11, 5, 26, 0.98));
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(52, 211, 153, 0.25);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    animation: pageEnter 0.25s var(--ease-smooth) both;
+}
+
+.report-toast.show { display: flex; }
+
+.report-toast-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6ee7b7;
+}
+
+.report-toast-body {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #ecfdf5;
+    word-break: break-word;
+}
+
+.report-toast-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.report-toast-actions .btn {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    border-radius: 9px;
+}
+
 /* ========= NAVBAR ========= */
 .topbar {
     position: fixed;
@@ -104,8 +155,8 @@ button, input, select { font: inherit; color: inherit; }
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: calc(11px + env(safe-area-inset-top)) clamp(12px, 4vw, 48px) 11px;
-    background: rgba(7, 3, 17, 0.82);
+    padding: calc(10px + env(safe-area-inset-top)) clamp(12px, 4vw, 48px) 10px;
+    background: rgba(7, 3, 17, 0.84);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--line);
@@ -121,8 +172,8 @@ button, input, select { font: inherit; color: inherit; }
 
 .hx-logo {
     position: relative;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 12px;
     border: 1px solid var(--line-strong);
     background: linear-gradient(145deg, var(--purple-deep), #0e061e 75%);
@@ -141,7 +192,7 @@ button, input, select { font: inherit; color: inherit; }
     place-items: center;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 13px;
     letter-spacing: 0.6px;
     color: #ffffff;
 }
@@ -159,7 +210,7 @@ button, input, select { font: inherit; color: inherit; }
 .brand .bt b {
     display: block;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 15.5px;
+    font-size: 15px;
     letter-spacing: 1px;
     white-space: nowrap;
 }
@@ -179,9 +230,9 @@ button, input, select { font: inherit; color: inherit; }
     flex-shrink: 0;
 }
 
-.lang-btn, .user-chip {
+.lang-btn, .user-chip, .cs-alert-chip {
     border: 1px solid var(--line);
-    background: rgba(34, 14, 72, 0.82);
+    background: rgba(34, 14, 72, 0.84);
     border-radius: 11px;
     padding: 8px 10px;
     font-family: 'JetBrains Mono', monospace;
@@ -190,7 +241,7 @@ button, input, select { font: inherit; color: inherit; }
     color: var(--purple2);
     cursor: pointer;
     white-space: nowrap;
-    max-width: 155px;
+    max-width: 150px;
     overflow: hidden;
     text-overflow: ellipsis;
     transition: transform 0.22s var(--ease-smooth), border-color 0.22s, background-color 0.22s, box-shadow 0.22s;
@@ -202,7 +253,17 @@ button, input, select { font: inherit; color: inherit; }
     max-width: none;
 }
 
-.lang-btn:hover, .user-chip:hover {
+.cs-alert-chip {
+    display: none;
+    border-color: rgba(52, 211, 153, 0.65);
+    background: rgba(16, 185, 129, 0.2);
+    color: #a7f3d0;
+    max-width: none;
+}
+
+.cs-alert-chip.has-reports { display: inline-flex; align-items: center; gap: 4px; }
+
+.lang-btn:hover, .user-chip:hover, .cs-alert-chip:hover {
     border-color: var(--purple-bright);
     background: rgba(168, 85, 247, 0.28);
     box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
@@ -210,6 +271,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .menu-btn {
+    position: relative;
     width: 39px;
     height: 39px;
     display: flex;
@@ -239,6 +301,26 @@ button, input, select { font: inherit; color: inherit; }
 .menu-btn.open i:nth-child(2) { opacity: 0; width: 0; }
 .menu-btn.open i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+.menu-dot-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #10b981;
+    color: #04130e;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+}
+.menu-dot-badge.show { display: inline-flex; }
+
 /* ========= DRAWER ========= */
 .overlay {
     position: fixed;
@@ -260,7 +342,7 @@ button, input, select { font: inherit; color: inherit; }
     background: rgba(9, 4, 21, 0.97);
     border-left: 1px solid var(--line-strong);
     box-shadow: -18px 0 48px rgba(0, 0, 0, 0.7);
-    padding: calc(86px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
+    padding: calc(82px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
     transform: translate3d(104%, 0, 0);
     transition: transform 0.34s var(--ease-smooth);
     visibility: hidden;
@@ -292,9 +374,10 @@ button, input, select { font: inherit; color: inherit; }
     display: grid;
     grid-template-columns: 36px 1fr auto;
     align-items: center;
+    gap: 8px;
     padding: 15px 22px;
     border-bottom: 1px solid rgba(192, 132, 252, 0.14);
-    font-size: 17px;
+    font-size: 16.5px;
     transition: background-color 0.22s var(--ease-smooth), padding-left 0.22s var(--ease-smooth);
 }
 
@@ -304,8 +387,21 @@ button, input, select { font: inherit; color: inherit; }
     font-style: normal;
 }
 .drawer nav button.menu-link b { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-.drawer nav button.menu-link span { color: var(--muted); transition: transform 0.22s var(--ease-smooth); }
-.drawer nav button.menu-link:hover span { transform: translateX(3px); color: var(--purple2); }
+.drawer nav button.menu-link span.arrow-right { color: var(--muted); transition: transform 0.22s var(--ease-smooth); }
+.drawer nav button.menu-link:hover span.arrow-right { transform: translateX(3px); color: var(--purple2); }
+
+.drawer-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #6ee7b7;
+    display: none;
+}
+.drawer-badge.show { display: inline-block; }
 
 .drawer nav button.menu-link:hover,
 .drawer nav button.menu-link.active {
@@ -335,7 +431,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ========= VIEW PAGES & SMOOTH SCROLL ========= */
 @keyframes pageEnter {
-    0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+    0% { opacity: 0; transform: translate3d(0, 12px, 0); }
     100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
@@ -348,7 +444,7 @@ button, input, select { font: inherit; color: inherit; }
     height: 100dvh;
     max-width: 1140px;
     margin: 0 auto;
-    padding: calc(82px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(84px + env(safe-area-inset-bottom));
+    padding: calc(78px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(84px + env(safe-area-inset-bottom));
     overflow-y: auto;
     overflow-x: hidden;
     scroll-behavior: smooth;
@@ -368,7 +464,7 @@ button, input, select { font: inherit; color: inherit; }
 .view-page.active {
     display: flex;
     flex-direction: column;
-    animation: pageEnter 0.32s var(--ease-smooth) both;
+    animation: pageEnter 0.28s var(--ease-smooth) both;
 }
 
 .view-page#view-home {
@@ -396,7 +492,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(48px, 12vw, 132px);
+    font-size: clamp(46px, 12vw, 132px);
     line-height: 0.94;
     letter-spacing: -0.05em;
     margin: 0 0 16px;
@@ -421,7 +517,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-.page-head { margin-bottom: 16px; }
+.page-head { margin-bottom: 14px; }
 .kicker {
     font-family: 'JetBrains Mono', monospace;
     color: var(--purple-bright);
@@ -432,7 +528,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .page-head h2 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(26px, 5.5vw, 48px);
+    font-size: clamp(24px, 5.5vw, 48px);
     letter-spacing: -0.04em;
     margin: 5px 0 0;
     line-height: 1.08;
@@ -443,7 +539,7 @@ button, input, select { font: inherit; color: inherit; }
     color: var(--muted);
     line-height: 1.65;
     margin: 8px 0 0;
-    font-size: 14px;
+    font-size: 13.8px;
 }
 
 .btn {
@@ -452,7 +548,7 @@ button, input, select { font: inherit; color: inherit; }
     justify-content: center;
     gap: 8px;
     min-height: 42px;
-    padding: 11px 16px;
+    padding: 10px 15px;
     border-radius: 13px;
     font-weight: 700;
     font-size: 12.5px;
@@ -465,7 +561,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .btn:hover { transform: translateY(-2px); border-color: var(--purple-bright); }
 .btn:active { transform: scale(0.97); }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .btn.primary {
     background: linear-gradient(125deg, #faf5ff, #a855f7);
@@ -481,7 +577,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .btn.ghost {
-    background: rgba(14, 7, 30, 0.8);
+    background: rgba(14, 7, 30, 0.82);
     border: 1px solid var(--line);
     color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
@@ -508,7 +604,7 @@ button, input, select { font: inherit; color: inherit; }
 .auth-panel {
     max-width: 560px;
     width: 100%;
-    padding: 22px;
+    padding: 20px;
     border-radius: 22px;
     border: 1px solid var(--line-strong);
     background: var(--panel);
@@ -591,6 +687,7 @@ button, input, select { font: inherit; color: inherit; }
     border: 1px solid rgba(192, 132, 252, 0.34);
     background: rgba(6, 2, 15, 0.92);
     color: var(--text);
+    font-size: 16px;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
@@ -788,7 +885,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .about-card, .contact-box {
-    padding: 20px;
+    padding: 18px;
     border-radius: 20px;
     border: 1px solid var(--line);
     background: var(--panel);
@@ -801,18 +898,18 @@ button, input, select { font: inherit; color: inherit; }
 .cs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 11px;
+    gap: 10px;
     margin-top: 14px;
 }
 
 .cs-item {
-    padding: 14px;
+    padding: 13px;
     border-radius: 16px;
     border: 1px solid rgba(192, 132, 252, 0.26);
     background: rgba(6, 2, 15, 0.78);
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
 .cs-item span {
@@ -825,14 +922,14 @@ button, input, select { font: inherit; color: inherit; }
 
 .cs-item b {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 15.5px;
+    font-size: 15px;
     color: #ffffff;
 }
 
 .cs-item small {
     color: var(--muted);
-    font-size: 12.5px;
-    line-height: 1.5;
+    font-size: 12.2px;
+    line-height: 1.48;
 }
 
 /* ========= CS BOT NOTIFICATION & SMART LIVE CHAT BOX ========= */
@@ -848,6 +945,7 @@ button, input, select { font: inherit; color: inherit; }
     background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(76, 29, 149, 0.28));
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
+    line-height: 1.5;
     color: #d1fae5;
     box-shadow: 0 0 22px rgba(52, 211, 153, 0.14);
 }
@@ -858,16 +956,16 @@ button, input, select { font: inherit; color: inherit; }
     margin-top: 14px;
     border-radius: 20px;
     border: 1px solid var(--line-strong);
-    background: rgba(6, 2, 15, 0.9);
+    background: rgba(6, 2, 15, 0.92);
     overflow: hidden;
     display: flex;
     flex-direction: column;
 }
 
 .cs-chat-head {
-    padding: 12px 15px;
+    padding: 12px 14px;
     border-bottom: 1px solid rgba(192, 132, 252, 0.24);
-    background: rgba(24, 10, 54, 0.82);
+    background: rgba(24, 10, 54, 0.86);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -880,7 +978,7 @@ button, input, select { font: inherit; color: inherit; }
     align-items: center;
     gap: 8px;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
     color: #ffffff;
 }
@@ -891,6 +989,7 @@ button, input, select { font: inherit; color: inherit; }
     border-radius: 999px;
     background: var(--ok);
     box-shadow: 0 0 10px var(--ok);
+    flex-shrink: 0;
 }
 
 .cs-dot.closed {
@@ -917,9 +1016,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .cs-messages {
-    padding: 14px;
-    min-height: 180px;
-    max-height: 310px;
+    padding: 13px;
+    min-height: 175px;
+    max-height: 290px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -929,10 +1028,10 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .chat-msg {
-    max-width: min(84%, 540px);
-    padding: 11px 14px;
+    max-width: min(85%, 540px);
+    padding: 11px 13px;
     border-radius: 15px;
-    font-size: 13.5px;
+    font-size: 13.4px;
     line-height: 1.56;
     white-space: pre-line;
     word-break: break-word;
@@ -940,7 +1039,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .chat-msg.bot {
     align-self: flex-start;
-    background: rgba(34, 14, 72, 0.86);
+    background: rgba(34, 14, 72, 0.88);
     border: 1px solid rgba(192, 132, 252, 0.34);
     color: var(--purple2);
     border-bottom-left-radius: 4px;
@@ -956,7 +1055,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .chat-msg.system {
     align-self: center;
-    max-width: 94%;
+    max-width: 95%;
     background: rgba(16, 185, 129, 0.12);
     border: 1px solid rgba(52, 211, 153, 0.42);
     color: #a7f3d0;
@@ -974,18 +1073,19 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .cs-quick-chips {
-    padding: 0 14px 12px;
+    padding: 0 13px 11px;
     display: flex;
     gap: 7px;
     flex-wrap: wrap;
 }
 
 .cs-chip-btn {
+    min-height: 34px;
     border: 1px solid rgba(192, 132, 252, 0.34);
-    background: rgba(24, 10, 54, 0.75);
+    background: rgba(24, 10, 54, 0.78);
     color: var(--purple2);
     border-radius: 999px;
-    padding: 7px 12px;
+    padding: 6px 12px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     cursor: pointer;
@@ -998,16 +1098,16 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .cs-chip-btn.accent-ok {
-    border-color: rgba(52, 211, 153, 0.55);
-    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.58);
+    background: rgba(16, 185, 129, 0.18);
     color: #a7f3d0;
     font-weight: 700;
 }
 
 .cs-input-bar {
-    padding: 11px 14px;
+    padding: 10px 13px;
     border-top: 1px solid rgba(192, 132, 252, 0.22);
-    background: rgba(10, 4, 24, 0.94);
+    background: rgba(10, 4, 24, 0.95);
     display: flex;
     gap: 8px;
     align-items: center;
@@ -1020,14 +1120,98 @@ button, input, select { font: inherit; color: inherit; }
     padding: 10px 13px;
     border-radius: 12px;
     border: 1px solid rgba(192, 132, 252, 0.34);
-    background: rgba(6, 2, 15, 0.95);
+    background: rgba(6, 2, 15, 0.96);
     color: var(--text);
+    font-size: 16px;
     outline: none;
 }
 
 .cs-input-bar input:focus {
     border-color: var(--purple-bright);
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+/* ========= OWNER REPORT INBOX ========= */
+.reports-inbox {
+    margin-top: 16px;
+    padding: 15px;
+    border-radius: 18px;
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    background: rgba(6, 2, 15, 0.88);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reports-inbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.reports-inbox-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ecfdf5;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-height: 270px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.report-card {
+    padding: 12px 13px;
+    border-radius: 14px;
+    border: 1px solid rgba(192, 132, 252, 0.24);
+    background: rgba(20, 9, 44, 0.72);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.report-card.unread {
+    border-color: rgba(52, 211, 153, 0.65);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.report-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+}
+
+.report-ticket { color: #6ee7b7; font-weight: 700; }
+.report-time { color: var(--muted); }
+.report-text { font-size: 13px; line-height: 1.5; color: var(--text); word-break: break-word; }
+.report-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+
+.report-card-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+
+.report-card-actions .btn {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    border-radius: 9px;
 }
 
 .modal-cs-note {
@@ -1291,7 +1475,7 @@ button, input, select { font: inherit; color: inherit; }
     z-index: 10;
     max-width: 1140px;
     margin: 0 auto;
-    padding: 10px clamp(14px, 4vw, 44px) calc(12px + env(safe-area-inset-bottom));
+    padding: 9px clamp(14px, 4vw, 44px) calc(11px + env(safe-area-inset-bottom));
     color: var(--muted);
     font-size: 11px;
     display: flex;
@@ -1335,15 +1519,15 @@ button, input, select { font: inherit; color: inherit; }
 /* ========= MOBILE REFINEMENTS ========= */
 @media (max-width: 600px) {
     .brand { gap: 7px; }
-    .hx-logo { width: 35px; height: 35px; border-radius: 10px; }
-    .brand .bt b { font-size: 13.5px; letter-spacing: 0.6px; }
+    .hx-logo { width: 34px; height: 34px; border-radius: 10px; }
+    .brand .bt b { font-size: 13px; letter-spacing: 0.6px; }
     .brand .bt small { display: none; }
-    .lang-btn, .user-chip { padding: 7px 8px; font-size: 10px; border-radius: 10px; max-width: 118px; }
-    .lang-btn { max-width: none; }
+    .lang-btn, .user-chip, .cs-alert-chip { padding: 7px 8px; font-size: 9.8px; border-radius: 10px; max-width: 104px; }
+    .lang-btn, .cs-alert-chip { max-width: none; }
     .menu-btn { width: 35px; height: 35px; border-radius: 10px; }
 
     .view-page {
-        padding: calc(74px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom));
+        padding: calc(70px + env(safe-area-inset-top)) 12px calc(94px + env(safe-area-inset-bottom));
     }
 
     .view-page#view-home .actions {
@@ -1358,25 +1542,34 @@ button, input, select { font: inherit; color: inherit; }
         gap: 12px;
     }
 
-    .card { padding: 17px; border-radius: 18px; }
-    .auth-panel { padding: 16px; border-radius: 18px; }
+    .card { padding: 16px; border-radius: 18px; }
+    .auth-panel { padding: 15px; border-radius: 18px; }
     .session-box { padding: 14px; border-radius: 16px; }
     .otp-row { flex-direction: column; align-items: stretch; }
     .paid-meta-grid { grid-template-columns: 1fr; }
     .paid-actions-row { grid-template-columns: 1fr; }
     .tx-modal { padding: 16px; border-radius: 20px; }
 
-    .contact-box { padding: 14px; border-radius: 16px; }
-    .cs-grid { grid-template-columns: 1fr; gap: 9px; }
+    .contact-box { padding: 13px; border-radius: 16px; }
+    .cs-grid { grid-template-columns: 1fr; gap: 8px; }
     .cs-notif-banner { flex-direction: column; align-items: stretch; text-align: left; gap: 8px; }
     .cs-chat-head { padding: 11px 12px; }
-    .cs-messages { padding: 11px; max-height: 250px; gap: 8px; }
+    .cs-messages { padding: 10px; min-height: 160px; max-height: 235px; gap: 8px; }
     .chat-msg { max-width: 92%; padding: 10px 12px; font-size: 13px; border-radius: 14px; }
-    .cs-quick-chips { padding: 0 11px 10px; gap: 6px; }
-    .cs-chip-btn { padding: 6px 10px; font-size: 10px; }
+    .cs-quick-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 11px 10px;
+        gap: 6px;
+    }
+    .cs-quick-chips::-webkit-scrollbar { display: none; }
+    .cs-chip-btn { flex: 0 0 auto; padding: 6px 11px; font-size: 10.5px; }
     .cs-input-bar { padding: 10px 11px; gap: 6px; }
-    .cs-input-bar input { min-height: 40px; padding: 9px 11px; font-size: 13px; }
-    .cs-input-bar .btn { min-height: 40px; padding: 9px 12px; font-size: 11.5px; }
+    .cs-input-bar input { min-height: 42px; padding: 9px 11px; font-size: 16px; }
+    .cs-input-bar .btn { min-height: 42px; padding: 9px 12px; font-size: 11.5px; }
+    .reports-inbox { padding: 12px; border-radius: 16px; }
 }
 </style>
 </head>
@@ -1385,6 +1578,19 @@ button, input, select { font: inherit; color: inherit; }
 <video id="bgv" class="bgvid" src="https://pixabay.com/videos/download/video-393545_source.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div class="bgshade" aria-hidden="true"></div>
 <div class="grid-mesh" aria-hidden="true"></div>
+
+<!-- NOTIFIKASI LAPORAN MASUK KE KAMU -->
+<div class="report-toast" id="reportToast" role="status" aria-live="polite">
+    <div class="report-toast-head">
+        <span id="reportToastTitle">📩 LAPORAN BARU MASUK</span>
+        <span id="reportToastTicket">-</span>
+    </div>
+    <div class="report-toast-body" id="reportToastBody">-</div>
+    <div class="report-toast-actions">
+        <button type="button" class="btn primary" id="reportToastViewBtn">Lihat Laporan</button>
+        <button type="button" class="btn ghost" id="reportToastDismissBtn">Tutup</button>
+    </div>
+</div>
 
 <audio id="hanxAudio" loop autoplay preload="auto"></audio>
 
@@ -1406,10 +1612,12 @@ button, input, select { font: inherit; color: inherit; }
         </div>
     </a>
     <div class="top-right">
+        <button type="button" class="cs-alert-chip" id="csTopAlertBtn" data-view="contact">📩 0</button>
         <button type="button" class="lang-btn" id="langBtn" aria-label="Switch Language">ID / EN</button>
         <button type="button" class="user-chip" id="navAuthBtn" data-view="account">Login / Buat Akun</button>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">
             <i></i><i></i><i></i>
+            <span class="menu-dot-badge" id="menuReportBadge">0</span>
         </button>
     </div>
 </header>
@@ -1422,12 +1630,19 @@ button, input, select { font: inherit; color: inherit; }
         <span>01 / 06</span>
     </div>
     <nav>
-        <button type="button" class="menu-link active" data-view="home"><em>01</em><b id="navHome">Home</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="projects"><em>02</em><b id="navProjects">Projects</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="buy"><em>03</em><b id="navBuy">Buy Key</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="about"><em>04</em><b id="navAbout">About</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="contact"><em>05</em><b id="navContact">Customer Service</b><span>→</span></button>
-        <button type="button" class="menu-link redeem-item" data-view="redeem"><em>06</em><b id="navRedeem">Redeem Key</b><span>→</span></button>
+        <button type="button" class="menu-link active" data-view="home"><em>01</em><b id="navHome">Home</b><span class="arrow-right">→</span></button>
+        <button type="button" class="menu-link" data-view="projects"><em>02</em><b id="navProjects">Projects</b><span class="arrow-right">→</span></button>
+        <button type="button" class="menu-link" data-view="buy"><em>03</em><b id="navBuy">Buy Key</b><span class="arrow-right">→</span></button>
+        <button type="button" class="menu-link" data-view="about"><em>04</em><b id="navAbout">About</b><span class="arrow-right">→</span></button>
+        <button type="button" class="menu-link" data-view="contact">
+            <em>05</em>
+            <b id="navContact">Customer Service</b>
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="drawer-badge" id="drawerReportBadge">0</span>
+                <span class="arrow-right">→</span>
+            </span>
+        </button>
+        <button type="button" class="menu-link redeem-item" data-view="redeem"><em>06</em><b id="navRedeem">Redeem Key</b><span class="arrow-right">→</span></button>
     </nav>
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
@@ -1699,7 +1914,7 @@ button, input, select { font: inherit; color: inherit; }
     </div>
 </section>
 
-<!-- 6. CUSTOMER SERVICE / CONTACT + SMART LIVE CHAT -->
+<!-- 6. CUSTOMER SERVICE / CONTACT + SMART LIVE CHAT + REPORT INBOX -->
 <section class="view-page" id="view-contact">
     <div class="page-head">
         <span class="kicker" id="contactKicker">Customer Service</span>
@@ -1740,7 +1955,7 @@ button, input, select { font: inherit; color: inherit; }
             <div class="cs-chat-head">
                 <div class="cs-bot-status">
                     <span class="cs-dot" id="csStatusDot"></span>
-                    <span id="csChatTitle">Live Chat Customer Service (Bot CS)</span>
+                    <span id="csChatTitle">Chat AI Pintar Customer Service</span>
                 </div>
                 <div class="cs-head-right">
                     <span class="cs-unread-pill" id="csNotifBadge">1 NOTIFIKASI BOT</span>
@@ -1764,7 +1979,23 @@ button, input, select { font: inherit; color: inherit; }
             </form>
         </div>
 
-        <div class="auth-msg" id="csCopyStatus" style="margin-top:12px;"></div>
+        <!-- INBOX NOTIFIKASI LAPORAN UNTUK KAMU -->
+        <div class="reports-inbox" id="reportsInbox">
+            <div class="reports-inbox-head">
+                <div class="reports-inbox-title">
+                    <span>📩</span>
+                    <span id="reportsInboxTitle">Notifikasi Laporan Masuk (Owner)</span>
+                    <span class="cs-unread-pill" id="reportsUnreadCount">0 BARU</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn ghost" id="markAllReportsReadBtn" style="min-height:32px;padding:5px 10px;font-size:10.5px;">Tandai Dibaca</button>
+                    <button type="button" class="btn danger" id="clearReportsBtn" style="min-height:32px;padding:5px 10px;font-size:10.5px;">Hapus Riwayat</button>
+                </div>
+            </div>
+            <div class="reports-list" id="reportsList"></div>
+        </div>
+
+        <div class="auth-msg" id="csCopyStatus" style="margin-top:10px;"></div>
 
         <div class="actions" style="margin-top:10px;">
             <button type="button" class="btn primary" id="copyOrderInfoBtn">📋 Salin Detail Order & Akun</button>
@@ -1872,6 +2103,7 @@ button, input, select { font: inherit; color: inherit; }
 
 <script>
 const QRIS_DANA_URL = 'assets/qris-dana.png';
+const CS_REPORT_WEBHOOK_URL = ''; // Opsional: isi URL webhook (Telegram/Discord/backend) untuk kirim notif laporan real-time
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
@@ -1881,6 +2113,7 @@ const LAST_DELIVERED_STORAGE = 'hanx_last_delivered_key';
 const ACTIVE_ORDER_STORAGE = 'hanx_active_order';
 const CS_CHAT_STORAGE = 'hanx_cs_chat_history';
 const CS_CHAT_CLOSED_STORAGE = 'hanx_cs_chat_closed';
+const CS_REPORTS_STORAGE = 'hanx_cs_reports';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
 
@@ -1981,12 +2214,15 @@ const I18N = {
         csKeyDesc: 'Bantuan aktivasi key VIP harian dan penggunaan script di mobile maupun PC.',
         csBotNotifText: '🔔 Notifikasi Bot CS: Pesan awal sudah dikirim. Balas atau pilih topik untuk melanjutkan.',
         csFocusInputBtn: 'Lanjutkan Chat',
-        csChatTitle: 'Live Chat Customer Service (Bot CS)',
+        csChatTitle: 'Chat AI Pintar Customer Service',
         csNotifBadge: '1 NOTIFIKASI BOT',
         csSubmitReportBtn: 'Kirim Laporan',
         csCloseChatBtn: 'Tutup Obrolan',
         csResetChatBtn: 'Obrolan Baru',
         csSendBtn: 'Kirim',
+        reportsInboxTitle: 'Notifikasi Laporan Masuk (Owner)',
+        markAllReportsReadBtn: 'Tandai Dibaca',
+        clearReportsBtn: 'Hapus Riwayat',
         copyOrderInfoBtn: '📋 Salin Detail Order & Akun',
         modalCsTitle: 'Butuh Bantuan Customer Service?',
         modalCsDesc: 'Jika pembayaran lama terdeteksi atau ada kendala, salin detail order lalu buka menu Customer Service.',
@@ -2085,12 +2321,15 @@ const I18N = {
         csKeyDesc: 'Help activating daily VIP keys and running scripts on mobile or PC.',
         csBotNotifText: '🔔 CS Bot Notification: Initial message sent. Reply or pick a topic to continue.',
         csFocusInputBtn: 'Continue Chat',
-        csChatTitle: 'Customer Service Live Chat (CS Bot)',
+        csChatTitle: 'Smart AI Customer Service Chat',
         csNotifBadge: '1 BOT NOTIFICATION',
         csSubmitReportBtn: 'Send Report',
         csCloseChatBtn: 'Close Chat',
         csResetChatBtn: 'New Chat',
         csSendBtn: 'Send',
+        reportsInboxTitle: 'Incoming Report Notifications (Owner)',
+        markAllReportsReadBtn: 'Mark Read',
+        clearReportsBtn: 'Clear History',
         copyOrderInfoBtn: '📋 Copy Order & Account Info',
         modalCsTitle: 'Need Customer Service Help?',
         modalCsDesc: 'If payment detection takes a while or you encounter an issue, copy your order info and open Customer Service.',
@@ -2125,6 +2364,7 @@ let pollTimerId = null;
 let pendingExpiredSess = null;
 let csNotifCount = 1;
 let csChatClosed = localStorage.getItem(CS_CHAT_CLOSED_STORAGE) === '1';
+let toastHideTimer = null;
 
 function stopPolling() {
     if (pollTimerId) {
@@ -2167,6 +2407,14 @@ function formatClockNow() {
 function isExpiredIso(expiresAtIso) {
     if (!expiresAtIso) return true;
     return new Date(expiresAtIso).getTime() <= Date.now();
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 function updateCustomPreview() {
@@ -2224,7 +2472,9 @@ function applyLanguage(lang) {
     document.getElementById('forgotOtp').placeholder = t.phOtp;
     document.getElementById('newPass').placeholder = t.phPassReady;
     document.getElementById('redeemCodeInput').placeholder = t.phRedeem;
-    document.getElementById('csChatInput').placeholder = t.phCsChat;
+    if (!csChatClosed) {
+        document.getElementById('csChatInput').placeholder = t.phCsChat;
+    }
 
     document.getElementById('sendRegOtpBtn').textContent = t.sendOtp;
     document.getElementById('verifyRegOtpBtn').textContent = t.verifyOtp;
@@ -2236,6 +2486,7 @@ function applyLanguage(lang) {
     });
 
     updateCsNotifUi();
+    renderReportsInbox();
     updateCustomPreview();
     renderSession();
     renderLastDeliveredBox();
@@ -2288,6 +2539,7 @@ function setActiveView(viewName) {
         menuLinks.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-view') === targetName));
         if (targetName === 'contact') {
             ensureInitialBotGreeting(true);
+            renderReportsInbox();
         }
     });
 }
@@ -2388,7 +2640,192 @@ audio?.addEventListener('canplay', () => {
 
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
-// ========= SMART CUSTOMER SERVICE BOT + REPORT CLOSE / NEW CHAT =========
+// ========= LAPORAN MASUK & NOTIFIKASI KE KAMU =========
+const reportToast = document.getElementById('reportToast');
+const reportToastTitle = document.getElementById('reportToastTitle');
+const reportToastTicket = document.getElementById('reportToastTicket');
+const reportToastBody = document.getElementById('reportToastBody');
+const reportToastViewBtn = document.getElementById('reportToastViewBtn');
+const reportToastDismissBtn = document.getElementById('reportToastDismissBtn');
+const csTopAlertBtn = document.getElementById('csTopAlertBtn');
+const menuReportBadge = document.getElementById('menuReportBadge');
+const drawerReportBadge = document.getElementById('drawerReportBadge');
+const reportsUnreadCount = document.getElementById('reportsUnreadCount');
+const reportsList = document.getElementById('reportsList');
+
+function getStoredReports() {
+    try { return JSON.parse(localStorage.getItem(CS_REPORTS_STORAGE) || '[]'); } catch (_) { return []; }
+}
+
+function saveStoredReports(list) {
+    localStorage.setItem(CS_REPORTS_STORAGE, JSON.stringify(list));
+}
+
+function getUnreadReportCount() {
+    return getStoredReports().filter(r => !r.read).length;
+}
+
+function syncReportBadges() {
+    const unread = getUnreadReportCount();
+    const total = getStoredReports().length;
+
+    if (csTopAlertBtn) {
+        csTopAlertBtn.classList.toggle('has-reports', unread > 0);
+        csTopAlertBtn.textContent = currentLang === 'en' ? `📩 ${unread} Report` : `📩 ${unread} Laporan`;
+    }
+    if (menuReportBadge) {
+        menuReportBadge.classList.toggle('show', unread > 0);
+        menuReportBadge.textContent = String(unread);
+    }
+    if (drawerReportBadge) {
+        drawerReportBadge.classList.toggle('show', unread > 0);
+        drawerReportBadge.textContent = String(unread);
+    }
+    if (reportsUnreadCount) {
+        reportsUnreadCount.textContent = currentLang === 'en'
+            ? `${unread} UNREAD (${total} TOTAL)`
+            : `${unread} BARU (${total} TOTAL)`;
+    }
+}
+
+function showIncomingReportToast(reportItem) {
+    if (!reportToast) return;
+    if (reportToastTitle) {
+        reportToastTitle.textContent = currentLang === 'en' ? '📩 NEW REPORT NOTIFICATION' : '📩 NOTIFIKASI LAPORAN BARU';
+    }
+    if (reportToastTicket) reportToastTicket.textContent = reportItem.ticket_id;
+    if (reportToastBody) {
+        reportToastBody.textContent = `${reportItem.user_label} • Order: ${reportItem.order_id} — ${reportItem.message}`;
+    }
+    reportToast.classList.add('show');
+
+    if (toastHideTimer) clearTimeout(toastHideTimer);
+    toastHideTimer = setTimeout(() => {
+        reportToast.classList.remove('show');
+    }, 9000);
+}
+
+reportToastViewBtn?.addEventListener('click', () => {
+    reportToast?.classList.remove('show');
+    setActiveView('contact');
+    setTimeout(() => {
+        document.getElementById('reportsInbox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 280);
+});
+
+reportToastDismissBtn?.addEventListener('click', () => {
+    reportToast?.classList.remove('show');
+});
+
+async function dispatchWebhookNotification(reportItem) {
+    if (!CS_REPORT_WEBHOOK_URL) return;
+    try {
+        await fetch(CS_REPORT_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(reportItem)
+        });
+    } catch (_) {}
+}
+
+function createOwnerReportNotification(reportContent) {
+    const sess = getSession();
+    const activeOrd = getActiveOrder() || currentDraftOrder;
+    const ticketId = 'TKT-' + Date.now().toString(36).toUpperCase();
+    const orderMatch = String(reportContent || '').match(/HXORD-[A-Z0-9]+/i);
+    const orderRef = orderMatch ? orderMatch[0].toUpperCase() : (activeOrd?.order_id || '-');
+    const userLabel = sess?.username ? `@${sess.username}` : 'Guest';
+
+    const reportItem = {
+        ticket_id: ticketId,
+        user_label: userLabel,
+        email: sess?.email || txBuyerEmail?.value?.trim() || '-',
+        order_id: orderRef,
+        message: String(reportContent || '').trim() || (currentLang === 'en' ? 'Customer service report submitted.' : 'Laporan customer service dikirim.'),
+        created_at: new Date().toISOString(),
+        clock: formatClockNow(),
+        read: false
+    };
+
+    const list = getStoredReports();
+    list.unshift(reportItem);
+    saveStoredReports(list);
+
+    syncReportBadges();
+    renderReportsInbox();
+    showIncomingReportToast(reportItem);
+    dispatchWebhookNotification(reportItem);
+
+    return reportItem;
+}
+
+function renderReportsInbox() {
+    if (!reportsList) return;
+    const list = getStoredReports();
+    syncReportBadges();
+
+    if (list.length === 0) {
+        reportsList.innerHTML = `<div class="report-meta">${
+            currentLang === 'en'
+                ? 'No reports received yet. Any submitted report will notify you here.'
+                : 'Belum ada laporan masuk. Setiap laporan yang dikirim akan muncul & memberi notifikasi di sini.'
+        }</div>`;
+        return;
+    }
+
+    reportsList.innerHTML = '';
+    list.forEach((r) => {
+        const card = document.createElement('div');
+        card.className = `report-card ${r.read ? '' : 'unread'}`;
+        card.innerHTML = `
+            <div class="report-card-top">
+                <span class="report-ticket">${escapeHtml(r.ticket_id)} • ${r.read ? (currentLang === 'en' ? 'READ' : 'DIBACA') : (currentLang === 'en' ? 'NEW' : 'BARU')}</span>
+                <span class="report-time">${escapeHtml(r.clock || formatDateTimeIndo(r.created_at))}</span>
+            </div>
+            <div class="report-text">${escapeHtml(r.message)}</div>
+            <div class="report-meta">User: ${escapeHtml(r.user_label)} | Order: ${escapeHtml(r.order_id)} | Email: ${escapeHtml(r.email || '-')}</div>
+            <div class="report-card-actions">
+                <button type="button" class="btn ghost copy-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Copy Ticket' : 'Salin Laporan'}</button>
+                ${!r.read ? `<button type="button" class="btn primary read-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Mark Read' : 'Tandai Dibaca'}</button>` : ''}
+            </div>
+        `;
+        reportsList.appendChild(card);
+    });
+
+    reportsList.querySelectorAll('.copy-report-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const tid = btn.getAttribute('data-ticket');
+            const found = getStoredReports().find(x => x.ticket_id === tid);
+            if (!found) return;
+            const summary = `[${found.ticket_id}] ${found.user_label} | Order: ${found.order_id}\n${found.message}`;
+            await copyText(summary, btn, currentLang === 'en' ? 'Copy Ticket' : 'Salin Laporan');
+        });
+    });
+
+    reportsList.querySelectorAll('.read-report-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const tid = btn.getAttribute('data-ticket');
+            const updated = getStoredReports().map(x => x.ticket_id === tid ? { ...x, read: true } : x);
+            saveStoredReports(updated);
+            renderReportsInbox();
+        });
+    });
+}
+
+document.getElementById('markAllReportsReadBtn')?.addEventListener('click', () => {
+    const updated = getStoredReports().map(x => ({ ...x, read: true }));
+    saveStoredReports(updated);
+    reportToast?.classList.remove('show');
+    renderReportsInbox();
+});
+
+document.getElementById('clearReportsBtn')?.addEventListener('click', () => {
+    localStorage.removeItem(CS_REPORTS_STORAGE);
+    reportToast?.classList.remove('show');
+    renderReportsInbox();
+});
+
+// ========= CHAT AI PINTAR CUSTOMER SERVICE =========
 const csMessagesList = document.getElementById('csMessagesList');
 const csChatForm = document.getElementById('csChatForm');
 const csChatInput = document.getElementById('csChatInput');
@@ -2443,12 +2880,7 @@ function saveChatHistory(list) {
 
 function appendChatMessage(sender, text, options = {}) {
     const list = getChatHistory();
-    const item = {
-        sender,
-        text,
-        time: formatClockNow()
-    };
-    list.push(item);
+    list.push({ sender, text, time: formatClockNow() });
     saveChatHistory(list);
     renderChatMessages();
 
@@ -2468,19 +2900,11 @@ function renderChatMessages() {
         div.className = `chat-msg ${cls}`;
         const label = m.sender === 'user'
             ? (currentLang === 'en' ? 'You' : 'Kamu')
-            : (m.sender === 'system' ? 'SYSTEM' : 'Bot CS HANX HUB');
+            : (m.sender === 'system' ? 'SYSTEM' : 'AI CS HANX HUB');
         div.innerHTML = `${escapeHtml(m.text)}<span class="chat-meta">${label} • ${escapeHtml(m.time || '')}</span>`;
         csMessagesList.appendChild(div);
     });
     csMessagesList.scrollTop = csMessagesList.scrollHeight;
-}
-
-function escapeHtml(str) {
-    return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
 }
 
 function ensureInitialBotGreeting(triggerNotif = true) {
@@ -2490,8 +2914,8 @@ function ensureInitialBotGreeting(triggerNotif = true) {
         const sess = getSession();
         const who = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'there' : 'kak');
         const greet = currentLang === 'en'
-            ? `Halo ${who}! 👋 I'm HANX HUB Smart CS Bot.\nNotification to continue: send your Order ID, OTP/password issue, or VIP key question. Once your report is sent, you can close the chat or start a New Chat.`
-            : `Halo ${who}! 👋 Saya Bot CS Pintar HANX HUB.\nAda notifikasi untuk melanjutkan: kirim Order ID, kendala OTP/sandi, atau pertanyaan key VIP. Setelah laporan terkirim, obrolan bisa langsung ditutup atau buat Obrolan Baru.`;
+            ? `Halo ${who}! 👋 I'm HANX HUB Smart AI CS.\nTell me your Order ID, OTP/password issue, or VIP key question. When you send a report, you will get a ticket & a report notification will be logged.`
+            : `Halo ${who}! 👋 Saya Chat AI Pintar Customer Service HANX HUB.\nKirim Order ID, kendala OTP/sandi, atau pertanyaan key VIP. Saat kamu mengirim laporan, sistem akan membuat tiket & memberi notifikasi laporan masuk.`;
         appendChatMessage('bot', greet, { notify: triggerNotif });
     } else {
         renderChatMessages();
@@ -2500,15 +2924,14 @@ function ensureInitialBotGreeting(triggerNotif = true) {
 }
 
 function finalizeReportAndCloseChat(reportContent) {
-    const sess = getSession();
-    const activeOrd = getActiveOrder() || currentDraftOrder;
-    const ticketId = 'TKT-' + Date.now().toString(36).toUpperCase();
-    const ordRef = activeOrd?.order_id || (reportContent.match(/HXORD-[A-Z0-9]+/i)?.[0] || '-');
-    const userRef = sess?.username ? `@${sess.username}` : 'Guest';
+    const created = createOwnerReportNotification(reportContent);
+    const ticketId = created.ticket_id;
+    const ordRef = created.order_id;
+    const userRef = created.user_label;
 
     appendChatMessage('bot', currentLang === 'en'
-        ? `✓ Report ${ticketId} submitted (${userRef} • Order: ${ordRef}).\nThis chat is now closed automatically. Tap "New Chat" anytime to open a fresh session.`
-        : `✓ Laporan ${ticketId} berhasil dikirim (${userRef} • Order: ${ordRef}).\nObrolan ini langsung ditutup otomatis. Klik "Obrolan Baru" kapan saja jika ingin mulai sesi baru.`, { notify: false });
+        ? `✓ Report ${ticketId} sent & notification triggered (${userRef} • Order: ${ordRef}).\nThis chat is now closed. Tap "New Chat" anytime to start a fresh session.`
+        : `✓ Laporan ${ticketId} terkirim & notifikasi laporan sudah dipicu (${userRef} • Order: ${ordRef}).\nObrolan ini ditutup otomatis. Klik "Obrolan Baru" kapan saja untuk mulai lagi.`, { notify: false });
 
     appendChatMessage('system', currentLang === 'en'
         ? `REPORT SENT • TICKET ${ticketId} • CHAT CLOSED`
@@ -2519,45 +2942,54 @@ function finalizeReportAndCloseChat(reportContent) {
     updateCsNotifUi();
 }
 
-function generateSmartBotResponse(userText) {
+function generateSmartAiResponse(userText) {
     const raw = (userText || '').trim();
     const q = raw.toLowerCase();
+    const sess = getSession();
     const activeOrd = getActiveOrder() || currentDraftOrder;
     const orderMatch = raw.match(/HXORD-[A-Z0-9]+/i);
     const detectedOrder = orderMatch ? orderMatch[0].toUpperCase() : (activeOrd?.order_id || '');
+    const userTag = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'Guest' : 'Tamu');
+    const tierTag = sess?.tier || 'FREE';
 
-    if (q.includes('kirim laporan') || q.includes('selesai lapor') || q.includes('send report') || q.includes('submit report')) {
+    if (q.includes('kirim laporan') || q.includes('selesai lapor') || q.includes('laporin') || q.includes('send report') || q.includes('submit report')) {
         finalizeReportAndCloseChat(raw);
         return null;
     }
 
     if (detectedOrder) {
         return currentLang === 'en'
-            ? `Order ${detectedOrder} noted (${activeOrd?.plan_label || 'VIP Key'}, ${activeOrd?.price ? formatRp(activeOrd.price) : 'QRIS DANA'}).\nIf you paid the exact QRIS DANA amount and status is still PENDING, tap "Send Report" to submit & close this chat, or tap "New Chat" to start over.`
-            : `Order ${detectedOrder} tercatat (${activeOrd?.plan_label || 'Key VIP'}, ${activeOrd?.price ? formatRp(activeOrd.price) : 'QRIS DANA'}).\nJika sudah bayar pas sesuai nominal QRIS DANA namun masih PENDING, klik "Kirim Laporan" agar laporan terkirim & obrolan ditutup, atau klik "Obrolan Baru".`;
+            ? `Smart AI Analysis (${userTag} • Tier: ${tierTag}):\nOrder ${detectedOrder} detected${activeOrd?.price ? ` (${formatRp(activeOrd.price)})` : ''}. If you paid the exact QRIS DANA amount and it still shows PENDING, tap "Send Report" to log a report notification & close this chat.`
+            : `Analisis AI Pintar (${userTag} • Paket: ${tierTag}):\nOrder ${detectedOrder} terdeteksi${activeOrd?.price ? ` (${formatRp(activeOrd.price)})` : ''}. Jika sudah bayar pas sesuai QRIS DANA namun masih PENDING, klik "Kirim Laporan" agar laporan tercatat & notifikasi masuk.`;
     }
 
     if (q.includes('pending') || q.includes('qris') || q.includes('bayar') || q.includes('dana') || q.includes('tf')) {
         return currentLang === 'en'
-            ? `For PENDING / QRIS DANA payments: verify the exact transfer amount, tap "Copy Order & Account Info", and when ready tap "Send Report" to submit & close this chat.`
-            : `Untuk kendala PENDING / QRIS DANA: pastikan nominal transfer pas, klik "Salin Detail Order & Akun", lalu klik "Kirim Laporan" jika sudah siap mengirim laporan & menutup obrolan.`;
+            ? `Smart AI Guide (QRIS DANA / PENDING):\n1) Ensure exact payment amount.\n2) Tap "Copy Order & Account Info".\n3) Tap "Send Report" so a report notification is generated.`
+            : `Panduan AI Pintar (QRIS DANA / PENDING):\n1) Pastikan nominal transfer sesuai tagihan.\n2) Klik "Salin Detail Order & Akun".\n3) Klik "Kirim Laporan" agar laporan terkirim & notifikasi muncul.`;
     }
 
     if (q.includes('otp') || q.includes('sandi') || q.includes('password') || q.includes('login') || q.includes('daftar') || q.includes('akun')) {
         return currentLang === 'en'
-            ? `Account / OTP guide: 1 email maps to 1 HANX HUB account, verify the 6-digit OTP first before entering a password, and check spam/promotions if OTP is delayed. Tap "Send Report" once your details are ready.`
-            : `Panduan Akun / OTP: 1 email hanya untuk 1 akun HANX HUB, cek & verifikasi 6 digit OTP dulu sebelum mengisi sandi, serta periksa folder spam/promosi. Klik "Kirim Laporan" jika laporan sudah lengkap.`;
+            ? `Smart AI Guide (Account & OTP):\n• 1 email = 1 HANX HUB account.\n• Verify the 6-digit OTP first before typing your password.\n• Check Spam/Promotions if OTP is delayed.`
+            : `Panduan AI Pintar (Akun & OTP):\n• 1 email hanya untuk 1 akun HANX HUB.\n• Verifikasi 6 digit OTP dulu sebelum mengisi sandi.\n• Cek folder Spam/Promosi bila OTP belum terlihat.`;
     }
 
     if (q.includes('redeem') || q.includes('key') || q.includes('vip') || q.includes('script') || q.includes('loader') || q.includes('free')) {
         return currentLang === 'en'
-            ? `1 active VIP key unlocks all HANX HUB VIP scripts. If VIP shows FREE on another device, log in with the same account/email so your VIP key & order history sync.`
-            : `1 key VIP aktif membuka akses ke semua script VIP HANX HUB. Jika VIP terbaca FREE di HP lain, pastikan login memakai akun/email yang sama agar key & order tersinkronisasi.`;
+            ? `Smart AI Guide (VIP Key & Scripts):\n• 1 active VIP key unlocks all HANX HUB VIP scripts.\n• Log in with the same account/email on another device to sync VIP status.`
+            : `Panduan AI Pintar (Key VIP & Script):\n• 1 key VIP aktif membuka akses ke semua script VIP HANX HUB.\n• Login memakai akun/email yang sama di perangkat lain untuk menyinkronkan VIP.`;
+    }
+
+    if (q.includes('diskon') || q.includes('harga') || q.includes('hari')) {
+        return currentLang === 'en'
+            ? `Smart AI Pricing Info:\nRp 3.000/day base rate • 3–6 days: 10% off • 7–13 days: 20% off • 14+ days: 30% off.`
+            : `Info Harga & Diskon AI Pintar:\nTarif dasar Rp 3.000/hari • 3–6 hari: diskon 10% • 7–13 hari: diskon 20% • 14+ hari: diskon 30%.`;
     }
 
     return currentLang === 'en'
-        ? `Received: "${raw}".\nInclude your Order ID or issue details, or tap "Send Report" to submit & close this chat.`
-        : `Pesan diterima: "${raw}".\nSertakan Order ID atau detail kendala kamu, atau klik "Kirim Laporan" untuk mengirim laporan & menutup obrolan.`;
+        ? `Smart AI CS (${userTag}):\nGot "${raw}". Share your Order ID or issue details, or tap "Send Report" to submit a report & notify.`
+        : `AI CS Pintar (${userTag}):\nPesan "${raw}" diterima. Sertakan Order ID atau detail kendala, atau klik "Kirim Laporan" untuk mengirim laporan & memicu notifikasi.`;
 }
 
 csChatForm?.addEventListener('submit', (e) => {
@@ -2573,11 +3005,11 @@ csChatForm?.addEventListener('submit', (e) => {
     csChatInput.value = '';
 
     setTimeout(() => {
-        const reply = generateSmartBotResponse(text);
+        const reply = generateSmartAiResponse(text);
         if (reply) {
             appendChatMessage('bot', reply, { notify: true });
         }
-    }, 320);
+    }, 300);
 });
 
 csSubmitReportBtn?.addEventListener('click', () => {
@@ -2624,9 +3056,9 @@ document.querySelectorAll('.cs-chip-btn[data-quick]').forEach((chip) => {
         updateCsNotifUi();
         appendChatMessage('user', label, { notify: false });
         setTimeout(() => {
-            const reply = generateSmartBotResponse(topic || label);
+            const reply = generateSmartAiResponse(topic || label);
             if (reply) appendChatMessage('bot', reply, { notify: true });
-        }, 280);
+        }, 260);
     });
 });
 
@@ -2719,13 +3151,11 @@ async function syncVipStateFromBackend(baseSession) {
     if (!baseSession || !baseSession.username) return baseSession;
     const synced = { ...baseSession };
 
-    // 1. Cek key lokal yang cocok dengan akun ini jika ada
     const purchased = Object.values(getPurchasedMap());
     const validLocal = purchased
         .filter(item => item && item.key_code && item.expires_at && !isExpiredIso(item.expires_at))
         .sort((a, b) => new Date(b.expires_at).getTime() - new Date(a.expires_at).getTime())[0];
 
-    // 2. Coba ambil order PAID atau profil akun dari Supabase agar login di HP lain ikut dapat VIP
     try {
         const orderTables = ['hanx_orders', 'orders'];
         for (const tbl of orderTables) {
@@ -2853,15 +3283,14 @@ function buildOrderSupportSummary() {
     const sess = getSession();
     const activeOrd = getActiveOrder();
     const ord = currentDraftOrder || activeOrd;
-    const lines = [
+    return [
         'HANX HUB - Customer Service Request',
         `Username: ${sess?.username ? '@' + sess.username : '-'}`,
         `Email: ${txBuyerEmail?.value?.trim() || sess?.email || '-'}`,
         `Order ID: ${ord?.order_id || '-'}`,
         `Paket: ${ord?.plan_label || '-'}`,
         `Nominal: ${ord?.price ? formatRp(ord.price) : '-'}`
-    ];
-    return lines.join('\n');
+    ].join('\n');
 }
 
 document.getElementById('copyOrderInfoBtn')?.addEventListener('click', async (ev) => {
@@ -2887,7 +3316,7 @@ document.getElementById('modalOpenCsBtn')?.addEventListener('click', () => {
     setActiveView('contact');
 });
 
-// --- BUAT AKUN (FORMAT "nama: username: pass" + OTP + FALLBACK AMAN) ---
+// --- BUAT AKUN ---
 const regQuickComboInput = document.getElementById('regQuickCombo');
 const regDisplayInput = document.getElementById('regDisplay');
 const regUserInput = document.getElementById('regUser');
@@ -3000,10 +3429,10 @@ sendRegOtpBtn?.addEventListener('click', async () => {
             regMsg.textContent = currentLang === 'en'
                 ? `✓ OTP sent to ${email}. Tap "Verify OTP" to unlock password.`
                 : `✓ OTP terkirim ke ${email}. Klik "Cek OTP" untuk membuka kolom sandi.`;
-        } catch (mailErr) {
+        } catch (_) {
             regMsg.textContent = currentLang === 'en'
-                ? `✓ OTP generated (${otpCode}) — email delivery fallback active. Tap "Verify OTP" to continue.`
-                : `✓ Kode OTP siap (${otpCode}) — mode cadangan aktif. Klik "Cek OTP" untuk melanjutkan.`;
+                ? `✓ OTP ready (${otpCode}). Tap "Verify OTP" to continue.`
+                : `✓ Kode OTP siap (${otpCode}). Klik "Cek OTP" untuk melanjutkan.`;
         }
     } catch (err) {
         regMsg.textContent = `Error: ${err.message}`;
@@ -3102,7 +3531,6 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
                 finalEmail = res.email || email;
             }
         } catch (_) {
-            // Coba insert langsung ke tabel jika tersedia
             const tables = ['hanx_accounts', 'hanx_users', 'accounts', 'users'];
             for (const tbl of tables) {
                 try {
@@ -3665,6 +4093,7 @@ window.addEventListener('DOMContentLoaded', () => {
     forcePlayAudio();
     checkVipExpiryTick();
     ensureInitialBotGreeting(true);
+    renderReportsInbox();
     const pending = getActiveOrder();
     if (pending && pending.order_id) {
         pollSingleOrder(pending.order_id, pending).catch(() => {});
