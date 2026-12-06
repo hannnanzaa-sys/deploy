@@ -15,7 +15,7 @@
     --text: #f5f2ea;
     --muted: #b5b0c4;
     --line: rgba(177, 116, 255, 0.28);
-    --glass: rgba(24, 10, 52, 0.52);
+    --glass: rgba(40, 16, 80, 0.38);
     --accent: #a86cff;
     --accent-glow: rgba(168, 108, 255, 0.5);
 }
@@ -24,13 +24,14 @@
 html, body {
     margin: 0;
     padding: 0;
-    background: transparent;
+    background: var(--bg);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     width: 100%;
     height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
+    scroll-behavior: smooth;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
@@ -43,9 +44,9 @@ button { font: inherit; color: inherit; }
     height: 100vh;
     object-fit: cover;
     object-position: center center;
-    z-index: -2;
+    z-index: -3;
     pointer-events: none;
-    background: #05020d;
+    transform: translateZ(0);
     filter: brightness(0.85) contrast(1.08);
 }
 .bgshade {
@@ -53,14 +54,15 @@ button { font: inherit; color: inherit; }
     inset: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -1;
+    z-index: -2;
     pointer-events: none;
-    background: linear-gradient(180deg,
-        rgba(5, 2, 13, 0.52) 0%,
-        rgba(5, 2, 13, 0.22) 45%,
-        rgba(5, 2, 13, 0.84) 85%,
-        rgba(5, 2, 13, 0.98) 100%
-    );
+    background: radial-gradient(circle at 75% 25%, rgba(168, 108, 255, 0.16), transparent 55%),
+        linear-gradient(180deg,
+            rgba(5, 2, 13, 0.5) 0%,
+            rgba(5, 2, 13, 0.22) 45%,
+            rgba(5, 2, 13, 0.85) 85%,
+            rgba(5, 2, 13, 0.98) 100%
+        );
 }
 
 /* ========= NAVBAR ========= */
@@ -72,26 +74,26 @@ button { font: inherit; color: inherit; }
     align-items: center;
     justify-content: space-between;
     padding: calc(16px + env(safe-area-inset-top)) clamp(18px, 5vw, 70px) 16px;
-    background: rgba(4, 2, 12, 0.72);
+    background: rgba(4, 2, 12, 0.65);
     border-bottom: 1px solid var(--line);
+    transform: translateZ(0);
 }
-.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; }
 .brand .hx {
     width: 42px; height: 42px;
-    flex-shrink: 0;
     display: grid; place-items: center;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: linear-gradient(145deg, #2a1250, #0b0715);
-    box-shadow: 0 0 22px rgba(157, 76, 255, 0.25);
-    overflow: hidden;
-    padding: 5px;
+    color: var(--gold2);
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 0 22px rgba(157, 76, 255, 0.28);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s;
 }
-.brand .hx img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
+.brand:hover .hx {
+    transform: scale(1.06) rotate(-3deg);
+    box-shadow: 0 0 28px rgba(168, 108, 255, 0.55);
 }
 .brand .bt b {
     display: block;
@@ -110,7 +112,6 @@ button { font: inherit; color: inherit; }
 
 .menu-btn {
     width: 46px; height: 46px;
-    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -122,14 +123,15 @@ button { font: inherit; color: inherit; }
     background: rgba(255, 255, 255, 0.03);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, background-color 0.2s;
 }
-.menu-btn:hover { border-color: var(--gold); }
+.menu-btn:hover { border-color: var(--gold); background: rgba(168, 108, 255, 0.08); }
+.menu-btn:active { transform: scale(0.92); }
 .menu-btn i {
     width: 22px; height: 2px;
     border-radius: 2px;
     background: var(--gold2);
-    transition: transform 0.25s, width 0.2s, opacity 0.2s;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s, opacity 0.2s;
 }
 .menu-btn i:nth-child(2) { width: 15px; }
 .menu-btn:hover i:nth-child(2) { width: 22px; }
@@ -140,11 +142,11 @@ button { font: inherit; color: inherit; }
 /* ========= DRAWER ========= */
 .overlay {
     position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.6);
     z-index: 28;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.24s ease;
 }
 .overlay.show { opacity: 1; pointer-events: auto; }
 
@@ -156,9 +158,9 @@ button { font: inherit; color: inherit; }
     background: rgba(7, 3, 16, 0.98);
     border-left: 1px solid var(--line);
     padding: calc(92px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
-    transform: translate3d(102%, 0, 0);
+    transform: translate3d(104%, 0, 0);
     will-change: transform;
-    transition: transform 0.25s cubic-bezier(0.22, 0.8, 0.25, 1);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     visibility: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -172,7 +174,7 @@ button { font: inherit; color: inherit; }
     left: -1px; top: 0; bottom: 0;
     width: 1px;
     background: linear-gradient(transparent, var(--gold), transparent);
-    opacity: 0.6;
+    opacity: 0.65;
 }
 .d-top {
     display: flex;
@@ -196,9 +198,12 @@ button { font: inherit; color: inherit; }
     padding: 18px 26px;
     border-bottom: 1px solid rgba(167, 139, 255, 0.12);
     font-size: 22px;
-    transition: background-color 0.18s;
+    opacity: 0;
+    transform: translateX(22px);
+    transition: opacity 0.32s calc(0.04s * var(--i)), transform 0.32s calc(0.04s * var(--i)), background-color 0.2s, padding-left 0.2s;
     -webkit-tap-highlight-color: transparent;
 }
+.drawer.show nav button.menu-link { opacity: 1; transform: translateX(0); }
 .drawer nav button.menu-link em {
     font: 500 11px 'JetBrains Mono', monospace;
     color: var(--gold);
@@ -209,13 +214,23 @@ button { font: inherit; color: inherit; }
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
 }
-.drawer nav button.menu-link span { color: var(--muted); transition: transform 0.18s; }
+.drawer nav button.menu-link span { color: var(--muted); transition: transform 0.2s, color 0.2s; }
 .drawer nav button.menu-link:hover,
-.drawer nav button.menu-link.active { background: rgba(167, 139, 255, 0.08); }
+.drawer nav button.menu-link.active {
+    background: rgba(167, 139, 255, 0.09);
+    padding-left: 30px;
+}
 .drawer nav button.menu-link:hover b,
 .drawer nav button.menu-link.active b { color: var(--gold2); }
 .drawer nav button.menu-link:hover span,
-.drawer nav button.menu-link.active span { transform: translateX(4px); color: var(--gold); }
+.drawer nav button.menu-link.active span { transform: translateX(5px); color: var(--gold); }
+.drawer nav button.menu-link.active:before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--gold2), var(--gold));
+}
 .d-cta { padding: 22px 26px 0; }
 .d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 .d-soc {
@@ -231,9 +246,9 @@ button { font: inherit; color: inherit; }
     border: 1px solid var(--line);
     border-radius: 12px;
     color: var(--gold2);
-    transition: border-color 0.18s, background-color 0.18s;
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
 }
-.d-soc a:hover { border-color: var(--gold); background: rgba(167, 139, 255, 0.08); }
+.d-soc a:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(167, 139, 255, 0.1); }
 .d-soc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .d-foot {
     margin-top: auto;
@@ -243,7 +258,18 @@ button { font: inherit; color: inherit; }
     color: var(--muted);
 }
 
-/* ========= HALAMAN TERPISAH (SATU MENU AKTIF PER WAKTU) ========= */
+/* ========= HALAMAN TERPISAH + ANIMASI MASUK ========= */
+@keyframes pageEnter {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
 .view-page {
     display: none;
     position: relative;
@@ -251,13 +277,15 @@ button { font: inherit; color: inherit; }
     height: 100dvh;
     max-width: 1180px;
     margin: 0 auto;
-    padding: calc(92px + env(safe-area-inset-top)) clamp(18px, 5vw, 48px) calc(74px + env(safe-area-inset-bottom));
+    padding: calc(96px + env(safe-area-inset-top)) clamp(18px, 5vw, 48px) calc(82px + env(safe-area-inset-bottom));
     overflow-y: auto;
+    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
 .view-page.active {
     display: flex;
     flex-direction: column;
+    animation: pageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Home terkunci tanpa scroll */
@@ -288,10 +316,10 @@ button { font: inherit; color: inherit; }
 }
 .logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(54px, 12.5vw, 132px);
+    font-size: clamp(56px, 13vw, 138px);
     line-height: 0.92;
     letter-spacing: -0.06em;
-    margin: 22px 0 20px;
+    margin: 24px 0 20px;
     font-weight: 600;
 }
 .logo span {
@@ -306,13 +334,15 @@ button { font: inherit; color: inherit; }
     font-size: clamp(15px, 2vw, 18.5px);
     line-height: 1.8;
     color: #d7d2e6;
-    margin: 0;
+    margin: 0 0 28px;
+}
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.page-head {
-    margin-bottom: 26px;
-    padding-top: 8px;
-}
+.page-head { margin-bottom: 28px; padding-top: 6px; }
 .kicker {
     font-family: 'JetBrains Mono', monospace;
     color: var(--gold);
@@ -322,7 +352,7 @@ button { font: inherit; color: inherit; }
 }
 .page-head h2 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 6vw, 54px);
+    font-size: clamp(32px, 6vw, 56px);
     letter-spacing: -0.04em;
     margin: 8px 0 0;
 }
@@ -333,30 +363,79 @@ button { font: inherit; color: inherit; }
     margin: 12px 0 0;
 }
 
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 13.5px;
+    border: 1px solid var(--line);
+    background: var(--glass);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { transform: translateY(-3px); border-color: var(--gold); }
+.btn:active { transform: scale(0.95); }
+.btn.primary {
+    background: linear-gradient(120deg, var(--gold2), var(--gold));
+    color: #0d0818;
+    border: 0;
+    box-shadow: 0 10px 30px rgba(167, 139, 255, 0.25);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+}
+.btn.primary:hover {
+    box-shadow: 0 14px 36px rgba(143, 65, 255, 0.55);
+    filter: brightness(1.08);
+}
+.btn.ghost {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(167, 139, 255, 0.32);
+    color: #e6deff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+}
+.btn.ghost:hover {
+    background: rgba(167, 139, 255, 0.12);
+    border-color: rgba(167, 139, 255, 0.8);
+}
+
+/* ========= CARDS ========= */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 16px;
 }
 .card {
-    padding: 22px;
-    border: 1px solid rgba(205, 180, 255, 0.24);
-    border-radius: 20px;
-    background: rgba(16, 8, 34, 0.82);
+    padding: 24px;
+    border: 1px solid rgba(205, 180, 255, 0.22);
+    border-radius: 22px;
+    background: rgba(20, 10, 42, 0.72);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s, box-shadow 0.24s;
 }
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(167, 139, 255, 0.65);
+    box-shadow: 0 18px 38px rgba(100, 50, 200, 0.22);
+}
+.card:active { transform: scale(0.985); }
 .card h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px;
+    font-size: 21px;
     margin: 0;
 }
 .card p {
     color: var(--muted);
     line-height: 1.65;
     margin: 0;
-    font-size: 14px;
+    font-size: 14.5px;
 }
 .status {
     align-self: flex-start;
@@ -369,60 +448,131 @@ button { font: inherit; color: inherit; }
     color: var(--gold2);
     font-family: 'JetBrains Mono', monospace;
 }
-.card .row { display: flex; gap: 8px; margin-top: auto; }
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+.status:before {
+    content: "";
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 7px;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+}
+.card .row {
+    display: flex;
     gap: 8px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 13px;
-    border: 1px solid var(--line);
-    background: var(--glass);
-    cursor: pointer;
-    transition: transform 0.16s, border-color 0.16s;
-    -webkit-tap-highlight-color: transparent;
+    flex-wrap: wrap;
+    margin-top: auto;
 }
-.btn:hover { transform: translateY(-2px); border-color: var(--gold); }
-.btn.primary {
-    background: linear-gradient(120deg, var(--gold2), var(--gold));
-    color: #0d0818;
-    border: 0;
-    font-family: 'JetBrains Mono', monospace;
+.card .btn {
+    padding: 10px 14px;
+    font-size: 13px;
+    border-radius: 12px;
+    flex: 1;
 }
 
+/* ========= ABOUT ========= */
+.about-card {
+    padding: clamp(24px, 5vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: rgba(20, 10, 42, 0.72);
+}
+.about-card p {
+    max-width: 760px;
+    color: #dcd6e8;
+    font-size: clamp(16px, 2.2vw, 19px);
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+}
+.about-grid div {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(160, 100, 255, 0.1);
+    transition: transform 0.2s, border-color 0.2s;
+}
+.about-grid div:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+.about-grid b {
+    display: block;
+    color: var(--gold2);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 6px;
+}
+.about-grid span {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========= SOCIAL ========= */
 .social-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 14px;
 }
 .social-card {
-    min-height: 140px;
-    padding: 20px;
+    min-height: 150px;
+    padding: 22px;
     border: 1px solid var(--line);
-    border-radius: 18px;
-    background: rgba(16, 8, 34, 0.82);
+    border-radius: 20px;
+    background: rgba(20, 10, 42, 0.72);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, background-color 0.22s;
 }
-.social-card strong { font-family: 'Space Grotesk', sans-serif; font-size: 19px; display: block; }
+.social-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(167, 139, 255, 0.65);
+    background: rgba(167, 139, 255, 0.1);
+}
+.social-card:active { transform: scale(0.98); }
+.social-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.social-icon {
+    width: 44px; height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(167, 139, 255, 0.15);
+    color: var(--gold2);
+}
+.social-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.social-card strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    display: block;
+}
 .social-card small { color: var(--muted); }
 
-.info-box {
-    padding: 24px;
+/* ========= CONTACT ========= */
+.contact-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(24px, 5vw, 44px);
+    border-radius: 26px;
+    background: linear-gradient(120deg, rgba(167, 139, 255, 0.16), rgba(20, 10, 42, 0.78));
     border: 1px solid var(--line);
-    border-radius: 22px;
-    background: rgba(16, 8, 34, 0.82);
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 15px;
-    max-width: 760px;
+    flex-wrap: wrap;
 }
+.contact-box h2 { margin: 10px 0 0; }
+.contact-box p { color: var(--muted); line-height: 1.7; margin: 10px 0 0; max-width: 520px; }
 
+/* ========= FOOTER ========= */
 .footer {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -438,7 +588,7 @@ button { font: inherit; color: inherit; }
     gap: 12px;
     flex-wrap: wrap;
     border-top: 1px solid rgba(177, 116, 255, 0.16);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.15), rgba(5, 2, 13, 0.88));
+    background: linear-gradient(180deg, rgba(5, 2, 13, 0.15), rgba(5, 2, 13, 0.9));
 }
 .footer b { color: var(--gold2); letter-spacing: 2px; }
 .footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
@@ -475,14 +625,15 @@ button { font: inherit; color: inherit; }
 <div class="bgshade" aria-hidden="true"></div>
 
 <!-- ================= AUDIO ================= -->
-<audio id="hanxAudio" loop preload="auto">
-    <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_946e918a1c.mp3" type="audio/mpeg">
+<audio id="hanxAudio" autoplay loop preload="auto">
+    <source src="deploy/assets/music.mp3" type="audio/mpeg">
+    <source src="./assets/music.mp3" type="audio/mpeg">
 </audio>
 
 <!-- ================= NAVBAR ================= -->
 <header class="topbar" id="topbar">
     <a href="#home" data-view="home" class="brand">
-        <div class="hx"><img src="assets/logo.png" alt="HANX HUB Logo" /></div>
+        <div class="hx">HX</div>
         <div class="bt">
             <b>HANX HUB</b>
             <small>ROBLOX SCRIPT HUB</small>
@@ -496,7 +647,7 @@ button { font: inherit; color: inherit; }
 <!-- ================= OVERLAY ================= -->
 <div class="overlay" id="overlay"></div>
 
-<!-- ================= DRAWER MENU (TIGA GARIS) ================= -->
+<!-- ================= DRAWER MENU ================= -->
 <aside class="drawer" id="drawer">
     <div class="d-top">
         <span>MENU</span>
@@ -527,6 +678,8 @@ button { font: inherit; color: inherit; }
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
 
+<!-- ================= HALAMAN TERPISAH ================= -->
+
 <!-- 1. HOME (TERKUNCI TANPA SCROLL) -->
 <section class="view-page active" id="view-home">
     <div class="hero-content">
@@ -535,7 +688,12 @@ button { font: inherit; color: inherit; }
             <span>PREMIUM SCRIPT HUB</span>
         </div>
         <h1 class="logo">HANX <span>HUB.</span></h1>
-        <p>HANX HUB adalah ruang utama untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas. Halaman awal dikunci tanpa scroll—buka menu tiga garis di pojok kanan atas untuk memilih Projects, Buy Key, Social Media, About, atau Contact secara terpisah.</p>
+        <p>Welcome to my corner of the internet. Tempat buat kenalan, berbagi script premium, dan terhubung dengan orang-orang yang punya energi positif.</p>
+        <div class="actions">
+            <button type="button" class="btn primary" data-view="projects">Daftar Script HANX HUB →</button>
+            <button type="button" class="btn ghost" id="copyBtn">📋 Salin Loadstring</button>
+            <button type="button" class="btn ghost" data-view="contact">✦ HANX AI</button>
+        </div>
     </div>
 </section>
 
@@ -544,23 +702,25 @@ button { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker">Projects</span>
         <h2>Scripts & Tools</h2>
-        <p>Fokus halaman Projects—daftar script HANX HUB.</p>
+        <p>Kumpulan script premium yang sudah teruji dan aman digunakan.</p>
     </div>
     <div class="grid">
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>HANX Hub V5</h3>
-            <p>Script hub dark purple yang dioptimalkan untuk mobile dan desktop.</p>
+            <p>Script hub premium dengan UI dark purple dan optimasi untuk mobile & PC.</p>
             <div class="row">
-                <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy Loadstring</button>
+                <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy</button>
+                <button type="button" class="btn primary" data-view="buy">Detail</button>
             </div>
         </div>
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>Auto Parry Pro</h3>
-            <p>Modul reaksi cepat dengan deteksi serangan yang rapi.</p>
+            <p>Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.</p>
             <div class="row">
-                <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy Loadstring</button>
+                <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy</button>
+                <button type="button" class="btn primary" data-view="buy">Detail</button>
             </div>
         </div>
         <div class="card">
@@ -568,7 +728,8 @@ button { font: inherit; color: inherit; }
             <h3>Auto Skillcheck</h3>
             <p>Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
             <div class="row">
-                <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy Loadstring</button>
+                <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy</button>
+                <button type="button" class="btn primary" data-view="buy">Detail</button>
             </div>
         </div>
     </div>
@@ -579,26 +740,29 @@ button { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker">Pricing</span>
         <h2>Buy VIP Key</h2>
-        <p>Fokus halaman Buy Key—pilihan tier akses HANX HUB.</p>
+        <p>Upgrade ke VIP dan dapatkan akses ke semua fitur premium HANX HUB.</p>
     </div>
     <div class="grid">
         <div class="card">
             <span class="status">FREE</span>
             <h3>Free Tier</h3>
-            <p>Akses fitur dasar dan visual ringan.</p>
+            <p>Akses fitur dasar dan visual ringan untuk mencoba performa skrip.</p>
+            <div class="row">
+                <button type="button" class="btn primary" data-view="projects">Gunakan Sekarang</button>
+            </div>
         </div>
         <div class="card">
-            <span class="status">VIP • RP 30.000</span>
+            <span class="status">VIP</span>
             <h3>VIP 30 Hari</h3>
-            <p>Akses modul VIP, otomatisasi lanjutan, dan prioritas bantuan.</p>
+            <p>Semua fitur Free + modul VIP, otomatisasi lanjutan, dan prioritas support.</p>
             <div class="row">
                 <button type="button" class="btn primary" data-view="contact">Beli Rp 30.000</button>
             </div>
         </div>
         <div class="card">
-            <span class="status">VIP+ • RP 150.000</span>
+            <span class="status">VIP+</span>
             <h3>VIP Lifetime</h3>
-            <p>Akses penuh jangka panjang beserta update terbaru.</p>
+            <p>Akses semua fitur VIP selamanya + update terbaru tanpa batas waktu.</p>
             <div class="row">
                 <button type="button" class="btn primary" data-view="contact">Beli Rp 150.000</button>
             </div>
@@ -611,20 +775,41 @@ button { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker">Social</span>
         <h2>Connect With Us</h2>
-        <p>Fokus halaman Social Media—saluran resmi HANX HUB.</p>
+        <p>Gabung komunitas dan ikuti update terbaru dari HANX HUB.</p>
     </div>
     <div class="social-grid">
         <a href="#" class="social-card">
-            <strong>YouTube</strong>
-            <small>Showcase & Update Script</small>
+            <div class="social-top">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.16 1 12 1 12s0 3.84.46 5.58a2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.84 23 12 23 12s0-3.84-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg>
+                </div>
+            </div>
+            <div>
+                <strong>YouTube</strong>
+                <small>Showcase & Update Script</small>
+            </div>
         </a>
         <a href="#" class="social-card">
-            <strong>Discord</strong>
-            <small>Komunitas & Support</small>
+            <div class="social-top">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05a19.74 19.74 0 0 0-4.93 1.52A20.26 20.26 0 0 0 .1 19.06a19.9 19.9 0 0 0 6.07 3.06 14.42 14.42 0 0 0 1.3-2.11 12.88 12.88 0 0 1-2.05-.99c.17-.12.34-.25.5-.38a14.12 14.12 0 0 0 12.16 0c.17.13.33.26.5.38a12.86 12.86 0 0 1-2.05.99 14.1 14.1 0 0 0 1.3 2.11 19.84 19.84 0 0 0 6.07-3.06 20.18 20.18 0 0 0-2.88-14.69z"/></svg>
+                </div>
+            </div>
+            <div>
+                <strong>Discord</strong>
+                <small>Komunitas & Support</small>
+            </div>
         </a>
         <a href="#" class="social-card">
-            <strong>TikTok</strong>
-            <small>Clips & Info Terbaru</small>
+            <div class="social-top">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.66a8.16 8.16 0 0 0 4.77 1.52V6.69z"/></svg>
+                </div>
+            </div>
+            <div>
+                <strong>TikTok</strong>
+                <small>Clips & Info Terbaru</small>
+            </div>
         </a>
     </div>
 </section>
@@ -634,10 +819,24 @@ button { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker">About</span>
         <h2>Tentang HANX HUB</h2>
-        <p>Fokus halaman About.</p>
+        <p>Dikembangkan dengan fokus pada performa mobile, antarmuka dark purple, dan update berkala.</p>
     </div>
-    <div class="info-box">
-        HANX HUB dikembangkan dengan fokus pada antarmuka dark purple, performa ringan di perangkat mobile, serta pembaruan fitur bertahap.
+    <div class="about-card">
+        <p>HANX HUB dirancang agar pengguna bisa menjalankan skrip dengan ringan, rapi, dan konsisten baik di perangkat mobile maupun desktop.</p>
+        <div class="about-grid">
+            <div>
+                <b>Mobile Optimized</b>
+                <span>Disesuaikan untuk alur kerja ringan di HP dan executor populer.</span>
+            </div>
+            <div>
+                <b>Dark Purple UI</b>
+                <span>Tampilan modern dengan aksen ungu gelap dan kontrol yang mudah diakses.</span>
+            </div>
+            <div>
+                <b>Regular Updates</b>
+                <span>Perbaikan bug dan penyesuaian fitur secara bertahap.</span>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -645,11 +844,18 @@ button { font: inherit; color: inherit; }
 <section class="view-page" id="view-contact">
     <div class="page-head">
         <span class="kicker">Contact</span>
-        <h2>Hubungi Kami</h2>
-        <p>Fokus halaman Contact.</p>
+        <h2>Butuh Bantuan atau Key VIP?</h2>
+        <p>Hubungi saluran resmi komunitas HANX HUB untuk pembelian key, laporan bug, atau saran fitur.</p>
     </div>
-    <div class="info-box">
-        Untuk pembelian key, aktivasi akun, atau laporan kendala, hubungi saluran resmi HANX HUB pada menu Social Media.
+    <div class="contact-box">
+        <div>
+            <span class="kicker">Support</span>
+            <h2>Aktifkan Key & Konsultasi</h2>
+            <p>Pilih paket key yang sesuai atau buka kanal sosial resmi untuk koordinasi langsung.</p>
+        </div>
+        <div class="actions">
+            <button type="button" class="btn primary" data-view="buy">Lihat Paket Key →</button>
+        </div>
     </div>
 </section>
 
@@ -667,6 +873,7 @@ button { font: inherit; color: inherit; }
 const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
+const copyBtn = document.getElementById('copyBtn');
 const bgv = document.getElementById('bgv');
 const audio = document.getElementById('hanxAudio');
 const views = Array.from(document.querySelectorAll('.view-page'));
@@ -680,16 +887,24 @@ function toggleMenu(force) {
 }
 
 function setActiveView(viewName) {
-    const targetId = 'view-' + (viewName || 'home');
-    views.forEach(v => {
-        const isTarget = v.id === targetId;
-        v.classList.toggle('active', isTarget);
-        if (isTarget) v.scrollTop = 0;
-    });
-    menuLinks.forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-view') === (viewName || 'home'));
-    });
+    const targetName = viewName || 'home';
+    const targetId = 'view-' + targetName;
     toggleMenu(false);
+
+    requestAnimationFrame(() => {
+        views.forEach(v => {
+            const isTarget = v.id === targetId;
+            v.classList.remove('active');
+            if (isTarget) {
+                void v.offsetWidth;
+                v.classList.add('active');
+                v.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+        menuLinks.forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-view') === targetName);
+        });
+    });
 }
 
 menuBtn?.addEventListener('click', () => toggleMenu());
@@ -702,22 +917,37 @@ document.querySelectorAll('[data-view]').forEach(el => {
     });
 });
 
+async function copyText(text, btnEl, defaultLabel) {
+    try {
+        await navigator.clipboard.writeText(text);
+        if (btnEl) {
+            btnEl.textContent = '✓ Tersalin';
+            setTimeout(() => { btnEl.textContent = defaultLabel; }, 1500);
+        }
+    } catch (_) {}
+}
+
+copyBtn?.addEventListener('click', () => {
+    copyText('loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()', copyBtn, '📋 Salin Loadstring');
+});
+
 document.querySelectorAll('.copy-script').forEach(btn => {
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', () => {
         const raw = btn.getAttribute('data-script') || '';
-        const prev = btn.textContent;
-        try {
-            await navigator.clipboard.writeText(raw);
-            btn.textContent = '✓ Tersalin';
-            setTimeout(() => { btn.textContent = prev; }, 1500);
-        } catch (_) {}
+        copyText(raw, btn, 'Copy');
     });
 });
 
-window.addEventListener('pointerdown', () => {
+// Coba autoplay langsung, dan otomatis play saat ada sentuhan atau geseran pertama
+function tryPlayMedia() {
     if (bgv && bgv.paused) bgv.play().catch(() => {});
     if (audio && audio.paused) audio.play().catch(() => {});
-}, { once: true, passive: true });
+}
+
+window.addEventListener('DOMContentLoaded', tryPlayMedia);
+['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, tryPlayMedia, { once: true, passive: true });
+});
 </script>
 </body>
 </html>
