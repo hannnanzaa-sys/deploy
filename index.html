@@ -1172,6 +1172,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
 const SESSION_KEY = 'hanx_supabase_session';
 const PURCHASED_KEYS_STORAGE = 'hanx_purchased_keys';
 const LAST_DELIVERED_STORAGE = 'hanx_last_delivered_key';
+const ACTIVE_ORDER_STORAGE = 'hanx_active_order';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
 
@@ -1596,11 +1597,6 @@ audio?.addEventListener('canplay', () => {
     if (!userMutedMusic && audio.paused) audio.play().then(syncMusicUi).catch(syncMusicUi);
 });
 
-window.addEventListener('DOMContentLoaded', () => {
-    initAudioSource();
-    syncMusicUi();
-    forcePlayAudio();
-});
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
 // ========= AUTH, OTP & ACCOUNT =========
@@ -1664,6 +1660,15 @@ function savePurchasedRecord(record) {
     map[record.key_code] = record;
     localStorage.setItem(PURCHASED_KEYS_STORAGE, JSON.stringify(map));
     localStorage.setItem(LAST_DELIVERED_STORAGE, JSON.stringify(record));
+}
+
+function getActiveOrder() {
+    try { return JSON.parse(localStorage.getItem(ACTIVE_ORDER_STORAGE) || 'null'); } catch (_) { return null; }
+}
+
+function setActiveOrder(orderObj) {
+    if (orderObj) localStorage.setItem(ACTIVE_ORDER_STORAGE, JSON.stringify(orderObj));
+    else localStorage.removeItem(ACTIVE_ORDER_STORAGE);
 }
 
 function detectPlanFromKey(code) {
@@ -2063,19 +2068,19 @@ activateDeliveredKeyBtn?.addEventListener('click', () => {
 
 function handlePaidOrderDetected(orderRow, draftInfo) {
     stopPolling();
-    const days = Number(orderRow.days || draftInfo.days || 1);
+    const days = Number(orderRow.days || draftInfo?.days || 1);
     const calc = calculatePricing(days);
     const keyCode = String(orderRow.key_code).toUpperCase();
     const expiresAt = orderRow.expires_at || new Date(Date.now() + days * 86400000).toISOString();
     const planLabel = `${days} ${currentLang === 'en' ? (days > 1 ? 'Days' : 'Day') : 'Hari'}`;
 
     const record = {
-        order_id: orderRow.order_id || draftInfo.order_id,
+        order_id: orderRow.order_id || draftInfo?.order_id,
         key_code: keyCode,
         days,
         plan_label: planLabel,
         discount_percent: calc.discountPercent,
-        price: Number(orderRow.amount || draftInfo.price || calc.finalTotal),
+        price: Number(orderRow.amount || draftInfo?.price || calc.finalTotal),
         method: 'QRIS_DANA',
         expires_at: expiresAt
     };
@@ -2099,40 +2104,48 @@ function handlePaidOrderDetected(orderRow, draftInfo) {
     }
 
     if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PAID ✓';
-    txResultBox.classList.add('show');
-    txResultBox.innerHTML = currentLang === 'en'
-        ? `✓ Status <b>PAID</b> Detected! Key Issued:<br /><span class="hi">${keyCode}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Copy Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Activate Key →</button></div>`
-        : `✓ Status <b>PAID</b> Terdeteksi! Key Terbit:<br /><span class="hi">${keyCode}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Salin Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Aktifkan Key →</button></div>`;
+    if (txResultBox) {
+        txResultBox.classList.add('show');
+        txResultBox.innerHTML = currentLang === 'en'
+            ? `✓ Status <b>PAID</b> Detected! Key Issued:<br /><span class="hi">${keyCode}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Copy Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Activate Key →</button></div>`
+            : `✓ Status <b>PAID</b> Terdeteksi! Key Terbit:<br /><span class="hi">${keyCode}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Salin Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Aktifkan Key →</button></div>`;
 
-    document.getElementById('modalCopyKeyBtn')?.addEventListener('click', (ev) => {
-        copyText(keyCode, ev.currentTarget, I18N[currentLang].copyKey);
-    });
-    document.getElementById('goRedeemWithKeyBtn')?.addEventListener('click', () => {
-        closeTransactionModal();
-        setActiveView('redeem');
-        redeemForm?.dispatchEvent(new Event('submit', { cancelable: true }));
-    });
+        document.getElementById('modalCopyKeyBtn')?.addEventListener('click', (ev) => {
+            copyText(keyCode, ev.currentTarget, I18N[currentLang].copyKey);
+        });
+        document.getElementById('goRedeemWithKeyBtn')?.addEventListener('click', () => {
+            closeTransactionModal();
+            setActiveView('redeem');
+            redeemForm?.dispatchEvent(new Event('submit', { cancelable: true }));
+        });
+    }
+}
+
+async function pollSingleOrder(orderId, draftInfo) {
+    const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&select=order_id,status,key_code,days,amount,expires_at`,
+        {
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+            }
+        }
+    );
+    if (!res.ok) return;
+    const rows = await res.json();
+    const row = Array.isArray(rows) ? rows[0] : null;
+    if (row && String(row.status).toUpperCase() === 'PAID' && row.key_code) {
+        setActiveOrder(null);
+        handlePaidOrderDetected(row, draftInfo || row);
+    }
 }
 
 function startOrderPolling(orderId, draftInfo) {
     stopPolling();
-    pollTimerId = setInterval(async () => {
-        try {
-            const res = await fetch(
-                `${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&select=order_id,status,key_code,days,amount,expires_at`,
-                {
-                    headers: {
-                        'apikey': SUPABASE_ANON_KEY,
-                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-                    }
-                }
-            );
-            const rows = await res.json();
-            const row = Array.isArray(rows) ? rows[0] : null;
-            if (row && String(row.status).toUpperCase() === 'PAID' && row.key_code) {
-                handlePaidOrderDetected(row, draftInfo);
-            }
-        } catch (_) {}
+    setActiveOrder({ ...(draftInfo || {}), order_id: orderId });
+    pollSingleOrder(orderId, draftInfo).catch(() => {});
+    pollTimerId = setInterval(() => {
+        pollSingleOrder(orderId, draftInfo).catch(() => {});
     }, 3000);
 }
 
@@ -2212,7 +2225,7 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     txResultBox.innerHTML = '';
 
     try {
-        await sbRpc('hanx_create_pending_order', {
+        const created = await sbRpc('hanx_create_pending_order', {
             p_order_id: currentDraftOrder.order_id,
             p_username: sess.username,
             p_email: email,
@@ -2221,7 +2234,15 @@ txCreateOrderBtn?.addEventListener('click', async () => {
             p_method: 'QRIS_DANA',
             p_qris_url: QRIS_DANA_URL
         });
-    } catch (_) {}
+        if (!created || created.ok === false) {
+            throw new Error(created?.error || 'Gagal mencatat order ke database.');
+        }
+    } catch (err) {
+        txCreateOrderBtn.disabled = false;
+        txResultBox.classList.add('show');
+        txResultBox.textContent = `Gagal membuat tagihan: ${err.message}`;
+        return;
+    }
 
     if (qrisDanaImg) {
         delete qrisDanaImg.dataset.altTried;
@@ -2351,6 +2372,19 @@ deleteAccBtn?.addEventListener('click', async () => {
         deleteAccBtn.disabled = false;
         loginMsg.textContent = currentLang === 'en' ? '✓ Account permanently deleted.' : '✓ Akun berhasil dihapus permanen.';
         setActiveView('home');
+    }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    initAudioSource();
+    syncMusicUi();
+    forcePlayAudio();
+    const pending = getActiveOrder();
+    if (pending && pending.order_id) {
+        pollSingleOrder(pending.order_id, pending).catch(() => {});
+        pollTimerId = setInterval(() => {
+            pollSingleOrder(pending.order_id, pending).catch(() => {});
+        }, 3000);
     }
 });
 
