@@ -22,7 +22,9 @@ export default async function handler(req, res) {
             .filter(item => item && Array.isArray(item.parts) && item.parts.length > 0)
             .map(item => ({
                 role: item.role === 'model' ? 'model' : 'user',
-                parts: item.parts.map(p => ({ text: String(p?.text ?? '') })).filter(p => p.text.length > 0)
+                parts: item.parts
+                    .map(p => ({ text: String(p?.text ?? '').trim() }))
+                    .filter(p => p.text.length > 0)
             }))
             .filter(item => item.parts.length > 0);
 
@@ -39,7 +41,7 @@ export default async function handler(req, res) {
                 contents,
                 generationConfig: {
                     temperature: 0.75,
-                    maxOutputTokens: 1200
+                    maxOutputTokens: 1400
                 }
             })
         });
@@ -55,6 +57,10 @@ export default async function handler(req, res) {
             ?.map(p => p?.text || '')
             .join('')
             .trim() || '';
+
+        if (!reply) {
+            return res.status(502).json({ error: 'Gemini mengembalikan balasan kosong.' });
+        }
 
         return res.status(200).json({ reply });
     } catch (err) {
