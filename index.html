@@ -5675,30 +5675,50 @@ function renderReportsInbox() {
             copyText(summary, copyBtnItem, 'Salin Laporan');
         });
 
-        delBtnItem?.addEventListener('click', () => {
+        delBtnItem?.addEventListener('click', async () => {
+            forcePlayAudio();
+            addDeletedTickets(r.ticket_id);
             const next = getStoredReports().filter(item => item.ticket_id !== r.ticket_id);
             saveStoredReports(next);
             renderReportsInbox();
             renderBuyerConfirmationBanner();
+            await deleteReportFromSupabase(r.ticket_id);
         });
 
         reportsList.appendChild(card);
     });
 }
 
-document.getElementById('markAllReportsReadBtn')?.addEventListener('click', () => {
-    if (!isOwnerSession()) return;
-    const next = getStoredReports().map(item => ({ ...item, read: true }));
-    saveStoredReports(next);
-    renderReportsInbox();
-});
+        document.getElementById('markAllReportsReadBtn')?.addEventListener('click', async () => {
+            if (!isOwnerSession()) return;
+            const next = getStoredReports().map(item => ({ ...item, read: true }));
+            saveStoredReports(next);
+            renderReportsInbox();
+            for (const item of next) {
+                if (item.ticket_id) {
+                    fetch(`${SUPABASE_URL}/rest/v1/hanx_cs_reports?ticket_id=eq.${encodeURIComponent(item.ticket_id)}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ is_read: true })
+                    }).catch(() => {});
+                }
+            }
+        });
 
-document.getElementById('clearReportsBtn')?.addEventListener('click', () => {
-    if (!isOwnerSession()) return;
-    saveStoredReports([]);
-    renderReportsInbox();
-    renderBuyerConfirmationBanner();
-});
+        document.getElementById('clearReportsBtn')?.addEventListener('click', async () => {
+            if (!isOwnerSession()) return;
+            const currentList = getStoredReports();
+            const ids = currentList.map(item => item.ticket_id).filter(Boolean);
+            addDeletedTickets(ids);
+            saveStoredReports([]);
+            renderReportsInbox();
+            renderBuyerConfirmationBanner();
+            await clearAllReportsFromSupabase(ids);
+        });
 
 // ========= SMART AI CS + LAPORAN KE OWNER =========
 const csMessagesList = document.getElementById('csMessagesList');
