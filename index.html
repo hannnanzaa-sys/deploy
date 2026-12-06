@@ -798,6 +798,61 @@ button, input, select { font: inherit; color: inherit; }
 
 .about-card p, .contact-box p { color: var(--muted); line-height: 1.72; margin: 8px 0 0; }
 
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.cs-item {
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(192, 132, 252, 0.26);
+    background: rgba(6, 2, 15, 0.78);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cs-item span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: var(--purple-bright);
+    text-transform: uppercase;
+}
+
+.cs-item b {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.cs-item small {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.modal-cs-note {
+    padding: 12px 14px;
+    border-radius: 15px;
+    border: 1px solid rgba(192, 132, 252, 0.28);
+    background: rgba(6, 2, 15, 0.78);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-cs-note b { color: var(--purple2); }
+.modal-cs-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.modal-cs-actions .btn { flex: 1; min-height: 36px; padding: 8px 10px; font-size: 11px; }
+
 /* ========= TRANSACTION MODAL & QRIS DANA ========= */
 .tx-modal-backdrop {
     position: fixed;
@@ -1164,7 +1219,7 @@ button, input, select { font: inherit; color: inherit; }
         <button type="button" class="menu-link" data-view="projects"><em>02</em><b id="navProjects">Projects</b><span>→</span></button>
         <button type="button" class="menu-link" data-view="buy"><em>03</em><b id="navBuy">Buy Key</b><span>→</span></button>
         <button type="button" class="menu-link" data-view="about"><em>04</em><b id="navAbout">About</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="contact"><em>05</em><b id="navContact">Contact</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="contact"><em>05</em><b id="navContact">Customer Service</b><span>→</span></button>
         <button type="button" class="menu-link redeem-item" data-view="redeem"><em>06</em><b id="navRedeem">Redeem Key</b><span>→</span></button>
     </nav>
     <div class="d-foot">HANX HUB © 2026</div>
@@ -1437,21 +1492,43 @@ button, input, select { font: inherit; color: inherit; }
     </div>
 </section>
 
-<!-- 6. CONTACT -->
+<!-- 6. CUSTOMER SERVICE / CONTACT -->
 <section class="view-page" id="view-contact">
     <div class="page-head">
-        <span class="kicker" id="contactKicker">Contact</span>
-        <h2 id="contactHeading">Transaksi & Bantuan HANX HUB</h2>
-        <p id="contactSub">Buka menu Beli Key untuk membuat tagihan QRIS DANA atau aktifkan key di Redeem Key.</p>
+        <span class="kicker" id="contactKicker">Customer Service</span>
+        <h2 id="contactHeading">Customer Service & Bantuan HANX HUB</h2>
+        <p id="contactSub">Butuh bantuan pembayaran QRIS DANA, status order PENDING, OTP akun, atau aktivasi key VIP? Hubungi Customer Service HANX HUB.</p>
     </div>
     <div class="contact-box">
         <div>
-            <span class="kicker">HANX HUB Billing</span>
-            <h2 id="contactBoxTitle">Transaksi Key Harian HANX HUB</h2>
-            <p id="contactBoxDesc">Pilih durasi hari di menu Beli Key; nominal dihitung otomatis tanpa input nominal sendiri.</p>
+            <span class="kicker">HANX HUB Support</span>
+            <h2 id="contactBoxTitle">Pusat Bantuan Customer Service</h2>
+            <p id="contactBoxDesc">Sertakan Order ID dan username akun HANX HUB kamu saat menghubungi Customer Service agar proses pengecekan lebih cepat.</p>
         </div>
-        <div class="actions" style="margin-top:16px;">
-            <button type="button" class="btn primary" data-view="buy">Beli Key Sekarang</button>
+
+        <div class="cs-grid">
+            <div class="cs-item">
+                <span>PEMBAYARAN & ORDER</span>
+                <b id="csBillingTitle">Status PENDING / QRIS DANA</b>
+                <small id="csBillingDesc">Sudah bayar sesuai nominal tapi status belum PAID? Salin detail order lalu kirim ke Customer Service.</small>
+            </div>
+            <div class="cs-item">
+                <span>AKUN & OTP</span>
+                <b id="csAccountTitle">OTP Email / Reset Sandi</b>
+                <small id="csAccountDesc">Kendala kode OTP tidak masuk atau lupa sandi akun HANX HUB yang terdaftar.</small>
+            </div>
+            <div class="cs-item">
+                <span>KEY VIP & SCRIPT</span>
+                <b id="csKeyTitle">Redeem Key & Loader</b>
+                <small id="csKeyDesc">Bantuan aktivasi key VIP harian dan penggunaan script di mobile maupun PC.</small>
+            </div>
+        </div>
+
+        <div class="auth-msg" id="csCopyStatus" style="margin-top:12px;"></div>
+
+        <div class="actions" style="margin-top:10px;">
+            <button type="button" class="btn primary" id="copyOrderInfoBtn">📋 Salin Detail Order & Akun</button>
+            <button type="button" class="btn ghost" data-view="buy">Beli Key</button>
             <button type="button" class="btn ghost" data-view="redeem">Redeem Key</button>
         </div>
     </div>
@@ -1518,6 +1595,15 @@ button, input, select { font: inherit; color: inherit; }
             <div>Scan QRIS DANA lalu bayar pas: <b id="qrisPayAmount">-</b></div>
             <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING (Menunggu PAID...)</div>
             <a id="qrisOpenLink" href="assets/qris-dana.png" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 12px;font-size:11px;">Buka Gambar QRIS DANA</a>
+        </div>
+
+        <div class="modal-cs-note" id="modalCsBox">
+            <div><b id="modalCsTitle">Butuh Bantuan Customer Service?</b></div>
+            <div id="modalCsDesc">Jika pembayaran lama terdeteksi atau ada kendala, salin detail order lalu buka menu Customer Service.</div>
+            <div class="modal-cs-actions">
+                <button type="button" class="btn ghost" id="modalCopyOrderBtn">Salin Order</button>
+                <button type="button" class="btn ghost" id="modalOpenCsBtn">Customer Service</button>
+            </div>
         </div>
 
         <div class="tx-result" id="txResultBox"></div>
@@ -1588,7 +1674,7 @@ const I18N = {
         navProjects: 'Projects',
         navBuy: 'Buy Key',
         navAbout: 'About',
-        navContact: 'Contact',
+        navContact: 'Customer Service',
         navRedeem: 'Redeem Key',
         heroDesc: 'HANX HUB script loader, akun terverifikasi OTP, key VIP harian mulai Rp 3.000/hari dengan diskon mulai 3 hari, dan 1 key bisa akses semua script & fitur VIP.',
         heroScriptsBtn: 'Daftar Script →',
@@ -1640,11 +1726,22 @@ const I18N = {
         aboutHeading: 'Tentang HANX HUB',
         aboutSub: 'Hub script dan manajemen key harian HANX HUB.',
         aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Satu key VIP aktif membuka akses ke semua script & fitur VIP, dan otomatis kembali ke FREE saat masa VIP habis.',
-        contactKicker: 'Contact',
-        contactHeading: 'Transaksi & Bantuan HANX HUB',
-        contactSub: 'Buka menu Beli Key untuk membuat tagihan QRIS DANA atau aktifkan key di Redeem Key.',
-        contactBoxTitle: 'Transaksi Key Harian HANX HUB',
-        contactBoxDesc: 'Pilih durasi hari di menu Beli Key; nominal dihitung otomatis tanpa input nominal sendiri.',
+        contactKicker: 'Customer Service',
+        contactHeading: 'Customer Service & Bantuan HANX HUB',
+        contactSub: 'Butuh bantuan pembayaran QRIS DANA, status order PENDING, OTP akun, atau aktivasi key VIP? Hubungi Customer Service HANX HUB.',
+        contactBoxTitle: 'Pusat Bantuan Customer Service',
+        contactBoxDesc: 'Sertakan Order ID dan username akun HANX HUB kamu saat menghubungi Customer Service agar proses pengecekan lebih cepat.',
+        csBillingTitle: 'Status PENDING / QRIS DANA',
+        csBillingDesc: 'Sudah bayar sesuai nominal tapi status belum PAID? Salin detail order lalu kirim ke Customer Service.',
+        csAccountTitle: 'OTP Email / Reset Sandi',
+        csAccountDesc: 'Kendala kode OTP tidak masuk atau lupa sandi akun HANX HUB yang terdaftar.',
+        csKeyTitle: 'Redeem Key & Loader',
+        csKeyDesc: 'Bantuan aktivasi key VIP harian dan penggunaan script di mobile maupun PC.',
+        copyOrderInfoBtn: '📋 Salin Detail Order & Akun',
+        modalCsTitle: 'Butuh Bantuan Customer Service?',
+        modalCsDesc: 'Jika pembayaran lama terdeteksi atau ada kendala, salin detail order lalu buka menu Customer Service.',
+        modalCopyOrderBtn: 'Salin Order',
+        modalOpenCsBtn: 'Customer Service',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem Kode VIP',
         redeemSub: 'Masukkan kode key untuk mengaktifkan akses VIP ke semua script & fitur HANX HUB.',
@@ -1672,7 +1769,7 @@ const I18N = {
         navProjects: 'Projects',
         navBuy: 'Buy Key',
         navAbout: 'About',
-        navContact: 'Contact',
+        navContact: 'Customer Service',
         navRedeem: 'Redeem Key',
         heroDesc: 'HANX HUB script loader, OTP-verified accounts, daily VIP keys starting Rp 3.000/day with discounts from 3 days, and 1 key unlocks all VIP scripts & features.',
         heroScriptsBtn: 'Script List →',
@@ -1724,11 +1821,22 @@ const I18N = {
         aboutHeading: 'About HANX HUB',
         aboutSub: 'Daily key & script management hub for HANX HUB.',
         aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. One active VIP key unlocks all VIP scripts & features, and automatically returns to FREE when VIP expires.',
-        contactKicker: 'Contact',
-        contactHeading: 'HANX HUB Billing & Support',
-        contactSub: 'Open Buy Key to create a DANA QRIS bill or activate your key in Redeem Key.',
-        contactBoxTitle: 'HANX HUB Daily Key Checkout',
-        contactBoxDesc: 'Choose days in Buy Key; total amount is calculated automatically.',
+        contactKicker: 'Customer Service',
+        contactHeading: 'Customer Service & HANX HUB Support',
+        contactSub: 'Need help with DANA QRIS payments, PENDING orders, account OTP, or VIP key activation? Reach out to HANX HUB Customer Service.',
+        contactBoxTitle: 'Customer Service Help Desk',
+        contactBoxDesc: 'Include your Order ID and HANX HUB username when contacting Customer Service for faster assistance.',
+        csBillingTitle: 'PENDING Status / DANA QRIS',
+        csBillingDesc: 'Paid the exact amount but still PENDING? Copy your order details and send them to Customer Service.',
+        csAccountTitle: 'Email OTP / Password Reset',
+        csAccountDesc: 'Trouble receiving OTP codes or resetting your registered HANX HUB account password.',
+        csKeyTitle: 'Redeem Key & Loader',
+        csKeyDesc: 'Help activating daily VIP keys and running scripts on mobile or PC.',
+        copyOrderInfoBtn: '📋 Copy Order & Account Info',
+        modalCsTitle: 'Need Customer Service Help?',
+        modalCsDesc: 'If payment detection takes a while or you encounter an issue, copy your order info and open Customer Service.',
+        modalCopyOrderBtn: 'Copy Order',
+        modalOpenCsBtn: 'Customer Service',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem VIP Code',
         redeemSub: 'Enter your key code to activate VIP access across all HANX HUB scripts & features.',
@@ -2154,6 +2262,45 @@ function saveSessionAndGoHome(sessionObj) {
 copyKeyBtn?.addEventListener('click', () => {
     const sess = getSession();
     if (sess?.key_code && sess.key_code !== '-') copyText(sess.key_code, copyKeyBtn, I18N[currentLang].copyKey);
+});
+
+// --- CUSTOMER SERVICE ORDER COPY ---
+function buildOrderSupportSummary() {
+    const sess = getSession();
+    const activeOrd = getActiveOrder();
+    const ord = currentDraftOrder || activeOrd;
+    const lines = [
+        'HANX HUB - Customer Service Request',
+        `Username: ${sess?.username ? '@' + sess.username : '-'}`,
+        `Email: ${txBuyerEmail?.value?.trim() || sess?.email || '-'}`,
+        `Order ID: ${ord?.order_id || '-'}`,
+        `Paket: ${ord?.plan_label || '-'}`,
+        `Nominal: ${ord?.price ? formatRp(ord.price) : '-'}`
+    ];
+    return lines.join('\n');
+}
+
+document.getElementById('copyOrderInfoBtn')?.addEventListener('click', async (ev) => {
+    forcePlayAudio();
+    const summary = buildOrderSupportSummary();
+    await copyText(summary, ev.currentTarget, I18N[currentLang].copyOrderInfoBtn);
+    const statusEl = document.getElementById('csCopyStatus');
+    if (statusEl) {
+        statusEl.textContent = currentLang === 'en'
+            ? '✓ Order & account summary copied. Paste it to HANX HUB Customer Service.'
+            : '✓ Detail order & akun tersalin. Tempelkan ke Customer Service HANX HUB.';
+    }
+});
+
+document.getElementById('modalCopyOrderBtn')?.addEventListener('click', async (ev) => {
+    forcePlayAudio();
+    await copyText(buildOrderSupportSummary(), ev.currentTarget, I18N[currentLang].modalCopyOrderBtn);
+});
+
+document.getElementById('modalOpenCsBtn')?.addEventListener('click', () => {
+    forcePlayAudio();
+    closeTransactionModal();
+    setActiveView('contact');
 });
 
 // --- BUAT AKUN (FORMAT "nama: username: pass" + OTP) ---
