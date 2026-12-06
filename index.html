@@ -15,7 +15,7 @@
     --text: #f5f2ea;
     --muted: #b5b0c4;
     --line: rgba(177, 116, 255, 0.28);
-    --glass: rgba(24, 10, 52, 0.48);
+    --glass: rgba(24, 10, 52, 0.52);
     --accent: #a86cff;
     --accent-glow: rgba(168, 108, 255, 0.5);
 }
@@ -43,6 +43,7 @@ button { font: inherit; color: inherit; }
     object-position: center center;
     z-index: -3;
     pointer-events: none;
+    transform: translateZ(0);
     filter: brightness(0.85) contrast(1.08);
 }
 .bgshade {
@@ -67,15 +68,14 @@ button { font: inherit; color: inherit; }
     align-items: center;
     justify-content: space-between;
     padding: calc(16px + env(safe-area-inset-top)) clamp(18px, 5vw, 70px) 16px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    background: rgba(4, 2, 12, 0.55);
+    background: rgba(4, 2, 12, 0.72);
     border-bottom: 1px solid transparent;
-    transition: 0.25s;
+    transition: background-color 0.2s, border-color 0.2s;
+    transform: translateZ(0);
 }
 .topbar.scrolled {
     border-color: var(--line);
-    background: rgba(4, 2, 12, 0.92);
+    background: rgba(4, 2, 12, 0.94);
 }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand .hx {
@@ -124,14 +124,14 @@ button { font: inherit; color: inherit; }
     background: rgba(255, 255, 255, 0.03);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: 0.2s;
+    transition: transform 0.2s, border-color 0.2s;
 }
 .menu-btn:hover { border-color: var(--gold); }
 .menu-btn i {
     width: 22px; height: 2px;
     border-radius: 2px;
     background: var(--gold2);
-    transition: transform 0.3s, width 0.25s, opacity 0.2s;
+    transition: transform 0.25s, width 0.2s, opacity 0.2s;
 }
 .menu-btn i:nth-child(2) { width: 15px; }
 .menu-btn:hover i:nth-child(2) { width: 22px; }
@@ -143,31 +143,31 @@ button { font: inherit; color: inherit; }
 .overlay {
     position: fixed; inset: 0;
     background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(6px);
     z-index: 28;
     opacity: 0;
     pointer-events: none;
-    transition: 0.3s;
+    transition: opacity 0.22s ease;
 }
 .overlay.show { opacity: 1; pointer-events: auto; }
 
 .drawer {
     position: fixed;
     top: 0; right: 0; bottom: 0;
-    width: min(410px, 90vw);
+    width: min(400px, 88vw);
     z-index: 29;
     background: rgba(7, 3, 16, 0.98);
-    backdrop-filter: blur(22px);
     border-left: 1px solid var(--line);
-    padding: calc(92px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
-    transform: translateX(105%);
-    transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+    padding: calc(92px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
+    transform: translate3d(102%, 0, 0);
+    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.25, 1);
     visibility: hidden;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
 }
-.drawer.show { transform: none; visibility: visible; }
+.drawer.show { transform: translate3d(0, 0, 0); visibility: visible; }
 .drawer:before {
     content: "";
     position: absolute;
@@ -185,163 +185,37 @@ button { font: inherit; color: inherit; }
     color: var(--muted);
 }
 .drawer nav { display: block; border-top: 1px solid rgba(167, 139, 255, 0.12); }
-.drawer nav button.nav-item {
+.drawer nav a {
     position: relative;
-    width: 100%;
-    background: transparent;
-    border: 0;
-    text-align: left;
-    cursor: pointer;
     display: grid;
     grid-template-columns: 36px 1fr auto;
     align-items: center;
-    padding: 17px 26px;
+    padding: 18px 26px;
     border-bottom: 1px solid rgba(167, 139, 255, 0.12);
-    font-size: 21px;
-    opacity: 0;
-    transform: translateX(24px);
-    transition: opacity 0.4s calc(0.06s * var(--i)), transform 0.4s calc(0.06s * var(--i)), background 0.2s;
+    font-size: 22px;
+    transition: background-color 0.18s;
     -webkit-tap-highlight-color: transparent;
 }
-.drawer.show nav button.nav-item { opacity: 1; transform: none; }
-.drawer nav button.nav-item em {
+.drawer nav a em {
     font: 500 11px 'JetBrains Mono', monospace;
     color: var(--gold);
     font-style: normal;
     letter-spacing: 1px;
 }
-.drawer nav button.nav-item b {
+.drawer nav a b {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
 }
-.drawer nav button.nav-item span { color: var(--muted); transition: 0.2s; }
-.drawer nav button.nav-item:hover,
-.drawer nav button.nav-item.active { background: rgba(167, 139, 255, 0.08); }
-.drawer nav button.nav-item:hover b,
-.drawer nav button.nav-item.active b { color: var(--gold2); }
-.drawer nav button.nav-item:hover span,
-.drawer nav button.nav-item.active span { transform: translateX(5px); color: var(--gold); }
-.drawer nav button.nav-item.active:before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: var(--gold);
-}
-
-.d-panel {
-    margin: 18px 26px 0;
-    padding: 18px;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: rgba(24, 10, 52, 0.55);
-    display: none;
-    flex-direction: column;
-    gap: 12px;
-}
-.d-panel.open { display: flex; }
-.d-panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-.d-panel-head strong {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 17px;
-    color: var(--gold2);
-}
-.d-panel-close {
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 10px;
-    padding: 5px 10px;
-    font: 500 11px 'JetBrains Mono', monospace;
-    color: var(--muted);
-    cursor: pointer;
-}
-.d-item {
-    padding: 13px;
-    border-radius: 14px;
-    border: 1px solid rgba(177, 116, 255, 0.2);
-    background: rgba(10, 4, 24, 0.65);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-.d-item b {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    color: var(--text);
-}
-.d-item p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--muted);
-}
-.d-tag {
-    align-self: flex-start;
-    font: 500 10px/1 'JetBrains Mono', monospace;
-    letter-spacing: 1px;
-    padding: 4px 8px;
-    border-radius: 99px;
-    border: 1px solid var(--line);
-    color: var(--gold2);
-}
-.d-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 13px 18px;
-    border-radius: 14px;
-    font-weight: 700;
-    font-size: 13.5px;
-    border: 1px solid var(--line);
-    background: var(--glass);
-    backdrop-filter: blur(10px);
-    cursor: pointer;
-    transition: 0.2s;
-    -webkit-tap-highlight-color: transparent;
-}
-.btn.sm {
-    padding: 8px 12px;
-    font-size: 12px;
-    border-radius: 10px;
-}
-.btn:hover { transform: translateY(-2px); border-color: var(--gold); }
-.btn.primary {
-    background: linear-gradient(120deg, var(--gold2), var(--gold));
-    color: #0d0818;
-    border: 0;
-    box-shadow: 0 10px 30px rgba(167, 139, 255, 0.22);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-}
-.btn.primary:hover {
-    box-shadow: 0 12px 40px rgba(143, 65, 255, 0.5);
-    filter: brightness(1.08);
-}
-.btn.ghost {
-    background: rgba(12, 5, 26, 0.55);
-    border: 1px solid rgba(167, 139, 255, 0.32);
-    color: #ebe2ff;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-}
-.btn.ghost:hover {
-    background: rgba(167, 139, 255, 0.14);
-    border-color: rgba(167, 139, 255, 0.8);
-}
-
-.d-cta { padding: 20px 26px 0; }
+.drawer nav a span { color: var(--muted); transition: transform 0.18s; }
+.drawer nav a:hover { background: rgba(167, 139, 255, 0.07); }
+.drawer nav a:hover b { color: var(--gold2); }
+.drawer nav a:hover span { transform: translateX(4px); color: var(--gold); }
+.d-cta { padding: 22px 26px 0; }
 .d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 .d-soc {
     display: flex;
     gap: 10px;
-    padding: 16px 26px 0;
+    padding: 18px 26px 0;
     flex-wrap: wrap;
 }
 .d-soc a {
@@ -351,7 +225,7 @@ button { font: inherit; color: inherit; }
     border: 1px solid var(--line);
     border-radius: 12px;
     color: var(--gold2);
-    transition: 0.2s;
+    transition: border-color 0.18s, background-color 0.18s;
 }
 .d-soc a:hover { border-color: var(--gold); background: rgba(167, 139, 255, 0.08); }
 .d-soc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -363,7 +237,7 @@ button { font: inherit; color: inherit; }
     color: var(--muted);
 }
 
-/* ========= LAYOUT & HERO (FOKUS TEKS SAJA) ========= */
+/* ========= LAYOUT & HERO (FOKUS DETAIL TEKS SAJA) ========= */
 main {
     max-width: 1180px;
     margin: auto;
@@ -389,7 +263,6 @@ main {
     letter-spacing: 1.5px;
     text-transform: uppercase;
     background: var(--glass);
-    backdrop-filter: blur(10px);
 }
 .dot {
     width: 7px; height: 7px;
@@ -420,6 +293,120 @@ main {
     margin: 0;
 }
 
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    background: var(--glass);
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+.btn.primary {
+    background: linear-gradient(120deg, var(--gold2), var(--gold));
+    color: #0d0818;
+    border: 0;
+    box-shadow: 0 10px 30px rgba(167, 139, 255, 0.22);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+}
+
+/* ========= SECTIONS DI BAWAH (DIAKSES LEWAT TIGA GARIS) ========= */
+.section {
+    padding: 96px 0;
+    scroll-margin-top: 84px;
+}
+.section-head { margin-bottom: 30px; }
+.kicker {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.section h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 6vw, 56px);
+    letter-spacing: -0.04em;
+    margin: 10px 0 0;
+}
+.section-head p {
+    max-width: 540px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 14px 0 0;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+.card {
+    padding: 22px;
+    border: 1px solid rgba(205, 180, 255, 0.22);
+    border-radius: 20px;
+    background: rgba(16, 8, 34, 0.78);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin: 0;
+}
+.card p {
+    color: var(--muted);
+    line-height: 1.65;
+    margin: 0;
+    font-size: 14px;
+}
+.status {
+    align-self: flex-start;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--line);
+    color: var(--gold2);
+    font-family: 'JetBrains Mono', monospace;
+}
+.card .row { display: flex; gap: 8px; margin-top: auto; }
+.card .btn { padding: 10px 14px; font-size: 13px; border-radius: 12px; flex: 1; justify-content: center; }
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+.social-card {
+    min-height: 140px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(16, 8, 34, 0.78);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.social-card strong { font-family: 'Space Grotesk', sans-serif; font-size: 19px; display: block; }
+.social-card small { color: var(--muted); }
+
+.about-card, .contact-box {
+    padding: clamp(22px, 4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: rgba(16, 8, 34, 0.78);
+}
+.about-card p, .contact-box p { color: var(--muted); line-height: 1.75; margin: 10px 0 0; }
+
 /* ========= FOOTER ========= */
 .footer {
     border-top: 1px solid var(--line);
@@ -443,14 +430,13 @@ main {
     width: 52px; height: 52px;
     border-radius: 50%;
     border: 1px solid rgba(205, 180, 255, 0.4);
-    background: rgba(10, 4, 24, 0.7);
+    background: rgba(10, 4, 24, 0.85);
     color: #f0e4ff;
     font-size: 16px;
     cursor: pointer;
     display: grid;
     place-items: center;
-    backdrop-filter: blur(10px);
-    transition: 0.2s;
+    transition: transform 0.18s, border-color 0.18s;
     -webkit-tap-highlight-color: transparent;
 }
 .musicbtn:hover { transform: scale(1.05); }
@@ -477,6 +463,7 @@ main {
         );
     }
     .hero { padding-top: calc(18vh + 76px); }
+    .section { padding: 72px 0; }
 }
 </style>
 </head>
@@ -510,128 +497,22 @@ main {
 <!-- ================= OVERLAY ================= -->
 <div class="overlay" id="overlay"></div>
 
-<!-- ================= DRAWER MENU ================= -->
+<!-- ================= DRAWER MENU (LANGSUNG MUNCUL PAS KLIK TIGA GARIS) ================= -->
 <aside class="drawer" id="drawer">
     <div class="d-top">
         <span>MENU</span>
         <span>01 / 06</span>
     </div>
     <nav>
-        <button type="button" class="nav-item active" data-panel="home" style="--i:1"><em>01</em><b>Home</b><span>→</span></button>
-        <button type="button" class="nav-item" data-panel="projects" style="--i:2"><em>02</em><b>Projects / Script</b><span>→</span></button>
-        <button type="button" class="nav-item" data-panel="buy" style="--i:3"><em>03</em><b>Buy Key</b><span>→</span></button>
-        <button type="button" class="nav-item" data-panel="social" style="--i:4"><em>04</em><b>Social Media</b><span>→</span></button>
-        <button type="button" class="nav-item" data-panel="about" style="--i:5"><em>05</em><b>About</b><span>→</span></button>
-        <button type="button" class="nav-item" data-panel="contact" style="--i:6"><em>06</em><b>Contact</b><span>→</span></button>
+        <a href="#home" data-scroll="#home" style="--i:1"><em>01</em><b>Home</b><span>→</span></a>
+        <a href="#projects" data-scroll="#projects" style="--i:2"><em>02</em><b>Projects</b><span>→</span></a>
+        <a href="#buy" data-scroll="#buy" style="--i:3"><em>03</em><b>Buy Key</b><span>→</span></a>
+        <a href="#social" data-scroll="#social" style="--i:4"><em>04</em><b>Social Media</b><span>→</span></a>
+        <a href="#about" data-scroll="#about" style="--i:5"><em>05</em><b>About</b><span>→</span></a>
+        <a href="#contact" data-scroll="#contact" style="--i:6"><em>06</em><b>Contact</b><span>→</span></a>
     </nav>
-
-    <div class="d-panel" id="panel-projects">
-        <div class="d-panel-head">
-            <strong>Scripts & Tools</strong>
-            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
-        </div>
-        <div class="d-item">
-            <span class="d-tag">ACTIVE</span>
-            <b>HANX Hub V5</b>
-            <p>Script hub dark purple yang dioptimalkan untuk mobile executor dan desktop.</p>
-            <div class="d-row">
-                <button type="button" class="btn sm ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy Loadstring</button>
-            </div>
-        </div>
-        <div class="d-item">
-            <span class="d-tag">ACTIVE</span>
-            <b>Auto Parry Pro</b>
-            <p>Modul reaksi cepat dengan deteksi serangan rapi untuk gameplay.</p>
-            <div class="d-row">
-                <button type="button" class="btn sm ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy Loadstring</button>
-            </div>
-        </div>
-        <div class="d-item">
-            <span class="d-tag">ACTIVE</span>
-            <b>Auto Skillcheck</b>
-            <p>Bantuan skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
-            <div class="d-row">
-                <button type="button" class="btn sm ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy Loadstring</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="d-panel" id="panel-buy">
-        <div class="d-panel-head">
-            <strong>Buy VIP Key</strong>
-            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
-        </div>
-        <div class="d-item">
-            <span class="d-tag">FREE</span>
-            <b>Free Tier</b>
-            <p>Akses fitur dasar dan visual ringan untuk mencoba performa skrip.</p>
-        </div>
-        <div class="d-item">
-            <span class="d-tag">VIP • RP 30.000</span>
-            <b>VIP 30 Hari</b>
-            <p>Semua fitur Free + modul VIP, otomatisasi lanjutan, dan prioritas support.</p>
-            <div class="d-row">
-                <button type="button" class="btn sm primary" data-jump-panel="contact">Order VIP 30 Hari</button>
-            </div>
-        </div>
-        <div class="d-item">
-            <span class="d-tag">VIP+ • RP 150.000</span>
-            <b>VIP Lifetime</b>
-            <p>Akses semua fitur VIP selamanya + update terbaru tanpa batas waktu.</p>
-            <div class="d-row">
-                <button type="button" class="btn sm primary" data-jump-panel="contact">Order Lifetime</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="d-panel" id="panel-social">
-        <div class="d-panel-head">
-            <strong>Social Media</strong>
-            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
-        </div>
-        <div class="d-item">
-            <b>YouTube</b>
-            <p>Showcase update script dan panduan penggunaan HANX HUB.</p>
-            <div class="d-row"><a href="#" class="btn sm ghost">Buka YouTube</a></div>
-        </div>
-        <div class="d-item">
-            <b>Discord</b>
-            <p>Server komunitas, info rilis terbaru, dan bantuan tiket.</p>
-            <div class="d-row"><a href="#" class="btn sm ghost">Buka Discord</a></div>
-        </div>
-        <div class="d-item">
-            <b>TikTok</b>
-            <p>Cuplikan fitur, gameplay, dan pengumuman cepat.</p>
-            <div class="d-row"><a href="#" class="btn sm ghost">Buka TikTok</a></div>
-        </div>
-    </div>
-
-    <div class="d-panel" id="panel-about">
-        <div class="d-panel-head">
-            <strong>Tentang HANX HUB</strong>
-            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
-        </div>
-        <div class="d-item">
-            <p>HANX HUB berfokus pada antarmuka dark purple yang bersih, performa ringan di HP, dan pemeliharaan fitur bertahap.</p>
-        </div>
-    </div>
-
-    <div class="d-panel" id="panel-contact">
-        <div class="d-panel-head">
-            <strong>Contact & Support</strong>
-            <button type="button" class="d-panel-close" data-close-panel>Tutup</button>
-        </div>
-        <div class="d-item">
-            <b>Pembelian Key & Bantuan</b>
-            <p>Hubungi admin resmi lewat komunitas HANX HUB untuk proses aktivasi akun/key dan laporan kendala.</p>
-            <div class="d-row">
-                <button type="button" class="btn sm ghost" data-jump-panel="social">Saluran Resmi</button>
-            </div>
-        </div>
-    </div>
-
     <div class="d-cta">
-        <button type="button" class="btn primary" id="drawerBuyBtn">BUY VIP KEY</button>
+        <a href="#buy" data-scroll="#buy" class="btn primary">BUY VIP KEY</a>
     </div>
     <div class="d-soc">
         <a href="#" title="YouTube">
@@ -647,8 +528,9 @@ main {
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
 
-<!-- ================= MAIN (FOKUS DETAIL TEKS SAJA) ================= -->
+<!-- ================= MAIN ================= -->
 <main>
+    <!-- HALAMAN AWAL FOKUS DETAIL TEKS SAJA -->
     <section class="hero" id="home">
         <div class="hero-content">
             <div class="eyebrow">
@@ -656,7 +538,108 @@ main {
                 <span>PREMIUM SCRIPT HUB</span>
             </div>
             <h1 class="logo">HANX <span>HUB.</span></h1>
-            <p>HANX HUB adalah ruang utama untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas dengan alur yang ringan dan terfokus. Untuk melihat daftar script, paket key, media sosial, tentang kami, maupun kontak, buka menu tiga garis di pojok kanan atas.</p>
+            <p>HANX HUB adalah ruang utama untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas secara ringan dan terfokus. Buka menu tiga garis di pojok kanan atas untuk melihat Projects, Buy Key, Social Media, About, dan Contact.</p>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <div class="section-head">
+            <span class="kicker">Projects</span>
+            <h2>Scripts & Tools</h2>
+            <p>Daftar script yang tersedia untuk HANX HUB.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <span class="status">ACTIVE</span>
+                <h3>HANX Hub V5</h3>
+                <p>Script hub dark purple yang dioptimalkan untuk mobile dan desktop.</p>
+                <div class="row">
+                    <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy Loadstring</button>
+                </div>
+            </div>
+            <div class="card">
+                <span class="status">ACTIVE</span>
+                <h3>Auto Parry Pro</h3>
+                <p>Modul reaksi cepat dengan deteksi serangan yang rapi.</p>
+                <div class="row">
+                    <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy Loadstring</button>
+                </div>
+            </div>
+            <div class="card">
+                <span class="status">ACTIVE</span>
+                <h3>Auto Skillcheck</h3>
+                <p>Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
+                <div class="row">
+                    <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy Loadstring</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="buy">
+        <div class="section-head">
+            <span class="kicker">Pricing</span>
+            <h2>Buy VIP Key</h2>
+            <p>Pilihan akses key HANX HUB.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <span class="status">FREE</span>
+                <h3>Free Tier</h3>
+                <p>Akses fitur dasar dan visual ringan.</p>
+            </div>
+            <div class="card">
+                <span class="status">VIP • RP 30.000</span>
+                <h3>VIP 30 Hari</h3>
+                <p>Akses modul VIP, otomatisasi lanjutan, dan prioritas bantuan.</p>
+            </div>
+            <div class="card">
+                <span class="status">VIP+ • RP 150.000</span>
+                <h3>VIP Lifetime</h3>
+                <p>Akses penuh jangka panjang beserta update terbaru.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="social">
+        <div class="section-head">
+            <span class="kicker">Social</span>
+            <h2>Connect With Us</h2>
+            <p>Saluran resmi komunitas HANX HUB.</p>
+        </div>
+        <div class="social-grid">
+            <a href="#" class="social-card">
+                <strong>YouTube</strong>
+                <small>Showcase & Update Script</small>
+            </a>
+            <a href="#" class="social-card">
+                <strong>Discord</strong>
+                <small>Komunitas & Support</small>
+            </a>
+            <a href="#" class="social-card">
+                <strong>TikTok</strong>
+                <small>Clips & Info Terbaru</small>
+            </a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="section-head">
+            <span class="kicker">About</span>
+            <h2>Tentang HANX HUB</h2>
+        </div>
+        <div class="about-card">
+            <p>HANX HUB dikembangkan dengan fokus pada antarmuka dark purple, performa ringan di perangkat mobile, serta pembaruan fitur bertahap.</p>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="section-head">
+            <span class="kicker">Contact</span>
+            <h2>Hubungi Kami</h2>
+        </div>
+        <div class="contact-box">
+            <p>Untuk pembelian key, aktivasi akun, atau laporan kendala, hubungi kanal resmi HANX HUB pada menu Social Media.</p>
         </div>
     </section>
 
@@ -676,75 +659,53 @@ const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const topbar = document.getElementById('topbar');
-const drawerBuyBtn = document.getElementById('drawerBuyBtn');
 const musicBtn = document.getElementById('musicBtn');
 const audio = document.getElementById('hanxAudio');
-const navItems = Array.from(document.querySelectorAll('.drawer nav .nav-item'));
-const panels = Array.from(document.querySelectorAll('.d-panel'));
 
-function showPanel(panelName) {
-    navItems.forEach(item => {
-        item.classList.toggle('active', item.dataset.panel === panelName);
-    });
-    panels.forEach(p => {
-        p.classList.toggle('open', p.id === 'panel-' + panelName);
-    });
-}
-
-function toggleMenu(force, panelToOpen = null) {
+function toggleMenu(force) {
     const open = typeof force === 'boolean' ? force : !drawer.classList.contains('show');
     drawer.classList.toggle('show', open);
     overlay.classList.toggle('show', open);
     menuBtn.classList.toggle('open', open);
-    if (open && panelToOpen) {
-        showPanel(panelToOpen);
-    } else if (!open) {
-        showPanel('home');
-    }
 }
 
 menuBtn?.addEventListener('click', () => toggleMenu());
 overlay?.addEventListener('click', () => toggleMenu(false));
-drawerBuyBtn?.addEventListener('click', () => showPanel('buy'));
 
-navItems.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const target = btn.dataset.panel;
-        if (target === 'home') {
-            showPanel('home');
-            toggleMenu(false);
-        } else {
-            showPanel(target);
+document.querySelectorAll('[data-scroll]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        const selector = el.getAttribute('data-scroll');
+        const target = selector ? document.querySelector(selector) : null;
+        toggleMenu(false);
+        if (target) {
+            e.preventDefault();
+            requestAnimationFrame(() => {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
         }
     });
 });
 
-document.querySelectorAll('[data-close-panel]').forEach(btn => {
-    btn.addEventListener('click', () => showPanel('home'));
-});
-
-document.querySelectorAll('[data-jump-panel]').forEach(btn => {
-    btn.addEventListener('click', () => showPanel(btn.dataset.jumpPanel));
-});
-
+let scrollTick = false;
 window.addEventListener('scroll', () => {
-    topbar?.classList.toggle('scrolled', window.scrollY > 20);
+    if (!scrollTick) {
+        scrollTick = true;
+        requestAnimationFrame(() => {
+            topbar?.classList.toggle('scrolled', window.scrollY > 20);
+            scrollTick = false;
+        });
+    }
 }, { passive: true });
 
-async function copyText(text, btnEl, defaultLabel) {
-    try {
-        await navigator.clipboard.writeText(text);
-        if (btnEl) {
-            btnEl.textContent = '✓ Tersalin';
-            setTimeout(() => { btnEl.textContent = defaultLabel; }, 1500);
-        }
-    } catch (_) {}
-}
-
 document.querySelectorAll('.copy-script').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
         const raw = btn.getAttribute('data-script') || '';
-        copyText(raw, btn, 'Copy Loadstring');
+        const prev = btn.textContent;
+        try {
+            await navigator.clipboard.writeText(raw);
+            btn.textContent = '✓ Tersalin';
+            setTimeout(() => { btn.textContent = prev; }, 1500);
+        } catch (_) {}
     });
 });
 
