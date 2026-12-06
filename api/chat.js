@@ -16,7 +16,7 @@ export default async function handler(req, res) {
             : undefined;
         const model = typeof body.model === 'string' && body.model.trim()
             ? body.model.trim()
-            : 'gemini-2.5-flash';
+            : 'gemini-3.5-flash-lite';
 
         const contents = rawContents
             .filter(item => item && Array.isArray(item.parts) && item.parts.length > 0)
