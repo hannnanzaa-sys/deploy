@@ -1409,7 +1409,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .modal-cs-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .modal-cs-actions .btn { flex: 1; min-height: 36px; padding: 8px 10px; font-size: 11px; }
 
-/* ========= TRANSACTION MODAL & QRIS DANA ========= */
+/* ========= TRANSACTION MODAL & QRIS DANA (MOBILE SCAN OPTIMIZED) ========= */
 .tx-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1426,8 +1426,8 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .tx-modal-backdrop.open { display: flex; }
 
 .tx-modal {
-    width: min(450px, 100%);
-    max-height: 88dvh;
+    width: min(460px, 100%);
+    max-height: 90dvh;
     overflow-y: auto;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
@@ -1481,26 +1481,31 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     display: none;
     flex-direction: column;
     align-items: center;
-    gap: 9px;
+    gap: 12px;
     padding: 16px 14px;
-    border-radius: 16px;
-    border: 1px dashed var(--line-strong);
-    background: rgba(6, 2, 15, 0.82);
+    border-radius: 18px;
+    border: 1px solid rgba(216, 180, 254, 0.45);
+    background: rgba(6, 2, 15, 0.9);
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 11.5px;
+    line-height: 1.55;
+    width: 100%;
 }
 
 .qris-box.show { display: flex; }
 
 .qris-box img {
-    width: 184px;
-    height: 184px;
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: contain;
-    border-radius: 14px;
+    border-radius: 16px;
     background: #ffffff;
-    padding: 8px;
+    padding: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    image-rendering: crisp-edges;
 }
 
 .tx-result {
@@ -1729,6 +1734,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     .paid-meta-grid { grid-template-columns: 1fr; }
     .paid-actions-row { grid-template-columns: 1fr; }
     .tx-modal, .profile-modal { padding: 16px; border-radius: 20px; }
+    .qris-box img { max-width: 100%; padding: 12px; }
     .profile-hero-card { padding: 12px; border-radius: 15px; }
     .profile-avatar-badge { width: 40px; height: 40px; border-radius: 12px; font-size: 14px; }
     .profile-sub-actions { flex-direction: column; }
@@ -2249,7 +2255,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
                 alt="QRIS DANA HANX HUB"
                 onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}"
             />
-            <div>Scan QRIS DANA lalu bayar pas: <b id="qrisPayAmount">-</b></div>
+            <div>Arahkan kamera HP ke kotak QR putih & bayar pas: <b id="qrisPayAmount">-</b></div>
             <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING (Menunggu PAID...)</div>
             <a id="qrisOpenLink" href="assets/qris-dana.png" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 12px;font-size:11px;">Buka Gambar QRIS DANA</a>
         </div>
@@ -4627,8 +4633,32 @@ async function handlePaidOrderDetected(orderRow, draftInfo) {
 }
 
 async function pollSingleOrder(orderId, draftInfo) {
-    const row = await sbRpc('hanx_check_order_status', { p_order_id: orderId });
-    if (row && row.ok && String(row.status).toUpperCase() === 'PAID' && row.key_code) {
+    let row = null;
+    try {
+        row = await sbRpc('hanx_check_order_status', { p_order_id: orderId });
+    } catch (_) {}
+
+    if (!row || !row.ok || String(row.status || '').toUpperCase() !== 'PAID') {
+        try {
+            const res = await fetch(
+                `${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&limit=1`,
+                {
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                }
+            );
+            if (res.ok) {
+                const list = await res.json();
+                if (Array.isArray(list) && list[0]) {
+                    row = { ok: true, ...list[0] };
+                }
+            }
+        } catch (_) {}
+    }
+
+    if (row && String(row.status || '').toUpperCase() === 'PAID' && row.key_code) {
         setActiveOrder(null);
         await handlePaidOrderDetected(row, draftInfo || row);
     }
