@@ -21,16 +21,14 @@
 }
 
 * { box-sizing: border-box; }
-html, body {
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
     margin: 0;
-    padding: 0;
-    background: transparent;
+    background: var(--bg);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
-    width: 100%;
-    height: 100dvh;
-    overflow: hidden;
-    overscroll-behavior: none;
+    overflow-x: hidden;
+    min-height: 100vh;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
@@ -46,6 +44,7 @@ button { font: inherit; color: inherit; }
     z-index: -2;
     pointer-events: none;
     background: #05020d;
+    transform: translateZ(0);
     filter: brightness(0.85) contrast(1.08);
 }
 .bgshade {
@@ -56,10 +55,10 @@ button { font: inherit; color: inherit; }
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(180deg,
-        rgba(5, 2, 13, 0.45) 0%,
-        rgba(5, 2, 13, 0.16) 45%,
-        rgba(5, 2, 13, 0.78) 85%,
-        rgba(5, 2, 13, 0.95) 100%
+        rgba(5, 2, 13, 0.5) 0%,
+        rgba(5, 2, 13, 0.22) 45%,
+        rgba(5, 2, 13, 0.84) 85%,
+        rgba(5, 2, 13, 0.98) 100%
     );
 }
 
@@ -72,8 +71,14 @@ button { font: inherit; color: inherit; }
     align-items: center;
     justify-content: space-between;
     padding: calc(16px + env(safe-area-inset-top)) clamp(18px, 5vw, 70px) 16px;
-    background: rgba(4, 2, 12, 0.65);
-    border-bottom: 1px solid var(--line);
+    background: rgba(4, 2, 12, 0.68);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+    transform: translateZ(0);
+}
+.topbar.scrolled {
+    border-color: var(--line);
+    background: rgba(4, 2, 12, 0.94);
 }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand .hx {
@@ -144,7 +149,7 @@ button { font: inherit; color: inherit; }
     z-index: 28;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease;
 }
 .overlay.show { opacity: 1; pointer-events: auto; }
 
@@ -158,7 +163,7 @@ button { font: inherit; color: inherit; }
     padding: calc(92px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
     transform: translate3d(102%, 0, 0);
     will-change: transform;
-    transition: transform 0.26s cubic-bezier(0.22, 0.8, 0.25, 1);
+    transition: transform 0.25s cubic-bezier(0.22, 0.8, 0.25, 1);
     visibility: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -183,13 +188,8 @@ button { font: inherit; color: inherit; }
     color: var(--muted);
 }
 .drawer nav { display: block; border-top: 1px solid rgba(167, 139, 255, 0.12); }
-.drawer nav button.menu-link {
+.drawer nav a {
     position: relative;
-    width: 100%;
-    background: transparent;
-    border: 0;
-    text-align: left;
-    cursor: pointer;
     display: grid;
     grid-template-columns: 36px 1fr auto;
     align-items: center;
@@ -199,20 +199,20 @@ button { font: inherit; color: inherit; }
     transition: background-color 0.18s;
     -webkit-tap-highlight-color: transparent;
 }
-.drawer nav button.menu-link em {
+.drawer nav a em {
     font: 500 11px 'JetBrains Mono', monospace;
     color: var(--gold);
     font-style: normal;
     letter-spacing: 1px;
 }
-.drawer nav button.menu-link b {
+.drawer nav a b {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
 }
-.drawer nav button.menu-link span { color: var(--muted); transition: transform 0.18s; }
-.drawer nav button.menu-link:hover { background: rgba(167, 139, 255, 0.07); }
-.drawer nav button.menu-link:hover b { color: var(--gold2); }
-.drawer nav button.menu-link:hover span { transform: translateX(4px); color: var(--gold); }
+.drawer nav a span { color: var(--muted); transition: transform 0.18s; }
+.drawer nav a:hover { background: rgba(167, 139, 255, 0.07); }
+.drawer nav a:hover b { color: var(--gold2); }
+.drawer nav a:hover span { transform: translateX(4px); color: var(--gold); }
 .d-cta { padding: 22px 26px 0; }
 .d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 .d-soc {
@@ -240,19 +240,19 @@ button { font: inherit; color: inherit; }
     color: var(--muted);
 }
 
-/* ========= HALAMAN AWAL HOME (TANPA SCROLL) ========= */
-.home-view {
-    position: relative;
-    width: 100%;
-    height: 100dvh;
+/* ========= LAYOUT & HERO ========= */
+main {
     max-width: 1180px;
-    margin: 0 auto;
-    padding: calc(88px + env(safe-area-inset-top)) clamp(18px, 5vw, 48px) calc(76px + env(safe-area-inset-bottom));
+    margin: auto;
+    padding: 0 clamp(18px, 4vw, 26px);
+}
+.hero {
+    min-height: 100svh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-    background: transparent;
+    align-items: center;
+    position: relative;
+    padding: 130px 0 90px;
+    scroll-margin-top: 88px;
 }
 .hero-content { max-width: 660px; position: relative; z-index: 2; }
 .eyebrow {
@@ -276,10 +276,10 @@ button { font: inherit; color: inherit; }
 }
 .logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(54px, 12.5vw, 132px);
+    font-size: clamp(56px, 13vw, 138px);
     line-height: 0.92;
     letter-spacing: -0.06em;
-    margin: 22px 0 20px;
+    margin: 26px 0 22px;
     font-weight: 600;
 }
 .logo span {
@@ -289,139 +289,83 @@ button { font: inherit; color: inherit; }
     color: transparent;
     filter: drop-shadow(0 0 25px rgba(139, 66, 255, 0.5));
 }
-.hero-content p {
+.hero p {
     max-width: 560px;
-    font-size: clamp(15px, 2vw, 18.5px);
-    line-height: 1.8;
+    font-size: clamp(16px, 2.1vw, 19px);
+    line-height: 1.85;
     color: #d7d2e6;
     margin: 0;
 }
 
-.footer {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 10;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 14px clamp(18px, 5vw, 48px) calc(16px + env(safe-area-inset-bottom));
-    color: var(--muted);
-    font-size: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    border-top: 1px solid rgba(177, 116, 255, 0.16);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.15), rgba(5, 2, 13, 0.85));
+.section {
+    padding: 96px 0;
+    scroll-margin-top: 88px;
 }
-.footer b { color: var(--gold2); letter-spacing: 2px; }
-.footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
-
-/* ========= MODAL MENU (MUNCUL SAAT KLIK ITEM DI TIGA GARIS) ========= */
-.page-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: rgba(5, 2, 13, 0.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: calc(20px + env(safe-area-inset-top)) clamp(16px, 4vw, 28px) calc(24px + env(safe-area-inset-bottom));
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-}
-.page-modal.open { display: flex; }
-.modal-box {
-    width: min(820px, 100%);
-    max-height: 86dvh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 24px;
-    border: 1px solid var(--line);
-    background: rgba(14, 6, 30, 0.98);
-    padding: clamp(20px, 4vw, 32px);
-    position: relative;
-}
-.modal-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 22px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(177, 116, 255, 0.16);
-}
+.section-head { margin-bottom: 30px; }
 .kicker {
     font-family: 'JetBrains Mono', monospace;
     color: var(--gold);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 3px;
     text-transform: uppercase;
 }
-.modal-head h2 {
+.section h2 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(26px, 5vw, 38px);
-    letter-spacing: -0.03em;
-    margin: 6px 0 0;
+    font-size: clamp(32px, 6vw, 56px);
+    letter-spacing: -0.04em;
+    margin: 10px 0 0;
 }
-.close-modal {
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 12px;
-    padding: 9px 14px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    cursor: pointer;
-    flex-shrink: 0;
+.section-head p {
+    max-width: 540px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 14px 0 0;
 }
-.close-modal:hover { border-color: var(--gold); }
-
-.modal-section { display: none; }
-.modal-section.active { display: block; }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
 }
 .card {
-    padding: 18px;
-    border: 1px solid rgba(205, 180, 255, 0.2);
-    border-radius: 18px;
-    background: rgba(24, 10, 52, 0.55);
+    padding: 22px;
+    border: 1px solid rgba(205, 180, 255, 0.22);
+    border-radius: 20px;
+    background: rgba(16, 8, 34, 0.82);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 .card h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 18px;
+    font-size: 20px;
     margin: 0;
 }
 .card p {
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.65;
     margin: 0;
-    font-size: 13.5px;
+    font-size: 14px;
 }
 .status {
     align-self: flex-start;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    padding: 4px 9px;
+    padding: 5px 10px;
     border-radius: 100px;
     border: 1px solid var(--line);
     color: var(--gold2);
     font-family: 'JetBrains Mono', monospace;
 }
+.card .row { display: flex; gap: 8px; margin-top: auto; }
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 11px 15px;
+    padding: 12px 16px;
     border-radius: 12px;
     font-weight: 700;
     font-size: 13px;
@@ -441,30 +385,43 @@ button { font: inherit; color: inherit; }
 
 .social-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
 }
 .social-card {
-    padding: 18px;
+    min-height: 140px;
+    padding: 20px;
     border: 1px solid var(--line);
-    border-radius: 16px;
-    background: rgba(24, 10, 52, 0.55);
+    border-radius: 18px;
+    background: rgba(16, 8, 34, 0.82);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    justify-content: space-between;
 }
-.social-card strong { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+.social-card strong { font-family: 'Space Grotesk', sans-serif; font-size: 19px; display: block; }
 .social-card small { color: var(--muted); }
 
-.info-box {
-    padding: 18px;
-    border-radius: 16px;
+.about-card, .contact-box {
+    padding: clamp(22px, 4vw, 40px);
     border: 1px solid var(--line);
-    background: rgba(24, 10, 52, 0.45);
-    color: var(--muted);
-    line-height: 1.75;
-    font-size: 14.5px;
+    border-radius: 24px;
+    background: rgba(16, 8, 34, 0.82);
 }
+.about-card p, .contact-box p { color: var(--muted); line-height: 1.75; margin: 10px 0 0; }
+
+/* ========= FOOTER ========= */
+.footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 calc(40px + env(safe-area-inset-bottom));
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.footer b { color: var(--gold2); letter-spacing: 2px; }
+.footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ========= MUSIC BUTTON (DISEMBUNYIKAN) ========= */
 .musicbtn {
@@ -488,6 +445,7 @@ button { font: inherit; color: inherit; }
             rgba(5, 2, 13, 0.98) 100%
         );
     }
+    .section { padding: 72px 0; }
 }
 </style>
 </head>
@@ -504,7 +462,7 @@ button { font: inherit; color: inherit; }
 
 <!-- ================= NAVBAR ================= -->
 <header class="topbar" id="topbar">
-    <a href="#home" id="brandHome" class="brand">
+    <a href="#home" class="brand">
         <div class="hx"><img src="assets/logo.png" alt="HANX HUB Logo" /></div>
         <div class="bt">
             <b>HANX HUB</b>
@@ -526,15 +484,15 @@ button { font: inherit; color: inherit; }
         <span>01 / 06</span>
     </div>
     <nav>
-        <button type="button" class="menu-link" data-open="home" style="--i:1"><em>01</em><b>Home</b><span>→</span></button>
-        <button type="button" class="menu-link" data-open="projects" style="--i:2"><em>02</em><b>Projects</b><span>→</span></button>
-        <button type="button" class="menu-link" data-open="buy" style="--i:3"><em>03</em><b>Buy Key</b><span>→</span></button>
-        <button type="button" class="menu-link" data-open="social" style="--i:4"><em>04</em><b>Social Media</b><span>→</span></button>
-        <button type="button" class="menu-link" data-open="about" style="--i:5"><em>05</em><b>About</b><span>→</span></button>
-        <button type="button" class="menu-link" data-open="contact" style="--i:6"><em>06</em><b>Contact</b><span>→</span></button>
+        <a href="#home" data-scroll="#home" style="--i:1"><em>01</em><b>Home</b><span>→</span></a>
+        <a href="#projects" data-scroll="#projects" style="--i:2"><em>02</em><b>Projects</b><span>→</span></a>
+        <a href="#buy" data-scroll="#buy" style="--i:3"><em>03</em><b>Buy Key</b><span>→</span></a>
+        <a href="#social" data-scroll="#social" style="--i:4"><em>04</em><b>Social Media</b><span>→</span></a>
+        <a href="#about" data-scroll="#about" style="--i:5"><em>05</em><b>About</b><span>→</span></a>
+        <a href="#contact" data-scroll="#contact" style="--i:6"><em>06</em><b>Contact</b><span>→</span></a>
     </nav>
     <div class="d-cta">
-        <button type="button" class="btn primary" data-open="buy">BUY VIP KEY</button>
+        <a href="#buy" data-scroll="#buy" class="btn primary">BUY VIP KEY</a>
     </div>
     <div class="d-soc">
         <a href="#" title="YouTube">
@@ -550,111 +508,127 @@ button { font: inherit; color: inherit; }
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
 
-<!-- ================= HALAMAN HOME (TANPA SCROLL) ================= -->
-<div class="home-view" id="home">
-    <div class="hero-content">
-        <div class="eyebrow">
-            <div class="dot"></div>
-            <span>PREMIUM SCRIPT HUB</span>
-        </div>
-        <h1 class="logo">HANX <span>HUB.</span></h1>
-        <p>HANX HUB adalah ruang utama untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas. Halaman awal dikunci tanpa scroll—tekan tombol tiga garis di pojok kanan atas untuk membuka menu Projects, Buy Key, Social Media, About, atau Contact.</p>
-    </div>
-</div>
-
-<footer class="footer">
-    <div><b>HANX HUB</b> © 2026</div>
-    <div>
-        Background video by <a href="https://pixabay.com/users/u_o9w5mh9pae-59012354/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">u_o9w5mh9pae</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">Pixabay</a>
-    </div>
-</footer>
-
-<!-- ================= TAMPILAN MENU (TERPISAH DARI HOME) ================= -->
-<div class="page-modal" id="pageModal" aria-hidden="true">
-    <div class="modal-box">
-        <div class="modal-head">
-            <div>
-                <span class="kicker" id="modalKicker">MENU</span>
-                <h2 id="modalTitle">HANX HUB</h2>
+<!-- ================= MAIN ================= -->
+<main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="eyebrow">
+                <div class="dot"></div>
+                <span>PREMIUM SCRIPT HUB</span>
             </div>
-            <button type="button" class="close-modal" id="closeModal">✕ Tutup</button>
+            <h1 class="logo">HANX <span>HUB.</span></h1>
+            <p>HANX HUB adalah ruang utama untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas secara ringan dan terfokus. Buka menu tiga garis di pojok kanan atas untuk langsung scroll ke Projects, Buy Key, Social Media, About, atau Contact.</p>
         </div>
+    </section>
 
-        <div class="modal-section" id="sec-projects">
-            <div class="grid">
-                <div class="card">
-                    <span class="status">ACTIVE</span>
-                    <h3>HANX Hub V5</h3>
-                    <p>Script hub dark purple yang dioptimalkan untuk mobile dan desktop.</p>
+    <section class="section" id="projects">
+        <div class="section-head">
+            <span class="kicker">Projects</span>
+            <h2>Scripts & Tools</h2>
+            <p>Daftar script yang tersedia untuk HANX HUB.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <span class="status">ACTIVE</span>
+                <h3>HANX Hub V5</h3>
+                <p>Script hub dark purple yang dioptimalkan untuk mobile dan desktop.</p>
+                <div class="row">
                     <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy Loadstring</button>
                 </div>
-                <div class="card">
-                    <span class="status">ACTIVE</span>
-                    <h3>Auto Parry Pro</h3>
-                    <p>Modul reaksi cepat dengan deteksi serangan yang rapi.</p>
+            </div>
+            <div class="card">
+                <span class="status">ACTIVE</span>
+                <h3>Auto Parry Pro</h3>
+                <p>Modul reaksi cepat dengan deteksi serangan yang rapi.</p>
+                <div class="row">
                     <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy Loadstring</button>
                 </div>
-                <div class="card">
-                    <span class="status">ACTIVE</span>
-                    <h3>Auto Skillcheck</h3>
-                    <p>Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
+            </div>
+            <div class="card">
+                <span class="status">ACTIVE</span>
+                <h3>Auto Skillcheck</h3>
+                <p>Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
+                <div class="row">
                     <button type="button" class="btn copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy Loadstring</button>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="modal-section" id="sec-buy">
-            <div class="grid">
-                <div class="card">
-                    <span class="status">FREE</span>
-                    <h3>Free Tier</h3>
-                    <p>Akses fitur dasar dan visual ringan.</p>
-                </div>
-                <div class="card">
-                    <span class="status">VIP • RP 30.000</span>
-                    <h3>VIP 30 Hari</h3>
-                    <p>Akses modul VIP, otomatisasi lanjutan, dan prioritas bantuan.</p>
-                    <button type="button" class="btn primary" data-open="contact">Beli Rp 30.000</button>
-                </div>
-                <div class="card">
-                    <span class="status">VIP+ • RP 150.000</span>
-                    <h3>VIP Lifetime</h3>
-                    <p>Akses penuh jangka panjang beserta update terbaru.</p>
-                    <button type="button" class="btn primary" data-open="contact">Beli Rp 150.000</button>
-                </div>
+    <section class="section" id="buy">
+        <div class="section-head">
+            <span class="kicker">Pricing</span>
+            <h2>Buy VIP Key</h2>
+            <p>Pilihan akses key HANX HUB.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <span class="status">FREE</span>
+                <h3>Free Tier</h3>
+                <p>Akses fitur dasar dan visual ringan.</p>
+            </div>
+            <div class="card">
+                <span class="status">VIP • RP 30.000</span>
+                <h3>VIP 30 Hari</h3>
+                <p>Akses modul VIP, otomatisasi lanjutan, dan prioritas bantuan.</p>
+            </div>
+            <div class="card">
+                <span class="status">VIP+ • RP 150.000</span>
+                <h3>VIP Lifetime</h3>
+                <p>Akses penuh jangka panjang beserta update terbaru.</p>
             </div>
         </div>
+    </section>
 
-        <div class="modal-section" id="sec-social">
-            <div class="social-grid">
-                <a href="#" class="social-card">
-                    <strong>YouTube</strong>
-                    <small>Showcase & Update Script</small>
-                </a>
-                <a href="#" class="social-card">
-                    <strong>Discord</strong>
-                    <small>Komunitas & Support</small>
-                </a>
-                <a href="#" class="social-card">
-                    <strong>TikTok</strong>
-                    <small>Clips & Info Terbaru</small>
-                </a>
-            </div>
+    <section class="section" id="social">
+        <div class="section-head">
+            <span class="kicker">Social</span>
+            <h2>Connect With Us</h2>
+            <p>Saluran resmi komunitas HANX HUB.</p>
         </div>
+        <div class="social-grid">
+            <a href="#" class="social-card">
+                <strong>YouTube</strong>
+                <small>Showcase & Update Script</small>
+            </a>
+            <a href="#" class="social-card">
+                <strong>Discord</strong>
+                <small>Komunitas & Support</small>
+            </a>
+            <a href="#" class="social-card">
+                <strong>TikTok</strong>
+                <small>Clips & Info Terbaru</small>
+            </a>
+        </div>
+    </section>
 
-        <div class="modal-section" id="sec-about">
-            <div class="info-box">
-                HANX HUB dikembangkan dengan fokus pada antarmuka dark purple, performa ringan di perangkat mobile, serta pembaruan fitur bertahap.
-            </div>
+    <section class="section" id="about">
+        <div class="section-head">
+            <span class="kicker">About</span>
+            <h2>Tentang HANX HUB</h2>
         </div>
+        <div class="about-card">
+            <p>HANX HUB dikembangkan dengan fokus pada antarmuka dark purple, performa ringan di perangkat mobile, serta pembaruan fitur bertahap.</p>
+        </div>
+    </section>
 
-        <div class="modal-section" id="sec-contact">
-            <div class="info-box">
-                Untuk pembelian key, aktivasi akun, atau laporan kendala, hubungi saluran resmi HANX HUB pada menu Social Media.
-            </div>
+    <section class="section" id="contact">
+        <div class="section-head">
+            <span class="kicker">Contact</span>
+            <h2>Hubungi Kami</h2>
         </div>
-    </div>
-</div>
+        <div class="contact-box">
+            <p>Untuk pembelian key, aktivasi akun, atau laporan kendala, hubungi saluran resmi HANX HUB pada menu Social Media.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div><b>HANX HUB</b> © 2026</div>
+        <div>
+            Background video by <a href="https://pixabay.com/users/u_o9w5mh9pae-59012354/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">u_o9w5mh9pae</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">Pixabay</a>
+        </div>
+    </footer>
+</main>
 
 <!-- ================= MUSIC BUTTON (DISEMBUNYIKAN) ================= -->
 <button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio" hidden>♪</button>
@@ -663,21 +637,9 @@ button { font: inherit; color: inherit; }
 const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
-const pageModal = document.getElementById('pageModal');
-const closeModal = document.getElementById('closeModal');
-const modalKicker = document.getElementById('modalKicker');
-const modalTitle = document.getElementById('modalTitle');
-const brandHome = document.getElementById('brandHome');
+const topbar = document.getElementById('topbar');
 const bgv = document.getElementById('bgv');
 const audio = document.getElementById('hanxAudio');
-
-const sectionMeta = {
-    projects: { kicker: 'PROJECTS', title: 'Scripts & Tools' },
-    buy:      { kicker: 'PRICING',  title: 'Buy VIP Key' },
-    social:   { kicker: 'SOCIAL',   title: 'Connect With Us' },
-    about:    { kicker: 'ABOUT',    title: 'Tentang HANX HUB' },
-    contact:  { kicker: 'CONTACT',  title: 'Hubungi Kami' }
-};
 
 function toggleMenu(force) {
     const open = typeof force === 'boolean' ? force : !drawer.classList.contains('show');
@@ -686,49 +648,33 @@ function toggleMenu(force) {
     menuBtn.classList.toggle('open', open);
 }
 
-function closePageModal() {
-    pageModal.classList.remove('open');
-    pageModal.setAttribute('aria-hidden', 'true');
-}
-
-function openPageSection(name) {
-    toggleMenu(false);
-    if (!name || name === 'home') {
-        closePageModal();
-        return;
-    }
-    const meta = sectionMeta[name];
-    if (!meta) return;
-
-    modalKicker.textContent = meta.kicker;
-    modalTitle.textContent = meta.title;
-
-    document.querySelectorAll('.modal-section').forEach(sec => {
-        sec.classList.toggle('active', sec.id === 'sec-' + name);
-    });
-
-    pageModal.classList.add('open');
-    pageModal.setAttribute('aria-hidden', 'false');
-}
-
 menuBtn?.addEventListener('click', () => toggleMenu());
 overlay?.addEventListener('click', () => toggleMenu(false));
-closeModal?.addEventListener('click', closePageModal);
-brandHome?.addEventListener('click', (e) => {
-    e.preventDefault();
-    closePageModal();
-    toggleMenu(false);
-});
 
-pageModal?.addEventListener('click', (e) => {
-    if (e.target === pageModal) closePageModal();
-});
-
-document.querySelectorAll('[data-open]').forEach(el => {
-    el.addEventListener('click', () => {
-        openPageSection(el.getAttribute('data-open'));
+document.querySelectorAll('[data-scroll]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        const selector = el.getAttribute('data-scroll');
+        const target = selector ? document.querySelector(selector) : null;
+        toggleMenu(false);
+        if (target) {
+            e.preventDefault();
+            requestAnimationFrame(() => {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
     });
 });
+
+let scrollTick = false;
+window.addEventListener('scroll', () => {
+    if (!scrollTick) {
+        scrollTick = true;
+        requestAnimationFrame(() => {
+            topbar?.classList.toggle('scrolled', window.scrollY > 20);
+            scrollTick = false;
+        });
+    }
+}, { passive: true });
 
 document.querySelectorAll('.copy-script').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -742,7 +688,6 @@ document.querySelectorAll('.copy-script').forEach(btn => {
     });
 });
 
-// Coba jalankan video & audio saat interaksi pertama jika autoplay diblokir browser
 window.addEventListener('pointerdown', () => {
     if (bgv && bgv.paused) bgv.play().catch(() => {});
     if (audio && audio.paused) audio.play().catch(() => {});
