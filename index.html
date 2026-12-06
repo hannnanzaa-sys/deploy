@@ -444,7 +444,7 @@ button, input, select { font: inherit; color: inherit; }
     height: 100dvh;
     max-width: 1140px;
     margin: 0 auto;
-    padding: calc(78px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(108px + env(safe-area-inset-bottom));
+    padding: calc(78px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(122px + env(safe-area-inset-bottom));
     overflow-y: auto;
     overflow-x: hidden;
     scroll-behavior: smooth;
@@ -470,7 +470,7 @@ button, input, select { font: inherit; color: inherit; }
 .view-page#view-home {
     justify-content: center;
     overflow: hidden;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
 }
 
 .welcome-pill {
@@ -518,7 +518,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-.page-head { margin-bottom: 14px; }
+.page-head { margin-bottom: 16px; }
 .kicker {
     font-family: 'JetBrains Mono', monospace;
     color: var(--purple-bright);
@@ -1018,7 +1018,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .cs-messages {
     padding: 13px;
-    min-height: 195px;
+    min-height: 200px;
     max-height: 320px;
     overflow-y: auto;
     overflow-anchor: auto;
@@ -1486,7 +1486,8 @@ button, input, select { font: inherit; color: inherit; }
     gap: 8px;
     flex-wrap: wrap;
     border-top: 1px solid rgba(192, 132, 252, 0.22);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.45), rgba(5, 2, 13, 0.95));
+    background: linear-gradient(180deg, rgba(5, 2, 13, 0.55), rgba(5, 2, 13, 0.96));
+    backdrop-filter: blur(10px);
 }
 
 .footer b { color: var(--purple2); letter-spacing: 1.2px; }
@@ -1495,7 +1496,7 @@ button, input, select { font: inherit; color: inherit; }
 .musicbtn {
     position: fixed;
     right: clamp(14px, 4vw, 34px);
-    bottom: calc(56px + env(safe-area-inset-bottom));
+    bottom: calc(64px + env(safe-area-inset-bottom));
     z-index: 25;
     width: 42px;
     height: 42px;
@@ -1529,7 +1530,7 @@ button, input, select { font: inherit; color: inherit; }
     .menu-btn { width: 35px; height: 35px; border-radius: 10px; }
 
     .view-page {
-        padding: calc(70px + env(safe-area-inset-top)) 12px calc(112px + env(safe-area-inset-bottom));
+        padding: calc(70px + env(safe-area-inset-top)) 12px calc(132px + env(safe-area-inset-bottom));
     }
 
     .view-page#view-home .actions {
@@ -1556,7 +1557,7 @@ button, input, select { font: inherit; color: inherit; }
     .cs-grid { grid-template-columns: 1fr; gap: 8px; }
     .cs-notif-banner { flex-direction: column; align-items: stretch; text-align: left; gap: 8px; }
     .cs-chat-head { padding: 11px 12px; }
-    .cs-messages { padding: 10px; min-height: 165px; max-height: 240px; gap: 8px; }
+    .cs-messages { padding: 10px; min-height: 175px; max-height: 250px; gap: 8px; }
     .chat-msg { max-width: 92%; padding: 10px 12px; font-size: 13px; border-radius: 14px; }
     .cs-quick-chips {
         flex-wrap: nowrap;
@@ -1572,6 +1573,8 @@ button, input, select { font: inherit; color: inherit; }
     .cs-input-bar input { min-height: 42px; padding: 9px 11px; font-size: 16px; }
     .cs-input-bar .btn { min-height: 42px; padding: 9px 12px; font-size: 11.5px; }
     .reports-inbox { padding: 12px; border-radius: 16px; }
+    .reports-list { max-height: 220px; }
+    .footer { font-size: 10px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
 }
 </style>
 </head>
@@ -2106,8 +2109,8 @@ button, input, select { font: inherit; color: inherit; }
 <script>
 const QRIS_DANA_URL = 'assets/qris-dana.png';
 const CS_REPORT_WEBHOOK_URL = '';
-// Isi GEMINI_API_KEY di bawah agar bot menjawab pertanyaan bebas apa pun pakai AI Gemini
-const GEMINI_API_KEY = '';
+// AI chat memanggil endpoint serverless /api/chat (GEMINI_API_KEY disimpan di Vercel Environment Variables)
+const GEMINI_CHAT_ENDPOINT = '/api/chat';
 const GEMINI_MODEL = 'gemini-2.5-flash';
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
@@ -2830,7 +2833,7 @@ document.getElementById('clearReportsBtn')?.addEventListener('click', () => {
     renderReportsInbox();
 });
 
-// ========= CHAT AI PINTAR CUSTOMER SERVICE (GEMINI + FALLBACK) =========
+// ========= CHAT AI PINTAR CUSTOMER SERVICE (/api/chat + FALLBACK) =========
 const csMessagesList = document.getElementById('csMessagesList');
 const csChatForm = document.getElementById('csChatForm');
 const csChatInput = document.getElementById('csChatInput');
@@ -2957,8 +2960,6 @@ function buildUserContextNote() {
 }
 
 async function callGeminiChat(userText) {
-    if (!GEMINI_API_KEY || !GEMINI_API_KEY.trim()) return null;
-
     const history = getChatHistory()
         .filter(m => m.sender === 'user' || m.sender === 'bot')
         .slice(-10)
@@ -2972,28 +2973,23 @@ async function callGeminiChat(userText) {
         parts: [{ text: userText }]
     });
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`;
-    const res = await fetch(url, {
+    const res = await fetch(GEMINI_CHAT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+            model: GEMINI_MODEL,
             systemInstruction: {
                 parts: [{
                     text: `Kamu adalah asisten AI yang ramah, jelas, dan langsung menjawab apa yang ditanyakan pengguna. Jawablah pertanyaan apa pun (umum, teknis, coding, obrolan, maupun HANX HUB). Jika relevan dengan HANX HUB, gunakan info berikut:\n${buildUserContextNote()}`
                 }]
             },
-            contents: history,
-            generationConfig: {
-                temperature: 0.7,
-                maxOutputTokens: 600
-            }
+            contents: history
         })
     });
 
-    if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`API chat HTTP ${res.status}`);
     const data = await res.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-    return reply || null;
+    return (data?.reply || '').trim() || null;
 }
 
 function generateLocalSmartFallback(userText) {
@@ -3004,8 +3000,6 @@ function generateLocalSmartFallback(userText) {
     const orderMatch = raw.match(/HXORD-[A-Z0-9]+/i);
     const detectedOrder = orderMatch ? orderMatch[0].toUpperCase() : (activeOrd?.order_id || '');
     const userTag = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'there' : 'kak');
-    const history = getChatHistory();
-    const prevBot = [...history].reverse().find(m => m.sender === 'bot')?.text || '';
 
     if (/^(halo|hai|hi|hey|ping|p|pagi|siang|sore|malem|assalamualaikum)\b/i.test(q)) {
         return currentLang === 'en'
@@ -3027,8 +3021,8 @@ function generateLocalSmartFallback(userText) {
 
     if (/\b(siapa lu|lu siapa|kamu siapa|bot apa)\b/i.test(q)) {
         return currentLang === 'en'
-            ? `Gue asisten AI di HANX HUB. Kalau lu isi GEMINI_API_KEY di kode, gue bisa jawab pertanyaan umum maupun soal HANX HUB secara penuh.`
-            : `Gue asisten AI di HANX HUB. Kalau lu isi GEMINI_API_KEY di kode, gue bisa jawab pertanyaan umum maupun soal HANX HUB secara penuh.`;
+            ? `Gue asisten AI di HANX HUB untuk bantu jawab pertanyaan umum maupun soal HANX HUB.`
+            : `Gue asisten AI di HANX HUB untuk bantu jawab pertanyaan umum maupun soal HANX HUB.`;
     }
 
     if (detectedOrder && /\b(cek|status|order|pending|bayar|kenapa|mana|kapan|paid)\b/i.test(q)) {
@@ -3062,15 +3056,9 @@ function generateLocalSmartFallback(userText) {
             : `Tarifnya Rp 3.000/hari. Diskon otomatis: 3–6 hari (10%), 7–13 hari (20%), dan 14+ hari (30%).`;
     }
 
-    const hintApi = (!GEMINI_API_KEY || !GEMINI_API_KEY.trim())
-        ? (currentLang === 'en'
-            ? `\n\n(Tips: isi GEMINI_API_KEY di bagian atas <script> supaya gue bisa jawab pertanyaan bebas apa pun pakai AI penuh.)`
-            : `\n\n(Tips: isi GEMINI_API_KEY di bagian atas <script> supaya gue bisa jawab pertanyaan bebas apa pun pakai AI penuh.)`)
-        : '';
-
-    return (currentLang === 'en'
+    return currentLang === 'en'
         ? `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`
-        : `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`) + hintApi;
+        : `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`;
 }
 
 async function generateSmartAiResponse(userText) {
