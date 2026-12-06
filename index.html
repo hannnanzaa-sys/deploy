@@ -866,10 +866,14 @@ button, input, select { font: inherit; color: inherit; }
 
         <form class="auth-form" id="registerForm">
             <h3 id="regTitle">Daftar Akun HANX HUB</h3>
-            <div class="step-badge" id="regStepInfo">Isi Display Name, Username & Email → Kirim OTP → Verifikasi Kode → Baru isi Sandi.</div>
+            <div class="step-badge" id="regStepInfo">Isi Email & Kirim OTP → Verifikasi Kode → Baru isi Sandi (bisa pakai format nama: username: pass).</div>
             <div class="field">
-                <label for="regDisplay" id="lblRegDisplay">DISPLAY NAME</label>
-                <input type="text" id="regDisplay" placeholder="Nama panggilan kamu" maxlength="32" required />
+                <label for="regQuickCombo" id="lblRegQuickCombo">FORMAT CEPAT (nama: username: pass)</label>
+                <input type="text" id="regQuickCombo" placeholder="Contoh: Farhan: hannnanzaa: sandi123" />
+            </div>
+            <div class="field">
+                <label for="regDisplay" id="lblRegDisplay">DISPLAY NAME (NAMA)</label>
+                <input type="text" id="regDisplay" placeholder="Nama display kamu" maxlength="32" required />
             </div>
             <div class="field">
                 <label for="regUser" id="lblRegUser">USERNAME</label>
@@ -967,7 +971,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="buyKicker">Buy Key</span>
         <h2 id="buyHeading">Beli Key HANX HUB</h2>
-        <p id="buySub">Harga dasar Rp 3.000/hari. Beli minimal 3 hari langsung dapat diskon otomatis, tanpa input nominal manual.</p>
+        <p id="buySub">Wajib punya & login akun dulu sebelum beli key. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari.</p>
     </div>
 
     <div class="discount-strip">
@@ -1162,7 +1166,6 @@ button, input, select { font: inherit; color: inherit; }
 
 <script>
 const QRIS_DANA_URL = 'assets/qris-dana.png';
-const QRIS_DANA_FALLBACK_URL = 'deploy/assets/qris-dana.png';
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
@@ -1218,8 +1221,9 @@ const I18N = {
         lblLoginPass: 'SANDI',
         loginSubmitBtn: 'Login Sekarang',
         regTitle: 'Daftar Akun HANX HUB',
-        regStepInfo: 'Isi Display Name, Username & Email → Kirim OTP → Verifikasi Kode → Baru isi Sandi.',
-        lblRegDisplay: 'DISPLAY NAME',
+        regStepInfo: 'Isi Email & Kirim OTP → Verifikasi Kode → Baru isi Sandi (bisa pakai format nama: username: pass).',
+        lblRegQuickCombo: 'FORMAT CEPAT (nama: username: pass)',
+        lblRegDisplay: 'DISPLAY NAME (NAMA)',
         lblRegUser: 'USERNAME',
         lblRegEmail: 'EMAIL (1 EMAIL = 1 AKUN)',
         lblRegOtp: 'KODE OTP (6 DIGIT)',
@@ -1241,7 +1245,7 @@ const I18N = {
         p3Desc: 'Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.',
         buyKicker: 'Buy Key',
         buyHeading: 'Beli Key HANX HUB',
-        buySub: 'Harga dasar Rp 3.000/hari. Beli minimal 3 hari langsung dapat diskon otomatis, tanpa input nominal manual.',
+        buySub: 'Wajib punya & login akun dulu sebelum beli key. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari.',
         d1Desc: 'Akses penuh HANX HUB selama 1 hari (24 jam). Key terbit setelah pembayaran PAID.',
         d3Desc: 'Hemat 10% untuk 3 hari. Nominal otomatis terkunci saat buka QRIS DANA.',
         d7Desc: 'Hemat 20% untuk 7 hari. Key terdeteksi & muncul di web setelah PAID.',
@@ -1263,7 +1267,8 @@ const I18N = {
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phLogin: 'username atau nama@email.com',
-        phDisplay: 'Nama panggilan kamu',
+        phQuickCombo: 'Contoh: Farhan: hannnanzaa: sandi123',
+        phDisplay: 'Nama display kamu',
         phRegUser: '3-24 huruf kecil / angka / _',
         phEmail: 'nama@email.com',
         phOtp: 'Masukkan 6 digit OTP',
@@ -1300,7 +1305,8 @@ const I18N = {
         lblLoginPass: 'PASSWORD',
         loginSubmitBtn: 'Login Now',
         regTitle: 'HANX HUB Sign Up',
-        regStepInfo: 'Enter Display Name, Username & Email → Send OTP → Verify Code → Then enter Password.',
+        regStepInfo: 'Enter Email & Send OTP → Verify Code → Enter Password (supports name: username: pass format).',
+        lblRegQuickCombo: 'QUICK FORMAT (name: username: pass)',
         lblRegDisplay: 'DISPLAY NAME',
         lblRegUser: 'USERNAME',
         lblRegEmail: 'EMAIL (1 EMAIL = 1 ACCOUNT)',
@@ -1323,7 +1329,7 @@ const I18N = {
         p3Desc: 'HANX HUB auto skillcheck module with normal, perfect, and instant modes.',
         buyKicker: 'Buy Key',
         buyHeading: 'Buy HANX HUB Key',
-        buySub: 'Base rate Rp 3.000/day. Buy 3+ days for automatic discounts, no manual amount typing.',
+        buySub: 'Account registration & login required before buying a key. Rp 3.000/day with automatic discounts from 3 days.',
         d1Desc: 'Full HANX HUB access for 1 day (24h). Key issued after PAID status.',
         d3Desc: 'Save 10% for 3 days. Amount auto-calculated on DANA QRIS.',
         d7Desc: 'Save 20% for 7 days. Key detected & shown on web after PAID.',
@@ -1345,6 +1351,7 @@ const I18N = {
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phLogin: 'username or name@email.com',
+        phQuickCombo: 'Example: Farhan: hannnanzaa: pass123',
         phDisplay: 'Your display name',
         phRegUser: '3-24 lowercase letters / numbers / _',
         phEmail: 'name@email.com',
@@ -1421,6 +1428,7 @@ function applyLanguage(lang) {
     });
 
     document.getElementById('loginUser').placeholder = t.phLogin;
+    document.getElementById('regQuickCombo').placeholder = t.phQuickCombo;
     document.getElementById('regDisplay').placeholder = t.phDisplay;
     document.getElementById('regUser').placeholder = t.phRegUser;
     document.getElementById('regEmail').placeholder = t.phEmail;
@@ -1715,7 +1723,8 @@ copyKeyBtn?.addEventListener('click', () => {
     if (sess?.key_code) copyText(sess.key_code, copyKeyBtn, I18N[currentLang].copyKey);
 });
 
-// --- BUAT AKUN ---
+// --- BUAT AKUN (FORMAT "nama: username: pass" + OTP) ---
+const regQuickComboInput = document.getElementById('regQuickCombo');
 const regDisplayInput = document.getElementById('regDisplay');
 const regUserInput = document.getElementById('regUser');
 const regEmailInput = document.getElementById('regEmail');
@@ -1725,6 +1734,33 @@ const regSubmitBtn = document.getElementById('regSubmitBtn');
 const sendRegOtpBtn = document.getElementById('sendRegOtpBtn');
 const verifyRegOtpBtn = document.getElementById('verifyRegOtpBtn');
 const regMsg = document.getElementById('regMsg');
+
+function parseNameUsernamePass(raw) {
+    const text = (raw || '').trim();
+    if (!text.includes(':')) return null;
+    const parts = text.split(':');
+    if (parts.length < 3) return null;
+    const displayName = parts[0].trim();
+    const username = parts[1].trim().toLowerCase();
+    const password = parts.slice(2).join(':').trim();
+    if (!displayName || !username || !password) return null;
+    return { displayName, username, password };
+}
+
+function applyQuickComboFields() {
+    const parsed = parseNameUsernamePass(regQuickComboInput?.value || '');
+    if (!parsed) return parsed;
+    if (regDisplayInput) regDisplayInput.value = parsed.displayName;
+    if (regUserInput) regUserInput.value = parsed.username;
+    if (otpVerifiedForReg && regPassInput) {
+        regPassInput.value = parsed.password;
+    }
+    return parsed;
+}
+
+regQuickComboInput?.addEventListener('input', () => {
+    applyQuickComboFields();
+});
 
 function lockPasswordStep() {
     otpVerifiedForReg = false;
@@ -1738,9 +1774,13 @@ function lockPasswordStep() {
 
 function unlockPasswordStep() {
     otpVerifiedForReg = true;
+    const parsed = parseNameUsernamePass(regQuickComboInput?.value || '');
     if (regPassInput) {
         regPassInput.disabled = false;
         regPassInput.placeholder = I18N[currentLang].phPassReady;
+        if (parsed?.password) {
+            regPassInput.value = parsed.password;
+        }
         regPassInput.focus();
     }
     if (regSubmitBtn) regSubmitBtn.disabled = false;
@@ -1753,12 +1793,13 @@ function unlockPasswordStep() {
 sendRegOtpBtn?.addEventListener('click', async () => {
     forcePlayAudio();
     lockPasswordStep();
+    applyQuickComboFields();
     const displayName = regDisplayInput.value.trim();
     const username = regUserInput.value.trim().toLowerCase();
     const email = regEmailInput.value.trim().toLowerCase();
 
     if (displayName.length < 2) {
-        regMsg.textContent = currentLang === 'en' ? 'Enter a Display Name (min 2 chars).' : 'Isi Display Name minimal 2 karakter.';
+        regMsg.textContent = currentLang === 'en' ? 'Enter Display Name (or use nama: username: pass).' : 'Isi Display Name (atau pakai format nama: username: pass).';
         return;
     }
     if (!/^[a-z0-9_]{3,24}$/.test(username)) {
@@ -1789,6 +1830,7 @@ sendRegOtpBtn?.addEventListener('click', async () => {
 
 verifyRegOtpBtn?.addEventListener('click', async () => {
     forcePlayAudio();
+    applyQuickComboFields();
     const username = regUserInput.value.trim().toLowerCase();
     const email = regEmailInput.value.trim().toLowerCase();
     const otp = regOtpInput.value.trim();
@@ -1819,6 +1861,7 @@ verifyRegOtpBtn?.addEventListener('click', async () => {
 document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     forcePlayAudio();
+    applyQuickComboFields();
     const displayName = regDisplayInput.value.trim();
     const username = regUserInput.value.trim().toLowerCase();
     const email = regEmailInput.value.trim().toLowerCase();
@@ -1955,7 +1998,7 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     }
 });
 
-// ========= MODAL QRIS DANA & DETEKSI STATUS PAID =========
+// ========= MODAL QRIS DANA (WAJIB LOGIN / DAFTAR AKUN DULU) =========
 const txBackdrop = document.getElementById('txModalBackdrop');
 const txCloseBtn = document.getElementById('txCloseBtn');
 const txOrderIdLabel = document.getElementById('txOrderIdLabel');
@@ -1978,6 +2021,17 @@ const deliveredMeta = document.getElementById('deliveredMeta');
 const deliveredKeyCode = document.getElementById('deliveredKeyCode');
 const copyDeliveredKeyBtn = document.getElementById('copyDeliveredKeyBtn');
 const activateDeliveredKeyBtn = document.getElementById('activateDeliveredKeyBtn');
+
+function requireAccountForBuy() {
+    const sess = getSession();
+    if (sess && sess.username) return sess;
+    loginMsg.textContent = currentLang === 'en'
+        ? 'You must register or login first before buying a key.'
+        : 'Akun wajib dibuat / di-login terlebih dahulu sebelum membeli key.';
+    setActiveView('account');
+    switchAuthTab('register');
+    return null;
+}
 
 function renderLastDeliveredBox() {
     let record = null;
@@ -2084,9 +2138,11 @@ function startOrderPolling(orderId, draftInfo) {
 
 function openTransactionModal(days) {
     forcePlayAudio();
+    const sess = requireAccountForBuy();
+    if (!sess) return;
+
     stopPolling();
     const calc = calculatePricing(days);
-    const sess = getSession();
     const orderId = 'HXORD-' + Date.now().toString(36).toUpperCase();
 
     currentDraftOrder = {
@@ -2108,8 +2164,8 @@ function openTransactionModal(days) {
             : (currentLang === 'en' ? '0% (Min 3 days for discount)' : '0% (Minimal 3 hari dapat diskon)');
     }
     if (txTotalLabel) txTotalLabel.textContent = formatRp(calc.finalTotal);
-    if (txAccountLabel) txAccountLabel.textContent = sess?.username ? `@${sess.username}` : 'Guest / Belum Login';
-    if (txBuyerEmail) txBuyerEmail.value = sess?.email || '';
+    if (txAccountLabel) txAccountLabel.textContent = `@${sess.username}`;
+    if (txBuyerEmail) txBuyerEmail.value = sess.email || '';
 
     if (qrisDanaBox) qrisDanaBox.classList.remove('show');
     if (txResultBox) {
@@ -2141,7 +2197,9 @@ document.getElementById('buyCustomBtn')?.addEventListener('click', () => {
 
 txCreateOrderBtn?.addEventListener('click', async () => {
     forcePlayAudio();
-    if (!currentDraftOrder) return;
+    const sess = requireAccountForBuy();
+    if (!sess || !currentDraftOrder) return;
+
     const email = (txBuyerEmail?.value || '').trim().toLowerCase();
     if (!isValidEmail(email)) {
         txResultBox.classList.add('show');
@@ -2149,7 +2207,6 @@ txCreateOrderBtn?.addEventListener('click', async () => {
         return;
     }
 
-    const sess = getSession();
     txCreateOrderBtn.disabled = true;
     txResultBox.classList.remove('show');
     txResultBox.innerHTML = '';
@@ -2157,7 +2214,7 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     try {
         await sbRpc('hanx_create_pending_order', {
             p_order_id: currentDraftOrder.order_id,
-            p_username: sess?.username || null,
+            p_username: sess.username,
             p_email: email,
             p_days: currentDraftOrder.days,
             p_amount: currentDraftOrder.price,
