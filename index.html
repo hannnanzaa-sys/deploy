@@ -36,7 +36,7 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
-/* ========= VIDEO BACKGROUND ========= */
+/* ========= BACKGROUND VISUAL (VIDEO + FALLBACK AURA UNGU) ========= */
 .bgvid {
     position: fixed;
     inset: 0;
@@ -49,20 +49,47 @@ button { font: inherit; color: inherit; }
     transform: translateZ(0);
     filter: brightness(0.85) contrast(1.08);
 }
+
+@keyframes auraDrift {
+    0% {
+        transform: translate3d(-4%, -3%, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(4%, 3%, 0) scale(1.08);
+    }
+    100% {
+        transform: translate3d(-4%, -3%, 0) scale(1);
+    }
+}
+
+.bg-aura {
+    position: fixed;
+    inset: -12%;
+    width: 124vw;
+    height: 124vh;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 72% 34%, rgba(168, 108, 255, 0.34), rgba(102, 34, 214, 0.12) 38%, transparent 65%),
+        radial-gradient(circle at 22% 76%, rgba(124, 58, 237, 0.24), transparent 55%),
+        linear-gradient(145deg, #090318 0%, #14062b 48%, #05020d 100%);
+    animation: auraDrift 12s ease-in-out infinite;
+    will-change: transform;
+}
+
 .bgshade {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -2;
+    z-index: -1;
     pointer-events: none;
-    background: radial-gradient(circle at 75% 25%, rgba(168, 108, 255, 0.16), transparent 55%),
-        linear-gradient(180deg,
-            rgba(5, 2, 13, 0.5) 0%,
-            rgba(5, 2, 13, 0.22) 45%,
-            rgba(5, 2, 13, 0.85) 85%,
-            rgba(5, 2, 13, 0.98) 100%
-        );
+    background: linear-gradient(180deg,
+        rgba(5, 2, 13, 0.45) 0%,
+        rgba(5, 2, 13, 0.16) 45%,
+        rgba(5, 2, 13, 0.82) 85%,
+        rgba(5, 2, 13, 0.98) 100%
+    );
 }
 
 /* ========= NAVBAR ========= */
@@ -620,8 +647,9 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 
-<!-- ================= VIDEO BACKGROUND ================= -->
-<video id="bgv" class="bgvid" src="https://pixabay.com/videos/download/video-393545_source.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<!-- ================= VIDEO BACKGROUND + VISUAL AURA ================= -->
+<video id="bgv" class="bgvid" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<div class="bg-aura" aria-hidden="true"></div>
 <div class="bgshade" aria-hidden="true"></div>
 
 <!-- ================= AUDIO ================= -->
@@ -861,9 +889,7 @@ button { font: inherit; color: inherit; }
 
 <footer class="footer">
     <div><b>HANX HUB</b> © 2026</div>
-    <div>
-        Background video by <a href="https://pixabay.com/users/u_o9w5mh9pae-59012354/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">u_o9w5mh9pae</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">Pixabay</a>
-    </div>
+    <div>HANX HUB Dark Purple Visual</div>
 </footer>
 
 <!-- ================= MUSIC BUTTON (DISEMBUNYIKAN) ================= -->
@@ -938,10 +964,13 @@ document.querySelectorAll('.copy-script').forEach(btn => {
     });
 });
 
-// Coba autoplay langsung, dan otomatis play saat ada sentuhan atau geseran pertama
 function tryPlayMedia() {
-    if (bgv && bgv.paused) bgv.play().catch(() => {});
-    if (audio && audio.paused) audio.play().catch(() => {});
+    if (bgv && bgv.querySelector('source') && bgv.paused) {
+        bgv.play().catch(() => {});
+    }
+    if (audio && audio.paused) {
+        audio.play().catch(() => {});
+    }
 }
 
 window.addEventListener('DOMContentLoaded', tryPlayMedia);
