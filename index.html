@@ -10,13 +10,13 @@
 
 :root {
     --bg: #05020d;
-    --purple: #9f5cff;
-    --purple2: #efe6ff;
+    --purple: #a566ff;
+    --purple2: #f2eaff;
     --text: #f7f4ff;
-    --muted: #bcb5d1;
-    --line: rgba(177, 116, 255, 0.34);
-    --panel: rgba(15, 7, 32, 0.76);
-    --glow: rgba(159, 92, 255, 0.45);
+    --muted: #bfb8d4;
+    --line: rgba(183, 126, 255, 0.34);
+    --panel: rgba(14, 7, 30, 0.78);
+    --glow: rgba(165, 102, 255, 0.45);
 }
 
 * { box-sizing: border-box; }
@@ -35,7 +35,7 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; }
 
-/* ========= BACKGROUND VIDEO ========= */
+/* ========= BACKGROUND VIDEO & AURA ========= */
 .bgvid {
     position: fixed;
     inset: 0;
@@ -56,12 +56,13 @@ button, input { font: inherit; color: inherit; }
     z-index: 1;
     pointer-events: none;
     background:
-        radial-gradient(circle at 75% 25%, rgba(159, 92, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 78% 22%, rgba(165, 102, 255, 0.24), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(114, 46, 235, 0.18), transparent 45%),
         linear-gradient(180deg,
-            rgba(5, 2, 13, 0.45) 0%,
-            rgba(5, 2, 13, 0.22) 50%,
-            rgba(5, 2, 13, 0.86) 88%,
-            rgba(5, 2, 13, 0.96) 100%
+            rgba(5, 2, 13, 0.46) 0%,
+            rgba(5, 2, 13, 0.24) 50%,
+            rgba(5, 2, 13, 0.88) 88%,
+            rgba(5, 2, 13, 0.97) 100%
         );
 }
 
@@ -73,26 +74,29 @@ button, input { font: inherit; color: inherit; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: calc(14px + env(safe-area-inset-top)) clamp(16px, 4vw, 56px) 14px;
-    background: rgba(8, 4, 18, 0.72);
+    gap: 10px;
+    padding: calc(14px + env(safe-area-inset-top)) clamp(14px, 4vw, 54px) 14px;
+    background: rgba(7, 3, 17, 0.74);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 11px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .hx-logo {
     position: relative;
     width: 44px; height: 44px;
     border-radius: 13px;
-    border: 1px solid rgba(212, 178, 255, 0.45);
-    background: linear-gradient(145deg, #3a1670, #0d061c);
-    box-shadow: 0 0 20px var(--glow);
+    border: 1px solid rgba(218, 186, 255, 0.48);
+    background: linear-gradient(145deg, #3e1776, #0d061c);
+    box-shadow: 0 0 22px var(--glow);
     overflow: hidden;
     display: grid;
     place-items: center;
     flex-shrink: 0;
 }
 .hx-logo img {
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -101,6 +105,7 @@ button, input { font: inherit; color: inherit; }
 .hx-logo span {
     position: absolute;
     inset: 0;
+    z-index: 1;
     display: grid;
     place-items: center;
     font-family: 'Space Grotesk', sans-serif;
@@ -108,7 +113,6 @@ button, input { font: inherit; color: inherit; }
     font-size: 15px;
     letter-spacing: 0.5px;
     color: var(--purple2);
-    background: rgba(18, 7, 38, 0.55);
 }
 .brand .bt b {
     display: block;
@@ -121,25 +125,34 @@ button, input { font: inherit; color: inherit; }
     display: block;
     margin-top: 3px;
     font: 500 9px/1 'JetBrains Mono', monospace;
-    letter-spacing: 2.2px;
+    letter-spacing: 2.1px;
     color: var(--purple);
     white-space: nowrap;
 }
 
-.top-right { display: flex; align-items: center; gap: 10px; }
-.user-chip {
+.top-right { display: flex; align-items: center; gap: 8px; }
+.lang-btn, .user-chip {
     border: 1px solid var(--line);
-    background: rgba(34, 15, 72, 0.75);
+    background: rgba(34, 15, 72, 0.76);
     border-radius: 12px;
-    padding: 9px 13px;
+    padding: 9px 12px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 11px;
+    font-weight: 700;
     color: var(--purple2);
     cursor: pointer;
     white-space: nowrap;
     transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
 }
-.user-chip:hover { border-color: var(--purple); background: rgba(159, 92, 255, 0.2); transform: translateY(-1px); }
+.lang-btn {
+    background: rgba(165, 102, 255, 0.16);
+    border-color: rgba(212, 178, 255, 0.45);
+}
+.lang-btn:hover, .user-chip:hover {
+    border-color: var(--purple);
+    background: rgba(165, 102, 255, 0.28);
+    transform: translateY(-1px);
+}
 
 .menu-btn {
     width: 44px; height: 44px;
@@ -153,6 +166,7 @@ button, input { font: inherit; color: inherit; }
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.04);
     cursor: pointer;
+    flex-shrink: 0;
     transition: transform 0.2s, border-color 0.2s;
 }
 .menu-btn:hover { border-color: var(--purple); }
@@ -170,7 +184,7 @@ button, input { font: inherit; color: inherit; }
 /* ========= DRAWER ========= */
 .overlay {
     position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.62);
+    background: rgba(0, 0, 0, 0.64);
     z-index: 28;
     opacity: 0;
     pointer-events: none;
@@ -227,7 +241,7 @@ button, input { font: inherit; color: inherit; }
 .drawer nav button.menu-link span { color: var(--muted); }
 .drawer nav button.menu-link:hover,
 .drawer nav button.menu-link.active {
-    background: rgba(159, 92, 255, 0.14);
+    background: rgba(165, 102, 255, 0.15);
     padding-left: 28px;
 }
 .drawer nav button.menu-link.active:before {
@@ -261,7 +275,7 @@ button, input { font: inherit; color: inherit; }
     height: 100dvh;
     max-width: 1140px;
     margin: 0 auto;
-    padding: calc(92px + env(safe-area-inset-top)) clamp(16px, 4vw, 44px) calc(82px + env(safe-area-inset-bottom));
+    padding: calc(92px + env(safe-area-inset-top)) clamp(16px, 4vw, 44px) calc(84px + env(safe-area-inset-bottom));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
 }
@@ -286,7 +300,7 @@ button, input { font: inherit; color: inherit; }
     font-size: 11.5px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    background: rgba(24, 10, 54, 0.65);
+    background: rgba(24, 10, 54, 0.68);
     backdrop-filter: blur(8px);
 }
 .dot {
@@ -304,17 +318,17 @@ button, input { font: inherit; color: inherit; }
     font-weight: 700;
 }
 .logo span {
-    background: linear-gradient(100deg, #fff 10%, #dcbfff 50%, #964cff 85%);
+    background: linear-gradient(100deg, #fff 10%, #e1c6ff 50%, #9b52ff 85%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 24px rgba(150, 76, 255, 0.5));
+    filter: drop-shadow(0 0 24px rgba(155, 82, 255, 0.52));
 }
 .hero-content p {
     max-width: 560px;
     font-size: clamp(15px, 2vw, 18px);
     line-height: 1.75;
-    color: #e6e0f5;
+    color: #e8e2f8;
     margin: 0 0 26px;
 }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -350,7 +364,7 @@ button, input { font: inherit; color: inherit; }
     font-weight: 700;
     font-size: 13px;
     border: 1px solid var(--line);
-    background: rgba(28, 12, 62, 0.65);
+    background: rgba(28, 12, 62, 0.68);
     backdrop-filter: blur(8px);
     cursor: pointer;
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
@@ -358,31 +372,31 @@ button, input { font: inherit; color: inherit; }
 .btn:hover { transform: translateY(-2px); border-color: var(--purple); }
 .btn:active { transform: scale(0.96); }
 .btn.primary {
-    background: linear-gradient(125deg, #f3eaff, #9f5cff);
+    background: linear-gradient(125deg, #f5ecff, #a566ff);
     color: #0d061b;
     border: 0;
-    box-shadow: 0 10px 28px rgba(159, 92, 255, 0.35);
+    box-shadow: 0 10px 28px rgba(165, 102, 255, 0.36);
     font-family: 'JetBrains Mono', monospace;
 }
-.btn.primary:hover { box-shadow: 0 14px 34px rgba(159, 92, 255, 0.58); filter: brightness(1.05); }
+.btn.primary:hover { box-shadow: 0 14px 34px rgba(165, 102, 255, 0.6); filter: brightness(1.05); }
 .btn.ghost {
-    background: rgba(13, 6, 28, 0.62);
-    border: 1px solid rgba(177, 116, 255, 0.38);
+    background: rgba(13, 6, 28, 0.66);
+    border: 1px solid rgba(183, 126, 255, 0.4);
     color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
 }
-.btn.ghost:hover { background: rgba(159, 92, 255, 0.16); border-color: var(--purple); }
+.btn.ghost:hover { background: rgba(165, 102, 255, 0.18); border-color: var(--purple); }
 
 /* ========= AUTH TABS & CARD ========= */
 .auth-panel {
     max-width: 560px;
     padding: 24px;
     border-radius: 24px;
-    border: 1px solid rgba(196, 154, 255, 0.38);
+    border: 1px solid rgba(202, 162, 255, 0.42);
     background: var(--panel);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.52), 0 0 32px rgba(138, 66, 245, 0.16);
 }
 .auth-tabs {
     display: grid;
@@ -391,8 +405,8 @@ button, input { font: inherit; color: inherit; }
     margin-bottom: 20px;
     padding: 5px;
     border-radius: 15px;
-    background: rgba(7, 3, 16, 0.72);
-    border: 1px solid rgba(177, 116, 255, 0.2);
+    background: rgba(7, 3, 16, 0.78);
+    border: 1px solid rgba(183, 126, 255, 0.24);
 }
 .auth-tab {
     padding: 10px 8px;
@@ -401,13 +415,13 @@ button, input { font: inherit; color: inherit; }
     background: transparent;
     color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
 }
 .auth-tab.active {
-    background: linear-gradient(125deg, rgba(239, 230, 255, 0.95), rgba(159, 92, 255, 0.9));
+    background: linear-gradient(125deg, rgba(242, 234, 255, 0.96), rgba(165, 102, 255, 0.92));
     color: #0d061b;
 }
 .auth-form {
@@ -432,15 +446,15 @@ button, input { font: inherit; color: inherit; }
     width: 100%;
     padding: 12px 14px;
     border-radius: 12px;
-    border: 1px solid rgba(177, 116, 255, 0.3);
-    background: rgba(6, 2, 15, 0.85);
+    border: 1px solid rgba(183, 126, 255, 0.32);
+    background: rgba(6, 2, 15, 0.86);
     color: var(--text);
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 .field input:focus {
     border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(159, 92, 255, 0.22);
+    box-shadow: 0 0 0 3px rgba(165, 102, 255, 0.22);
 }
 .otp-row {
     display: flex;
@@ -462,8 +476,8 @@ button, input { font: inherit; color: inherit; }
     margin-bottom: 16px;
     padding: 16px 20px;
     border-radius: 18px;
-    border: 1px solid rgba(196, 154, 255, 0.4);
-    background: rgba(33, 14, 72, 0.72);
+    border: 1px solid rgba(202, 162, 255, 0.42);
+    background: rgba(33, 14, 72, 0.75);
     backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
@@ -483,7 +497,7 @@ button, input { font: inherit; color: inherit; }
 }
 .card {
     padding: 22px;
-    border: 1px solid rgba(196, 154, 255, 0.28);
+    border: 1px solid rgba(202, 162, 255, 0.3);
     border-radius: 20px;
     background: var(--panel);
     backdrop-filter: blur(12px);
@@ -531,8 +545,8 @@ button, input { font: inherit; color: inherit; }
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    border-top: 1px solid rgba(177, 116, 255, 0.18);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.2), rgba(5, 2, 13, 0.88));
+    border-top: 1px solid rgba(183, 126, 255, 0.2);
+    background: linear-gradient(180deg, rgba(5, 2, 13, 0.25), rgba(5, 2, 13, 0.9));
 }
 .footer b { color: var(--purple2); letter-spacing: 1.5px; }
 .footer a { color: var(--purple2); text-decoration: underline; text-underline-offset: 3px; }
@@ -545,9 +559,9 @@ button, input { font: inherit; color: inherit; }
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    border: 1px solid rgba(212, 178, 255, 0.45);
-    background: linear-gradient(145deg, rgba(56, 20, 108, 0.88), rgba(14, 6, 30, 0.92));
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(159, 92, 255, 0.35);
+    border: 1px solid rgba(218, 186, 255, 0.48);
+    background: linear-gradient(145deg, rgba(60, 22, 114, 0.9), rgba(14, 6, 30, 0.94));
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 18px rgba(165, 102, 255, 0.36);
     color: var(--purple2);
     font-size: 18px;
     display: grid;
@@ -557,10 +571,11 @@ button, input { font: inherit; color: inherit; }
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 .musicbtn:hover { transform: translateY(-2px); border-color: #fff; }
-.musicbtn.playing { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 24px rgba(159, 92, 255, 0.72); }
+.musicbtn.playing { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 24px rgba(165, 102, 255, 0.75); }
 
 @media (max-width: 760px) {
-    .user-chip { padding: 8px 10px; font-size: 10.5px; }
+    .lang-btn, .user-chip { padding: 8px 9px; font-size: 10.5px; }
+    .brand .bt b { font-size: 15px; }
     .auth-panel { padding: 18px; border-radius: 20px; }
     .otp-row { flex-direction: column; align-items: stretch; }
 }
@@ -576,15 +591,22 @@ button, input { font: inherit; color: inherit; }
 <header class="topbar" id="topbar">
     <a href="#home" data-view="home" class="brand">
         <div class="hx-logo">
-            <img id="brandImg" src="https://tr.rbxcdn.com/180DAY-122823093583910/150/150/Image/Png/noFilter" alt="HANX HUB Logo" onerror="this.style.display='none'" />
             <span>HX</span>
+            <img
+                id="brandImg"
+                src="deploy/assets/logo.png"
+                alt="HANX HUB Logo"
+                data-fallback="https://tr.rbxcdn.com/180DAY-122823093583910/150/150/Image/Png/noFilter"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.style.display='none';}"
+            />
         </div>
         <div class="bt">
             <b>HANX HUB</b>
-            <small>ROBLOX SCRIPT HUB</small>
+            <small id="brandSub">ROBLOX SCRIPT HUB</small>
         </div>
     </a>
     <div class="top-right">
+        <button type="button" class="lang-btn" id="langBtn" aria-label="Switch Language">ID / EN</button>
         <button type="button" class="user-chip" id="navAuthBtn" data-view="account">Login / Buat Akun</button>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">
             <i></i><i></i><i></i>
@@ -596,19 +618,19 @@ button, input { font: inherit; color: inherit; }
 
 <aside class="drawer" id="drawer">
     <div class="d-top">
-        <span>MENU</span>
+        <span id="drawerTitle">MENU</span>
         <span>01 / 06</span>
     </div>
     <nav>
-        <button type="button" class="menu-link active" data-view="home"><em>01</em><b>Home</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="account"><em>02</em><b>Login / Buat Akun</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="projects"><em>03</em><b>Projects</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="buy"><em>04</em><b>Buy Key</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="about"><em>05</em><b>About</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="contact"><em>06</em><b>Contact</b><span>→</span></button>
+        <button type="button" class="menu-link active" data-view="home"><em>01</em><b id="navHome">Home</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="account"><em>02</em><b id="navAccount">Login / Buat Akun</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="projects"><em>03</em><b id="navProjects">Projects</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="buy"><em>04</em><b id="navBuy">Buy Key</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="about"><em>05</em><b id="navAbout">About</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="contact"><em>06</em><b id="navContact">Contact</b><span>→</span></button>
     </nav>
     <div class="d-cta">
-        <button type="button" class="btn primary" data-view="account">LOGIN / BUAT AKUN</button>
+        <button type="button" class="btn primary" id="drawerCta" data-view="account">LOGIN / BUAT AKUN</button>
     </div>
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
@@ -618,13 +640,13 @@ button, input { font: inherit; color: inherit; }
     <div class="hero-content">
         <div class="eyebrow">
             <div class="dot"></div>
-            <span>PREMIUM SCRIPT HUB</span>
+            <span id="heroEyebrow">PREMIUM SCRIPT HUB</span>
         </div>
         <h1 class="logo">HANX <span>HUB.</span></h1>
-        <p>Buat akun terverifikasi email atau nomor HP, kelola key HANX HUB di Supabase, dan salin loadstring untuk mobile maupun PC.</p>
+        <p id="heroDesc">Buat akun terverifikasi email atau nomor HP, kelola key HANX HUB di Supabase, dan salin loadstring untuk mobile maupun PC.</p>
         <div class="actions">
-            <button type="button" class="btn primary" data-view="account">Login / Buat Akun →</button>
-            <button type="button" class="btn ghost" data-view="projects">Daftar Script</button>
+            <button type="button" class="btn primary" id="heroAuthBtn" data-view="account">Login / Buat Akun →</button>
+            <button type="button" class="btn ghost" id="heroScriptsBtn" data-view="projects">Daftar Script</button>
             <button type="button" class="btn ghost" id="copyBtn">📋 Salin Loadstring</button>
         </div>
     </div>
@@ -633,9 +655,9 @@ button, input { font: inherit; color: inherit; }
 <!-- 2. LOGIN, BUAT AKUN & LUPA SANDI -->
 <section class="view-page" id="view-account">
     <div class="page-head">
-        <span class="kicker">HANX HUB ACCOUNT</span>
-        <h2>Akun & Verifikasi</h2>
-        <p>Masuk, buat akun baru dengan verifikasi email/nomor HP, atau reset sandi yang lupa.</p>
+        <span class="kicker" id="accKicker">HANX HUB ACCOUNT</span>
+        <h2 id="accHeading">Akun & Verifikasi</h2>
+        <p id="accSub">Masuk, buat akun baru dengan verifikasi email/nomor HP, atau reset sandi yang lupa.</p>
     </div>
 
     <div class="session-box" id="sessionBox" style="display:none;">
@@ -651,75 +673,75 @@ button, input { font: inherit; color: inherit; }
 
     <div class="auth-panel">
         <div class="auth-tabs" role="tablist">
-            <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
-            <button type="button" class="auth-tab" data-auth-tab="register">Buat Akun</button>
-            <button type="button" class="auth-tab" data-auth-tab="forgot">Lupa Sandi</button>
+            <button type="button" class="auth-tab active" id="tabLogin" data-auth-tab="login">Login</button>
+            <button type="button" class="auth-tab" id="tabRegister" data-auth-tab="register">Buat Akun</button>
+            <button type="button" class="auth-tab" id="tabForgot" data-auth-tab="forgot">Lupa Sandi</button>
         </div>
 
         <!-- TAB LOGIN -->
         <form class="auth-form active" id="loginForm">
-            <h3>Masuk ke HANX HUB</h3>
+            <h3 id="loginTitle">Masuk ke HANX HUB</h3>
             <div class="field">
-                <label for="loginUser">USERNAME</label>
+                <label for="loginUser" id="lblLoginUser">USERNAME</label>
                 <input type="text" id="loginUser" placeholder="contoh: hanx_user" required autocomplete="username" />
             </div>
             <div class="field">
-                <label for="loginPass">SANDI</label>
+                <label for="loginPass" id="lblLoginPass">SANDI</label>
                 <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" />
             </div>
-            <button type="submit" class="btn primary">Login Sekarang</button>
+            <button type="submit" class="btn primary" id="loginSubmitBtn">Login Sekarang</button>
             <div class="auth-msg" id="loginMsg"></div>
         </form>
 
         <!-- TAB BUAT AKUN (WAJIB VERIF EMAIL / NOMOR HP) -->
         <form class="auth-form" id="registerForm">
-            <h3>Buat Akun Baru</h3>
+            <h3 id="regTitle">Buat Akun Baru</h3>
             <div class="field">
-                <label for="regUser">USERNAME</label>
+                <label for="regUser" id="lblRegUser">USERNAME</label>
                 <input type="text" id="regUser" placeholder="3-24 huruf kecil / angka / _" required autocomplete="username" />
             </div>
             <div class="field">
-                <label for="regContact">EMAIL ATAU NOMOR HP (WAJIB)</label>
+                <label for="regContact" id="lblRegContact">EMAIL ATAU NOMOR HP (WAJIB)</label>
                 <div class="otp-row">
                     <input type="text" id="regContact" placeholder="nama@email.com atau 08xxxxxxxxxx" required />
                     <button type="button" class="btn ghost" id="sendRegOtpBtn">Kirim Kode</button>
                 </div>
             </div>
             <div class="field">
-                <label for="regOtp">KODE VERIFIKASI (6 DIGIT)</label>
+                <label for="regOtp" id="lblRegOtp">KODE VERIFIKASI (6 DIGIT)</label>
                 <input type="text" id="regOtp" maxlength="6" placeholder="Masukkan kode verifikasi" required />
             </div>
             <div class="field">
-                <label for="regPass">SANDI BARU</label>
+                <label for="regPass" id="lblRegPass">SANDI BARU</label>
                 <input type="password" id="regPass" placeholder="minimal 4 karakter" required autocomplete="new-password" />
             </div>
-            <button type="submit" class="btn primary">Verifikasi & Buat Akun</button>
+            <button type="submit" class="btn primary" id="regSubmitBtn">Verifikasi & Buat Akun</button>
             <div class="auth-msg" id="regMsg"></div>
         </form>
 
         <!-- TAB LUPA SANDI (WAJIB VERIF EMAIL / NOMOR HP) -->
         <form class="auth-form" id="forgotForm">
-            <h3>Lupa Sandi</h3>
+            <h3 id="forgotTitle">Lupa Sandi</h3>
             <div class="field">
-                <label for="forgotUser">USERNAME</label>
+                <label for="forgotUser" id="lblForgotUser">USERNAME</label>
                 <input type="text" id="forgotUser" placeholder="username akun kamu" required />
             </div>
             <div class="field">
-                <label for="forgotContact">EMAIL ATAU NOMOR HP TERDAFTAR (WAJIB)</label>
+                <label for="forgotContact" id="lblForgotContact">EMAIL ATAU NOMOR HP TERDAFTAR (WAJIB)</label>
                 <div class="otp-row">
                     <input type="text" id="forgotContact" placeholder="nama@email.com atau 08xxxxxxxxxx" required />
                     <button type="button" class="btn ghost" id="sendForgotOtpBtn">Kirim Kode</button>
                 </div>
             </div>
             <div class="field">
-                <label for="forgotOtp">KODE VERIFIKASI (6 DIGIT)</label>
+                <label for="forgotOtp" id="lblForgotOtp">KODE VERIFIKASI (6 DIGIT)</label>
                 <input type="text" id="forgotOtp" maxlength="6" placeholder="Masukkan kode verifikasi" required />
             </div>
             <div class="field">
-                <label for="newPass">SANDI BARU</label>
+                <label for="newPass" id="lblNewPass">SANDI BARU</label>
                 <input type="password" id="newPass" placeholder="minimal 4 karakter" required />
             </div>
-            <button type="submit" class="btn primary">Verifikasi & Ganti Sandi</button>
+            <button type="submit" class="btn primary" id="forgotSubmitBtn">Verifikasi & Ganti Sandi</button>
             <div class="auth-msg" id="forgotMsg"></div>
         </form>
     </div>
@@ -728,36 +750,36 @@ button, input { font: inherit; color: inherit; }
 <!-- 3. PROJECTS -->
 <section class="view-page" id="view-projects">
     <div class="page-head">
-        <span class="kicker">Projects</span>
-        <h2>Scripts & Tools</h2>
-        <p>Kumpulan script HANX HUB untuk mobile dan PC.</p>
+        <span class="kicker" id="projKicker">Projects</span>
+        <h2 id="projHeading">Scripts & Tools</h2>
+        <p id="projSub">Kumpulan script HANX HUB untuk mobile dan PC.</p>
     </div>
     <div class="grid">
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>HANX Hub V5</h3>
-            <p>Script hub utama dengan UI dark purple dan optimasi mobile & PC.</p>
+            <p id="p1Desc">Script hub utama dengan UI dark purple dan optimasi mobile & PC.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy</button>
-                <button type="button" class="btn primary" data-view="buy">Key</button>
+                <button type="button" class="btn primary card-key-btn" data-view="buy">Key</button>
             </div>
         </div>
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>Auto Parry Pro</h3>
-            <p>Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.</p>
+            <p id="p2Desc">Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy</button>
-                <button type="button" class="btn primary" data-view="buy">Key</button>
+                <button type="button" class="btn primary card-key-btn" data-view="buy">Key</button>
             </div>
         </div>
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>Auto Skillcheck</h3>
-            <p>Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
+            <p id="p3Desc">Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy</button>
-                <button type="button" class="btn primary" data-view="buy">Key</button>
+                <button type="button" class="btn primary card-key-btn" data-view="buy">Key</button>
             </div>
         </div>
     </div>
@@ -766,33 +788,33 @@ button, input { font: inherit; color: inherit; }
 <!-- 4. BUY KEY -->
 <section class="view-page" id="view-buy">
     <div class="page-head">
-        <span class="kicker">Pricing</span>
-        <h2>Buy VIP Key</h2>
-        <p>Pilih tier akses untuk akun HANX HUB kamu.</p>
+        <span class="kicker" id="buyKicker">Pricing</span>
+        <h2 id="buyHeading">Buy VIP Key</h2>
+        <p id="buySub">Pilih tier akses untuk akun HANX HUB kamu.</p>
     </div>
     <div class="grid">
         <div class="card">
             <span class="status">FREE</span>
-            <h3>Free Tier</h3>
-            <p>Otomatis didapat setelah verifikasi email atau nomor HP saat buat akun.</p>
+            <h3 id="t1Title">Free Tier</h3>
+            <p id="t1Desc">Otomatis didapat setelah verifikasi email atau nomor HP saat buat akun.</p>
             <div class="row">
-                <button type="button" class="btn primary" data-view="account">Cek Key</button>
+                <button type="button" class="btn primary" id="t1Btn" data-view="account">Cek Key</button>
             </div>
         </div>
         <div class="card">
             <span class="status">VIP</span>
-            <h3>VIP 30 Hari</h3>
-            <p>Akses penuh modul VIP, otomatisasi lanjutan, dan prioritas update.</p>
+            <h3 id="t2Title">VIP 30 Hari</h3>
+            <p id="t2Desc">Akses penuh modul VIP, otomatisasi lanjutan, dan prioritas update.</p>
             <div class="row">
-                <button type="button" class="btn primary" data-view="contact">Beli Rp 30.000</button>
+                <button type="button" class="btn primary" id="t2Btn" data-view="contact">Beli Rp 30.000</button>
             </div>
         </div>
         <div class="card">
             <span class="status">VIP+</span>
-            <h3>VIP Lifetime</h3>
-            <p>Akses VIP permanen tanpa batas waktu beserta update fitur terbaru.</p>
+            <h3 id="t3Title">VIP Lifetime</h3>
+            <p id="t3Desc">Akses VIP permanen tanpa batas waktu beserta update fitur terbaru.</p>
             <div class="row">
-                <button type="button" class="btn primary" data-view="contact">Beli Rp 150.000</button>
+                <button type="button" class="btn primary" id="t3Btn" data-view="contact">Beli Rp 150.000</button>
             </div>
         </div>
     </div>
@@ -801,30 +823,30 @@ button, input { font: inherit; color: inherit; }
 <!-- 5. ABOUT -->
 <section class="view-page" id="view-about">
     <div class="page-head">
-        <span class="kicker">About</span>
-        <h2>Tentang HANX HUB</h2>
-        <p>Dirancang dengan antarmuka dark purple, manajemen key berbasis Supabase, dan performa ringan.</p>
+        <span class="kicker" id="aboutKicker">About</span>
+        <h2 id="aboutHeading">Tentang HANX HUB</h2>
+        <p id="aboutSub">Dirancang dengan antarmuka dark purple, manajemen key berbasis Supabase, dan performa ringan.</p>
     </div>
     <div class="about-card">
-        <p>Setiap akun yang mendaftar wajib memverifikasi email atau nomor HP agar status akun dan key tetap terkelola dengan rapi.</p>
+        <p id="aboutBody">Setiap akun yang mendaftar wajib memverifikasi email atau nomor HP agar status akun dan key tetap terkelola dengan rapi.</p>
     </div>
 </section>
 
 <!-- 6. CONTACT -->
 <section class="view-page" id="view-contact">
     <div class="page-head">
-        <span class="kicker">Contact</span>
-        <h2>Bantuan & Aktivasi VIP</h2>
-        <p>Hubungi admin HANX HUB untuk aktivasi paket VIP atau bantuan akun.</p>
+        <span class="kicker" id="contactKicker">Contact</span>
+        <h2 id="contactHeading">Bantuan & Aktivasi VIP</h2>
+        <p id="contactSub">Hubungi admin HANX HUB untuk aktivasi paket VIP atau bantuan akun.</p>
     </div>
     <div class="contact-box">
         <div>
             <span class="kicker">Support</span>
-            <h2>Aktivasi Key VIP</h2>
-            <p>Sertakan username akun HANX HUB kamu saat melakukan konfirmasi paket VIP.</p>
+            <h2 id="contactBoxTitle">Aktivasi Key VIP</h2>
+            <p id="contactBoxDesc">Sertakan username akun HANX HUB kamu saat melakukan konfirmasi paket VIP.</p>
         </div>
         <div class="actions">
-            <button type="button" class="btn primary" data-view="account">Buka Akun</button>
+            <button type="button" class="btn primary" id="contactBtn" data-view="account">Buka Akun</button>
         </div>
     </div>
 </section>
@@ -832,7 +854,7 @@ button, input { font: inherit; color: inherit; }
 <footer class="footer">
     <div><b>HANX HUB</b> © 2026</div>
     <div>
-        Background video by <a href="https://pixabay.com/users/u_o9w5mh9pae-59012354/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">u_o9w5mh9pae</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">Pixabay</a>
+        <span id="creditPrefix">Background video by</span> <a href="https://pixabay.com/users/u_o9w5mh9pae-59012354/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">u_o9w5mh9pae</a> <span id="creditMid">from</span> <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">Pixabay</a>
     </div>
 </footer>
 
@@ -843,11 +865,219 @@ button, input { font: inherit; color: inherit; }
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
 const SESSION_KEY = 'hanx_supabase_session';
+const LANG_KEY = 'hanx_lang';
 
 const EMAILJS_PUBLIC_KEY = 'mz3CcPz209Rk1eXX_';
 const EMAILJS_SERVICE_ID = 'service_ce9iq1y';
-const EMAILJS_TEMPLATE_ID = 'nunpqkt';
+const EMAILJS_TEMPLATE_ID = 'template_0qq51xs';
 
+// ========= DICTIONARY BAHASA (ID / EN) =========
+const I18N = {
+    id: {
+        langLabel: 'ID / EN',
+        authChip: 'Login / Buat Akun',
+        drawerTitle: 'MENU',
+        navHome: 'Home',
+        navAccount: 'Login / Buat Akun',
+        navProjects: 'Projects',
+        navBuy: 'Buy Key',
+        navAbout: 'About',
+        navContact: 'Contact',
+        drawerCta: 'LOGIN / BUAT AKUN',
+        heroEyebrow: 'PREMIUM SCRIPT HUB',
+        heroDesc: 'Buat akun terverifikasi email atau nomor HP, kelola key HANX HUB di Supabase, dan salin loadstring untuk mobile maupun PC.',
+        heroAuthBtn: 'Login / Buat Akun →',
+        heroScriptsBtn: 'Daftar Script',
+        copyLoadstring: '📋 Salin Loadstring',
+        copied: '✓ Tersalin',
+        copyKey: 'Salin Key',
+        logout: 'Logout',
+        accKicker: 'HANX HUB ACCOUNT',
+        accHeading: 'Akun & Verifikasi',
+        accSub: 'Masuk, buat akun baru dengan verifikasi email/nomor HP, atau reset sandi yang lupa.',
+        tabLogin: 'Login',
+        tabRegister: 'Buat Akun',
+        tabForgot: 'Lupa Sandi',
+        loginTitle: 'Masuk ke HANX HUB',
+        lblLoginUser: 'USERNAME',
+        lblLoginPass: 'SANDI',
+        loginSubmit: 'Login Sekarang',
+        regTitle: 'Buat Akun Baru',
+        lblRegUser: 'USERNAME',
+        lblRegContact: 'EMAIL ATAU NOMOR HP (WAJIB)',
+        lblRegOtp: 'KODE VERIFIKASI (6 DIGIT)',
+        lblRegPass: 'SANDI BARU',
+        sendOtp: 'Kirim Kode',
+        regSubmit: 'Verifikasi & Buat Akun',
+        forgotTitle: 'Lupa Sandi',
+        lblForgotUser: 'USERNAME',
+        lblForgotContact: 'EMAIL ATAU NOMOR HP TERDAFTAR (WAJIB)',
+        lblForgotOtp: 'KODE VERIFIKASI (6 DIGIT)',
+        lblNewPass: 'SANDI BARU',
+        forgotSubmit: 'Verifikasi & Ganti Sandi',
+        projKicker: 'Projects',
+        projHeading: 'Scripts & Tools',
+        projSub: 'Kumpulan script HANX HUB untuk mobile dan PC.',
+        p1Desc: 'Script hub utama dengan UI dark purple dan optimasi mobile & PC.',
+        p2Desc: 'Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.',
+        p3Desc: 'Skillcheck otomatis dengan mode instant, normal, dan perfect.',
+        buyKicker: 'Pricing',
+        buyHeading: 'Buy VIP Key',
+        buySub: 'Pilih tier akses untuk akun HANX HUB kamu.',
+        t1Title: 'Free Tier',
+        t1Desc: 'Otomatis didapat setelah verifikasi email atau nomor HP saat buat akun.',
+        t1Btn: 'Cek Key',
+        t2Title: 'VIP 30 Hari',
+        t2Desc: 'Akses penuh modul VIP, otomatisasi lanjutan, dan prioritas update.',
+        t2Btn: 'Beli Rp 30.000',
+        t3Title: 'VIP Lifetime',
+        t3Desc: 'Akses VIP permanen tanpa batas waktu beserta update fitur terbaru.',
+        t3Btn: 'Beli Rp 150.000',
+        aboutKicker: 'About',
+        aboutHeading: 'Tentang HANX HUB',
+        aboutSub: 'Dirancang dengan antarmuka dark purple, manajemen key berbasis Supabase, dan performa ringan.',
+        aboutBody: 'Setiap akun yang mendaftar wajib memverifikasi email atau nomor HP agar status akun dan key tetap terkelola dengan rapi.',
+        contactKicker: 'Contact',
+        contactHeading: 'Bantuan & Aktivasi VIP',
+        contactSub: 'Hubungi admin HANX HUB untuk aktivasi paket VIP atau bantuan akun.',
+        contactBoxTitle: 'Aktivasi Key VIP',
+        contactBoxDesc: 'Sertakan username akun HANX HUB kamu saat melakukan konfirmasi paket VIP.',
+        contactBtn: 'Buka Akun',
+        creditPrefix: 'Background video by',
+        creditMid: 'from',
+        phUser: 'contoh: hanx_user',
+        phRegUser: '3-24 huruf kecil / angka / _',
+        phContact: 'nama@email.com atau 08xxxxxxxxxx',
+        phOtp: 'Masukkan kode verifikasi',
+        phPassMin: 'minimal 4 karakter'
+    },
+    en: {
+        langLabel: 'EN / ID',
+        authChip: 'Login / Sign Up',
+        drawerTitle: 'MENU',
+        navHome: 'Home',
+        navAccount: 'Login / Sign Up',
+        navProjects: 'Projects',
+        navBuy: 'Buy Key',
+        navAbout: 'About',
+        navContact: 'Contact',
+        drawerCta: 'LOGIN / SIGN UP',
+        heroEyebrow: 'PREMIUM SCRIPT HUB',
+        heroDesc: 'Create an email or phone-verified account, manage HANX HUB keys on Supabase, and copy loadstrings for mobile or PC.',
+        heroAuthBtn: 'Login / Sign Up →',
+        heroScriptsBtn: 'Script List',
+        copyLoadstring: '📋 Copy Loadstring',
+        copied: '✓ Copied',
+        copyKey: 'Copy Key',
+        logout: 'Logout',
+        accKicker: 'HANX HUB ACCOUNT',
+        accHeading: 'Account & Verification',
+        accSub: 'Sign in, create an account with email/phone verification, or reset a forgotten password.',
+        tabLogin: 'Login',
+        tabRegister: 'Sign Up',
+        tabForgot: 'Forgot Password',
+        loginTitle: 'Sign In to HANX HUB',
+        lblLoginUser: 'USERNAME',
+        lblLoginPass: 'PASSWORD',
+        loginSubmit: 'Login Now',
+        regTitle: 'Create New Account',
+        lblRegUser: 'USERNAME',
+        lblRegContact: 'EMAIL OR PHONE NUMBER (REQUIRED)',
+        lblRegOtp: 'VERIFICATION CODE (6 DIGITS)',
+        lblRegPass: 'NEW PASSWORD',
+        sendOtp: 'Send Code',
+        regSubmit: 'Verify & Create Account',
+        forgotTitle: 'Forgot Password',
+        lblForgotUser: 'USERNAME',
+        lblForgotContact: 'REGISTERED EMAIL OR PHONE (REQUIRED)',
+        lblForgotOtp: 'VERIFICATION CODE (6 DIGITS)',
+        lblNewPass: 'NEW PASSWORD',
+        forgotSubmit: 'Verify & Reset Password',
+        projKicker: 'Projects',
+        projHeading: 'Scripts & Tools',
+        projSub: 'HANX HUB script collection for mobile and PC.',
+        p1Desc: 'Main script hub with dark purple UI and mobile & PC optimization.',
+        p2Desc: 'Responsive auto parry with smooth gameplay and accurate attack detection.',
+        p3Desc: 'Automated skillcheck with instant, normal, and perfect modes.',
+        buyKicker: 'Pricing',
+        buyHeading: 'Buy VIP Key',
+        buySub: 'Choose an access tier for your HANX HUB account.',
+        t1Title: 'Free Tier',
+        t1Desc: 'Automatically granted after verifying your email or phone number on sign up.',
+        t1Btn: 'Check Key',
+        t2Title: 'VIP 30 Days',
+        t2Desc: 'Full access to VIP modules, advanced automation, and priority updates.',
+        t2Btn: 'Buy Rp 30.000',
+        t3Title: 'VIP Lifetime',
+        t3Desc: 'Permanent VIP access with no expiration plus latest feature updates.',
+        t3Btn: 'Buy Rp 150.000',
+        aboutKicker: 'About',
+        aboutHeading: 'About HANX HUB',
+        aboutSub: 'Built with a dark purple interface, Supabase key management, and lightweight performance.',
+        aboutBody: 'Every registered account must verify an email or phone number so account status and keys stay properly managed.',
+        contactKicker: 'Contact',
+        contactHeading: 'Support & VIP Activation',
+        contactSub: 'Reach out to HANX HUB support for VIP activation or account help.',
+        contactBoxTitle: 'VIP Key Activation',
+        contactBoxDesc: 'Include your HANX HUB account username when confirming your VIP package.',
+        contactBtn: 'Open Account',
+        creditPrefix: 'Background video by',
+        creditMid: 'from',
+        phUser: 'e.g. hanx_user',
+        phRegUser: '3-24 lowercase letters / numbers / _',
+        phContact: 'name@email.com or +628xxxxxxxxxx',
+        phOtp: 'Enter verification code',
+        phPassMin: 'minimum 4 characters'
+    }
+};
+
+let currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'id';
+
+function setText(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+}
+
+function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'id';
+    localStorage.setItem(LANG_KEY, currentLang);
+    document.documentElement.lang = currentLang;
+    const t = I18N[currentLang];
+
+    Object.entries(t).forEach(([key, val]) => {
+        if (key.startsWith('ph')) return;
+        setText(key, val);
+    });
+
+    document.getElementById('loginUser').placeholder = t.phUser;
+    document.getElementById('regUser').placeholder = t.phRegUser;
+    document.getElementById('regContact').placeholder = t.phContact;
+    document.getElementById('regOtp').placeholder = t.phOtp;
+    document.getElementById('regPass').placeholder = t.phPassMin;
+    document.getElementById('forgotUser').placeholder = t.phUser;
+    document.getElementById('forgotContact').placeholder = t.phContact;
+    document.getElementById('forgotOtp').placeholder = t.phOtp;
+    document.getElementById('newPass').placeholder = t.phPassMin;
+
+    document.getElementById('sendRegOtpBtn').textContent = t.sendOtp;
+    document.getElementById('sendForgotOtpBtn').textContent = t.sendOtp;
+    document.querySelectorAll('.copy-script').forEach(btn => {
+        if (btn.textContent.startsWith('✓')) return;
+        btn.textContent = currentLang === 'en' ? 'Copy' : 'Salin';
+    });
+    document.querySelectorAll('.card-key-btn').forEach(btn => {
+        btn.textContent = currentLang === 'en' ? 'Key' : 'Key';
+    });
+
+    renderSession();
+}
+
+const langBtn = document.getElementById('langBtn');
+langBtn?.addEventListener('click', () => {
+    applyLanguage(currentLang === 'id' ? 'en' : 'id');
+});
+
+// ========= NAVIGATION & DRAWER =========
 const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
@@ -906,19 +1136,20 @@ async function copyText(text, btnEl, defaultLabel) {
     try {
         await navigator.clipboard.writeText(text);
         if (btnEl) {
-            btnEl.textContent = '✓ Tersalin';
+            btnEl.textContent = I18N[currentLang].copied;
             setTimeout(() => { btnEl.textContent = defaultLabel; }, 1500);
         }
     } catch (_) {}
 }
 
 copyBtn?.addEventListener('click', () => {
-    copyText('loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()', copyBtn, '📋 Salin Loadstring');
+    copyText('loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()', copyBtn, I18N[currentLang].copyLoadstring);
 });
 
 document.querySelectorAll('.copy-script').forEach(btn => {
     btn.addEventListener('click', () => {
-        copyText(btn.getAttribute('data-script') || '', btn, 'Copy');
+        const base = currentLang === 'en' ? 'Copy' : 'Salin';
+        copyText(btn.getAttribute('data-script') || '', btn, base);
     });
 });
 
@@ -1015,7 +1246,7 @@ async function sbRpc(fnName, payload) {
 
 async function sendHanxVerificationEmail({ toEmail, username, otpCode }) {
     if (!toEmail || !toEmail.includes('@')) {
-        return { sent: false, reason: 'Kontak bukan alamat email.' };
+        return { sent: false, reason: currentLang === 'en' ? 'Not an email address.' : 'Kontak bukan alamat email.' };
     }
     const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
@@ -1045,23 +1276,25 @@ function getSession() {
 
 function renderSession() {
     const sess = getSession();
+    const t = I18N[currentLang];
     if (sess && sess.username) {
         if (navAuthBtn) navAuthBtn.textContent = `@${sess.username} (${sess.tier || 'FREE'})`;
         if (sessionBox) sessionBox.style.display = 'flex';
         if (sessionUser) sessionUser.textContent = `@${sess.username}`;
         if (sessionMeta) {
-            const exp = sess.expires_at ? ` | Exp: ${new Date(sess.expires_at).toLocaleDateString('id-ID')}` : '';
+            const locale = currentLang === 'en' ? 'en-US' : 'id-ID';
+            const exp = sess.expires_at ? ` | Exp: ${new Date(sess.expires_at).toLocaleDateString(locale)}` : '';
             sessionMeta.textContent = `Tier: ${sess.tier || 'FREE'} | Key: ${sess.key_code || '-'}${exp}`;
         }
     } else {
-        if (navAuthBtn) navAuthBtn.textContent = 'Login / Buat Akun';
+        if (navAuthBtn) navAuthBtn.textContent = t.authChip;
         if (sessionBox) sessionBox.style.display = 'none';
     }
 }
 
 copyKeyBtn?.addEventListener('click', () => {
     const sess = getSession();
-    if (sess?.key_code) copyText(sess.key_code, copyKeyBtn, 'Salin Key');
+    if (sess?.key_code) copyText(sess.key_code, copyKeyBtn, I18N[currentLang].copyKey);
 });
 
 // 1. BUAT AKUN + KIRIM KODE VERIFIKASI + VERIFIKASI
@@ -1075,19 +1308,19 @@ sendRegOtpBtn?.addEventListener('click', async () => {
     const password = document.getElementById('regPass').value;
 
     if (username.length < 3) {
-        regMsg.textContent = 'Isi username minimal 3 karakter dulu.';
+        regMsg.textContent = currentLang === 'en' ? 'Username must be at least 3 characters.' : 'Isi username minimal 3 karakter dulu.';
         return;
     }
     if (!isValidContact(contact)) {
-        regMsg.textContent = 'Wajib isi email valid atau nomor HP (8-15 digit).';
+        regMsg.textContent = currentLang === 'en' ? 'Valid email or phone number (8-15 digits) is required.' : 'Wajib isi email valid atau nomor HP (8-15 digit).';
         return;
     }
     if (password.length < 4) {
-        regMsg.textContent = 'Isi sandi minimal 4 karakter dulu.';
+        regMsg.textContent = currentLang === 'en' ? 'Password must be at least 4 characters.' : 'Isi sandi minimal 4 karakter dulu.';
         return;
     }
 
-    regMsg.textContent = 'Mengirim kode verifikasi...';
+    regMsg.textContent = currentLang === 'en' ? 'Sending verification code...' : 'Mengirim kode verifikasi...';
     try {
         const password_hash = await sha256Hex(`${username}:${password}`);
         const res = await sbRpc('hanx_register', {
@@ -1096,7 +1329,7 @@ sendRegOtpBtn?.addEventListener('click', async () => {
             p_password_hash: password_hash
         });
         if (!res?.ok) {
-            regMsg.textContent = res?.error || 'Gagal mengirim kode verifikasi.';
+            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Failed to send verification code.' : 'Gagal mengirim kode verifikasi.');
             return;
         }
         pendingReg = {
@@ -1114,12 +1347,18 @@ sendRegOtpBtn?.addEventListener('click', async () => {
                 otpCode: res.otp_code
             });
             if (mail.sent) {
-                regMsg.textContent = `✓ Email HANX HUB Verification terkirim ke ${res.contact}. Cek Inbox/Spam lalu klik Verifikasi & Buat Akun.`;
+                regMsg.textContent = currentLang === 'en'
+                    ? `✓ HANX HUB Verification email sent to ${res.contact}. Check Inbox/Spam then click Verify & Create Account.`
+                    : `✓ Email HANX HUB Verification terkirim ke ${res.contact}. Cek Inbox/Spam lalu klik Verifikasi & Buat Akun.`;
             } else {
-                regMsg.textContent = `Kode verifikasi dibuat: ${res.otp_code} (${mail.reason}). Klik Verifikasi & Buat Akun.`;
+                regMsg.textContent = currentLang === 'en'
+                    ? `Verification code generated: ${res.otp_code} (${mail.reason}).`
+                    : `Kode verifikasi dibuat: ${res.otp_code} (${mail.reason}).`;
             }
         } catch (mailErr) {
-            regMsg.textContent = `Kode ${res.otp_code} terisi, namun kirim email gagal: ${mailErr.message}`;
+            regMsg.textContent = currentLang === 'en'
+                ? `Code ${res.otp_code} filled, email failed: ${mailErr.message}`
+                : `Kode ${res.otp_code} terisi, namun kirim email gagal: ${mailErr.message}`;
         }
     } catch (err) {
         regMsg.textContent = `Error: ${err.message}`;
@@ -1133,15 +1372,15 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
     const otp = document.getElementById('regOtp').value.trim();
 
     if (!isValidContact(contact)) {
-        regMsg.textContent = 'Wajib verifikasi email atau nomor HP yang valid.';
+        regMsg.textContent = currentLang === 'en' ? 'Valid email or phone verification is required.' : 'Wajib verifikasi email atau nomor HP yang valid.';
         return;
     }
     if (!/^[0-9]{6}$/.test(otp)) {
-        regMsg.textContent = 'Masukkan 6 digit kode verifikasi terlebih dahulu.';
+        regMsg.textContent = currentLang === 'en' ? 'Enter the 6-digit verification code first.' : 'Masukkan 6 digit kode verifikasi terlebih dahulu.';
         return;
     }
 
-    regMsg.textContent = 'Memverifikasi kode...';
+    regMsg.textContent = currentLang === 'en' ? 'Verifying code...' : 'Memverifikasi kode...';
     try {
         const res = await sbRpc('hanx_verify_contact', {
             p_username: pendingReg?.username || username,
@@ -1149,7 +1388,7 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
             p_otp_code: otp
         });
         if (!res?.ok) {
-            regMsg.textContent = res?.error || 'Verifikasi gagal.';
+            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Verification failed.' : 'Verifikasi gagal.');
             return;
         }
         localStorage.setItem(SESSION_KEY, JSON.stringify({
@@ -1161,7 +1400,9 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
         renderSession();
         pendingReg = null;
         e.target.reset();
-        regMsg.textContent = `✓ Akun @${res.username} terverifikasi! Key: ${res.key_code}`;
+        regMsg.textContent = currentLang === 'en'
+            ? `✓ Account @${res.username} verified! Key: ${res.key_code}`
+            : `✓ Akun @${res.username} terverifikasi! Key: ${res.key_code}`;
     } catch (err) {
         regMsg.textContent = `Error: ${err.message}`;
     }
@@ -1173,7 +1414,7 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const username = document.getElementById('loginUser').value.trim().toLowerCase();
     const password = document.getElementById('loginPass').value;
-    loginMsg.textContent = 'Memeriksa akun...';
+    loginMsg.textContent = currentLang === 'en' ? 'Checking account...' : 'Memeriksa akun...';
     try {
         const password_hash = await sha256Hex(`${username}:${password}`);
         const res = await sbRpc('hanx_login', {
@@ -1181,7 +1422,7 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
             p_password_hash: password_hash
         });
         if (!res?.ok) {
-            loginMsg.textContent = res?.error || 'Username atau sandi salah.';
+            loginMsg.textContent = res?.error || (currentLang === 'en' ? 'Invalid username or password.' : 'Username atau sandi salah.');
             return;
         }
         localStorage.setItem(SESSION_KEY, JSON.stringify({
@@ -1192,7 +1433,9 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
         }));
         renderSession();
         e.target.reset();
-        loginMsg.textContent = `✓ Berhasil login sebagai @${res.username}!`;
+        loginMsg.textContent = currentLang === 'en'
+            ? `✓ Signed in as @${res.username}!`
+            : `✓ Berhasil login sebagai @${res.username}!`;
     } catch (err) {
         loginMsg.textContent = `Error: ${err.message}`;
     }
@@ -1206,17 +1449,19 @@ sendForgotOtpBtn?.addEventListener('click', async () => {
     const username = document.getElementById('forgotUser').value.trim().toLowerCase();
     const contact = document.getElementById('forgotContact').value.trim().toLowerCase();
     if (!username || !isValidContact(contact)) {
-        forgotMsg.textContent = 'Isi username serta email atau nomor HP terdaftar yang valid.';
+        forgotMsg.textContent = currentLang === 'en'
+            ? 'Enter username and a valid registered email or phone number.'
+            : 'Isi username serta email atau nomor HP terdaftar yang valid.';
         return;
     }
-    forgotMsg.textContent = 'Mengirim kode reset sandi...';
+    forgotMsg.textContent = currentLang === 'en' ? 'Sending password reset code...' : 'Mengirim kode reset sandi...';
     try {
         const res = await sbRpc('hanx_request_reset', {
             p_username: username,
             p_contact: contact
         });
         if (!res?.ok) {
-            forgotMsg.textContent = res?.error || 'Gagal mengirim kode reset.';
+            forgotMsg.textContent = res?.error || (currentLang === 'en' ? 'Failed to send reset code.' : 'Gagal mengirim kode reset.');
             return;
         }
         document.getElementById('forgotOtp').value = res.otp_code || '';
@@ -1227,10 +1472,16 @@ sendForgotOtpBtn?.addEventListener('click', async () => {
                 otpCode: res.otp_code
             });
             forgotMsg.textContent = mail.sent
-                ? `✓ Kode reset terkirim ke ${contact}. Cek Inbox/Spam lalu klik Verifikasi & Ganti Sandi.`
-                : `Kode reset dibuat: ${res.otp_code} (${mail.reason}).`;
+                ? (currentLang === 'en'
+                    ? `✓ Reset code sent to ${contact}. Check Inbox/Spam then click Verify & Reset Password.`
+                    : `✓ Kode reset terkirim ke ${contact}. Cek Inbox/Spam lalu klik Verifikasi & Ganti Sandi.`)
+                : (currentLang === 'en'
+                    ? `Reset code generated: ${res.otp_code} (${mail.reason}).`
+                    : `Kode reset dibuat: ${res.otp_code} (${mail.reason}).`);
         } catch (mailErr) {
-            forgotMsg.textContent = `Kode ${res.otp_code} terisi, namun kirim email gagal: ${mailErr.message}`;
+            forgotMsg.textContent = currentLang === 'en'
+                ? `Code ${res.otp_code} filled, email failed: ${mailErr.message}`
+                : `Kode ${res.otp_code} terisi, namun kirim email gagal: ${mailErr.message}`;
         }
     } catch (err) {
         forgotMsg.textContent = `Error: ${err.message}`;
@@ -1245,19 +1496,19 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     const newPassword = document.getElementById('newPass').value;
 
     if (!isValidContact(contact)) {
-        forgotMsg.textContent = 'Wajib verifikasi email atau nomor HP yang valid.';
+        forgotMsg.textContent = currentLang === 'en' ? 'Valid email or phone verification is required.' : 'Wajib verifikasi email atau nomor HP yang valid.';
         return;
     }
     if (!/^[0-9]{6}$/.test(otp)) {
-        forgotMsg.textContent = 'Masukkan 6 digit kode verifikasi.';
+        forgotMsg.textContent = currentLang === 'en' ? 'Enter the 6-digit verification code.' : 'Masukkan 6 digit kode verifikasi.';
         return;
     }
     if (newPassword.length < 4) {
-        forgotMsg.textContent = 'Sandi baru minimal 4 karakter.';
+        forgotMsg.textContent = currentLang === 'en' ? 'New password must be at least 4 characters.' : 'Sandi baru minimal 4 karakter.';
         return;
     }
 
-    forgotMsg.textContent = 'Mengganti sandi...';
+    forgotMsg.textContent = currentLang === 'en' ? 'Updating password...' : 'Mengganti sandi...';
     try {
         const new_password_hash = await sha256Hex(`${username}:${newPassword}`);
         const res = await sbRpc('hanx_reset_password', {
@@ -1267,11 +1518,13 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
             p_new_password_hash: new_password_hash
         });
         if (!res?.ok) {
-            forgotMsg.textContent = res?.error || 'Gagal ganti sandi.';
+            forgotMsg.textContent = res?.error || (currentLang === 'en' ? 'Failed to update password.' : 'Gagal ganti sandi.');
             return;
         }
         e.target.reset();
-        forgotMsg.textContent = `✓ Sandi @${res.username} berhasil diperbarui! Silakan login.`;
+        forgotMsg.textContent = currentLang === 'en'
+            ? `✓ Password for @${res.username} updated! Please sign in.`
+            : `✓ Sandi @${res.username} berhasil diperbarui! Silakan login.`;
         switchAuthTab('login');
     } catch (err) {
         forgotMsg.textContent = `Error: ${err.message}`;
@@ -1281,10 +1534,10 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
 logoutBtn?.addEventListener('click', () => {
     localStorage.removeItem(SESSION_KEY);
     renderSession();
-    loginMsg.textContent = 'Sudah logout.';
+    loginMsg.textContent = currentLang === 'en' ? 'Logged out.' : 'Sudah logout.';
 });
 
-renderSession();
+applyLanguage(currentLang);
 </script>
 </body>
 </html>
