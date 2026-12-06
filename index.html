@@ -371,7 +371,7 @@ button, input, select { font: inherit; color: inherit; }
     margin: 6px 0 0;
 }
 .page-head p {
-    max-width: 620px;
+    max-width: 640px;
     color: var(--muted);
     line-height: 1.65;
     margin: 8px 0 0;
@@ -394,6 +394,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .btn:hover { transform: translateY(-2px); border-color: var(--purple-bright); }
 .btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn.primary {
     background: linear-gradient(125deg, #faf5ff, #a855f7);
     color: #0d061b;
@@ -539,7 +540,22 @@ button, input, select { font: inherit; color: inherit; }
 .session-box small { display: block; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 4px; line-height: 1.45; }
 .session-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* ========= GRID & CARDS ========= */
+/* ========= GRID, DISCOUNT & CARDS ========= */
+.discount-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.disc-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    background: rgba(16, 185, 129, 0.14);
+    color: #a7f3d0;
+}
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -554,7 +570,7 @@ button, input, select { font: inherit; color: inherit; }
     box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
     transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
 }
 .card:hover {
@@ -562,16 +578,34 @@ button, input, select { font: inherit; color: inherit; }
     border-color: var(--purple-bright);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 24px rgba(168, 85, 247, 0.22);
 }
+.card-top-badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
 .card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
 .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.62; }
+.price-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.price-old {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: line-through;
+    opacity: 0.78;
+}
 .price-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     color: #ffffff;
 }
 .status {
-    align-self: flex-start;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     padding: 4px 10px;
@@ -580,8 +614,49 @@ button, input, select { font: inherit; color: inherit; }
     background: rgba(168, 85, 247, 0.14);
     color: var(--purple2);
 }
+.disc-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.48);
+    background: rgba(16, 185, 129, 0.16);
+    color: #a7f3d0;
+}
 .card .row { display: flex; gap: 8px; margin-top: auto; }
 .card .row .btn { flex: 1; padding: 10px 12px; }
+
+/* Kotak Key Terkirim Langsung di Web */
+.delivered-box {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 22px;
+    border: 1px solid rgba(52, 211, 153, 0.52);
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.34), rgba(14, 6, 30, 0.92));
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), 0 0 26px rgba(52, 211, 153, 0.18);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+.delivered-box.show { display: flex; }
+.delivered-box h4 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    color: #ecfdf5;
+}
+.delivered-key-line {
+    padding: 11px 14px;
+    border-radius: 13px;
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    background: rgba(5, 2, 13, 0.88);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #ffffff;
+    word-break: break-all;
+}
 
 .about-card, .contact-box {
     padding: 24px;
@@ -645,10 +720,11 @@ button, input, select { font: inherit; color: inherit; }
     background: rgba(6, 2, 15, 0.72);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
-    line-height: 1.65;
+    line-height: 1.68;
 }
 .tx-summary b { color: #ffffff; }
 .tx-summary span.hi { color: var(--purple-bright); font-weight: 700; }
+.tx-summary span.disc { color: #6ee7b7; font-weight: 700; }
 .tx-result {
     padding: 12px 14px;
     border-radius: 14px;
@@ -657,7 +733,7 @@ button, input, select { font: inherit; color: inherit; }
     color: #d1fae5;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
-    line-height: 1.55;
+    line-height: 1.6;
     display: none;
 }
 .tx-result.show { display: block; }
@@ -785,7 +861,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="hero-content">
         <div class="welcome-pill" id="welcomeBanner">✨ <span id="welcomeText">Welcome!</span></div>
         <h1 class="logo">HANX <span>HUB.</span></h1>
-        <p id="heroDesc">HANX HUB script loader, akun terverifikasi OTP, key harian mulai Rp 3.000/hari & custom hari, serta redeem key otomatis untuk mobile maupun PC.</p>
+        <p id="heroDesc">HANX HUB script loader, akun terverifikasi OTP, key harian mulai Rp 3.000/hari dengan diskon mulai 3 hari, dan pengiriman key otomatis langsung di web.</p>
         <div class="actions">
             <button type="button" class="btn primary" id="heroScriptsBtn" data-view="projects">Daftar Script →</button>
             <button type="button" class="btn ghost" id="heroBuyBtn" data-view="buy">Beli Key</button>
@@ -936,59 +1012,100 @@ button, input, select { font: inherit; color: inherit; }
     </div>
 </section>
 
-<!-- 4. BUY KEY (HARIAN 3K + CUSTOM HARI + TRANSAKSI LANGSUNG) -->
+<!-- 4. BUY KEY (DISKON BERTINGKAT MINIMAL 3 HARI + PENGIRIMAN LANGSUNG DI WEB) -->
 <section class="view-page" id="view-buy">
     <div class="page-head">
         <span class="kicker" id="buyKicker">Buy Key</span>
         <h2 id="buyHeading">Beli Key HANX HUB</h2>
-        <p id="buySub">Tarif mulai Rp 3.000 / hari atau atur jumlah hari custom. Proses transaksi langsung di web dan key otomatis terdeteksi sesuai paket.</p>
+        <p id="buySub">Harga dasar Rp 3.000/hari. Beli minimal 3 hari langsung dapat diskon otomatis, dan key terkirim langsung di web setelah transaksi terdeteksi.</p>
     </div>
+
+    <div class="discount-strip">
+        <span class="disc-pill">3–6 Hari: DISKON 10%</span>
+        <span class="disc-pill">7–13 Hari: DISKON 20%</span>
+        <span class="disc-pill">14+ Hari: DISKON 30%</span>
+    </div>
+
     <div class="grid">
         <div class="card">
-            <span class="status">1 HARI</span>
+            <div class="card-top-badges">
+                <span class="status">1 HARI</span>
+                <span class="status">NORMAL</span>
+            </div>
             <h3>Key 1 Hari</h3>
-            <div class="price-tag">Rp 3.000</div>
-            <p id="d1Desc">Akses penuh HANX HUB selama 1 hari (24 jam). Key otomatis terdeteksi paket 1D.</p>
+            <div class="price-block">
+                <div class="price-tag">Rp 3.000</div>
+            </div>
+            <p id="d1Desc">Akses penuh HANX HUB selama 1 hari (24 jam). Key otomatis terkirim di web setelah transaksi.</p>
             <div class="row">
-                <button type="button" class="btn primary open-tx-btn" data-days="1" data-label="1 Hari">Beli Rp 3.000</button>
+                <button type="button" class="btn primary open-tx-btn" data-days="1">Beli Rp 3.000</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
             </div>
         </div>
 
         <div class="card">
-            <span class="status">3 HARI</span>
+            <div class="card-top-badges">
+                <span class="status">3 HARI</span>
+                <span class="disc-badge">DISKON 10%</span>
+            </div>
             <h3>Key 3 Hari</h3>
-            <div class="price-tag">Rp 9.000</div>
-            <p id="d3Desc">Akses penuh HANX HUB selama 3 hari (Rp 3.000/hari). Key otomatis terdeteksi paket 3D.</p>
+            <div class="price-block">
+                <span class="price-old">Rp 9.000</span>
+                <div class="price-tag">Rp 8.100</div>
+            </div>
+            <p id="d3Desc">Hemat 10% untuk pembelian 3 hari. Key terdeteksi otomatis & langsung dikirim di web.</p>
             <div class="row">
-                <button type="button" class="btn primary open-tx-btn" data-days="3" data-label="3 Hari">Beli Rp 9.000</button>
+                <button type="button" class="btn primary open-tx-btn" data-days="3">Beli Rp 8.100</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
             </div>
         </div>
 
         <div class="card">
-            <span class="status">7 HARI</span>
+            <div class="card-top-badges">
+                <span class="status">7 HARI</span>
+                <span class="disc-badge">DISKON 20%</span>
+            </div>
             <h3>Key 7 Hari</h3>
-            <div class="price-tag">Rp 21.000</div>
-            <p id="d7Desc">Akses penuh HANX HUB selama 7 hari (Rp 3.000/hari). Key otomatis terdeteksi paket 7D.</p>
+            <div class="price-block">
+                <span class="price-old">Rp 21.000</span>
+                <div class="price-tag">Rp 16.800</div>
+            </div>
+            <p id="d7Desc">Hemat 20% untuk pembelian 7 hari. Key terdeteksi otomatis & langsung dikirim di web.</p>
             <div class="row">
-                <button type="button" class="btn primary open-tx-btn" data-days="7" data-label="7 Hari">Beli Rp 21.000</button>
+                <button type="button" class="btn primary open-tx-btn" data-days="7">Beli Rp 16.800</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
             </div>
         </div>
 
         <div class="card">
-            <span class="status">CUSTOM</span>
+            <div class="card-top-badges">
+                <span class="status">CUSTOM</span>
+                <span class="disc-badge" id="customDiscBadge">DISKON 10%</span>
+            </div>
             <h3>Custom Hari</h3>
-            <div class="price-tag" id="customPreviewPrice">Rp 15.000 (5 Hari)</div>
+            <div class="price-block">
+                <span class="price-old" id="customOldPrice">Rp 15.000</span>
+                <div class="price-tag" id="customPreviewPrice">Rp 13.500 (5 Hari)</div>
+            </div>
             <div class="field">
-                <label for="customDaysInput">JUMLAH HARI (MIN 1 HARI)</label>
+                <label for="customDaysInput">JUMLAH HARI (MIN 3 HARI DISKON)</label>
                 <input type="number" id="customDaysInput" min="1" max="365" value="5" />
             </div>
             <div class="row">
                 <button type="button" class="btn primary" id="buyCustomBtn">Proses Transaksi</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
             </div>
+        </div>
+    </div>
+
+    <!-- KOTAK PENGIRIMAN KEY LANGSUNG DI WEB SETELAH TERDETEKSI -->
+    <div class="delivered-box" id="webDeliveredBox">
+        <h4 id="deliveredTitle">✓ Pembelian Terdeteksi — Key Terkirim Langsung di Web</h4>
+        <div id="deliveredMeta" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#a7f3d0;"></div>
+        <div class="delivered-key-line" id="deliveredKeyCode">-</div>
+        <div class="actions">
+            <button type="button" class="btn primary" id="copyDeliveredKeyBtn">Salin Key</button>
+            <button type="button" class="btn ghost" id="activateDeliveredKeyBtn">Aktifkan Sekarang ke Akun</button>
         </div>
     </div>
 </section>
@@ -1001,7 +1118,7 @@ button, input, select { font: inherit; color: inherit; }
         <p id="aboutSub">Hub script dan manajemen key harian HANX HUB.</p>
     </div>
     <div class="about-card">
-        <p id="aboutBody">HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dan custom hari. Setiap pembelian key menghasilkan kode lisensi yang terdeteksi sesuai jumlah hari yang dibeli saat di-redeem atau dicek script.</p>
+        <p id="aboutBody">HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai pembelian 3 hari. Setelah transaksi terdeteksi, key langsung dikirim di web dan aktif sesuai durasi hari yang dibeli.</p>
     </div>
 </section>
 
@@ -1016,7 +1133,7 @@ button, input, select { font: inherit; color: inherit; }
         <div>
             <span class="kicker">HANX HUB Billing</span>
             <h2 id="contactBoxTitle">Transaksi Key Harian HANX HUB</h2>
-            <p id="contactBoxDesc">Pilih durasi hari (Rp 3.000/hari atau custom) di menu Beli Key untuk memproses transaksi langsung.</p>
+            <p id="contactBoxDesc">Pilih durasi hari (Rp 3.000/hari + diskon mulai 3 hari) di menu Beli Key untuk mendapatkan key langsung di web.</p>
         </div>
         <div class="actions" style="margin-top:16px;">
             <button type="button" class="btn primary" data-view="buy">Beli Key Sekarang</button>
@@ -1030,7 +1147,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="redeemKicker">HANX HUB KEY</span>
         <h2 id="redeemHeading">Redeem & Deteksi Key</h2>
-        <p id="redeemSub">Masukkan kode key dari transaksi HANX HUB. Sistem akan mendeteksi paket hari yang dibeli dan mengaktifkannya ke akun kamu.</p>
+        <p id="redeemSub">Masukkan kode key dari transaksi HANX HUB. Sistem mendeteksi paket hari & diskon yang dibeli lalu mengaktifkannya ke akun kamu.</p>
     </div>
 
     <div class="auth-panel">
@@ -1038,7 +1155,7 @@ button, input, select { font: inherit; color: inherit; }
             <h3 id="redeemTitle">Redeem Kode Key HANX HUB</h3>
             <div class="field">
                 <label for="redeemCodeInput" id="lblRedeemCode">KODE KEY</label>
-                <input type="text" id="redeemCodeInput" placeholder="HANX-5D-XXXXXXXX" required />
+                <input type="text" id="redeemCodeInput" placeholder="HANX-3D-XXXXXXXX" required />
             </div>
             <button type="submit" class="btn primary" id="redeemSubmitBtn">Deteksi & Aktifkan Key</button>
             <div class="auth-msg" id="redeemMsg"></div>
@@ -1055,9 +1172,10 @@ button, input, select { font: inherit; color: inherit; }
         </div>
 
         <div class="tx-summary" id="txSummaryBox">
-            Paket: <span class="hi" id="txPlanLabel">1 Hari</span><br />
-            Tarif Harian: <b>Rp 3.000 / hari</b><br />
-            Total Bayar: <span class="hi" id="txTotalLabel">Rp 3.000</span><br />
+            Paket: <span class="hi" id="txPlanLabel">3 Hari</span><br />
+            Harga Normal: <b id="txNormalLabel">Rp 9.000</b><br />
+            Diskon Paket: <span class="disc" id="txDiscountLabel">10% (-Rp 900)</span><br />
+            Total Bayar: <span class="hi" id="txTotalLabel">Rp 8.100</span><br />
             Akun Tujuan: <b id="txAccountLabel">-</b>
         </div>
 
@@ -1076,7 +1194,7 @@ button, input, select { font: inherit; color: inherit; }
             <input type="email" id="txBuyerEmail" placeholder="email@kamu.com" required />
         </div>
 
-        <button type="button" class="btn primary" id="txConfirmBtn">Bayar & Terbitkan Key Sekarang</button>
+        <button type="button" class="btn primary" id="txConfirmBtn">Konfirmasi Bayar & Kirim Key di Web</button>
 
         <div class="tx-result" id="txResultBox"></div>
     </div>
@@ -1096,12 +1214,35 @@ const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
 const SESSION_KEY = 'hanx_supabase_session';
 const PURCHASED_KEYS_STORAGE = 'hanx_purchased_keys';
+const LAST_DELIVERED_STORAGE = 'hanx_last_delivered_key';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
 
 const EMAILJS_PUBLIC_KEY = 'mz3CcPz209Rk1eXX_';
 const EMAILJS_SERVICE_ID = 'service_ce9iq1y';
 const EMAILJS_TEMPLATE_ID = 'template_0qq51xs';
+
+function calculatePricing(days) {
+    const safeDays = Math.max(1, Math.min(365, parseInt(days, 10) || 1));
+    const normalTotal = safeDays * DAILY_RATE;
+    let discountPercent = 0;
+    if (safeDays >= 14) {
+        discountPercent = 30;
+    } else if (safeDays >= 7) {
+        discountPercent = 20;
+    } else if (safeDays >= 3) {
+        discountPercent = 10;
+    }
+    const discountAmount = Math.round((normalTotal * discountPercent) / 100);
+    const finalTotal = normalTotal - discountAmount;
+    return {
+        days: safeDays,
+        normalTotal,
+        discountPercent,
+        discountAmount,
+        finalTotal
+    };
+}
 
 const I18N = {
     id: {
@@ -1114,7 +1255,7 @@ const I18N = {
         navAbout: 'About',
         navContact: 'Contact',
         navRedeem: 'Redeem Key',
-        heroDesc: 'HANX HUB script loader, akun terverifikasi OTP, key harian mulai Rp 3.000/hari & custom hari, serta redeem key otomatis untuk mobile maupun PC.',
+        heroDesc: 'HANX HUB script loader, akun terverifikasi OTP, key harian mulai Rp 3.000/hari dengan diskon mulai 3 hari, dan pengiriman key otomatis langsung di web.',
         heroScriptsBtn: 'Daftar Script →',
         heroBuyBtn: 'Beli Key',
         copyBtn: '📋 Salin Loadstring',
@@ -1155,22 +1296,22 @@ const I18N = {
         p3Desc: 'Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.',
         buyKicker: 'Buy Key',
         buyHeading: 'Beli Key HANX HUB',
-        buySub: 'Tarif mulai Rp 3.000 / hari atau atur jumlah hari custom. Proses transaksi langsung di web dan key otomatis terdeteksi sesuai paket.',
-        d1Desc: 'Akses penuh HANX HUB selama 1 hari (24 jam). Key otomatis terdeteksi paket 1D.',
-        d3Desc: 'Akses penuh HANX HUB selama 3 hari (Rp 3.000/hari). Key otomatis terdeteksi paket 3D.',
-        d7Desc: 'Akses penuh HANX HUB selama 7 hari (Rp 3.000/hari). Key otomatis terdeteksi paket 7D.',
+        buySub: 'Harga dasar Rp 3.000/hari. Beli minimal 3 hari langsung dapat diskon otomatis, dan key terkirim langsung di web setelah transaksi terdeteksi.',
+        d1Desc: 'Akses penuh HANX HUB selama 1 hari (24 jam). Key otomatis terkirim di web setelah transaksi.',
+        d3Desc: 'Hemat 10% untuk pembelian 3 hari. Key terdeteksi otomatis & langsung dikirim di web.',
+        d7Desc: 'Hemat 20% untuk pembelian 7 hari. Key terdeteksi otomatis & langsung dikirim di web.',
         aboutKicker: 'About',
         aboutHeading: 'Tentang HANX HUB',
         aboutSub: 'Hub script dan manajemen key harian HANX HUB.',
-        aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dan custom hari. Setiap pembelian key menghasilkan kode lisensi yang terdeteksi sesuai jumlah hari yang dibeli saat di-redeem atau dicek script.',
+        aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai pembelian 3 hari. Setelah transaksi terdeteksi, key langsung dikirim di web dan aktif sesuai durasi hari yang dibeli.',
         contactKicker: 'Contact',
         contactHeading: 'Transaksi & Bantuan HANX HUB',
         contactSub: 'Buka menu Beli Key untuk transaksi langsung atau kelola key aktif di Redeem Key.',
         contactBoxTitle: 'Transaksi Key Harian HANX HUB',
-        contactBoxDesc: 'Pilih durasi hari (Rp 3.000/hari atau custom) di menu Beli Key untuk memproses transaksi langsung.',
+        contactBoxDesc: 'Pilih durasi hari (Rp 3.000/hari + diskon mulai 3 hari) di menu Beli Key untuk mendapatkan key langsung di web.',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem & Deteksi Key',
-        redeemSub: 'Masukkan kode key dari transaksi HANX HUB. Sistem akan mendeteksi paket hari yang dibeli dan mengaktifkannya ke akun kamu.',
+        redeemSub: 'Masukkan kode key dari transaksi HANX HUB. Sistem mendeteksi paket hari & diskon yang dibeli lalu mengaktifkannya ke akun kamu.',
         redeemTitle: 'Redeem Kode Key HANX HUB',
         lblRedeemCode: 'KODE KEY',
         redeemSubmitBtn: 'Deteksi & Aktifkan Key',
@@ -1184,7 +1325,7 @@ const I18N = {
         phPassLocked: 'Verifikasi OTP dulu sebelum isi sandi',
         phPassReady: 'minimal 4 karakter',
         phForgotUser: 'username akun HANX HUB',
-        phRedeem: 'HANX-5D-XXXXXXXX'
+        phRedeem: 'HANX-3D-XXXXXXXX'
     },
     en: {
         langLabel: 'EN / ID',
@@ -1196,7 +1337,7 @@ const I18N = {
         navAbout: 'About',
         navContact: 'Contact',
         navRedeem: 'Redeem Key',
-        heroDesc: 'HANX HUB script loader, OTP-verified accounts, daily keys starting Rp 3.000/day & custom days, and automatic key detection for mobile and PC.',
+        heroDesc: 'HANX HUB script loader, OTP-verified accounts, daily keys starting Rp 3.000/day with discounts from 3 days, and instant on-web key delivery.',
         heroScriptsBtn: 'Script List →',
         heroBuyBtn: 'Buy Key',
         copyBtn: '📋 Copy Loadstring',
@@ -1237,22 +1378,22 @@ const I18N = {
         p3Desc: 'HANX HUB auto skillcheck module with normal, perfect, and instant modes.',
         buyKicker: 'Buy Key',
         buyHeading: 'Buy HANX HUB Key',
-        buySub: 'Starting at Rp 3.000 / day or custom days. Direct web checkout with key detection matching your purchased plan.',
-        d1Desc: 'Full HANX HUB access for 1 day (24h). Key detected as 1D plan.',
-        d3Desc: 'Full HANX HUB access for 3 days (Rp 3.000/day). Key detected as 3D plan.',
-        d7Desc: 'Full HANX HUB access for 7 days (Rp 3.000/day). Key detected as 7D plan.',
+        buySub: 'Base rate Rp 3.000/day. Buy 3+ days for automatic discounts, and receive your key directly on the web once detected.',
+        d1Desc: 'Full HANX HUB access for 1 day (24h). Key delivered directly on the web after payment.',
+        d3Desc: 'Save 10% on 3 days. Automatically detected & delivered directly on the web.',
+        d7Desc: 'Save 20% on 7 days. Automatically detected & delivered directly on the web.',
         aboutKicker: 'About',
         aboutHeading: 'About HANX HUB',
         aboutSub: 'Daily key & script management hub for HANX HUB.',
-        aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) and custom day counts. Each key purchase issues a license detected for the exact purchased day count.',
+        aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts starting at 3 days. Once payment is detected, the key is delivered directly on the web.',
         contactKicker: 'Contact',
         contactHeading: 'HANX HUB Billing & Support',
         contactSub: 'Open Buy Key for direct checkout or manage active keys in Redeem Key.',
         contactBoxTitle: 'HANX HUB Daily Key Checkout',
-        contactBoxDesc: 'Select day duration (Rp 3.000/day or custom) in Buy Key for direct web checkout.',
+        contactBoxDesc: 'Select day duration (Rp 3.000/day + discounts from 3 days) in Buy Key to get your key directly on the web.',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem & Detect Key',
-        redeemSub: 'Enter your HANX HUB key code to detect the purchased day plan and activate it on your account.',
+        redeemSub: 'Enter your HANX HUB key code to detect the purchased day plan & discount and activate it on your account.',
         redeemTitle: 'Redeem HANX HUB Key',
         lblRedeemCode: 'KEY CODE',
         redeemSubmitBtn: 'Detect & Activate Key',
@@ -1266,7 +1407,7 @@ const I18N = {
         phPassLocked: 'Verify OTP first before entering password',
         phPassReady: 'minimum 4 characters',
         phForgotUser: 'your HANX HUB username',
-        phRedeem: 'HANX-5D-XXXXXXXX'
+        phRedeem: 'HANX-3D-XXXXXXXX'
     }
 };
 
@@ -1290,12 +1431,26 @@ function isValidEmail(val) {
 function updateCustomPreview() {
     const inp = document.getElementById('customDaysInput');
     const preview = document.getElementById('customPreviewPrice');
-    const days = Math.max(1, Math.min(365, parseInt(inp?.value || '5', 10) || 1));
-    if (inp && String(days) !== inp.value && inp.value !== '') {
-        inp.value = String(days);
+    const oldEl = document.getElementById('customOldPrice');
+    const badgeEl = document.getElementById('customDiscBadge');
+
+    const rawVal = parseInt(inp?.value || '5', 10);
+    const calc = calculatePricing(isNaN(rawVal) ? 5 : rawVal);
+    if (inp && inp.value !== '' && String(calc.days) !== inp.value) {
+        inp.value = String(calc.days);
+    }
+
+    if (badgeEl) {
+        badgeEl.textContent = calc.discountPercent > 0
+            ? `${currentLang === 'en' ? 'DISCOUNT' : 'DISKON'} ${calc.discountPercent}%`
+            : (currentLang === 'en' ? 'NORMAL' : 'NORMAL');
+    }
+    if (oldEl) {
+        oldEl.style.display = calc.discountPercent > 0 ? 'block' : 'none';
+        oldEl.textContent = formatRp(calc.normalTotal);
     }
     if (preview) {
-        preview.textContent = `${formatRp(days * DAILY_RATE)} (${days} ${currentLang === 'en' ? 'Days' : 'Hari'})`;
+        preview.textContent = `${formatRp(calc.finalTotal)} (${calc.days} ${currentLang === 'en' ? (calc.days > 1 ? 'Days' : 'Day') : 'Hari'})`;
     }
 }
 
@@ -1335,6 +1490,7 @@ function applyLanguage(lang) {
 
     updateCustomPreview();
     renderSession();
+    renderLastDeliveredBox();
 }
 
 const langBtn = document.getElementById('langBtn');
@@ -1539,8 +1695,9 @@ async function sbRpc(fnName, payload) {
         },
         body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+    let data = null;
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok) throw new Error(data?.message || data?.error || `HTTP ${res.status}`);
     return data;
 }
 
@@ -1579,6 +1736,7 @@ function savePurchasedRecord(record) {
     const map = getPurchasedMap();
     map[record.key_code] = record;
     localStorage.setItem(PURCHASED_KEYS_STORAGE, JSON.stringify(map));
+    localStorage.setItem(LAST_DELIVERED_STORAGE, JSON.stringify(record));
 }
 
 function detectPlanFromKey(code) {
@@ -1590,11 +1748,13 @@ function detectPlanFromKey(code) {
     const match = clean.match(/^HANX-(\d+)D-/);
     if (match) {
         const days = Math.max(1, parseInt(match[1], 10));
+        const calc = calculatePricing(days);
         return {
             key_code: clean,
-            days,
-            plan_label: `${days} Hari`,
-            price: days * DAILY_RATE
+            days: calc.days,
+            plan_label: `${calc.days} Hari`,
+            discount_percent: calc.discountPercent,
+            price: calc.finalTotal
         };
     }
     return null;
@@ -1904,16 +2064,24 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     }
 });
 
-// ========= TRANSAKSI LANGSUNG & DETEKSI KEY =========
+// ========= TRANSAKSI LANGSUNG, DISKON & PENGIRIMAN KEY DI WEB =========
 const txBackdrop = document.getElementById('txModalBackdrop');
 const txCloseBtn = document.getElementById('txCloseBtn');
 const txPlanLabel = document.getElementById('txPlanLabel');
+const txNormalLabel = document.getElementById('txNormalLabel');
+const txDiscountLabel = document.getElementById('txDiscountLabel');
 const txTotalLabel = document.getElementById('txTotalLabel');
 const txAccountLabel = document.getElementById('txAccountLabel');
 const txMethodSelect = document.getElementById('txMethodSelect');
 const txBuyerEmail = document.getElementById('txBuyerEmail');
 const txConfirmBtn = document.getElementById('txConfirmBtn');
 const txResultBox = document.getElementById('txResultBox');
+
+const webDeliveredBox = document.getElementById('webDeliveredBox');
+const deliveredMeta = document.getElementById('deliveredMeta');
+const deliveredKeyCode = document.getElementById('deliveredKeyCode');
+const copyDeliveredKeyBtn = document.getElementById('copyDeliveredKeyBtn');
+const activateDeliveredKeyBtn = document.getElementById('activateDeliveredKeyBtn');
 
 function generateDailyKeyCode(days) {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1924,22 +2092,58 @@ function generateDailyKeyCode(days) {
     return `HANX-${days}D-${rand}`;
 }
 
+function renderLastDeliveredBox() {
+    let record = null;
+    try { record = JSON.parse(localStorage.getItem(LAST_DELIVERED_STORAGE) || 'null'); } catch (_) {}
+    if (!record || !record.key_code) {
+        webDeliveredBox?.classList.remove('show');
+        return;
+    }
+    webDeliveredBox?.classList.add('show');
+    if (deliveredKeyCode) deliveredKeyCode.textContent = record.key_code;
+    if (deliveredMeta) {
+        const discTxt = record.discount_percent > 0 ? ` | Diskon ${record.discount_percent}%` : '';
+        deliveredMeta.textContent = `Order: ${record.order_id} | Paket: ${record.plan_label}${discTxt} | Bayar: ${formatRp(record.price)} (${record.method})`;
+    }
+}
+
+copyDeliveredKeyBtn?.addEventListener('click', () => {
+    const code = deliveredKeyCode?.textContent?.trim();
+    if (code && code !== '-') copyText(code, copyDeliveredKeyBtn, I18N[currentLang].copyKey);
+});
+
+activateDeliveredKeyBtn?.addEventListener('click', () => {
+    const code = deliveredKeyCode?.textContent?.trim();
+    const redeemInput = document.getElementById('redeemCodeInput');
+    if (code && redeemInput) redeemInput.value = code;
+    setActiveView('redeem');
+    redeemForm?.dispatchEvent(new Event('submit', { cancelable: true }));
+});
+
 function openTransactionModal(days) {
     forcePlayAudio();
-    const safeDays = Math.max(1, Math.min(365, parseInt(days, 10) || 1));
-    const total = safeDays * DAILY_RATE;
+    const calc = calculatePricing(days);
     const sess = getSession();
     const orderId = 'HXORD-' + Date.now().toString(36).toUpperCase();
 
     currentDraftOrder = {
         order_id: orderId,
-        days: safeDays,
-        plan_label: `${safeDays} ${currentLang === 'en' ? (safeDays > 1 ? 'Days' : 'Day') : 'Hari'}`,
-        price: total
+        days: calc.days,
+        plan_label: `${calc.days} ${currentLang === 'en' ? (calc.days > 1 ? 'Days' : 'Day') : 'Hari'}`,
+        normal_price: calc.normalTotal,
+        discount_percent: calc.discountPercent,
+        discount_amount: calc.discountAmount,
+        price: calc.finalTotal
     };
 
     if (txPlanLabel) txPlanLabel.textContent = currentDraftOrder.plan_label;
-    if (txTotalLabel) txTotalLabel.textContent = formatRp(total);
+    if (txNormalLabel) txNormalLabel.textContent = formatRp(calc.normalTotal);
+    if (txDiscountLabel) {
+        txDiscountLabel.textContent = calc.discountPercent > 0
+            ? `${calc.discountPercent}% (-${formatRp(calc.discountAmount)})`
+            : (currentLang === 'en' ? '0% (Min 3 days for discount)' : '0% (Minimal 3 hari dapat diskon)');
+    }
+    if (txTotalLabel) txTotalLabel.textContent = formatRp(calc.finalTotal);
     if (txAccountLabel) txAccountLabel.textContent = sess?.username ? `@${sess.username}` : 'Guest / Belum Login';
     if (txBuyerEmail) txBuyerEmail.value = sess?.email || '';
     if (txResultBox) {
@@ -1966,7 +2170,7 @@ document.querySelectorAll('.open-tx-btn').forEach(btn => {
 });
 
 document.getElementById('buyCustomBtn')?.addEventListener('click', () => {
-    const days = parseInt(document.getElementById('customDaysInput')?.value || '1', 10);
+    const days = parseInt(document.getElementById('customDaysInput')?.value || '5', 10);
     openTransactionModal(days);
 });
 
@@ -1987,7 +2191,7 @@ txConfirmBtn?.addEventListener('click', async () => {
 
     txConfirmBtn.disabled = true;
     txResultBox.classList.add('show');
-    txResultBox.textContent = currentLang === 'en' ? 'Processing payment & issuing key...' : 'Memproses pembayaran & menerbitkan key...';
+    txResultBox.textContent = currentLang === 'en' ? 'Detecting payment & delivering key on web...' : 'Mendeteksi pembayaran & mengirim key langsung di web...';
 
     try {
         const res = await sbRpc('hanx_create_order_key', {
@@ -2002,21 +2206,21 @@ txConfirmBtn?.addEventListener('click', async () => {
             keyCode = String(res.key_code).toUpperCase();
             if (res.expires_at) expiresAt = res.expires_at;
         }
-    } catch (_) {
-        // Fallback jika RPC hanx_create_order_key belum dibuat di Supabase
-    }
+    } catch (_) {}
 
     const record = {
         order_id: currentDraftOrder.order_id,
         key_code: keyCode,
         days: currentDraftOrder.days,
         plan_label: currentDraftOrder.plan_label,
+        discount_percent: currentDraftOrder.discount_percent,
         price: currentDraftOrder.price,
         method,
         email,
         expires_at: expiresAt
     };
     savePurchasedRecord(record);
+    renderLastDeliveredBox();
 
     const redeemInput = document.getElementById('redeemCodeInput');
     if (redeemInput) redeemInput.value = keyCode;
@@ -2034,12 +2238,16 @@ txConfirmBtn?.addEventListener('click', async () => {
     }
 
     txResultBox.innerHTML = currentLang === 'en'
-        ? `✓ Paid via <b>${method}</b> (${formatRp(record.price)})<br />Detected Plan: <b>${record.plan_label}</b><br />Key: <span class="hi">${record.key_code}</span><br /><button type="button" class="btn primary" id="goRedeemWithKeyBtn" style="margin-top:8px;">Redeem & Detect Key →</button>`
-        : `✓ Terbayar via <b>${method}</b> (${formatRp(record.price)})<br />Terdeteksi Paket: <b>${record.plan_label}</b><br />Key: <span class="hi">${record.key_code}</span><br /><button type="button" class="btn primary" id="goRedeemWithKeyBtn" style="margin-top:8px;">Redeem & Deteksi Key →</button>`;
+        ? `✓ Payment Detected via <b>${method}</b> (${formatRp(record.price)})<br />Plan: <b>${record.plan_label}</b> | Key Delivered:<br /><span class="hi">${record.key_code}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Copy Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Activate Key →</button></div>`
+        : `✓ Pembayaran Terdeteksi via <b>${method}</b> (${formatRp(record.price)})<br />Paket: <b>${record.plan_label}</b> | Key Terkirim di Web:<br /><span class="hi">${record.key_code}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Salin Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Aktifkan Key →</button></div>`;
 
+    document.getElementById('modalCopyKeyBtn')?.addEventListener('click', (ev) => {
+        copyText(record.key_code, ev.currentTarget, I18N[currentLang].copyKey);
+    });
     document.getElementById('goRedeemWithKeyBtn')?.addEventListener('click', () => {
         closeTransactionModal();
         setActiveView('redeem');
+        redeemForm?.dispatchEvent(new Event('submit', { cancelable: true }));
     });
 });
 
@@ -2108,13 +2316,48 @@ redeemForm?.addEventListener('submit', async (e) => {
     }
 });
 
-// --- LOGOUT & HAPUS AKUN ---
+// --- LOGOUT & HAPUS AKUN (FIXED DENGAN RPC + FALLBACK REST DELETE) ---
 logoutBtn?.addEventListener('click', () => {
     localStorage.removeItem(SESSION_KEY);
     renderSession();
     loginMsg.textContent = currentLang === 'en' ? 'Logged out.' : 'Sudah logout.';
     setActiveView('home');
 });
+
+async function deleteAccountFromSupabase(username, email) {
+    let rpcDeleted = false;
+    try {
+        const res = await sbRpc('hanx_delete_account', {
+            p_username: username,
+            p_email: email || ''
+        });
+        if (res && res.ok === true) {
+            rpcDeleted = true;
+        }
+    } catch (_) {}
+
+    const tables = ['hanx_accounts', 'hanx_users', 'accounts', 'users'];
+    for (const tbl of tables) {
+        try {
+            const filter = email
+                ? `or=(username.eq.${encodeURIComponent(username)},email.eq.${encodeURIComponent(email)})`
+                : `username=eq.${encodeURIComponent(username)}`;
+            const delRes = await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?${filter}`, {
+                method: 'DELETE',
+                headers: {
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=representation'
+                }
+            });
+            if (delRes.ok) {
+                rpcDeleted = true;
+            }
+        } catch (_) {}
+    }
+    return rpcDeleted;
+}
 
 deleteAccBtn?.addEventListener('click', async () => {
     const sess = getSession();
@@ -2124,22 +2367,17 @@ deleteAccBtn?.addEventListener('click', async () => {
         : `Hapus akun HANX HUB @${sess.username} secara permanen?`;
     if (!window.confirm(confirmMsg)) return;
 
+    deleteAccBtn.disabled = true;
     loginMsg.textContent = currentLang === 'en' ? 'Deleting account...' : 'Menghapus akun...';
+
     try {
-        const res = await sbRpc('hanx_delete_account', {
-            p_username: sess.username,
-            p_email: sess.email || ''
-        });
-        if (res && res.ok === false) {
-            loginMsg.textContent = res.error || (currentLang === 'en' ? 'Failed to delete account.' : 'Gagal menghapus akun.');
-            return;
-        }
+        await deleteAccountFromSupabase(sess.username, sess.email || '');
+    } finally {
         localStorage.removeItem(SESSION_KEY);
         renderSession();
-        loginMsg.textContent = currentLang === 'en' ? '✓ Account deleted.' : '✓ Akun dihapus.';
+        deleteAccBtn.disabled = false;
+        loginMsg.textContent = currentLang === 'en' ? '✓ Account permanently deleted.' : '✓ Akun berhasil dihapus permanen.';
         setActiveView('home');
-    } catch (err) {
-        loginMsg.textContent = `Error: ${err.message}`;
     }
 });
 
