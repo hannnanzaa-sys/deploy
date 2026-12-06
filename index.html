@@ -1018,8 +1018,8 @@ button, input, select { font: inherit; color: inherit; }
 
 .cs-messages {
     padding: 13px;
-    min-height: 185px;
-    max-height: 300px;
+    min-height: 195px;
+    max-height: 320px;
     overflow-y: auto;
     overflow-anchor: auto;
     display: flex;
@@ -1030,11 +1030,11 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .chat-msg {
-    max-width: min(85%, 540px);
+    max-width: min(86%, 560px);
     padding: 11px 13px;
     border-radius: 15px;
     font-size: 13.4px;
-    line-height: 1.56;
+    line-height: 1.58;
     white-space: pre-line;
     word-break: break-word;
 }
@@ -1921,13 +1921,13 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="contactKicker">Customer Service</span>
         <h2 id="contactHeading">Customer Service & Bantuan HANX HUB</h2>
-        <p id="contactSub">Butuh bantuan pembayaran QRIS DANA, status order PENDING, OTP akun, atau aktivasi key VIP? Hubungi Customer Service HANX HUB.</p>
+        <p id="contactSub">Tanya apa saja secara bebas seperti AI chat atau kirim laporan kendala pembayaran, OTP, dan key VIP.</p>
     </div>
     <div class="contact-box">
         <div>
             <span class="kicker">HANX HUB Support</span>
             <h2 id="contactBoxTitle">Pusat Bantuan Customer Service</h2>
-            <p id="contactBoxDesc">Sertakan Order ID dan username akun HANX HUB kamu saat menghubungi Customer Service agar proses pengecekan lebih cepat.</p>
+            <p id="contactBoxDesc">Asisten AI siap menjawab pertanyaan apa pun, sambil tetap membaca konteks akun/order kamu bila diperlukan.</p>
         </div>
 
         <div class="cs-grid">
@@ -1949,7 +1949,7 @@ button, input, select { font: inherit; color: inherit; }
         </div>
 
         <div class="cs-notif-banner" id="csBotNotifBanner">
-            <span id="csBotNotifText">🔔 Notifikasi AI CS: Tanya apa saja seputar order, OTP, sandi, atau key VIP di kolom chat.</span>
+            <span id="csBotNotifText">🔔 Notifikasi AI CS: Tanya apa saja secara bebas di kolom chat.</span>
             <button type="button" class="btn ghost" id="csFocusInputBtn" style="min-height:34px;padding:6px 11px;font-size:11px;">Tanya AI CS</button>
         </div>
 
@@ -1976,7 +1976,7 @@ button, input, select { font: inherit; color: inherit; }
             </div>
 
             <form class="cs-input-bar" id="csChatForm">
-                <input type="text" id="csChatInput" placeholder="Tanya apa saja atau kirim laporan (contoh: kenapa PENDING? / kirim laporan)..." autocomplete="off" required />
+                <input type="text" id="csChatInput" placeholder="Tanya apa saja atau kirim laporan (contoh: kirim laporan)..." autocomplete="off" required />
                 <button type="submit" class="btn primary" id="csSendBtn">Kirim</button>
             </form>
         </div>
@@ -2106,6 +2106,9 @@ button, input, select { font: inherit; color: inherit; }
 <script>
 const QRIS_DANA_URL = 'assets/qris-dana.png';
 const CS_REPORT_WEBHOOK_URL = '';
+// Isi GEMINI_API_KEY di bawah agar bot menjawab pertanyaan bebas apa pun pakai AI Gemini
+const GEMINI_API_KEY = '';
+const GEMINI_MODEL = 'gemini-2.5-flash';
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
@@ -2205,16 +2208,16 @@ const I18N = {
         aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Satu key VIP aktif membuka akses ke semua script & fitur VIP, dan otomatis kembali ke FREE saat masa VIP habis.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & Bantuan HANX HUB',
-        contactSub: 'Butuh bantuan pembayaran QRIS DANA, status order PENDING, OTP akun, atau aktivasi key VIP? Hubungi Customer Service HANX HUB.',
+        contactSub: 'Tanya apa saja secara bebas seperti AI chat atau kirim laporan kendala pembayaran, OTP, dan key VIP.',
         contactBoxTitle: 'Pusat Bantuan Customer Service',
-        contactBoxDesc: 'Sertakan Order ID dan username akun HANX HUB kamu saat menghubungi Customer Service agar proses pengecekan lebih cepat.',
+        contactBoxDesc: 'Asisten AI siap menjawab pertanyaan apa pun, sambil tetap membaca konteks akun/order kamu bila diperlukan.',
         csBillingTitle: 'Status PENDING / QRIS DANA',
         csBillingDesc: 'Sudah bayar sesuai nominal tapi status belum PAID? Salin detail order lalu kirim ke Customer Service.',
         csAccountTitle: 'OTP Email / Reset Sandi',
         csAccountDesc: 'Kendala kode OTP tidak masuk atau lupa sandi akun HANX HUB yang terdaftar.',
         csKeyTitle: 'Redeem Key & Loader',
         csKeyDesc: 'Bantuan aktivasi key VIP harian dan penggunaan script di mobile maupun PC.',
-        csBotNotifText: '🔔 Notifikasi AI CS: Tanya apa saja seputar order, OTP, sandi, atau key VIP di kolom chat.',
+        csBotNotifText: '🔔 Notifikasi AI CS: Tanya apa saja secara bebas di kolom chat.',
         csFocusInputBtn: 'Tanya AI CS',
         csChatTitle: 'Chat AI Pintar Customer Service',
         csNotifBadge: '1 NOTIFIKASI BOT',
@@ -2248,7 +2251,7 @@ const I18N = {
         phPassReady: 'minimal 4 karakter',
         phForgotUser: 'username akun HANX HUB',
         phRedeem: 'HANX-3D-XXXXXXXX',
-        phCsChat: 'Tanya apa saja atau kirim laporan (contoh: kenapa PENDING? / kirim laporan)...'
+        phCsChat: 'Tanya apa saja atau kirim laporan (contoh: kirim laporan)...'
     },
     en: {
         langLabel: 'EN / ID',
@@ -2312,16 +2315,16 @@ const I18N = {
         aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. One active VIP key unlocks all VIP scripts & features, and automatically returns to FREE when VIP expires.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & HANX HUB Support',
-        contactSub: 'Need help with DANA QRIS payments, PENDING orders, account OTP, or VIP key activation? Reach out to HANX HUB Customer Service.',
+        contactSub: 'Ask anything freely like an AI chat or send a report about payments, OTP, and VIP keys.',
         contactBoxTitle: 'Customer Service Help Desk',
-        contactBoxDesc: 'Include your Order ID and HANX HUB username when contacting Customer Service for faster assistance.',
+        contactBoxDesc: 'The AI assistant answers any question naturally while keeping your account/order context available.',
         csBillingTitle: 'PENDING Status / DANA QRIS',
         csBillingDesc: 'Paid the exact amount but still PENDING? Copy your order details and send them to Customer Service.',
         csAccountTitle: 'Email OTP / Password Reset',
         csAccountDesc: 'Trouble receiving OTP codes or resetting your registered HANX HUB account password.',
         csKeyTitle: 'Redeem Key & Loader',
         csKeyDesc: 'Help activating daily VIP keys and running scripts on mobile or PC.',
-        csBotNotifText: '🔔 AI CS Notification: Ask anything about orders, OTP, password, or VIP keys in chat.',
+        csBotNotifText: '🔔 AI CS Notification: Ask anything freely in the chat box.',
         csFocusInputBtn: 'Ask AI CS',
         csChatTitle: 'Smart AI Customer Service Chat',
         csNotifBadge: '1 BOT NOTIFICATION',
@@ -2355,7 +2358,7 @@ const I18N = {
         phPassReady: 'minimum 4 characters',
         phForgotUser: 'your HANX HUB username',
         phRedeem: 'HANX-3D-XXXXXXXX',
-        phCsChat: 'Ask anything or send a report (e.g. why PENDING? / send report)...'
+        phCsChat: 'Ask anything or send a report (e.g. send report)...'
     }
 };
 
@@ -2827,7 +2830,7 @@ document.getElementById('clearReportsBtn')?.addEventListener('click', () => {
     renderReportsInbox();
 });
 
-// ========= CHAT AI PINTAR CUSTOMER SERVICE =========
+// ========= CHAT AI PINTAR CUSTOMER SERVICE (GEMINI + FALLBACK) =========
 const csMessagesList = document.getElementById('csMessagesList');
 const csChatForm = document.getElementById('csChatForm');
 const csChatInput = document.getElementById('csChatInput');
@@ -2916,8 +2919,8 @@ function ensureInitialBotGreeting(triggerNotif = true) {
         const sess = getSession();
         const who = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'there' : 'kak');
         const greet = currentLang === 'en'
-            ? `Halo ${who}! 👋 Ask me anything about your order, OTP/password, VIP key, or discounts—or tap "Send Report" to submit a report.`
-            : `Halo ${who}! 👋 Tanya apa saja seputar order, OTP/sandi, key VIP, atau diskon—atau klik "Kirim Laporan" untuk mengirim laporan.`;
+            ? `Halo ${who}! Ask me anything—whether general questions, coding/scripts, or HANX HUB orders, OTP, and VIP keys. Tap "Send Report" if you want to submit a report.`
+            : `Halo ${who}! Tanya apa saja secara bebas—baik pertanyaan umum, coding/script, maupun order, OTP, sandi, dan key VIP HANX HUB. Klik "Kirim Laporan" kalau mau kirim laporan.`;
         appendChatMessage('bot', greet, { notify: triggerNotif });
     } else {
         renderChatMessages();
@@ -2944,69 +2947,150 @@ function finalizeReportAndCloseChat(reportContent) {
     updateCsNotifUi();
 }
 
-function generateSmartAiResponse(userText) {
+function buildUserContextNote() {
+    const sess = getSession();
+    const activeOrd = getActiveOrder() || currentDraftOrder;
+    const userTag = sess?.username ? `@${sess.username}` : 'Guest';
+    const planTag = sess?.plan_label || sess?.tier || 'FREE';
+    const ordTag = activeOrd?.order_id ? `${activeOrd.order_id} (${activeOrd.price ? formatRp(activeOrd.price) : 'order'})` : 'none';
+    return `Context HANX HUB: User=${userTag}, Plan=${planTag}, ActiveOrder=${ordTag}, Pricing=Rp 3.000/day (3-6d: 10% off, 7-13d: 20% off, 14+d: 30% off, 1 VIP key unlocks all VIP scripts). Language=${currentLang === 'en' ? 'English' : 'Indonesian'}.`;
+}
+
+async function callGeminiChat(userText) {
+    if (!GEMINI_API_KEY || !GEMINI_API_KEY.trim()) return null;
+
+    const history = getChatHistory()
+        .filter(m => m.sender === 'user' || m.sender === 'bot')
+        .slice(-10)
+        .map(m => ({
+            role: m.sender === 'user' ? 'user' : 'model',
+            parts: [{ text: String(m.text || '') }]
+        }));
+
+    history.push({
+        role: 'user',
+        parts: [{ text: userText }]
+    });
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`;
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            systemInstruction: {
+                parts: [{
+                    text: `Kamu adalah asisten AI yang ramah, jelas, dan langsung menjawab apa yang ditanyakan pengguna. Jawablah pertanyaan apa pun (umum, teknis, coding, obrolan, maupun HANX HUB). Jika relevan dengan HANX HUB, gunakan info berikut:\n${buildUserContextNote()}`
+                }]
+            },
+            contents: history,
+            generationConfig: {
+                temperature: 0.7,
+                maxOutputTokens: 600
+            }
+        })
+    });
+
+    if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+    const data = await res.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+    return reply || null;
+}
+
+function generateLocalSmartFallback(userText) {
     const raw = (userText || '').trim();
     const q = raw.toLowerCase();
     const sess = getSession();
     const activeOrd = getActiveOrder() || currentDraftOrder;
     const orderMatch = raw.match(/HXORD-[A-Z0-9]+/i);
     const detectedOrder = orderMatch ? orderMatch[0].toUpperCase() : (activeOrd?.order_id || '');
-    const userTag = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'Guest' : 'Tamu');
-    const planTag = sess?.plan_label || sess?.tier || 'FREE';
+    const userTag = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'there' : 'kak');
+    const history = getChatHistory();
+    const prevBot = [...history].reverse().find(m => m.sender === 'bot')?.text || '';
+
+    if (/^(halo|hai|hi|hey|ping|p|pagi|siang|sore|malem|assalamualaikum)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `Halo ${userTag}! Ada yang bisa gue bantu hari ini? Tanyain aja langsung.`
+            : `Halo ${userTag}! Ada yang bisa gue bantu hari ini? Tanyain aja langsung.`;
+    }
+
+    if (/^(bukan|bukan itu|salah|engga|enggak|gak|ga|bukan gitu)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `Oh oke, sori kalau kurang pas. Maksud lu gimana? Coba jelasin aja detailnya.`
+            : `Oh oke, sori kalau kurang pas. Maksud lu gimana? Coba jelasin aja detailnya.`;
+    }
+
+    if (/^(iya|ya|yup|sip|oke|ok|siap|betul|bener)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `Sip! Mau lanjut bahas apa atau ada hal lain yang mau ditanyain?`
+            : `Sip! Mau lanjut bahas apa atau ada hal lain yang mau ditanyain?`;
+    }
+
+    if (/\b(siapa lu|lu siapa|kamu siapa|bot apa)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `Gue asisten AI di HANX HUB. Kalau lu isi GEMINI_API_KEY di kode, gue bisa jawab pertanyaan umum maupun soal HANX HUB secara penuh.`
+            : `Gue asisten AI di HANX HUB. Kalau lu isi GEMINI_API_KEY di kode, gue bisa jawab pertanyaan umum maupun soal HANX HUB secara penuh.`;
+    }
+
+    if (detectedOrder && /\b(cek|status|order|pending|bayar|kenapa|mana|kapan|paid)\b/i.test(q)) {
+        const amtText = activeOrd?.price ? formatRp(activeOrd.price) : (currentLang === 'en' ? 'matched to plan' : 'sesuai paket');
+        return currentLang === 'en'
+            ? `Untuk order ${detectedOrder} (${amtText}) milik ${userTag}: pastikan bayar pas lewat QRIS DANA lalu tunggu status otomatis jadi PAID. Kalau udah bayar pas tapi masih PENDING, klik "Send Report" aja.`
+            : `Untuk order ${detectedOrder} (${amtText}) milik ${userTag}: pastikan bayar pas lewat QRIS DANA lalu tunggu status otomatis jadi PAID. Kalau udah bayar pas tapi masih PENDING, klik "Kirim Laporan" aja.`;
+    }
+
+    if (/\b(pending|qris|bayar|dana|tf|transfer|tagihan|paid)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `Pembayaran pakai QRIS DANA: bayar pas sesuai nominal tagihan, nanti status otomatis nge-poll ke PAID dan munculin key VIP. Kalau nyangkut, klik "Send Report".`
+            : `Pembayaran pakai QRIS DANA: bayar pas sesuai nominal tagihan, nanti status otomatis nge-poll ke PAID dan munculin key VIP. Kalau nyangkut, klik "Kirim Laporan".`;
+    }
+
+    if (/\b(otp|sandi|password|reset|login|masuk|daftar|akun|email)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `Buat akun/OTP: 1 email cuma buat 1 akun. Kirim & cek kode OTP dulu sebelum kolom sandi kebuka. Kalau lupa sandi, pakai tab "Forgot Password".`
+            : `Buat akun/OTP: 1 email cuma buat 1 akun. Kirim & cek kode OTP dulu sebelum kolom sandi kebuka. Kalau lupa sandi, pakai tab "Lupa Sandi".`;
+    }
+
+    if (/\b(redeem|key|vip|script|loader|free|expired|habis)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `1 key VIP aktif ngebuka akses ke semua script & fitur VIP HANX HUB. Masukkan kodenya di menu "Redeem Key" saat sudah login.`
+            : `1 key VIP aktif ngebuka akses ke semua script & fitur VIP HANX HUB. Masukkan kodenya di menu "Redeem Key" saat sudah login.`;
+    }
+
+    if (/\b(diskon|harga|tarif|murah|hari|custom)\b/i.test(q)) {
+        return currentLang === 'en'
+            ? `Tarifnya Rp 3.000/hari. Diskon otomatis: 3–6 hari (10%), 7–13 hari (20%), dan 14+ hari (30%).`
+            : `Tarifnya Rp 3.000/hari. Diskon otomatis: 3–6 hari (10%), 7–13 hari (20%), dan 14+ hari (30%).`;
+    }
+
+    const hintApi = (!GEMINI_API_KEY || !GEMINI_API_KEY.trim())
+        ? (currentLang === 'en'
+            ? `\n\n(Tips: isi GEMINI_API_KEY di bagian atas <script> supaya gue bisa jawab pertanyaan bebas apa pun pakai AI penuh.)`
+            : `\n\n(Tips: isi GEMINI_API_KEY di bagian atas <script> supaya gue bisa jawab pertanyaan bebas apa pun pakai AI penuh.)`)
+        : '';
+
+    return (currentLang === 'en'
+        ? `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`
+        : `Soal "${raw}": gue nangkap maksudnya. Coba perjelas sedikit bagian mana yang mau lu bahas biar jawabannya lebih pas.`) + hintApi;
+}
+
+async function generateSmartAiResponse(userText) {
+    const raw = (userText || '').trim();
+    const q = raw.toLowerCase();
 
     if (/\b(kirim laporan|selesai lapor|laporin|send report|submit report)\b/i.test(q)) {
         finalizeReportAndCloseChat(raw);
         return null;
     }
 
-    if (detectedOrder && /\b(cek|status|order|pending|bayar|kenapa|mana|kapan|paid)\b/i.test(q)) {
-        const amtText = activeOrd?.price ? formatRp(activeOrd.price) : (currentLang === 'en' ? 'matched to plan' : 'sesuai paket');
-        return currentLang === 'en'
-            ? `Order ${detectedOrder} (${amtText}) for ${userTag}:\n• If you just transferred via DANA QRIS, wait a few seconds for status polling to update to PAID and reveal your key.\n• Still PENDING after payment? Tap "Send Report" so a report notification is logged.`
-            : `Untuk order ${detectedOrder} (${amtText}) akun ${userTag}:\n• Jika baru bayar lewat QRIS DANA, tunggu beberapa detik agar status otomatis berubah ke PAID dan memunculkan kode key.\n• Sudah bayar pas tapi masih PENDING? Klik "Kirim Laporan" agar laporan tercatat & notifikasi masuk.`;
-    }
+    try {
+        const aiReply = await callGeminiChat(raw);
+        if (aiReply) return aiReply;
+    } catch (_) {}
 
-    if (/\b(pending|qris|bayar|dana|tf|transfer|tagihan|paid)\b/i.test(q)) {
-        const refOrd = detectedOrder ? ` (${detectedOrder})` : '';
-        return currentLang === 'en'
-            ? `Regarding payment / PENDING${refOrd}:\n• Pay the exact total shown on DANA QRIS.\n• Once PAID is detected, your VIP key appears automatically and unlocks all VIP scripts.\n• If it stays PENDING, tap "Send Report" with your Order ID.`
-            : `Terkait pembayaran / PENDING${refOrd}:\n• Pastikan bayar pas sesuai nominal tagihan QRIS DANA.\n• Setelah PAID terdeteksi, kode key VIP langsung muncul dan membuka semua script VIP.\n• Jika masih PENDING setelah bayar, klik "Kirim Laporan" sambil sertakan Order ID.`;
-    }
-
-    if (/\b(otp|sandi|password|reset|login|masuk|daftar|akun|email)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Regarding Account, OTP & Password:\n• 1 email = 1 HANX HUB account.\n• On Sign Up, send & verify the 6-digit OTP first before the password box unlocks.\n• Forgot your password? Use the "Forgot Password" tab with your username, registered email & OTP.`
-            : `Terkait Akun, OTP & Sandi:\n• 1 email hanya untuk 1 akun HANX HUB.\n• Saat buat akun, kirim & cek 6 digit OTP dulu sebelum kolom sandi terbuka.\n• Lupa sandi? Gunakan tab "Lupa Sandi" memakai username, email terdaftar & OTP.`;
-    }
-
-    if (/\b(redeem|key|vip|script|loader|free|expired|habis)\b/i.test(q)) {
-        const activeKey = sess?.key_code && sess.key_code !== '-' ? sess.key_code : null;
-        const keyInfo = activeKey
-            ? (currentLang === 'en' ? `\n• Current account status: ${planTag} (Key: ${activeKey}).` : `\n• Status akun saat ini: ${planTag} (Key: ${activeKey}).`)
-            : (currentLang === 'en' ? `\n• Current account status: ${planTag}.` : `\n• Status akun saat ini: ${planTag}.`);
-        return (currentLang === 'en'
-            ? `Regarding VIP Key & Scripts:\n• 1 active VIP key unlocks all HANX HUB VIP scripts & features.\n• Paste your code in "Redeem Key" while logged in; when VIP expires, it returns to FREE.`
-            : `Terkait Key VIP & Script:\n• 1 key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB.\n• Masukkan kode di menu "Redeem Key" saat login; saat masa VIP habis, status kembali ke FREE.`) + keyInfo;
-    }
-
-    if (/\b(diskon|harga|tarif|murah|hari|custom|3 hari|7 hari|14 hari)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Pricing & Automatic Discounts:\n• Base rate: Rp 3.000/day.\n• 3–6 days: 10% off • 7–13 days: 20% off • 14+ days: 30% off.`
-            : `Harga & Diskon Otomatis:\n• Tarif dasar: Rp 3.000/hari.\n• 3–6 hari: diskon 10% • 7–13 hari: diskon 20% • 14+ hari: diskon 30%.`;
-    }
-
-    if (/\b(hapus akun|delete|logout|keluar)\b/i.test(q)) {
-        return currentLang === 'en'
-            ? `Account Management:\n• Open "Account" menu to Logout or permanently Delete Account.`
-            : `Kelola Akun:\n• Buka menu "Akun" untuk Logout atau Hapus Akun secara permanen.`;
-    }
-
-    return currentLang === 'en'
-        ? `Answering "${raw}" (${userTag} • ${planTag}):\nAsk me about PENDING orders, DANA QRIS, OTP/password, VIP keys, or discounts. If you want to report a problem, tap "Send Report".`
-        : `Menjawab "${raw}" (${userTag} • ${planTag}):\nKamu bisa tanya soal order PENDING, QRIS DANA, OTP/sandi, key VIP, atau diskon. Kalau ingin melaporkan kendala, klik "Kirim Laporan".`;
+    return generateLocalSmartFallback(raw);
 }
 
-csChatForm?.addEventListener('submit', (e) => {
+csChatForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (csChatClosed) return;
     forcePlayAudio();
@@ -3018,12 +3102,10 @@ csChatForm?.addEventListener('submit', (e) => {
     appendChatMessage('user', text, { notify: false });
     csChatInput.value = '';
 
-    setTimeout(() => {
-        const reply = generateSmartAiResponse(text);
-        if (reply) {
-            appendChatMessage('bot', reply, { notify: true });
-        }
-    }, 280);
+    const reply = await generateSmartAiResponse(text);
+    if (reply) {
+        appendChatMessage('bot', reply, { notify: true });
+    }
 });
 
 csSubmitReportBtn?.addEventListener('click', () => {
@@ -3059,7 +3141,7 @@ csFocusInputBtn?.addEventListener('click', () => {
 });
 
 document.querySelectorAll('.cs-chip-btn[data-quick]').forEach((chip) => {
-    chip.addEventListener('click', () => {
+    chip.addEventListener('click', async () => {
         forcePlayAudio();
         if (csChatClosed) {
             startNewChatSession();
@@ -3068,10 +3150,8 @@ document.querySelectorAll('.cs-chip-btn[data-quick]').forEach((chip) => {
         csNotifCount = 0;
         updateCsNotifUi();
         appendChatMessage('user', promptText, { notify: false });
-        setTimeout(() => {
-            const reply = generateSmartAiResponse(promptText);
-            if (reply) appendChatMessage('bot', reply, { notify: true });
-        }, 250);
+        const reply = await generateSmartAiResponse(promptText);
+        if (reply) appendChatMessage('bot', reply, { notify: true });
     });
 });
 
