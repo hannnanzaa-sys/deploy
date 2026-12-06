@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#05020d" />
-<title>HANX HUB | Premium Script Hub</title>
+<title>HANX HUB</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
@@ -17,8 +17,7 @@
     --muted: #c2b8dc;
     --line: rgba(192, 132, 252, 0.32);
     --line-strong: rgba(216, 180, 254, 0.56);
-    --panel: rgba(13, 6, 28, 0.76);
-    --panel-elevated: rgba(20, 9, 44, 0.86);
+    --panel: rgba(13, 6, 28, 0.78);
     --glow: rgba(168, 85, 247, 0.45);
     --danger: #fb7185;
 }
@@ -318,46 +317,26 @@ button, input { font: inherit; color: inherit; }
     display: none;
     align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
-    padding: 6px 14px;
+    margin-bottom: 14px;
+    padding: 7px 15px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.24), rgba(45, 16, 94, 0.55));
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(45, 16, 94, 0.6));
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--purple2);
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
     width: fit-content;
 }
 .welcome-pill.show { display: inline-flex; }
 
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 7px 14px;
-    color: var(--purple2);
-    font-size: 11px;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    background: rgba(24, 10, 54, 0.72);
-    backdrop-filter: blur(10px);
-}
-.dot {
-    width: 7px; height: 7px;
-    background: var(--purple-bright);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--purple-bright);
-}
 .logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(48px, 12vw, 132px);
+    font-size: clamp(50px, 12vw, 134px);
     line-height: 0.94;
     letter-spacing: -0.05em;
-    margin: 16px 0 16px;
+    margin: 0 0 18px;
     font-weight: 700;
 }
 .logo span {
@@ -679,7 +658,7 @@ button, input { font: inherit; color: inherit; }
 <div class="bgshade" aria-hidden="true"></div>
 <div class="grid-mesh" aria-hidden="true"></div>
 
-<audio id="hanxAudio" loop preload="auto" src="deploy/assets/music.mp3"></audio>
+<audio id="hanxAudio" loop autoplay preload="auto"></audio>
 
 <header class="topbar" id="topbar">
     <a href="#home" data-view="home" class="brand">
@@ -695,7 +674,7 @@ button, input { font: inherit; color: inherit; }
         </div>
         <div class="bt">
             <b>HANX HUB</b>
-            <small id="brandSub">ROBLOX SCRIPT HUB</small>
+            <small id="brandSub">HANX HUB</small>
         </div>
     </a>
     <div class="top-right">
@@ -729,26 +708,22 @@ button, input { font: inherit; color: inherit; }
 <section class="view-page active" id="view-home">
     <div class="hero-content">
         <div class="welcome-pill" id="welcomeBanner">✨ <span id="welcomeText">Welcome!</span></div>
-        <div class="eyebrow">
-            <div class="dot"></div>
-            <span id="heroEyebrow">PREMIUM SCRIPT HUB</span>
-        </div>
         <h1 class="logo">HANX <span>HUB.</span></h1>
-        <p id="heroDesc">Platform script hub eksklusif dengan verifikasi OTP email, sistem VIP & redeem key terintegrasi, serta loadstring siap pakai di mobile dan PC.</p>
+        <p id="heroDesc">HANX HUB script loader, manajemen akun terverifikasi OTP, pembelian key VIP, dan redeem key untuk mobile maupun PC.</p>
         <div class="actions">
             <button type="button" class="btn primary" id="heroScriptsBtn" data-view="projects">Daftar Script →</button>
-            <button type="button" class="btn ghost" id="heroAboutBtn" data-view="about">About</button>
+            <button type="button" class="btn ghost" id="heroBuyBtn" data-view="buy">Beli Key</button>
             <button type="button" class="btn ghost" id="copyBtn">📋 Salin Loadstring</button>
         </div>
     </div>
 </section>
 
-<!-- 2. AKUN (LOGIN / BUAT AKUN OTP DULU / LUPA SANDI / KELOLA & HAPUS AKUN) -->
+<!-- 2. AKUN -->
 <section class="view-page" id="view-account">
     <div class="page-head">
-        <span class="kicker" id="accKicker">HANX HUB ACCOUNT</span>
-        <h2 id="accHeading">Akun & Verifikasi</h2>
-        <p id="accSub">1 email hanya untuk 1 akun. Verifikasi kode OTP terlebih dahulu sebelum membuat sandi baru.</p>
+        <span class="kicker">HANX HUB</span>
+        <h2 id="accHeading">Akun HANX HUB</h2>
+        <p id="accSub">1 email hanya untuk 1 akun HANX HUB. Verifikasi kode OTP terlebih dahulu sebelum membuat sandi baru.</p>
     </div>
 
     <div class="session-box" id="sessionBox" style="display:none;">
@@ -772,7 +747,7 @@ button, input { font: inherit; color: inherit; }
 
         <!-- TAB LOGIN -->
         <form class="auth-form active" id="loginForm">
-            <h3 id="loginTitle">Masuk ke HANX HUB</h3>
+            <h3 id="loginTitle">Login Akun HANX HUB</h3>
             <div class="field">
                 <label for="loginUser" id="lblLoginUser">USERNAME ATAU EMAIL</label>
                 <input type="text" id="loginUser" placeholder="username atau nama@email.com" required autocomplete="username" />
@@ -785,13 +760,13 @@ button, input { font: inherit; color: inherit; }
             <div class="auth-msg" id="loginMsg"></div>
         </form>
 
-        <!-- TAB BUAT AKUN (OTP DULU SEBELUM SANDI + 1 EMAIL 1 AKUN) -->
+        <!-- TAB BUAT AKUN -->
         <form class="auth-form" id="registerForm">
-            <h3 id="regTitle">Buat Akun Baru</h3>
-            <div class="step-badge" id="regStepInfo">Langkah 1: Isi Display Name, Username & Email → Kirim OTP → Verifikasi Kode → Baru isi Sandi.</div>
+            <h3 id="regTitle">Daftar Akun HANX HUB</h3>
+            <div class="step-badge" id="regStepInfo">Isi Display Name, Username & Email → Kirim OTP → Verifikasi Kode → Baru isi Sandi.</div>
             <div class="field">
-                <label for="regDisplay" id="lblRegDisplay">DISPLAY NAME (NAMA TAMPILAN)</label>
-                <input type="text" id="regDisplay" placeholder="contoh: Hannan VIP" maxlength="32" required />
+                <label for="regDisplay" id="lblRegDisplay">DISPLAY NAME</label>
+                <input type="text" id="regDisplay" placeholder="Nama panggilan kamu" maxlength="32" required />
             </div>
             <div class="field">
                 <label for="regUser" id="lblRegUser">USERNAME</label>
@@ -821,10 +796,10 @@ button, input { font: inherit; color: inherit; }
 
         <!-- TAB LUPA SANDI -->
         <form class="auth-form" id="forgotForm">
-            <h3 id="forgotTitle">Reset Sandi Akun</h3>
+            <h3 id="forgotTitle">Reset Sandi HANX HUB</h3>
             <div class="field">
                 <label for="forgotUser" id="lblForgotUser">USERNAME</label>
-                <input type="text" id="forgotUser" placeholder="username akun kamu" required />
+                <input type="text" id="forgotUser" placeholder="username akun HANX HUB" required />
             </div>
             <div class="field">
                 <label for="forgotEmail" id="lblForgotEmail">EMAIL TERDAFTAR</label>
@@ -851,35 +826,35 @@ button, input { font: inherit; color: inherit; }
 <section class="view-page" id="view-projects">
     <div class="page-head">
         <span class="kicker" id="projKicker">Projects</span>
-        <h2 id="projHeading">Scripts & Tools</h2>
-        <p id="projSub">Kumpulan script HANX HUB untuk mobile dan PC.</p>
+        <h2 id="projHeading">HANX HUB Scripts</h2>
+        <p id="projSub">Daftar script HANX HUB untuk mobile dan PC.</p>
     </div>
     <div class="grid">
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>HANX Hub V5</h3>
-            <p id="p1Desc">Script hub utama dengan UI dark purple dan optimasi mobile & PC.</p>
+            <p id="p1Desc">Loader utama HANX HUB dengan antarmuka dark purple untuk mobile & PC.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Salin</button>
-                <button type="button" class="btn primary" data-view="buy">VIP Key</button>
+                <button type="button" class="btn primary" data-view="buy">Beli Key</button>
             </div>
         </div>
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>Auto Parry Pro</h3>
-            <p id="p2Desc">Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.</p>
+            <p id="p2Desc">Modul auto parry HANX HUB dengan deteksi serangan cepat dan stabil.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Salin</button>
-                <button type="button" class="btn primary" data-view="buy">VIP Key</button>
+                <button type="button" class="btn primary" data-view="buy">Beli Key</button>
             </div>
         </div>
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>Auto Skillcheck</h3>
-            <p id="p3Desc">Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
+            <p id="p3Desc">Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Salin</button>
-                <button type="button" class="btn primary" data-view="buy">VIP Key</button>
+                <button type="button" class="btn primary" data-view="buy">Beli Key</button>
             </div>
         </div>
     </div>
@@ -888,15 +863,15 @@ button, input { font: inherit; color: inherit; }
 <!-- 4. BUY KEY -->
 <section class="view-page" id="view-buy">
     <div class="page-head">
-        <span class="kicker" id="buyKicker">Pricing</span>
-        <h2 id="buyHeading">Buy VIP Key</h2>
-        <p id="buySub">Beli paket VIP lalu tukarkan kode key pada menu Redeem Key untuk mengaktifkan tier akunmu.</p>
+        <span class="kicker" id="buyKicker">Buy Key</span>
+        <h2 id="buyHeading">Beli Key HANX HUB</h2>
+        <p id="buySub">Pilih paket key HANX HUB lalu tukarkan kode key di menu Redeem Key.</p>
     </div>
     <div class="grid">
         <div class="card">
-            <span class="status">STARTER</span>
-            <h3 id="t1Title">Free Tier</h3>
-            <p id="t1Desc">Aktif otomatis setelah verifikasi OTP email saat mendaftar akun HANX HUB.</p>
+            <span class="status">FREE</span>
+            <h3 id="t1Title">Free Key</h3>
+            <p id="t1Desc">Didapat otomatis setelah akun HANX HUB terverifikasi OTP email.</p>
             <div class="row">
                 <button type="button" class="btn ghost" id="t1Btn" data-view="redeem">Redeem Key</button>
             </div>
@@ -904,18 +879,18 @@ button, input { font: inherit; color: inherit; }
         <div class="card">
             <span class="status">VIP 30D</span>
             <h3 id="t2Title">VIP 30 Hari</h3>
-            <p id="t2Desc">Akses modul VIP 30 hari penuh; setelah order, redeem kode key VIP-mu di menu Redeem.</p>
+            <p id="t2Desc">Key VIP HANX HUB masa aktif 30 hari; redeem kode key setelah order.</p>
             <div class="row">
-                <button type="button" class="btn primary" id="t2OrderBtn" data-plan="VIP30">Order Rp 30.000</button>
+                <button type="button" class="btn primary" id="t2OrderBtn" data-plan="VIP30">Beli Rp 30.000</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
             </div>
         </div>
         <div class="card">
             <span class="status">LIFETIME</span>
             <h3 id="t3Title">VIP Lifetime</h3>
-            <p id="t3Desc">Akses VIP permanen tanpa batas waktu beserta semua update fitur terbaru.</p>
+            <p id="t3Desc">Key VIP HANX HUB permanen untuk semua update script HANX HUB.</p>
             <div class="row">
-                <button type="button" class="btn primary" id="t3OrderBtn" data-plan="VIPLIFE">Order Rp 150.000</button>
+                <button type="button" class="btn primary" id="t3OrderBtn" data-plan="VIPLIFE">Beli Rp 150.000</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
             </div>
         </div>
@@ -927,10 +902,10 @@ button, input { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="aboutKicker">About</span>
         <h2 id="aboutHeading">Tentang HANX HUB</h2>
-        <p id="aboutSub">Eksklusif dark obsidian purple dengan manajemen akun, verifikasi OTP, dan sistem redeem key.</p>
+        <p id="aboutSub">Hub script dan manajemen key resmi HANX HUB.</p>
     </div>
     <div class="about-card">
-        <p id="aboutBody">Setiap akun terikat pada 1 email terverifikasi OTP. Paket VIP diperoleh melalui pembelian lalu diaktifkan langsung ke akun melalui menu Redeem Key.</p>
+        <p id="aboutBody">HANX HUB menyediakan akses script, akun dengan 1 email terverifikasi OTP, pembelian key VIP, dan penukaran key melalui Redeem Key.</p>
     </div>
 </section>
 
@@ -938,18 +913,18 @@ button, input { font: inherit; color: inherit; }
 <section class="view-page" id="view-contact">
     <div class="page-head">
         <span class="kicker" id="contactKicker">Contact</span>
-        <h2 id="contactHeading">Bantuan & Konfirmasi VIP</h2>
-        <p id="contactSub">Butuh bantuan akun atau pengiriman kode key VIP setelah pembayaran? Hubungi tim HANX HUB.</p>
+        <h2 id="contactHeading">Konfirmasi & Bantuan HANX HUB</h2>
+        <p id="contactSub">Konfirmasi order key VIP atau kelola akun HANX HUB kamu.</p>
     </div>
     <div class="contact-box">
         <div>
-            <span class="kicker">Support & Billing</span>
-            <h2 id="contactBoxTitle">Aktivasi & Bantuan Akun</h2>
-            <p id="contactBoxDesc">Sertakan Display Name, Username, dan Email terdaftar saat konfirmasi pembelian key VIP.</p>
+            <span class="kicker">HANX HUB Support</span>
+            <h2 id="contactBoxTitle">Aktivasi Key VIP HANX HUB</h2>
+            <p id="contactBoxDesc">Sertakan Display Name, Username, dan Email akun HANX HUB kamu saat konfirmasi order key.</p>
         </div>
         <div class="actions" style="margin-top:16px;">
-            <button type="button" class="btn primary" id="contactRedeemBtn" data-view="redeem">Buka Redeem Key</button>
-            <button type="button" class="btn ghost" id="contactAccBtn" data-view="account">Kelola Akun</button>
+            <button type="button" class="btn primary" id="contactRedeemBtn" data-view="redeem">Redeem Key</button>
+            <button type="button" class="btn ghost" id="contactAccBtn" data-view="account">Akun HANX HUB</button>
         </div>
     </div>
 </section>
@@ -957,19 +932,19 @@ button, input { font: inherit; color: inherit; }
 <!-- 7. REDEEM KEY -->
 <section class="view-page" id="view-redeem">
     <div class="page-head">
-        <span class="kicker" id="redeemKicker">KEY REDEMPTION</span>
+        <span class="kicker" id="redeemKicker">HANX HUB KEY</span>
         <h2 id="redeemHeading">Redeem Key</h2>
-        <p id="redeemSub">Masukkan kode key yang kamu dapatkan setelah membeli VIP untuk mengaktifkan tier akunmu.</p>
+        <p id="redeemSub">Masukkan kode key HANX HUB untuk mengaktifkan tier pada akun kamu.</p>
     </div>
 
     <div class="auth-panel">
         <form class="auth-form active" id="redeemForm">
-            <h3 id="redeemTitle">Tukarkan Kode Key</h3>
+            <h3 id="redeemTitle">Redeem Kode Key HANX HUB</h3>
             <div class="field">
-                <label for="redeemCodeInput" id="lblRedeemCode">KODE KEY VIP / LISENSI</label>
-                <input type="text" id="redeemCodeInput" placeholder="contoh: HANX-VIP30-XXXX atau HANX-LIFE-XXXX" required />
+                <label for="redeemCodeInput" id="lblRedeemCode">KODE KEY</label>
+                <input type="text" id="redeemCodeInput" placeholder="HANX-VIP30-XXXX atau HANX-LIFE-XXXX" required />
             </div>
-            <button type="submit" class="btn primary" id="redeemSubmitBtn">Aktifkan Key Sekarang</button>
+            <button type="submit" class="btn primary" id="redeemSubmitBtn">Redeem Key</button>
             <div class="auth-msg" id="redeemMsg"></div>
         </form>
     </div>
@@ -1005,28 +980,26 @@ const I18N = {
         navAbout: 'About',
         navContact: 'Contact',
         navRedeem: 'Redeem Key',
-        heroEyebrow: 'PREMIUM SCRIPT HUB',
-        heroDesc: 'Platform script hub eksklusif dengan verifikasi OTP email, sistem VIP & redeem key terintegrasi, serta loadstring siap pakai di mobile dan PC.',
+        heroDesc: 'HANX HUB script loader, manajemen akun terverifikasi OTP, pembelian key VIP, dan redeem key untuk mobile maupun PC.',
         heroScriptsBtn: 'Daftar Script →',
-        heroAboutBtn: 'About',
+        heroBuyBtn: 'Beli Key',
         copyBtn: '📋 Salin Loadstring',
         copied: '✓ Tersalin',
         copyKey: 'Salin Key',
         logout: 'Logout',
         deleteAccBtn: 'Hapus Akun',
-        accKicker: 'HANX HUB ACCOUNT',
-        accHeading: 'Akun & Verifikasi',
-        accSub: '1 email hanya untuk 1 akun. Verifikasi kode OTP terlebih dahulu sebelum membuat sandi baru.',
+        accHeading: 'Akun HANX HUB',
+        accSub: '1 email hanya untuk 1 akun HANX HUB. Verifikasi kode OTP terlebih dahulu sebelum membuat sandi baru.',
         tabLogin: 'Login',
         tabRegister: 'Buat Akun',
         tabForgot: 'Lupa Sandi',
-        loginTitle: 'Masuk ke HANX HUB',
+        loginTitle: 'Login Akun HANX HUB',
         lblLoginUser: 'USERNAME ATAU EMAIL',
         lblLoginPass: 'SANDI',
         loginSubmitBtn: 'Login Sekarang',
-        regTitle: 'Buat Akun Baru',
-        regStepInfo: 'Langkah 1: Isi Display Name, Username & Email → Kirim OTP → Verifikasi Kode → Baru isi Sandi.',
-        lblRegDisplay: 'DISPLAY NAME (NAMA TAMPILAN)',
+        regTitle: 'Daftar Akun HANX HUB',
+        regStepInfo: 'Isi Display Name, Username & Email → Kirim OTP → Verifikasi Kode → Baru isi Sandi.',
+        lblRegDisplay: 'DISPLAY NAME',
         lblRegUser: 'USERNAME',
         lblRegEmail: 'EMAIL (1 EMAIL = 1 AKUN)',
         lblRegOtp: 'KODE OTP (6 DIGIT)',
@@ -1034,58 +1007,58 @@ const I18N = {
         verifyOtp: 'Cek OTP',
         lblRegPass: 'SANDI BARU (TERBUKA SETELAH OTP VALID)',
         regSubmitBtn: 'Selesaikan Buat Akun',
-        forgotTitle: 'Reset Sandi Akun',
+        forgotTitle: 'Reset Sandi HANX HUB',
         lblForgotUser: 'USERNAME',
         lblForgotEmail: 'EMAIL TERDAFTAR',
         lblForgotOtp: 'KODE OTP (6 DIGIT)',
         lblNewPass: 'SANDI BARU',
         forgotSubmitBtn: 'Verifikasi & Ganti Sandi',
         projKicker: 'Projects',
-        projHeading: 'Scripts & Tools',
-        projSub: 'Kumpulan script HANX HUB untuk mobile dan PC.',
-        p1Desc: 'Script hub utama dengan UI dark purple dan optimasi mobile & PC.',
-        p2Desc: 'Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.',
-        p3Desc: 'Skillcheck otomatis dengan mode instant, normal, dan perfect.',
-        buyKicker: 'Pricing',
-        buyHeading: 'Buy VIP Key',
-        buySub: 'Beli paket VIP lalu tukarkan kode key pada menu Redeem Key untuk mengaktifkan tier akunmu.',
-        t1Title: 'Free Tier',
-        t1Desc: 'Aktif otomatis setelah verifikasi OTP email saat mendaftar akun HANX HUB.',
+        projHeading: 'HANX HUB Scripts',
+        projSub: 'Daftar script HANX HUB untuk mobile dan PC.',
+        p1Desc: 'Loader utama HANX HUB dengan antarmuka dark purple untuk mobile & PC.',
+        p2Desc: 'Modul auto parry HANX HUB dengan deteksi serangan cepat dan stabil.',
+        p3Desc: 'Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.',
+        buyKicker: 'Buy Key',
+        buyHeading: 'Beli Key HANX HUB',
+        buySub: 'Pilih paket key HANX HUB lalu tukarkan kode key di menu Redeem Key.',
+        t1Title: 'Free Key',
+        t1Desc: 'Didapat otomatis setelah akun HANX HUB terverifikasi OTP email.',
         t1Btn: 'Redeem Key',
         t2Title: 'VIP 30 Hari',
-        t2Desc: 'Akses modul VIP 30 hari penuh; setelah order, redeem kode key VIP-mu di menu Redeem.',
-        t2OrderBtn: 'Order Rp 30.000',
+        t2Desc: 'Key VIP HANX HUB masa aktif 30 hari; redeem kode key setelah order.',
+        t2OrderBtn: 'Beli Rp 30.000',
         t3Title: 'VIP Lifetime',
-        t3Desc: 'Akses VIP permanen tanpa batas waktu beserta semua update fitur terbaru.',
-        t3OrderBtn: 'Order Rp 150.000',
+        t3Desc: 'Key VIP HANX HUB permanen untuk semua update script HANX HUB.',
+        t3OrderBtn: 'Beli Rp 150.000',
         aboutKicker: 'About',
         aboutHeading: 'Tentang HANX HUB',
-        aboutSub: 'Eksklusif dark obsidian purple dengan manajemen akun, verifikasi OTP, dan sistem redeem key.',
-        aboutBody: 'Setiap akun terikat pada 1 email terverifikasi OTP. Paket VIP diperoleh melalui pembelian lalu diaktifkan langsung ke akun melalui menu Redeem Key.',
+        aboutSub: 'Hub script dan manajemen key resmi HANX HUB.',
+        aboutBody: 'HANX HUB menyediakan akses script, akun dengan 1 email terverifikasi OTP, pembelian key VIP, dan penukaran key melalui Redeem Key.',
         contactKicker: 'Contact',
-        contactHeading: 'Bantuan & Konfirmasi VIP',
-        contactSub: 'Butuh bantuan akun atau pengiriman kode key VIP setelah pembayaran? Hubungi tim HANX HUB.',
-        contactBoxTitle: 'Aktivasi & Bantuan Akun',
-        contactBoxDesc: 'Sertakan Display Name, Username, dan Email terdaftar saat konfirmasi pembelian key VIP.',
-        contactRedeemBtn: 'Buka Redeem Key',
-        contactAccBtn: 'Kelola Akun',
-        redeemKicker: 'KEY REDEMPTION',
+        contactHeading: 'Konfirmasi & Bantuan HANX HUB',
+        contactSub: 'Konfirmasi order key VIP atau kelola akun HANX HUB kamu.',
+        contactBoxTitle: 'Aktivasi Key VIP HANX HUB',
+        contactBoxDesc: 'Sertakan Display Name, Username, dan Email akun HANX HUB kamu saat konfirmasi order key.',
+        contactRedeemBtn: 'Redeem Key',
+        contactAccBtn: 'Akun HANX HUB',
+        redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem Key',
-        redeemSub: 'Masukkan kode key yang kamu dapatkan setelah membeli VIP untuk mengaktifkan tier akunmu.',
-        redeemTitle: 'Tukarkan Kode Key',
-        lblRedeemCode: 'KODE KEY VIP / LISENSI',
-        redeemSubmitBtn: 'Aktifkan Key Sekarang',
+        redeemSub: 'Masukkan kode key HANX HUB untuk mengaktifkan tier pada akun kamu.',
+        redeemTitle: 'Redeem Kode Key HANX HUB',
+        lblRedeemCode: 'KODE KEY',
+        redeemSubmitBtn: 'Redeem Key',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phLogin: 'username atau nama@email.com',
-        phDisplay: 'contoh: Hannan VIP',
+        phDisplay: 'Nama panggilan kamu',
         phRegUser: '3-24 huruf kecil / angka / _',
         phEmail: 'nama@email.com',
         phOtp: 'Masukkan 6 digit OTP',
         phPassLocked: 'Verifikasi OTP dulu sebelum isi sandi',
         phPassReady: 'minimal 4 karakter',
-        phForgotUser: 'username akun kamu',
-        phRedeem: 'contoh: HANX-VIP30-XXXX atau HANX-LIFE-XXXX'
+        phForgotUser: 'username akun HANX HUB',
+        phRedeem: 'HANX-VIP30-XXXX atau HANX-LIFE-XXXX'
     },
     en: {
         langLabel: 'EN / ID',
@@ -1097,27 +1070,25 @@ const I18N = {
         navAbout: 'About',
         navContact: 'Contact',
         navRedeem: 'Redeem Key',
-        heroEyebrow: 'PREMIUM SCRIPT HUB',
-        heroDesc: 'Exclusive script hub platform with email OTP verification, integrated VIP & redeem key system, and ready-to-use loadstrings for mobile and PC.',
+        heroDesc: 'HANX HUB script loader, OTP-verified accounts, VIP key purchases, and key redemption for mobile and PC.',
         heroScriptsBtn: 'Script List →',
-        heroAboutBtn: 'About',
+        heroBuyBtn: 'Buy Key',
         copyBtn: '📋 Copy Loadstring',
         copied: '✓ Copied',
         copyKey: 'Copy Key',
         logout: 'Logout',
         deleteAccBtn: 'Delete Account',
-        accKicker: 'HANX HUB ACCOUNT',
-        accHeading: 'Account & Verification',
-        accSub: '1 email per account only. Verify your OTP code first before setting a new password.',
+        accHeading: 'HANX HUB Account',
+        accSub: '1 email per HANX HUB account only. Verify your OTP code first before setting a new password.',
         tabLogin: 'Login',
         tabRegister: 'Sign Up',
         tabForgot: 'Forgot Password',
-        loginTitle: 'Sign In to HANX HUB',
+        loginTitle: 'HANX HUB Login',
         lblLoginUser: 'USERNAME OR EMAIL',
         lblLoginPass: 'PASSWORD',
         loginSubmitBtn: 'Login Now',
-        regTitle: 'Create New Account',
-        regStepInfo: 'Step 1: Enter Display Name, Username & Email → Send OTP → Verify Code → Then enter Password.',
+        regTitle: 'HANX HUB Sign Up',
+        regStepInfo: 'Enter Display Name, Username & Email → Send OTP → Verify Code → Then enter Password.',
         lblRegDisplay: 'DISPLAY NAME',
         lblRegUser: 'USERNAME',
         lblRegEmail: 'EMAIL (1 EMAIL = 1 ACCOUNT)',
@@ -1126,64 +1097,63 @@ const I18N = {
         verifyOtp: 'Verify OTP',
         lblRegPass: 'NEW PASSWORD (UNLOCKED AFTER OTP)',
         regSubmitBtn: 'Complete Sign Up',
-        forgotTitle: 'Reset Account Password',
+        forgotTitle: 'Reset HANX HUB Password',
         lblForgotUser: 'USERNAME',
         lblForgotEmail: 'REGISTERED EMAIL',
         lblForgotOtp: 'OTP CODE (6 DIGITS)',
         lblNewPass: 'NEW PASSWORD',
         forgotSubmitBtn: 'Verify & Reset Password',
         projKicker: 'Projects',
-        projHeading: 'Scripts & Tools',
-        projSub: 'HANX HUB script collection for mobile and PC.',
-        p1Desc: 'Main script hub with dark purple UI and mobile & PC optimization.',
-        p2Desc: 'Responsive auto parry with smooth gameplay and accurate attack detection.',
-        p3Desc: 'Automated skillcheck with instant, normal, and perfect modes.',
-        buyKicker: 'Pricing',
-        buyHeading: 'Buy VIP Key',
-        buySub: 'Purchase a VIP plan then redeem your key code in Redeem Key to activate your account tier.',
-        t1Title: 'Free Tier',
-        t1Desc: 'Active automatically after email OTP verification when creating your HANX HUB account.',
+        projHeading: 'HANX HUB Scripts',
+        projSub: 'HANX HUB script list for mobile and PC.',
+        p1Desc: 'Main HANX HUB loader with dark purple UI for mobile & PC.',
+        p2Desc: 'HANX HUB auto parry module with fast and steady attack detection.',
+        p3Desc: 'HANX HUB auto skillcheck module with normal, perfect, and instant modes.',
+        buyKicker: 'Buy Key',
+        buyHeading: 'Buy HANX HUB Key',
+        buySub: 'Choose a HANX HUB key plan then redeem your key code in Redeem Key.',
+        t1Title: 'Free Key',
+        t1Desc: 'Granted automatically once your HANX HUB account is email OTP verified.',
         t1Btn: 'Redeem Key',
         t2Title: 'VIP 30 Days',
-        t2Desc: 'Full 30-day VIP module access; after ordering, redeem your VIP key code in Redeem.',
-        t2OrderBtn: 'Order Rp 30.000',
+        t2Desc: 'HANX HUB VIP key valid for 30 days; redeem your key code after ordering.',
+        t2OrderBtn: 'Buy Rp 30.000',
         t3Title: 'VIP Lifetime',
-        t3Desc: 'Permanent VIP access with no expiration plus all latest feature updates.',
-        t3OrderBtn: 'Order Rp 150.000',
+        t3Desc: 'Permanent HANX HUB VIP key for all HANX HUB script updates.',
+        t3OrderBtn: 'Buy Rp 150.000',
         aboutKicker: 'About',
         aboutHeading: 'About HANX HUB',
-        aboutSub: 'Exclusive dark obsidian purple with account management, OTP verification, and redeem key system.',
-        aboutBody: 'Each account is bound to 1 OTP-verified email. VIP plans are purchased and activated directly onto the account via Redeem Key.',
+        aboutSub: 'Official script and key management hub for HANX HUB.',
+        aboutBody: 'HANX HUB provides script access, 1-email OTP-verified accounts, VIP key orders, and key activation via Redeem Key.',
         contactKicker: 'Contact',
-        contactHeading: 'Support & VIP Activation',
-        contactSub: 'Need account help or VIP key delivery after payment? Contact the HANX HUB team.',
-        contactBoxTitle: 'Activation & Account Support',
-        contactBoxDesc: 'Include your Display Name, Username, and registered Email when confirming a VIP key order.',
-        contactRedeemBtn: 'Open Redeem Key',
-        contactAccBtn: 'Manage Account',
-        redeemKicker: 'KEY REDEMPTION',
+        contactHeading: 'HANX HUB Support & Orders',
+        contactSub: 'Confirm a VIP key order or manage your HANX HUB account.',
+        contactBoxTitle: 'HANX HUB VIP Activation',
+        contactBoxDesc: 'Include your HANX HUB Display Name, Username, and Email when confirming a key order.',
+        contactRedeemBtn: 'Redeem Key',
+        contactAccBtn: 'HANX HUB Account',
+        redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem Key',
-        redeemSub: 'Enter the key code received after buying VIP to activate your account tier.',
-        redeemTitle: 'Redeem Key Code',
-        lblRedeemCode: 'VIP / LICENSE KEY CODE',
-        redeemSubmitBtn: 'Activate Key Now',
+        redeemSub: 'Enter your HANX HUB key code to activate your account tier.',
+        redeemTitle: 'Redeem HANX HUB Key',
+        lblRedeemCode: 'KEY CODE',
+        redeemSubmitBtn: 'Redeem Key',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phLogin: 'username or name@email.com',
-        phDisplay: 'e.g. Hannan VIP',
+        phDisplay: 'Your display name',
         phRegUser: '3-24 lowercase letters / numbers / _',
         phEmail: 'name@email.com',
         phOtp: 'Enter 6-digit OTP',
         phPassLocked: 'Verify OTP first before entering password',
         phPassReady: 'minimum 4 characters',
-        phForgotUser: 'your account username',
-        phRedeem: 'e.g. HANX-VIP30-XXXX or HANX-LIFE-XXXX'
+        phForgotUser: 'your HANX HUB username',
+        phRedeem: 'HANX-VIP30-XXXX or HANX-LIFE-XXXX'
     }
 };
 
 let currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'id';
 let otpVerifiedForReg = false;
-let verifiedRegPayload = null;
 
 function setText(id, val) {
     const el = document.getElementById(id);
@@ -1281,7 +1251,10 @@ function setActiveView(viewName) {
     });
 }
 
-menuBtn?.addEventListener('click', () => toggleMenu());
+menuBtn?.addEventListener('click', () => {
+    forcePlayAudio();
+    toggleMenu();
+});
 overlay?.addEventListener('click', () => toggleMenu(false));
 
 document.querySelectorAll('[data-view]').forEach(el => {
@@ -1303,18 +1276,41 @@ async function copyText(text, btnEl, defaultLabel) {
 }
 
 copyBtn?.addEventListener('click', () => {
+    forcePlayAudio();
     copyText('loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()', copyBtn, I18N[currentLang].copyBtn);
 });
 
 document.querySelectorAll('.copy-script').forEach(btn => {
     btn.addEventListener('click', () => {
+        forcePlayAudio();
         const base = currentLang === 'en' ? 'Copy' : 'Salin';
         copyText(btn.getAttribute('data-script') || '', btn, base);
     });
 });
 
 // ========= AUDIO =========
+const AUDIO_CANDIDATES = ['deploy/assets/music.mp3', 'assets/music.mp3', './music.mp3'];
+let audioCandidateIdx = 0;
 let userMutedMusic = false;
+
+function initAudioSource() {
+    if (!audio) return;
+    if (!audio.src) {
+        audio.src = AUDIO_CANDIDATES[audioCandidateIdx];
+    }
+    audio.volume = 0.85;
+}
+
+audio?.addEventListener('error', () => {
+    audioCandidateIdx += 1;
+    if (audioCandidateIdx < AUDIO_CANDIDATES.length) {
+        audio.src = AUDIO_CANDIDATES[audioCandidateIdx];
+        if (!userMutedMusic) {
+            audio.play().then(syncMusicUi).catch(() => {});
+        }
+    }
+});
+
 function syncMusicUi() {
     if (!musicBtn || !audio) return;
     const playing = !audio.paused;
@@ -1323,10 +1319,12 @@ function syncMusicUi() {
 }
 
 function forcePlayAudio() {
+    initAudioSource();
     if (bgv && bgv.paused) bgv.play().catch(() => {});
     if (!audio || userMutedMusic) return;
-    if (audio.paused) {
-        audio.play().then(syncMusicUi).catch(() => {});
+    const p = audio.play();
+    if (p && typeof p.then === 'function') {
+        p.then(syncMusicUi).catch(syncMusicUi);
     } else {
         syncMusicUi();
     }
@@ -1342,10 +1340,11 @@ function tryPlayMedia() {
 
 musicBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
+    initAudioSource();
     if (!audio) return;
     if (audio.paused) {
         userMutedMusic = false;
-        audio.play().then(syncMusicUi).catch(() => {});
+        audio.play().then(syncMusicUi).catch(syncMusicUi);
     } else {
         userMutedMusic = true;
         audio.pause();
@@ -1355,7 +1354,14 @@ musicBtn?.addEventListener('click', (e) => {
 
 audio?.addEventListener('play', syncMusicUi);
 audio?.addEventListener('pause', syncMusicUi);
+audio?.addEventListener('canplay', () => {
+    if (!userMutedMusic && audio.paused) {
+        audio.play().then(syncMusicUi).catch(syncMusicUi);
+    }
+});
+
 window.addEventListener('DOMContentLoaded', () => {
+    initAudioSource();
     syncMusicUi();
     forcePlayAudio();
 });
@@ -1409,7 +1415,7 @@ async function sendHanxVerificationEmail({ toEmail, username, otpCode }) {
             template_id: EMAILJS_TEMPLATE_ID,
             user_id: EMAILJS_PUBLIC_KEY,
             template_params: {
-                from_name: 'HANX HUB Verification',
+                from_name: 'HANX HUB',
                 to_email: toEmail,
                 username: username,
                 otp_code: otpCode
@@ -1435,9 +1441,7 @@ function renderSession() {
         if (navAuthBtn) navAuthBtn.textContent = `${nameLabel} (${sess.tier || 'FREE'})`;
         if (welcomeBanner && welcomeText) {
             welcomeBanner.classList.add('show');
-            welcomeText.textContent = currentLang === 'en'
-                ? `Welcome back, ${nameLabel}!`
-                : `Welcome, ${nameLabel}!`;
+            welcomeText.textContent = `Welcome, ${nameLabel}!`;
         }
         if (sessionBox) sessionBox.style.display = 'flex';
         if (sessionDisplay) sessionDisplay.textContent = `${nameLabel} (@${sess.username})`;
@@ -1460,7 +1464,7 @@ function saveSessionAndGoHome(sessionObj) {
     forcePlayAudio();
     setTimeout(() => {
         setActiveView('home');
-    }, 320);
+    }, 300);
 }
 
 copyKeyBtn?.addEventListener('click', () => {
@@ -1481,7 +1485,6 @@ const regMsg = document.getElementById('regMsg');
 
 function lockPasswordStep() {
     otpVerifiedForReg = false;
-    verifiedRegPayload = null;
     if (regPassInput) {
         regPassInput.disabled = true;
         regPassInput.value = '';
@@ -1490,9 +1493,8 @@ function lockPasswordStep() {
     if (regSubmitBtn) regSubmitBtn.disabled = true;
 }
 
-function unlockPasswordStep(payload) {
+function unlockPasswordStep() {
     otpVerifiedForReg = true;
-    verifiedRegPayload = payload;
     if (regPassInput) {
         regPassInput.disabled = false;
         regPassInput.placeholder = I18N[currentLang].phPassReady;
@@ -1523,11 +1525,11 @@ sendRegOtpBtn?.addEventListener('click', async () => {
         return;
     }
     if (!isValidEmail(email)) {
-        regMsg.textContent = currentLang === 'en' ? 'Enter a valid email address (1 email = 1 account).' : 'Masukkan alamat email yang valid (1 email = 1 akun).';
+        regMsg.textContent = currentLang === 'en' ? 'Enter a valid email address (1 email = 1 account).' : 'Masukkan email yang valid (1 email = 1 akun).';
         return;
     }
 
-    regMsg.textContent = currentLang === 'en' ? 'Checking email uniqueness & sending OTP...' : 'Memeriksa email & mengirim kode OTP...';
+    regMsg.textContent = currentLang === 'en' ? 'Sending OTP...' : 'Mengirim OTP...';
     try {
         const res = await sbRpc('hanx_request_signup_otp', {
             p_display_name: displayName,
@@ -1535,7 +1537,7 @@ sendRegOtpBtn?.addEventListener('click', async () => {
             p_email: email
         });
         if (!res?.ok) {
-            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Email already registered or OTP failed.' : 'Email sudah terdaftar atau gagal mengirim OTP.');
+            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Email already used or OTP failed.' : 'Email sudah terpakai atau gagal mengirim OTP.');
             return;
         }
         regOtpInput.value = res.otp_code || '';
@@ -1545,8 +1547,8 @@ sendRegOtpBtn?.addEventListener('click', async () => {
             otpCode: res.otp_code
         });
         regMsg.textContent = currentLang === 'en'
-            ? `✓ OTP sent to ${email}. Click "Verify OTP" to unlock password creation.`
-            : `✓ Kode OTP terkirim ke ${email}. Klik "Cek OTP" untuk membuka kolom sandi.`;
+            ? `✓ OTP sent to ${email}. Click "Verify OTP" to unlock password.`
+            : `✓ OTP terkirim ke ${email}. Klik "Cek OTP" untuk membuka kolom sandi.`;
     } catch (err) {
         regMsg.textContent = `Error: ${err.message}`;
     }
@@ -1554,17 +1556,16 @@ sendRegOtpBtn?.addEventListener('click', async () => {
 
 verifyRegOtpBtn?.addEventListener('click', async () => {
     forcePlayAudio();
-    const displayName = regDisplayInput.value.trim();
     const username = regUserInput.value.trim().toLowerCase();
     const email = regEmailInput.value.trim().toLowerCase();
     const otp = regOtpInput.value.trim();
 
     if (!isValidEmail(email) || !/^[0-9]{6}$/.test(otp)) {
-        regMsg.textContent = currentLang === 'en' ? 'Enter a valid email and 6-digit OTP code.' : 'Isi email valid dan 6 digit kode OTP.';
+        regMsg.textContent = currentLang === 'en' ? 'Enter valid email and 6-digit OTP.' : 'Isi email valid dan 6 digit OTP.';
         return;
     }
 
-    regMsg.textContent = currentLang === 'en' ? 'Verifying OTP code...' : 'Memverifikasi kode OTP...';
+    regMsg.textContent = currentLang === 'en' ? 'Verifying OTP...' : 'Memverifikasi OTP...';
     try {
         const res = await sbRpc('hanx_verify_signup_otp', {
             p_username: username,
@@ -1573,18 +1574,13 @@ verifyRegOtpBtn?.addEventListener('click', async () => {
         });
         if (!res?.ok) {
             lockPasswordStep();
-            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Invalid or expired OTP.' : 'Kode OTP salah atau kedaluwarsa.');
+            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Invalid OTP.' : 'OTP tidak valid.');
             return;
         }
-        unlockPasswordStep({
-            display_name: displayName,
-            username: username,
-            email: email,
-            otp_code: otp
-        });
+        unlockPasswordStep();
         regMsg.textContent = currentLang === 'en'
-            ? '✓ OTP verified! Now set your password and finish creating your account.'
-            : '✓ OTP terverifikasi! Silakan isi sandi baru lalu selesaikan pembuatan akun.';
+            ? '✓ OTP verified! Enter your password and complete sign up.'
+            : '✓ OTP valid! Isi sandi baru lalu selesaikan buat akun.';
     } catch (err) {
         lockPasswordStep();
         regMsg.textContent = `Error: ${err.message}`;
@@ -1601,7 +1597,7 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
     const password = regPassInput.value;
 
     if (!otpVerifiedForReg) {
-        regMsg.textContent = currentLang === 'en' ? 'Verify your OTP code first before creating an account.' : 'Verifikasi kode OTP terlebih dahulu sebelum membuat akun.';
+        regMsg.textContent = currentLang === 'en' ? 'Verify OTP first.' : 'Verifikasi OTP terlebih dahulu.';
         return;
     }
     if (password.length < 4) {
@@ -1609,7 +1605,7 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
         return;
     }
 
-    regMsg.textContent = currentLang === 'en' ? 'Creating your HANX HUB account...' : 'Membuat akun HANX HUB kamu...';
+    regMsg.textContent = currentLang === 'en' ? 'Creating account...' : 'Membuat akun...';
     try {
         const password_hash = await sha256Hex(`${username}:${password}`);
         const res = await sbRpc('hanx_complete_register', {
@@ -1620,14 +1616,11 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
             p_password_hash: password_hash
         });
         if (!res?.ok) {
-            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Failed to create account.' : 'Gagal membuat akun.');
+            regMsg.textContent = res?.error || (currentLang === 'en' ? 'Sign up failed.' : 'Gagal membuat akun.');
             return;
         }
         e.target.reset();
         lockPasswordStep();
-        regMsg.textContent = currentLang === 'en'
-            ? `✓ Welcome, ${res.display_name || displayName}! Redirecting to Home...`
-            : `✓ Welcome, ${res.display_name || displayName}! Mengalihkan ke Home...`;
         saveSessionAndGoHome({
             display_name: res.display_name || displayName,
             username: res.username || username,
@@ -1660,12 +1653,8 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
             return;
         }
         e.target.reset();
-        const dName = res.display_name || res.username || identifier;
-        loginMsg.textContent = currentLang === 'en'
-            ? `✓ Welcome back, ${dName}! Redirecting to Home...`
-            : `✓ Welcome, ${dName}! Mengalihkan ke Home...`;
         saveSessionAndGoHome({
-            display_name: dName,
+            display_name: res.display_name || res.username || identifier,
             username: res.username || identifier,
             email: res.email || '',
             tier: res.tier || 'FREE',
@@ -1686,19 +1675,17 @@ sendForgotOtpBtn?.addEventListener('click', async () => {
     const username = document.getElementById('forgotUser').value.trim().toLowerCase();
     const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
     if (!username || !isValidEmail(email)) {
-        forgotMsg.textContent = currentLang === 'en'
-            ? 'Enter your username and registered email.'
-            : 'Isi username dan email terdaftar yang valid.';
+        forgotMsg.textContent = currentLang === 'en' ? 'Enter username and registered email.' : 'Isi username dan email terdaftar.';
         return;
     }
-    forgotMsg.textContent = currentLang === 'en' ? 'Sending reset OTP...' : 'Mengirim kode OTP reset sandi...';
+    forgotMsg.textContent = currentLang === 'en' ? 'Sending OTP...' : 'Mengirim OTP...';
     try {
         const res = await sbRpc('hanx_request_reset', {
             p_username: username,
             p_contact: email
         });
         if (!res?.ok) {
-            forgotMsg.textContent = res?.error || (currentLang === 'en' ? 'Failed to send reset OTP.' : 'Gagal mengirim OTP reset.');
+            forgotMsg.textContent = res?.error || (currentLang === 'en' ? 'Failed to send OTP.' : 'Gagal mengirim OTP.');
             return;
         }
         document.getElementById('forgotOtp').value = res.otp_code || '';
@@ -1707,9 +1694,7 @@ sendForgotOtpBtn?.addEventListener('click', async () => {
             username: username,
             otpCode: res.otp_code
         });
-        forgotMsg.textContent = currentLang === 'en'
-            ? `✓ Reset OTP sent to ${email}.`
-            : `✓ Kode OTP reset terkirim ke ${email}.`;
+        forgotMsg.textContent = currentLang === 'en' ? `✓ OTP sent to ${email}.` : `✓ OTP terkirim ke ${email}.`;
     } catch (err) {
         forgotMsg.textContent = `Error: ${err.message}`;
     }
@@ -1724,9 +1709,7 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     const newPassword = document.getElementById('newPass').value;
 
     if (!isValidEmail(email) || !/^[0-9]{6}$/.test(otp) || newPassword.length < 4) {
-        forgotMsg.textContent = currentLang === 'en'
-            ? 'Check your email, 6-digit OTP, and new password (min 4 chars).'
-            : 'Periksa email, 6 digit OTP, dan sandi baru (minimal 4 karakter).';
+        forgotMsg.textContent = currentLang === 'en' ? 'Check email, 6-digit OTP, and password.' : 'Periksa email, 6 digit OTP, dan sandi baru.';
         return;
     }
 
@@ -1744,16 +1727,14 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
             return;
         }
         e.target.reset();
-        forgotMsg.textContent = currentLang === 'en'
-            ? '✓ Password updated! Please log in.'
-            : '✓ Sandi berhasil diperbarui! Silakan login.';
+        forgotMsg.textContent = currentLang === 'en' ? '✓ Password updated. Please sign in.' : '✓ Sandi diperbarui. Silakan login.';
         switchAuthTab('login');
     } catch (err) {
         forgotMsg.textContent = `Error: ${err.message}`;
     }
 });
 
-// --- BELI VIP & REDEEM KEY ---
+// --- BELI KEY & REDEEM KEY ---
 const redeemForm = document.getElementById('redeemForm');
 const redeemMsg = document.getElementById('redeemMsg');
 
@@ -1762,13 +1743,13 @@ document.querySelectorAll('[data-plan]').forEach(btn => {
         forcePlayAudio();
         const plan = btn.getAttribute('data-plan');
         const sess = getSession();
-        const info = sess?.username ? `@${sess.username} (${sess.email || '-'})` : (currentLang === 'en' ? 'not logged in yet' : 'belum login');
+        const info = sess?.username ? `@${sess.username} (${sess.email || '-'})` : (currentLang === 'en' ? 'guest' : 'belum login');
         setActiveView('contact');
         const boxDesc = document.getElementById('contactBoxDesc');
         if (boxDesc) {
             boxDesc.textContent = currentLang === 'en'
-                ? `Selected plan: ${plan} | Account: ${info}. Once your VIP key code is issued, enter it in Redeem Key.`
-                : `Paket dipilih: ${plan} | Akun: ${info}. Setelah kode key VIP diterima, masukkan di menu Redeem Key.`;
+                ? `HANX HUB Plan: ${plan} | Account: ${info}. Redeem your key code in Redeem Key once received.`
+                : `Paket HANX HUB: ${plan} | Akun: ${info}. Masukkan kode key di Redeem Key setelah diterima.`;
         }
     });
 });
@@ -1780,24 +1761,22 @@ redeemForm?.addEventListener('submit', async (e) => {
     const code = document.getElementById('redeemCodeInput').value.trim().toUpperCase();
 
     if (!sess || !sess.username) {
-        redeemMsg.textContent = currentLang === 'en'
-            ? 'Please log in first to redeem a key onto your account.'
-            : 'Silakan login terlebih dahulu agar key aktif di akun kamu.';
+        redeemMsg.textContent = currentLang === 'en' ? 'Sign in first to redeem a key.' : 'Login dulu untuk redeem key.';
         return;
     }
     if (!code) {
-        redeemMsg.textContent = currentLang === 'en' ? 'Enter a valid VIP key code.' : 'Masukkan kode key VIP terlebih dahulu.';
+        redeemMsg.textContent = currentLang === 'en' ? 'Enter a key code.' : 'Masukkan kode key.';
         return;
     }
 
-    redeemMsg.textContent = currentLang === 'en' ? 'Redeeming key...' : 'Memverifikasi & mengaktifkan key...';
+    redeemMsg.textContent = currentLang === 'en' ? 'Redeeming key...' : 'Memproses redeem key...';
     try {
         const res = await sbRpc('hanx_redeem_key', {
             p_username: sess.username,
             p_key_code: code
         });
         if (!res?.ok) {
-            redeemMsg.textContent = res?.error || (currentLang === 'en' ? 'Invalid or already used key.' : 'Kode key tidak valid atau sudah terpakai.');
+            redeemMsg.textContent = res?.error || (currentLang === 'en' ? 'Invalid key.' : 'Kode key tidak valid.');
             return;
         }
         const updated = {
@@ -1809,8 +1788,8 @@ redeemForm?.addEventListener('submit', async (e) => {
         localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
         renderSession();
         redeemMsg.textContent = currentLang === 'en'
-            ? `✓ Key redeemed! Tier: ${updated.tier} | Key: ${updated.key_code}`
-            : `✓ Key berhasil diaktifkan! Tier: ${updated.tier} | Key: ${updated.key_code}`;
+            ? `✓ Active: ${updated.key_code} (${updated.tier})`
+            : `✓ Aktif: ${updated.key_code} (${updated.tier})`;
     } catch (err) {
         redeemMsg.textContent = `Error: ${err.message}`;
     }
@@ -1820,7 +1799,7 @@ redeemForm?.addEventListener('submit', async (e) => {
 logoutBtn?.addEventListener('click', () => {
     localStorage.removeItem(SESSION_KEY);
     renderSession();
-    loginMsg.textContent = currentLang === 'en' ? 'Signed out.' : 'Sudah logout.';
+    loginMsg.textContent = currentLang === 'en' ? 'Logged out.' : 'Sudah logout.';
     setActiveView('home');
 });
 
@@ -1828,8 +1807,8 @@ deleteAccBtn?.addEventListener('click', async () => {
     const sess = getSession();
     if (!sess || !sess.username) return;
     const confirmMsg = currentLang === 'en'
-        ? `Delete account @${sess.username} permanently? This action cannot be undone.`
-        : `Hapus akun @${sess.username} secara permanen? Tindakan ini tidak bisa dibatalkan.`;
+        ? `Delete HANX HUB account @${sess.username} permanently?`
+        : `Hapus akun HANX HUB @${sess.username} secara permanen?`;
     if (!window.confirm(confirmMsg)) return;
 
     loginMsg.textContent = currentLang === 'en' ? 'Deleting account...' : 'Menghapus akun...';
@@ -1844,7 +1823,7 @@ deleteAccBtn?.addEventListener('click', async () => {
         }
         localStorage.removeItem(SESSION_KEY);
         renderSession();
-        loginMsg.textContent = currentLang === 'en' ? '✓ Account deleted.' : '✓ Akun berhasil dihapus.';
+        loginMsg.textContent = currentLang === 'en' ? '✓ Account deleted.' : '✓ Akun dihapus.';
         setActiveView('home');
     } catch (err) {
         loginMsg.textContent = `Error: ${err.message}`;
