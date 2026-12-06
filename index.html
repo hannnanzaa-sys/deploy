@@ -18,8 +18,8 @@
     --muted: #c2b8dc;
     --line: rgba(192, 132, 252, 0.28);
     --line-strong: rgba(216, 180, 254, 0.54);
-    --panel: rgba(14, 7, 30, 0.84);
-    --panel-elevated: rgba(22, 10, 46, 0.92);
+    --panel: rgba(14, 7, 30, 0.94);
+    --panel-elevated: rgba(22, 10, 46, 0.96);
     --glow: rgba(168, 85, 247, 0.42);
     --danger: #fb7185;
     --ok: #34d399;
@@ -47,7 +47,7 @@ html, body {
 }
 
 a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
 
 /* ========= BACKGROUND VIDEO & LUXURY AURA ========= */
 .bgvid {
@@ -62,6 +62,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     background: #05020d;
     filter: brightness(0.72) contrast(1.12) saturate(1.15);
     transform: translateZ(0);
+    will-change: transform;
 }
 
 .bgshade {
@@ -105,12 +106,12 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 13px 15px;
     border-radius: 16px;
     border: 1px solid rgba(52, 211, 153, 0.65);
-    background: linear-gradient(145deg, rgba(16, 48, 42, 0.97), rgba(11, 5, 26, 0.98));
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(52, 211, 153, 0.25);
+    background: linear-gradient(145deg, rgba(16, 48, 42, 0.98), rgba(11, 5, 26, 0.99));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68);
     display: none;
     flex-direction: column;
     gap: 8px;
-    animation: pageEnter 0.25s var(--ease-smooth) both;
+    animation: pageEnter 0.22s var(--ease-smooth) both;
 }
 
 .report-toast.show { display: flex; }
@@ -156,10 +157,9 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     justify-content: space-between;
     gap: 8px;
     padding: calc(10px + env(safe-area-inset-top)) clamp(12px, 4vw, 48px) 10px;
-    background: rgba(7, 3, 17, 0.86);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(7, 3, 17, 0.94);
     border-bottom: 1px solid var(--line);
+    transform: translateZ(0);
 }
 
 .brand {
@@ -177,7 +177,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     border-radius: 12px;
     border: 1px solid var(--line-strong);
     background: linear-gradient(145deg, var(--purple-deep), #0e061e 75%);
-    box-shadow: 0 0 22px var(--glow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 16px var(--glow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -232,7 +232,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 
 .lang-btn, .user-chip, .cs-alert-chip {
     border: 1px solid var(--line);
-    background: rgba(34, 14, 72, 0.86);
+    background: rgba(34, 14, 72, 0.92);
     border-radius: 11px;
     padding: 8px 10px;
     min-height: 36px;
@@ -245,11 +245,11 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     max-width: 170px;
     overflow: hidden;
     text-overflow: ellipsis;
-    transition: transform 0.22s var(--ease-smooth), border-color 0.22s, background-color 0.22s, box-shadow 0.22s;
+    transition: transform 0.18s var(--ease-smooth), border-color 0.18s, background-color 0.18s;
 }
 
 .lang-btn {
-    background: rgba(168, 85, 247, 0.16);
+    background: rgba(168, 85, 247, 0.18);
     border-color: var(--line-strong);
     max-width: none;
 }
@@ -257,7 +257,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .cs-alert-chip {
     display: none;
     border-color: rgba(52, 211, 153, 0.65);
-    background: rgba(16, 185, 129, 0.2);
+    background: rgba(16, 185, 129, 0.22);
     color: #a7f3d0;
     max-width: none;
 }
@@ -267,7 +267,6 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .lang-btn:hover, .user-chip:hover, .cs-alert-chip:hover {
     border-color: var(--purple-bright);
     background: rgba(168, 85, 247, 0.28);
-    box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
     transform: translateY(-1px);
 }
 
@@ -283,10 +282,10 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 0 9px;
     border-radius: 11px;
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.05);
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.22s var(--ease-smooth), border-color 0.22s;
+    transition: transform 0.18s var(--ease-smooth), border-color 0.18s;
 }
 
 .menu-btn:hover { border-color: var(--purple-bright); }
@@ -295,7 +294,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     height: 2px;
     border-radius: 2px;
     background: var(--purple2);
-    transition: transform 0.26s var(--ease-smooth), width 0.2s, opacity 0.2s;
+    transition: transform 0.24s var(--ease-smooth), width 0.18s, opacity 0.18s;
 }
 .menu-btn i:nth-child(2) { width: 12px; }
 .menu-btn.open i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -326,12 +325,11 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.68);
-    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.72);
     z-index: 28;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s var(--ease-smooth);
+    transition: opacity 0.22s var(--ease-smooth);
 }
 .overlay.show { opacity: 1; pointer-events: auto; }
 
@@ -340,15 +338,17 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     top: 0; right: 0; bottom: 0;
     width: min(380px, 88vw);
     z-index: 29;
-    background: rgba(9, 4, 21, 0.98);
+    background: rgba(9, 4, 21, 0.99);
     border-left: 1px solid var(--line-strong);
     box-shadow: -18px 0 48px rgba(0, 0, 0, 0.7);
     padding: calc(82px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
     transform: translate3d(104%, 0, 0);
-    transition: transform 0.34s var(--ease-smooth);
+    transition: transform 0.3s var(--ease-smooth);
     visibility: hidden;
     overflow-y: auto;
-    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    will-change: transform;
     display: flex;
     flex-direction: column;
 }
@@ -380,7 +380,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 14px 22px;
     border-bottom: 1px solid rgba(192, 132, 252, 0.14);
     font-size: 16px;
-    transition: background-color 0.22s var(--ease-smooth), padding-left 0.22s var(--ease-smooth);
+    transition: background-color 0.18s var(--ease-smooth), padding-left 0.18s var(--ease-smooth);
 }
 
 .drawer nav button.menu-link em {
@@ -389,7 +389,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     font-style: normal;
 }
 .drawer nav button.menu-link b { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-.drawer nav button.menu-link span.arrow-right { color: var(--muted); transition: transform 0.22s var(--ease-smooth); }
+.drawer nav button.menu-link span.arrow-right { color: var(--muted); transition: transform 0.18s var(--ease-smooth); }
 .drawer nav button.menu-link:hover span.arrow-right { transform: translateX(3px); color: var(--purple2); }
 
 .drawer-badge {
@@ -433,7 +433,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 
 /* ========= VIEW PAGES & SMOOTH SCROLL ========= */
 @keyframes pageEnter {
-    0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+    0% { opacity: 0; transform: translate3d(0, 8px, 0); }
     100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
@@ -449,10 +449,11 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: calc(78px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(122px + env(safe-area-inset-bottom));
     overflow-y: auto;
     overflow-x: hidden;
-    scroll-behavior: smooth;
     overscroll-behavior-y: contain;
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
+    will-change: scroll-position;
     scrollbar-width: thin;
     scrollbar-color: rgba(192, 132, 252, 0.35) transparent;
 }
@@ -466,7 +467,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .view-page.active {
     display: flex;
     flex-direction: column;
-    animation: pageEnter 0.28s var(--ease-smooth) both;
+    animation: pageEnter 0.2s var(--ease-smooth) both;
 }
 
 .view-page#view-home {
@@ -483,12 +484,11 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 7px 14px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(45, 16, 94, 0.65));
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(45, 16, 94, 0.85));
     font-family: 'Space Grotesk', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--purple2);
-    box-shadow: 0 0 22px rgba(168, 85, 247, 0.26);
     width: fit-content;
 }
 .welcome-pill.show { display: inline-flex; }
@@ -507,7 +507,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 28px rgba(168, 85, 247, 0.55));
+    filter: drop-shadow(0 0 22px rgba(168, 85, 247, 0.45));
 }
 
 .hero-content p {
@@ -556,13 +556,12 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     font-weight: 700;
     font-size: 12.5px;
     border: 1px solid var(--line);
-    background: rgba(28, 12, 62, 0.8);
-    backdrop-filter: blur(10px);
+    background: rgba(28, 12, 62, 0.92);
     cursor: pointer;
-    transition: transform 0.2s var(--ease-smooth), border-color 0.2s, box-shadow 0.2s, background-color 0.2s, filter 0.2s;
+    transition: transform 0.16s var(--ease-smooth), border-color 0.16s, background-color 0.16s, filter 0.16s;
 }
 
-.btn:hover { transform: translateY(-2px); border-color: var(--purple-bright); }
+.btn:hover { transform: translateY(-1px); border-color: var(--purple-bright); }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
@@ -570,36 +569,33 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     background: linear-gradient(125deg, #faf5ff, #a855f7);
     color: #0d061b;
     border: 0;
-    box-shadow: 0 10px 26px rgba(168, 85, 247, 0.38);
+    box-shadow: 0 8px 20px rgba(168, 85, 247, 0.34);
     font-family: 'JetBrains Mono', monospace;
 }
 
-.btn.primary:hover {
-    box-shadow: 0 14px 34px rgba(168, 85, 247, 0.6);
-    filter: brightness(1.04);
-}
+.btn.primary:hover { filter: brightness(1.04); }
 
 .btn.ghost {
-    background: rgba(14, 7, 30, 0.84);
+    background: rgba(14, 7, 30, 0.94);
     border: 1px solid var(--line);
     color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
 }
 
 .btn.ghost:hover {
-    background: rgba(168, 85, 247, 0.2);
+    background: rgba(168, 85, 247, 0.22);
     border-color: var(--purple-bright);
 }
 
 .btn.danger {
-    background: rgba(190, 18, 60, 0.22);
+    background: rgba(190, 18, 60, 0.25);
     border: 1px solid rgba(251, 113, 133, 0.5);
     color: #fecdd3;
     font-family: 'JetBrains Mono', monospace;
 }
 
 .btn.danger:hover {
-    background: rgba(225, 29, 72, 0.35);
+    background: rgba(225, 29, 72, 0.38);
     border-color: var(--danger);
 }
 
@@ -611,9 +607,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     border-radius: 22px;
     border: 1px solid var(--line-strong);
     background: var(--panel);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56), 0 0 34px rgba(138, 66, 245, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .auth-tabs {
@@ -623,7 +617,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     margin-bottom: 18px;
     padding: 5px;
     border-radius: 14px;
-    background: rgba(6, 2, 15, 0.86);
+    background: rgba(6, 2, 15, 0.92);
     border: 1px solid rgba(192, 132, 252, 0.24);
 }
 
@@ -638,7 +632,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.18s, color 0.18s;
 }
 
 .auth-tab.active {
@@ -668,7 +662,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid rgba(52, 211, 153, 0.36);
-    background: rgba(16, 185, 129, 0.1);
+    background: rgba(16, 185, 129, 0.12);
     color: #a7f3d0;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
@@ -683,20 +677,22 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     color: var(--purple2);
 }
 
-.field input, .field select {
+.field input, .field select, .field textarea {
     width: 100%;
-    min-height: 44px;
     padding: 11px 14px;
     border-radius: 12px;
     border: 1px solid rgba(192, 132, 252, 0.34);
-    background: rgba(6, 2, 15, 0.92);
+    background: rgba(6, 2, 15, 0.94);
     color: var(--text);
     font-size: 16px;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+    transition: border-color 0.18s, box-shadow 0.18s, opacity 0.18s;
 }
 
-.field input:focus, .field select:focus {
+.field input, .field select { min-height: 44px; }
+.field textarea { min-height: 68px; resize: vertical; line-height: 1.5; }
+
+.field input:focus, .field select:focus, .field textarea:focus {
     border-color: var(--purple-bright);
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
 }
@@ -722,9 +718,8 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 16px 18px;
     border-radius: 20px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(135deg, rgba(42, 16, 92, 0.86), rgba(14, 6, 30, 0.92));
-    backdrop-filter: blur(14px);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(168, 85, 247, 0.2);
+    background: linear-gradient(135deg, rgba(42, 16, 92, 0.92), rgba(14, 6, 30, 0.96));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -744,13 +739,12 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 }
 .session-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* ========= PROFILE MODAL (PREMIUM + HP FRIENDLY) ========= */
+/* ========= PROFILE MODAL ========= */
 .profile-modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(3, 1, 9, 0.86);
-    backdrop-filter: blur(10px);
+    background: rgba(3, 1, 9, 0.88);
     display: none;
     align-items: center;
     justify-content: center;
@@ -763,18 +757,12 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     width: min(470px, 100%);
     max-height: 88dvh;
     overflow-y: auto;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     padding: 22px;
     border-radius: 26px;
     border: 1px solid rgba(216, 180, 254, 0.56);
-    background:
-        radial-gradient(circle at 85% 8%, rgba(168, 85, 247, 0.24), transparent 48%),
-        linear-gradient(165deg, rgba(27, 11, 60, 0.98), rgba(8, 3, 19, 0.99));
-    box-shadow:
-        0 30px 76px rgba(0, 0, 0, 0.8),
-        0 0 42px rgba(168, 85, 247, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    background: linear-gradient(165deg, rgba(27, 11, 60, 0.99), rgba(8, 3, 19, 0.99));
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -788,7 +776,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 14px;
     border-radius: 18px;
     border: 1px solid rgba(192, 132, 252, 0.34);
-    background: linear-gradient(130deg, rgba(76, 29, 149, 0.34), rgba(10, 4, 24, 0.88));
+    background: linear-gradient(130deg, rgba(76, 29, 149, 0.36), rgba(10, 4, 24, 0.92));
 }
 
 .profile-hero-left {
@@ -811,7 +799,6 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     color: #ffffff;
     border: 1px solid rgba(216, 180, 254, 0.6);
     background: linear-gradient(145deg, #7e22ce, #2e1065);
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.42);
 }
 
 .profile-hero-title {
@@ -850,7 +837,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 
 .profile-plan-pill.vip {
     border-color: rgba(52, 211, 153, 0.6);
-    background: rgba(16, 185, 129, 0.2);
+    background: rgba(16, 185, 129, 0.22);
     color: #6ee7b7;
 }
 
@@ -862,7 +849,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 11px 13px;
     border-radius: 14px;
     border: 1px solid rgba(192, 132, 252, 0.24);
-    background: rgba(6, 2, 15, 0.85);
+    background: rgba(6, 2, 15, 0.9);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
 }
@@ -917,7 +904,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid rgba(52, 211, 153, 0.42);
-    background: rgba(16, 185, 129, 0.14);
+    background: rgba(16, 185, 129, 0.16);
     color: #a7f3d0;
 }
 
@@ -932,18 +919,16 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--panel);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
     gap: 11px;
-    transition: transform 0.22s var(--ease-smooth), border-color 0.22s, box-shadow 0.22s;
+    transition: transform 0.18s var(--ease-smooth), border-color 0.18s;
 }
 
 .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: var(--purple-bright);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 24px rgba(168, 85, 247, 0.22);
 }
 
 .card-top-badges {
@@ -997,9 +982,8 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 20px;
     border-radius: 22px;
     border: 1px solid rgba(52, 211, 153, 0.5);
-    background: linear-gradient(145deg, rgba(6, 78, 59, 0.34), rgba(14, 6, 30, 0.94));
-    backdrop-filter: blur(16px);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), 0 0 26px rgba(52, 211, 153, 0.16);
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.38), rgba(14, 6, 30, 0.96));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
     display: none;
     flex-direction: column;
     gap: 12px;
@@ -1028,7 +1012,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.2);
+    background: rgba(16, 185, 129, 0.22);
     border: 1px solid rgba(52, 211, 153, 0.55);
     color: #6ee7b7;
 }
@@ -1037,7 +1021,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 13px 15px;
     border-radius: 14px;
     border: 1px solid rgba(192, 132, 252, 0.44);
-    background: rgba(5, 2, 13, 0.92);
+    background: rgba(5, 2, 13, 0.94);
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
     font-weight: 700;
@@ -1060,8 +1044,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     border-radius: 20px;
     border: 1px solid var(--line);
     background: var(--panel);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
 }
 
 .about-card p, .contact-box p { color: var(--muted); line-height: 1.72; margin: 8px 0 0; }
@@ -1077,7 +1060,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 13px;
     border-radius: 16px;
     border: 1px solid rgba(192, 132, 252, 0.26);
-    background: rgba(6, 2, 15, 0.78);
+    background: rgba(6, 2, 15, 0.86);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -1113,12 +1096,11 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 11px 14px;
     border-radius: 15px;
     border: 1px solid rgba(52, 211, 153, 0.55);
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(76, 29, 149, 0.28));
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(76, 29, 149, 0.35));
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     line-height: 1.5;
     color: #d1fae5;
-    box-shadow: 0 0 22px rgba(52, 211, 153, 0.14);
 }
 
 .cs-notif-banner.show { display: flex; }
@@ -1127,7 +1109,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     margin-top: 14px;
     border-radius: 20px;
     border: 1px solid var(--line-strong);
-    background: rgba(6, 2, 15, 0.92);
+    background: rgba(6, 2, 15, 0.95);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -1136,7 +1118,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .cs-chat-head {
     padding: 12px 14px;
     border-bottom: 1px solid rgba(192, 132, 252, 0.24);
-    background: rgba(24, 10, 54, 0.86);
+    background: rgba(24, 10, 54, 0.92);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1159,13 +1141,13 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     height: 9px;
     border-radius: 999px;
     background: var(--ok);
-    box-shadow: 0 0 10px var(--ok);
+    box-shadow: 0 0 8px var(--ok);
     flex-shrink: 0;
 }
 
 .cs-dot.closed {
     background: var(--danger);
-    box-shadow: 0 0 10px var(--danger);
+    box-shadow: 0 0 8px var(--danger);
 }
 
 .cs-head-right {
@@ -1182,7 +1164,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 4px 10px;
     border-radius: 999px;
     border: 1px solid rgba(52, 211, 153, 0.55);
-    background: rgba(16, 185, 129, 0.18);
+    background: rgba(16, 185, 129, 0.2);
     color: #6ee7b7;
 }
 
@@ -1195,7 +1177,6 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     display: flex;
     flex-direction: column;
     gap: 10px;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -1211,7 +1192,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 
 .chat-msg.bot {
     align-self: flex-start;
-    background: rgba(34, 14, 72, 0.88);
+    background: rgba(34, 14, 72, 0.92);
     border: 1px solid rgba(192, 132, 252, 0.34);
     color: var(--purple2);
     border-bottom-left-radius: 4px;
@@ -1228,7 +1209,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .chat-msg.system {
     align-self: center;
     max-width: 95%;
-    background: rgba(16, 185, 129, 0.12);
+    background: rgba(16, 185, 129, 0.14);
     border: 1px solid rgba(52, 211, 153, 0.42);
     color: #a7f3d0;
     font-family: 'JetBrains Mono', monospace;
@@ -1254,14 +1235,14 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .cs-chip-btn {
     min-height: 36px;
     border: 1px solid rgba(192, 132, 252, 0.34);
-    background: rgba(24, 10, 54, 0.78);
+    background: rgba(24, 10, 54, 0.88);
     color: var(--purple2);
     border-radius: 999px;
     padding: 6px 12px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: background-color 0.16s, border-color 0.16s;
 }
 
 .cs-chip-btn:hover {
@@ -1271,7 +1252,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 
 .cs-chip-btn.accent-ok {
     border-color: rgba(52, 211, 153, 0.58);
-    background: rgba(16, 185, 129, 0.18);
+    background: rgba(16, 185, 129, 0.2);
     color: #a7f3d0;
     font-weight: 700;
 }
@@ -1279,7 +1260,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .cs-input-bar {
     padding: 10px 13px;
     border-top: 1px solid rgba(192, 132, 252, 0.22);
-    background: rgba(10, 4, 24, 0.95);
+    background: rgba(10, 4, 24, 0.98);
     display: flex;
     gap: 8px;
     align-items: center;
@@ -1292,7 +1273,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 10px 13px;
     border-radius: 12px;
     border: 1px solid rgba(192, 132, 252, 0.34);
-    background: rgba(6, 2, 15, 0.96);
+    background: rgba(6, 2, 15, 0.98);
     color: var(--text);
     font-size: 16px;
     outline: none;
@@ -1308,13 +1289,13 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.28);
 }
 
-/* ========= OWNER REPORT INBOX ========= */
+/* ========= OWNER REPORT INBOX + ADMIN REPLY & NOTE KELAR ========= */
 .reports-inbox {
     margin-top: 16px;
     padding: 15px;
     border-radius: 18px;
     border: 1px solid rgba(52, 211, 153, 0.42);
-    background: rgba(6, 2, 15, 0.88);
+    background: rgba(6, 2, 15, 0.92);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -1341,25 +1322,30 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .reports-list {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    max-height: 270px;
+    gap: 10px;
+    max-height: 440px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
 }
 
 .report-card {
-    padding: 12px 13px;
-    border-radius: 14px;
-    border: 1px solid rgba(192, 132, 252, 0.24);
-    background: rgba(20, 9, 44, 0.72);
+    padding: 13px;
+    border-radius: 15px;
+    border: 1px solid rgba(192, 132, 252, 0.26);
+    background: rgba(20, 9, 44, 0.85);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 
 .report-card.unread {
     border-color: rgba(52, 211, 153, 0.65);
-    background: rgba(16, 185, 129, 0.1);
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.report-card.resolved {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(6, 78, 59, 0.22);
 }
 
 .report-card-top {
@@ -1373,9 +1359,87 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 }
 
 .report-ticket { color: #6ee7b7; font-weight: 700; }
+.report-resolved-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.24);
+    border: 1px solid rgba(52, 211, 153, 0.6);
+    color: #6ee7b7;
+    font-size: 9.5px;
+    font-weight: 700;
+}
 .report-time { color: var(--muted); }
 .report-text { font-size: 13px; line-height: 1.5; color: var(--text); word-break: break-word; }
 .report-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); word-break: break-word; }
+
+.admin-reply-box {
+    margin-top: 4px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    background: rgba(5, 2, 13, 0.92);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-reply-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6ee7b7;
+}
+
+.admin-reply-msg {
+    font-size: 12.6px;
+    line-height: 1.5;
+    color: #ecfdf5;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.owner-note-box {
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px dashed rgba(192, 132, 252, 0.45);
+    background: rgba(24, 10, 54, 0.65);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.48;
+    color: var(--purple2);
+    word-break: break-word;
+}
+
+.report-compose-panel {
+    margin-top: 4px;
+    padding: 11px;
+    border-radius: 13px;
+    border: 1px solid rgba(192, 132, 252, 0.28);
+    background: rgba(6, 2, 15, 0.88);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.report-compose-panel input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(192, 132, 252, 0.34);
+    background: rgba(14, 6, 30, 0.96);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.report-compose-panel input:focus {
+    border-color: var(--purple-bright);
+}
 
 .report-card-actions {
     display: flex;
@@ -1395,7 +1459,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 12px 14px;
     border-radius: 15px;
     border: 1px solid rgba(192, 132, 252, 0.28);
-    background: rgba(6, 2, 15, 0.78);
+    background: rgba(6, 2, 15, 0.86);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     line-height: 1.6;
@@ -1414,8 +1478,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     position: fixed;
     inset: 0;
     z-index: 45;
-    background: rgba(3, 1, 9, 0.84);
-    backdrop-filter: blur(8px);
+    background: rgba(3, 1, 9, 0.86);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1429,13 +1492,12 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     width: min(460px, 100%);
     max-height: 90dvh;
     overflow-y: auto;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     padding: 20px;
     border-radius: 24px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(160deg, rgba(24, 10, 54, 0.97), rgba(9, 4, 21, 0.99));
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.74), 0 0 36px rgba(168, 85, 247, 0.28);
+    background: linear-gradient(160deg, rgba(24, 10, 54, 0.99), rgba(9, 4, 21, 0.99));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -1467,7 +1529,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 14px;
     border-radius: 16px;
     border: 1px solid rgba(192, 132, 252, 0.28);
-    background: rgba(6, 2, 15, 0.76);
+    background: rgba(6, 2, 15, 0.86);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
     line-height: 1.72;
@@ -1485,7 +1547,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 16px 14px;
     border-radius: 18px;
     border: 1px solid rgba(216, 180, 254, 0.45);
-    background: rgba(6, 2, 15, 0.9);
+    background: rgba(6, 2, 15, 0.94);
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
@@ -1512,7 +1574,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 12px 14px;
     border-radius: 14px;
     border: 1px solid rgba(52, 211, 153, 0.45);
-    background: rgba(16, 185, 129, 0.12);
+    background: rgba(16, 185, 129, 0.14);
     color: #d1fae5;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
@@ -1530,8 +1592,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 18px;
     border-radius: 20px;
     border: 1px solid rgba(52, 211, 153, 0.58);
-    background: linear-gradient(155deg, rgba(16, 185, 129, 0.16), rgba(14, 6, 30, 0.96));
-    box-shadow: 0 0 32px rgba(52, 211, 153, 0.18);
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.18), rgba(14, 6, 30, 0.98));
 }
 
 .paid-top-row {
@@ -1548,7 +1609,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     gap: 6px;
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.2);
+    background: rgba(16, 185, 129, 0.22);
     border: 1px solid rgba(52, 211, 153, 0.55);
     color: #6ee7b7;
     font-family: 'JetBrains Mono', monospace;
@@ -1561,7 +1622,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     align-items: center;
     padding: 5px 10px;
     border-radius: 999px;
-    background: rgba(168, 85, 247, 0.2);
+    background: rgba(168, 85, 247, 0.22);
     border: 1px solid rgba(192, 132, 252, 0.45);
     color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
@@ -1573,7 +1634,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 15px 14px;
     border-radius: 15px;
     border: 1px solid rgba(192, 132, 252, 0.46);
-    background: rgba(5, 2, 13, 0.92);
+    background: rgba(5, 2, 13, 0.94);
     text-align: center;
 }
 
@@ -1607,7 +1668,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
 .paid-meta-item {
     padding: 11px 12px;
     border-radius: 13px;
-    background: rgba(6, 2, 15, 0.78);
+    background: rgba(6, 2, 15, 0.86);
     border: 1px solid rgba(192, 132, 252, 0.22);
 }
 
@@ -1626,8 +1687,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(3, 1, 9, 0.86);
-    backdrop-filter: blur(8px);
+    background: rgba(3, 1, 9, 0.88);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1641,8 +1701,8 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     padding: 22px;
     border-radius: 22px;
     border: 1px solid rgba(251, 113, 133, 0.6);
-    background: linear-gradient(160deg, rgba(54, 10, 28, 0.96), rgba(11, 4, 22, 0.98));
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 32px rgba(251, 113, 133, 0.25);
+    background: linear-gradient(160deg, rgba(54, 10, 28, 0.98), rgba(11, 4, 22, 0.99));
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -1668,8 +1728,8 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     gap: 8px;
     flex-wrap: wrap;
     border-top: 1px solid rgba(192, 132, 252, 0.22);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.55), rgba(5, 2, 13, 0.96));
-    backdrop-filter: blur(10px);
+    background: rgba(5, 2, 13, 0.96);
+    transform: translateZ(0);
 }
 
 .footer b { color: var(--purple2); letter-spacing: 1.2px; }
@@ -1684,24 +1744,33 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     height: 42px;
     border-radius: 12px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(145deg, rgba(76, 29, 149, 0.92), rgba(14, 6, 30, 0.96));
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(168, 85, 247, 0.42);
+    background: linear-gradient(145deg, rgba(76, 29, 149, 0.95), rgba(14, 6, 30, 0.98));
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     color: var(--purple2);
     font-size: 16px;
     display: grid;
     place-items: center;
     cursor: pointer;
-    backdrop-filter: blur(10px);
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    transition: transform 0.16s, border-color 0.16s;
 }
 
 .musicbtn:hover { transform: translateY(-2px); border-color: #fff; }
 .musicbtn.playing {
     border-color: #f3e8ff;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 26px rgba(168, 85, 247, 0.85);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 18px rgba(168, 85, 247, 0.7);
 }
 
-/* ========= MOBILE REFINEMENTS ========= */
+/* ========= MOBILE PERFORMANCE & LAYOUT ========= */
+@media (max-width: 768px) {
+    .grid-mesh { display: none; }
+    .bgvid { filter: brightness(0.64) contrast(1.06); }
+    .topbar, .drawer, .view-page, .footer, .card, .auth-panel, .contact-box, .reports-inbox {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    .card:hover, .btn:hover { transform: none; }
+}
+
 @media (max-width: 600px) {
     .brand { gap: 7px; }
     .hx-logo { width: 34px; height: 34px; border-radius: 10px; }
@@ -1759,14 +1828,14 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
     .cs-input-bar input { min-height: 44px; padding: 9px 11px; font-size: 16px; }
     .cs-input-bar .btn { min-height: 44px; padding: 9px 12px; font-size: 11.5px; }
     .reports-inbox { padding: 12px; border-radius: 16px; }
-    .reports-list { max-height: 220px; }
+    .reports-list { max-height: 360px; }
     .footer { font-size: 10px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
 }
 </style>
 </head>
 <body>
 
-<video id="bgv" class="bgvid" src="https://pixabay.com/videos/download/video-393545_source.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<video id="bgv" class="bgvid" src="https://pixabay.com/videos/download/video-393545_source.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
 <div class="bgshade" aria-hidden="true"></div>
 <div class="grid-mesh" aria-hidden="true"></div>
 
@@ -2117,7 +2186,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
         <div>
             <span class="kicker">HANX HUB Support</span>
             <h2 id="contactBoxTitle">Pusat Bantuan Customer Service</h2>
-            <p id="contactBoxDesc">Asisten AI siap menjawab pertanyaan apa pun, sambil tetap membaca konteks akun/order kamu bila diperlukan.</p>
+            <p id="contactBoxDesc">Asisten AI siap menjawab pertanyaan apa pun, dan setiap laporan yang masuk bisa dibalas dengan pesan konfirmasi admin + note penyelesaian dari kamu.</p>
         </div>
 
         <div class="cs-grid">
@@ -2171,7 +2240,7 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
             </form>
         </div>
 
-        <!-- INBOX NOTIFIKASI LAPORAN UNTUK KAMU -->
+        <!-- INBOX NOTIFIKASI LAPORAN UNTUK KAMU + KOTAK KONFIRMASI ADMIN & NOTE KELAR -->
         <div class="reports-inbox" id="reportsInbox">
             <div class="reports-inbox-head">
                 <div class="reports-inbox-title">
@@ -2476,7 +2545,7 @@ const I18N = {
         contactHeading: 'Customer Service & Bantuan HANX HUB',
         contactSub: 'Tanya apa saja secara bebas seperti AI chat atau tulis alasan kendala lalu kirim laporan pembayaran, OTP, dan key VIP.',
         contactBoxTitle: 'Pusat Bantuan Customer Service',
-        contactBoxDesc: 'Asisten AI siap menjawab pertanyaan apa pun, sambil tetap membaca konteks akun/order kamu bila diperlukan.',
+        contactBoxDesc: 'Asisten AI siap menjawab pertanyaan apa pun, dan setiap laporan yang masuk bisa dibalas dengan pesan konfirmasi admin + note penyelesaian dari kamu.',
         csBillingTitle: 'Status PENDING / QRIS DANA',
         csBillingDesc: 'Sudah bayar sesuai nominal tapi status belum PAID? Salin detail order lalu kirim ke Customer Service.',
         csAccountTitle: 'OTP Email / Reset Sandi',
@@ -2593,7 +2662,7 @@ const I18N = {
         contactHeading: 'Customer Service & HANX HUB Support',
         contactSub: 'Ask anything freely like an AI chat or write your reason before sending a report about payments, OTP, and VIP keys.',
         contactBoxTitle: 'Customer Service Help Desk',
-        contactBoxDesc: 'The AI assistant answers any question naturally while keeping your account/order context available.',
+        contactBoxDesc: 'The AI assistant answers any question naturally, and incoming reports support admin confirmation messages plus your resolved note.',
         csBillingTitle: 'PENDING Status / DANA QRIS',
         csBillingDesc: 'Paid the exact amount but still PENDING? Copy your order details and send them to Customer Service.',
         csAccountTitle: 'Email OTP / Password Reset',
@@ -2819,7 +2888,7 @@ function setActiveView(viewName) {
             if (isTarget) {
                 void v.offsetWidth;
                 v.classList.add('active');
-                v.scrollTo({ top: 0, behavior: 'smooth' });
+                v.scrollTop = 0;
             }
         });
         menuLinks.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-view') === targetName));
@@ -2868,7 +2937,7 @@ document.querySelectorAll('.copy-script').forEach(btn => {
     });
 });
 
-// ========= PROFILE MODAL (UBAH NAMA DISPLAY & VERIFIKASI OTP EMAIL) =========
+// ========= PROFILE MODAL =========
 const profileModalBackdrop = document.getElementById('profileModalBackdrop');
 const profileCloseBtn = document.getElementById('profileCloseBtn');
 const profileEditForm = document.getElementById('profileEditForm');
@@ -3176,7 +3245,7 @@ function forcePlayAudio() {
     else syncMusicUi();
 }
 
-const unlockEvents = ['pointerdown', 'touchstart', 'touchmove', 'click', 'keydown'];
+const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
 function tryPlayMedia() {
     forcePlayAudio();
     if (audio && !audio.paused) unlockEvents.forEach(evt => window.removeEventListener(evt, tryPlayMedia));
@@ -3204,7 +3273,7 @@ audio?.addEventListener('canplay', () => {
 
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
-// ========= LAPORAN MASUK & NOTIFIKASI KE KAMU (SUPABASE + DISCORD EMBED + LOCAL) =========
+// ========= LAPORAN MASUK, KONFIRMASI ADMIN & NOTE KELAR =========
 const reportToast = document.getElementById('reportToast');
 const reportToastTitle = document.getElementById('reportToastTitle');
 const reportToastTicket = document.getElementById('reportToastTicket');
@@ -3274,7 +3343,7 @@ reportToastViewBtn?.addEventListener('click', () => {
     setActiveView('contact');
     setTimeout(() => {
         document.getElementById('reportsInbox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 280);
+    }, 220);
 });
 
 reportToastDismissBtn?.addEventListener('click', () => {
@@ -3305,19 +3374,27 @@ async function insertReportToSupabase(reportItem) {
 
 async function sendDiscordReportAlert(reportItem) {
     if (!CS_DISCORD_WEBHOOK_URL) return false;
+    const fields = [
+        { name: '🎫 Tiket', value: `\`${reportItem.ticket_id}\``, inline: true },
+        { name: '👤 User', value: `${reportItem.user_label}`, inline: true },
+        { name: '🧾 Order ID', value: `\`${reportItem.order_id}\``, inline: true },
+        { name: '📧 Email', value: `${reportItem.email || '-'}`, inline: true },
+        { name: '🕒 Waktu', value: `${reportItem.clock || formatClockNow()}`, inline: true },
+        { name: '📝 Alasan / Pesan Laporan', value: `\`\`\`\n${String(reportItem.message || '-').slice(0, 900)}\n\`\`\``, inline: false }
+    ];
+    if (reportItem.admin_reply) {
+        fields.push({ name: '🛡️ Pesan Konfirmasi Admin', value: `\`\`\`\n${String(reportItem.admin_reply).slice(0, 700)}\n\`\`\``, inline: false });
+    }
+    if (reportItem.owner_note) {
+        fields.push({ name: '📌 Note Masalah Kelar', value: `\`\`\`\n${String(reportItem.owner_note).slice(0, 700)}\n\`\`\``, inline: false });
+    }
+
     const payload = {
         username: 'HANX HUB CS',
         embeds: [{
-            title: '📩 Laporan Baru Masuk — HANX HUB',
-            color: 0xa855f7,
-            fields: [
-                { name: '🎫 Tiket', value: `\`${reportItem.ticket_id}\``, inline: true },
-                { name: '👤 User', value: `${reportItem.user_label}`, inline: true },
-                { name: '🧾 Order ID', value: `\`${reportItem.order_id}\``, inline: true },
-                { name: '📧 Email', value: `${reportItem.email || '-'}`, inline: true },
-                { name: '🕒 Waktu', value: `${reportItem.clock || formatClockNow()}`, inline: true },
-                { name: '📝 Alasan / Pesan Laporan', value: `\`\`\`\n${String(reportItem.message || '-').slice(0, 900)}\n\`\`\``, inline: false }
-            ],
+            title: reportItem.resolved ? '✅ Konfirmasi & Masalah Kelar — HANX HUB' : '📩 Laporan Baru Masuk — HANX HUB',
+            color: reportItem.resolved ? 0x10b981 : 0xa855f7,
+            fields,
             footer: { text: 'HANX HUB • Customer Service System' },
             timestamp: reportItem.created_at || new Date().toISOString()
         }]
@@ -3355,16 +3432,24 @@ async function fetchReportsFromSupabase() {
         if (!res.ok) return null;
         const rows = await res.json();
         if (!Array.isArray(rows)) return null;
-        return rows.map(r => ({
-            ticket_id: r.ticket_id,
-            user_label: r.user_label || 'Guest',
-            email: r.email || '-',
-            order_id: r.order_id || '-',
-            message: r.message || '',
-            created_at: r.created_at,
-            clock: formatDateTimeIndo(r.created_at),
-            read: Boolean(r.is_read)
-        }));
+        const localMap = new Map(getStoredReports().map(item => [item.ticket_id, item]));
+        return rows.map(r => {
+            const localItem = localMap.get(r.ticket_id) || {};
+            return {
+                ticket_id: r.ticket_id,
+                user_label: r.user_label || 'Guest',
+                email: r.email || '-',
+                order_id: r.order_id || '-',
+                message: r.message || '',
+                created_at: r.created_at,
+                clock: formatDateTimeIndo(r.created_at),
+                read: Boolean(r.is_read),
+                admin_reply: r.admin_reply || localItem.admin_reply || '',
+                admin_confirmed_at: r.admin_confirmed_at || localItem.admin_confirmed_at || '',
+                owner_note: r.owner_note || localItem.owner_note || '',
+                resolved: Boolean(r.resolved ?? localItem.resolved ?? false)
+            };
+        });
     } catch (_) {
         return null;
     }
@@ -3386,7 +3471,11 @@ function createOwnerReportNotification(reportContent) {
         message: String(reportContent || '').trim(),
         created_at: new Date().toISOString(),
         clock: formatClockNow(),
-        read: false
+        read: false,
+        admin_reply: '',
+        admin_confirmed_at: '',
+        owner_note: '',
+        resolved: false
     };
 
     const list = getStoredReports();
@@ -3412,6 +3501,62 @@ async function syncAndRenderReports() {
     }
 }
 
+function saveAdminConfirmationAndNote(ticketId, adminMsg, ownerNote) {
+    const cleanAdmin = String(adminMsg || '').trim();
+    const cleanNote = String(ownerNote || '').trim();
+    if (!cleanAdmin && !cleanNote) return null;
+
+    const finalAdminMsg = cleanAdmin || (currentLang === 'en'
+        ? 'Admin has confirmed your report and resolved the issue.'
+        : 'Admin sudah mengonfirmasi laporan kamu dan masalah sudah selesai.');
+    const finalOwnerNote = cleanNote || (currentLang === 'en'
+        ? 'Issue resolved & confirmed.'
+        : 'Masalah kelar & sudah dikonfirmasi.');
+
+    const confirmedAt = formatClockNow();
+    let updatedItem = null;
+
+    const updatedList = getStoredReports().map(item => {
+        if (item.ticket_id !== ticketId) return item;
+        updatedItem = {
+            ...item,
+            read: true,
+            resolved: true,
+            admin_reply: finalAdminMsg,
+            admin_confirmed_at: confirmedAt,
+            owner_note: finalOwnerNote
+        };
+        return updatedItem;
+    });
+
+    if (!updatedItem) return null;
+    saveStoredReports(updatedList);
+    renderReportsInbox();
+
+    appendChatMessage('bot', currentLang === 'en'
+        ? `✓ Admin Confirmation (${ticketId}): ${finalAdminMsg}\n📌 Note: ${finalOwnerNote}`
+        : `✓ Pesan Konfirmasi Admin (${ticketId}): ${finalAdminMsg}\n📌 Note Kamu: ${finalOwnerNote}`, { notify: true });
+
+    fetch(`${SUPABASE_URL}/rest/v1/hanx_cs_reports?ticket_id=eq.${encodeURIComponent(ticketId)}`, {
+        method: 'PATCH',
+        headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            is_read: true,
+            resolved: true,
+            admin_reply: finalAdminMsg,
+            admin_confirmed_at: confirmedAt,
+            owner_note: finalOwnerNote
+        })
+    }).catch(() => {});
+
+    sendDiscordReportAlert(updatedItem);
+    return updatedItem;
+}
+
 function renderReportsInbox() {
     if (!reportsList) return;
     const list = getStoredReports();
@@ -3429,20 +3574,86 @@ function renderReportsInbox() {
     reportsList.innerHTML = '';
     list.forEach((r) => {
         const card = document.createElement('div');
-        card.className = `report-card ${r.read ? '' : 'unread'}`;
+        const cls = r.resolved ? 'resolved' : (r.read ? '' : 'unread');
+        card.className = `report-card ${cls}`;
+
+        const statusBadge = r.resolved
+            ? `<span class="report-resolved-badge">${currentLang === 'en' ? '✓ ISSUE RESOLVED' : '✓ MASALAH KELAR'}</span>`
+            : `<span class="report-ticket">${r.read ? (currentLang === 'en' ? 'READ' : 'DIBACA') : (currentLang === 'en' ? 'NEW' : 'BARU')}</span>`;
+
+        const confirmationBlock = (r.admin_reply || r.owner_note || r.resolved) ? `
+            <div class="admin-reply-box">
+                <div class="admin-reply-head">
+                    <span>🛡️ ${currentLang === 'en' ? 'ADMIN CONFIRMATION MESSAGE' : 'PESAN KONFIRMASI ADMIN'}</span>
+                    <span>${escapeHtml(r.admin_confirmed_at || formatClockNow())}</span>
+                </div>
+                <div class="admin-reply-msg">${escapeHtml(r.admin_reply || (currentLang === 'en' ? 'Confirmed by Admin.' : 'Sudah dikonfirmasi oleh Admin.'))}</div>
+                <div class="owner-note-box">📌 ${currentLang === 'en' ? 'Your Note (Resolved)' : 'Note Kamu (Masalah Kelar)'}: ${escapeHtml(r.owner_note || (currentLang === 'en' ? 'Issue resolved.' : 'Masalah kelar.'))}</div>
+            </div>
+        ` : '';
+
+        const composeFormHtml = !r.resolved ? `
+            <div class="report-compose-panel">
+                <input type="text" class="admin-msg-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.admin_reply || '')}" placeholder="${currentLang === 'en' ? 'Admin confirmation message (e.g. Payment verified, key active)...' : 'Pesan konfirmasi admin (misal: Pembayaran PAID, key VIP sudah aktif)...'}" />
+                <input type="text" class="owner-note-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.owner_note || '')}" placeholder="${currentLang === 'en' ? 'Your note: issue resolved / summary...' : 'Note dari kamu: masalah kelar / catatan selesai...'}" />
+                <div class="report-card-actions">
+                    <button type="button" class="btn primary confirm-resolve-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? '✓ Confirm & Mark Resolved' : '✓ Konfirmasi & Tandai Kelar'}</button>
+                    <button type="button" class="btn ghost quick-paid-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Quick: PAID & Kelar' : 'Cepat: PAID & Kelar'}</button>
+                </div>
+            </div>
+        ` : `
+            <div class="report-card-actions">
+                <button type="button" class="btn ghost reopen-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Edit Note / Reopen' : 'Edit Note / Buka Lagi'}</button>
+            </div>
+        `;
+
         card.innerHTML = `
             <div class="report-card-top">
-                <span class="report-ticket">${escapeHtml(r.ticket_id)} • ${r.read ? (currentLang === 'en' ? 'READ' : 'DIBACA') : (currentLang === 'en' ? 'NEW' : 'BARU')}</span>
+                <span class="report-ticket">${escapeHtml(r.ticket_id)}</span>
+                ${statusBadge}
                 <span class="report-time">${escapeHtml(r.clock || formatDateTimeIndo(r.created_at))}</span>
             </div>
             <div class="report-text">${escapeHtml(r.message)}</div>
             <div class="report-meta">User: ${escapeHtml(r.user_label)} | Order: ${escapeHtml(r.order_id)} | Email: ${escapeHtml(r.email || '-')}</div>
+            ${confirmationBlock}
+            ${composeFormHtml}
             <div class="report-card-actions">
-                <button type="button" class="btn ghost copy-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Copy Ticket' : 'Salin Laporan'}</button>
-                ${!r.read ? `<button type="button" class="btn primary read-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Mark Read' : 'Tandai Dibaca'}</button>` : ''}
+                <button type="button" class="btn ghost copy-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Copy Summary' : 'Salin Laporan'}</button>
+                ${!r.read ? `<button type="button" class="btn ghost read-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">${currentLang === 'en' ? 'Mark Read' : 'Tandai Dibaca'}</button>` : ''}
             </div>
         `;
         reportsList.appendChild(card);
+    });
+
+    reportsList.querySelectorAll('.confirm-resolve-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const tid = btn.getAttribute('data-ticket');
+            const adminInp = reportsList.querySelector(`.admin-msg-input[data-ticket="${tid}"]`);
+            const noteInp = reportsList.querySelector(`.owner-note-input[data-ticket="${tid}"]`);
+            saveAdminConfirmationAndNote(tid, adminInp?.value || '', noteInp?.value || '');
+        });
+    });
+
+    reportsList.querySelectorAll('.quick-paid-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const tid = btn.getAttribute('data-ticket');
+            const msg = currentLang === 'en'
+                ? 'Payment confirmed PAID and VIP access is active.'
+                : 'Pembayaran sudah dikonfirmasi PAID dan akses VIP aktif.';
+            const note = currentLang === 'en'
+                ? 'Checked DANA payment, key delivered, issue resolved.'
+                : 'Sudah dicek DANA masuk, key dikirim, masalah kelar.';
+            saveAdminConfirmationAndNote(tid, msg, note);
+        });
+    });
+
+    reportsList.querySelectorAll('.reopen-report-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const tid = btn.getAttribute('data-ticket');
+            const updated = getStoredReports().map(x => x.ticket_id === tid ? { ...x, resolved: false } : x);
+            saveStoredReports(updated);
+            renderReportsInbox();
+        });
     });
 
     reportsList.querySelectorAll('.copy-report-btn').forEach((btn) => {
@@ -3450,8 +3661,13 @@ function renderReportsInbox() {
             const tid = btn.getAttribute('data-ticket');
             const found = getStoredReports().find(x => x.ticket_id === tid);
             if (!found) return;
-            const summary = `[${found.ticket_id}] ${found.user_label} | Order: ${found.order_id}\n${found.message}`;
-            await copyText(summary, btn, currentLang === 'en' ? 'Copy Ticket' : 'Salin Laporan');
+            const lines = [
+                `[${found.ticket_id}] ${found.user_label} | Order: ${found.order_id}`,
+                `Laporan: ${found.message}`
+            ];
+            if (found.admin_reply) lines.push(`Pesan Admin: ${found.admin_reply}`);
+            if (found.owner_note) lines.push(`Note Kelar: ${found.owner_note}`);
+            await copyText(lines.join('\n'), btn, currentLang === 'en' ? 'Copy Summary' : 'Salin Laporan');
         });
     });
 
@@ -3516,7 +3732,6 @@ function highlightEmptyReportInput() {
     if (!csChatInput) return;
     csChatInput.classList.add('req-alert');
     csChatInput.focus();
-    csChatInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => csChatInput.classList.remove('req-alert'), 1800);
 }
 
@@ -3850,7 +4065,6 @@ csFocusInputBtn?.addEventListener('click', () => {
     csNotifCount = 0;
     updateCsNotifUi();
     csChatInput?.focus();
-    csChatInput?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
 document.querySelectorAll('.cs-chip-btn[data-quick]').forEach((chip) => {
