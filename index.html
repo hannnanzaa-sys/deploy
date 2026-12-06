@@ -24,7 +24,7 @@
 html, body {
     margin: 0;
     padding: 0;
-    background: var(--bg);
+    background: transparent;
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     width: 100%;
@@ -39,25 +39,27 @@ button { font: inherit; color: inherit; }
 .bgvid {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     object-fit: cover;
     object-position: center center;
-    z-index: -3;
+    z-index: -2;
     pointer-events: none;
-    transform: translateZ(0);
+    background: #05020d;
     filter: brightness(0.85) contrast(1.08);
 }
 .bgshade {
     position: fixed;
     inset: 0;
-    z-index: -2;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
     pointer-events: none;
     background: linear-gradient(180deg,
-        rgba(5, 2, 13, 0.55) 0%,
-        rgba(5, 2, 13, 0.25) 45%,
-        rgba(5, 2, 13, 0.85) 85%,
-        rgba(5, 2, 13, 1) 100%
+        rgba(5, 2, 13, 0.45) 0%,
+        rgba(5, 2, 13, 0.16) 45%,
+        rgba(5, 2, 13, 0.78) 85%,
+        rgba(5, 2, 13, 0.95) 100%
     );
 }
 
@@ -70,9 +72,8 @@ button { font: inherit; color: inherit; }
     align-items: center;
     justify-content: space-between;
     padding: calc(16px + env(safe-area-inset-top)) clamp(18px, 5vw, 70px) 16px;
-    background: rgba(4, 2, 12, 0.72);
+    background: rgba(4, 2, 12, 0.65);
     border-bottom: 1px solid var(--line);
-    transform: translateZ(0);
 }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand .hx {
@@ -246,11 +247,12 @@ button { font: inherit; color: inherit; }
     height: 100dvh;
     max-width: 1180px;
     margin: 0 auto;
-    padding: calc(88px + env(safe-area-inset-top)) clamp(18px, 5vw, 48px) calc(84px + env(safe-area-inset-bottom));
+    padding: calc(88px + env(safe-area-inset-top)) clamp(18px, 5vw, 48px) calc(76px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
+    background: transparent;
 }
 .hero-content { max-width: 660px; position: relative; z-index: 2; }
 .eyebrow {
@@ -291,7 +293,7 @@ button { font: inherit; color: inherit; }
     max-width: 560px;
     font-size: clamp(15px, 2vw, 18.5px);
     line-height: 1.8;
-    color: var(--muted);
+    color: #d7d2e6;
     margin: 0;
 }
 
@@ -301,7 +303,7 @@ button { font: inherit; color: inherit; }
     z-index: 10;
     max-width: 1180px;
     margin: 0 auto;
-    padding: 14px clamp(18px, 5vw, 48px) calc(16px + env(safe-area-inset-bottom)) clamp(80px, 14vw, 108px);
+    padding: 14px clamp(18px, 5vw, 48px) calc(16px + env(safe-area-inset-bottom));
     color: var(--muted);
     font-size: 12px;
     display: flex;
@@ -310,7 +312,7 @@ button { font: inherit; color: inherit; }
     gap: 12px;
     flex-wrap: wrap;
     border-top: 1px solid rgba(177, 116, 255, 0.16);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.1), rgba(5, 2, 13, 0.85));
+    background: linear-gradient(180deg, rgba(5, 2, 13, 0.15), rgba(5, 2, 13, 0.85));
 }
 .footer b { color: var(--gold2); letter-spacing: 2px; }
 .footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
@@ -464,34 +466,15 @@ button { font: inherit; color: inherit; }
     font-size: 14.5px;
 }
 
-/* ========= MUSIC BUTTON ========= */
+/* ========= MUSIC BUTTON (DISEMBUNYIKAN) ========= */
 .musicbtn {
-    position: fixed;
-    left: calc(16px + env(safe-area-inset-left, 0px));
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    z-index: 35;
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    border: 1px solid rgba(205, 180, 255, 0.4);
-    background: rgba(10, 4, 24, 0.85);
-    color: #f0e4ff;
-    font-size: 16px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: transform 0.18s, border-color 0.18s;
-    -webkit-tap-highlight-color: transparent;
-}
-.musicbtn:hover { transform: scale(1.05); }
-.musicbtn.on {
-    border-color: #a86cff;
-    box-shadow: 0 0 20px rgba(168, 108, 255, 0.6);
+    display: none !important;
 }
 
 @media (max-width: 760px) {
     .bgvid {
-        width: 100%;
-        height: 100%;
+        width: 100vw;
+        height: 100vh;
         object-fit: cover;
         object-position: 50% 42%;
         transform: none;
@@ -511,9 +494,7 @@ button { font: inherit; color: inherit; }
 <body>
 
 <!-- ================= VIDEO BACKGROUND ================= -->
-<video id="bgv" class="bgvid" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-    <source src="https://pixabay.com/videos/download/video-393545_source.mp4" type="video/mp4">
-</video>
+<video id="bgv" class="bgvid" src="https://pixabay.com/videos/download/video-393545_source.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div class="bgshade" aria-hidden="true"></div>
 
 <!-- ================= AUDIO ================= -->
@@ -675,8 +656,8 @@ button { font: inherit; color: inherit; }
     </div>
 </div>
 
-<!-- ================= MUSIC BUTTON ================= -->
-<button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio">♪</button>
+<!-- ================= MUSIC BUTTON (DISEMBUNYIKAN) ================= -->
+<button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio" hidden>♪</button>
 
 <script>
 const menuBtn = document.getElementById('menuBtn');
@@ -687,7 +668,7 @@ const closeModal = document.getElementById('closeModal');
 const modalKicker = document.getElementById('modalKicker');
 const modalTitle = document.getElementById('modalTitle');
 const brandHome = document.getElementById('brandHome');
-const musicBtn = document.getElementById('musicBtn');
+const bgv = document.getElementById('bgv');
 const audio = document.getElementById('hanxAudio');
 
 const sectionMeta = {
@@ -761,15 +742,11 @@ document.querySelectorAll('.copy-script').forEach(btn => {
     });
 });
 
-musicBtn?.addEventListener('click', () => {
-    if (!audio) return;
-    if (audio.paused) {
-        audio.play().then(() => musicBtn.classList.add('on')).catch(() => {});
-    } else {
-        audio.pause();
-        musicBtn.classList.remove('on');
-    }
-});
+// Coba jalankan video & audio saat interaksi pertama jika autoplay diblokir browser
+window.addEventListener('pointerdown', () => {
+    if (bgv && bgv.paused) bgv.play().catch(() => {});
+    if (audio && audio.paused) audio.play().catch(() => {});
+}, { once: true, passive: true });
 </script>
 </body>
 </html>
