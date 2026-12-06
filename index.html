@@ -36,7 +36,7 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
-/* ========= BACKGROUND VISUAL (VIDEO + FALLBACK AURA UNGU) ========= */
+/* ========= VIDEO BACKGROUND (.MP4) ========= */
 .bgvid {
     position: fixed;
     inset: 0;
@@ -44,51 +44,23 @@ button { font: inherit; color: inherit; }
     height: 100vh;
     object-fit: cover;
     object-position: center center;
-    z-index: -3;
+    z-index: 0;
     pointer-events: none;
-    transform: translateZ(0);
-    filter: brightness(0.85) contrast(1.08);
+    background: #05020d;
+    filter: brightness(0.88) contrast(1.08);
 }
-
-@keyframes auraDrift {
-    0% {
-        transform: translate3d(-4%, -3%, 0) scale(1);
-    }
-    50% {
-        transform: translate3d(4%, 3%, 0) scale(1.08);
-    }
-    100% {
-        transform: translate3d(-4%, -3%, 0) scale(1);
-    }
-}
-
-.bg-aura {
-    position: fixed;
-    inset: -12%;
-    width: 124vw;
-    height: 124vh;
-    z-index: -2;
-    pointer-events: none;
-    background:
-        radial-gradient(circle at 72% 34%, rgba(168, 108, 255, 0.34), rgba(102, 34, 214, 0.12) 38%, transparent 65%),
-        radial-gradient(circle at 22% 76%, rgba(124, 58, 237, 0.24), transparent 55%),
-        linear-gradient(145deg, #090318 0%, #14062b 48%, #05020d 100%);
-    animation: auraDrift 12s ease-in-out infinite;
-    will-change: transform;
-}
-
 .bgshade {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -1;
+    z-index: 1;
     pointer-events: none;
     background: linear-gradient(180deg,
-        rgba(5, 2, 13, 0.45) 0%,
-        rgba(5, 2, 13, 0.16) 45%,
-        rgba(5, 2, 13, 0.82) 85%,
-        rgba(5, 2, 13, 0.98) 100%
+        rgba(5, 2, 13, 0.38) 0%,
+        rgba(5, 2, 13, 0.10) 45%,
+        rgba(5, 2, 13, 0.72) 85%,
+        rgba(5, 2, 13, 0.92) 100%
     );
 }
 
@@ -101,9 +73,10 @@ button { font: inherit; color: inherit; }
     align-items: center;
     justify-content: space-between;
     padding: calc(16px + env(safe-area-inset-top)) clamp(18px, 5vw, 70px) 16px;
-    background: rgba(4, 2, 12, 0.65);
+    background: rgba(4, 2, 12, 0.52);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    transform: translateZ(0);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand .hx {
@@ -182,7 +155,7 @@ button { font: inherit; color: inherit; }
     top: 0; right: 0; bottom: 0;
     width: min(400px, 88vw);
     z-index: 29;
-    background: rgba(7, 3, 16, 0.98);
+    background: rgba(7, 3, 16, 0.97);
     border-left: 1px solid var(--line);
     padding: calc(92px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
     transform: translate3d(104%, 0, 0);
@@ -300,6 +273,8 @@ button { font: inherit; color: inherit; }
 .view-page {
     display: none;
     position: relative;
+    z-index: 5;
+    background: transparent;
     width: 100%;
     height: 100dvh;
     max-width: 1180px;
@@ -334,6 +309,7 @@ button { font: inherit; color: inherit; }
     letter-spacing: 1.5px;
     text-transform: uppercase;
     background: var(--glass);
+    backdrop-filter: blur(8px);
 }
 .dot {
     width: 7px; height: 7px;
@@ -360,7 +336,7 @@ button { font: inherit; color: inherit; }
     max-width: 560px;
     font-size: clamp(15px, 2vw, 18.5px);
     line-height: 1.8;
-    color: #d7d2e6;
+    color: #e4dff2;
     margin: 0 0 28px;
 }
 .actions {
@@ -401,6 +377,7 @@ button { font: inherit; color: inherit; }
     font-size: 13.5px;
     border: 1px solid var(--line);
     background: var(--glass);
+    backdrop-filter: blur(8px);
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     -webkit-tap-highlight-color: transparent;
@@ -420,14 +397,14 @@ button { font: inherit; color: inherit; }
     filter: brightness(1.08);
 }
 .btn.ghost {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(167, 139, 255, 0.32);
+    background: rgba(12, 6, 26, 0.45);
+    border: 1px solid rgba(167, 139, 255, 0.34);
     color: #e6deff;
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
 }
 .btn.ghost:hover {
-    background: rgba(167, 139, 255, 0.12);
+    background: rgba(167, 139, 255, 0.14);
     border-color: rgba(167, 139, 255, 0.8);
 }
 
@@ -439,9 +416,10 @@ button { font: inherit; color: inherit; }
 }
 .card {
     padding: 24px;
-    border: 1px solid rgba(205, 180, 255, 0.22);
+    border: 1px solid rgba(205, 180, 255, 0.24);
     border-radius: 22px;
-    background: rgba(20, 10, 42, 0.72);
+    background: rgba(16, 8, 34, 0.58);
+    backdrop-filter: blur(10px);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -502,7 +480,8 @@ button { font: inherit; color: inherit; }
     padding: clamp(24px, 5vw, 44px);
     border: 1px solid var(--line);
     border-radius: 26px;
-    background: rgba(20, 10, 42, 0.72);
+    background: rgba(16, 8, 34, 0.58);
+    backdrop-filter: blur(10px);
 }
 .about-card p {
     max-width: 760px;
@@ -521,7 +500,7 @@ button { font: inherit; color: inherit; }
     padding: 18px;
     border: 1px solid var(--line);
     border-radius: 16px;
-    background: rgba(160, 100, 255, 0.1);
+    background: rgba(160, 100, 255, 0.12);
     transition: transform 0.2s, border-color 0.2s;
 }
 .about-grid div:hover {
@@ -551,7 +530,8 @@ button { font: inherit; color: inherit; }
     padding: 22px;
     border: 1px solid var(--line);
     border-radius: 20px;
-    background: rgba(20, 10, 42, 0.72);
+    background: rgba(16, 8, 34, 0.58);
+    backdrop-filter: blur(10px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -560,7 +540,7 @@ button { font: inherit; color: inherit; }
 .social-card:hover {
     transform: translateY(-5px);
     border-color: rgba(167, 139, 255, 0.65);
-    background: rgba(167, 139, 255, 0.1);
+    background: rgba(167, 139, 255, 0.12);
 }
 .social-card:active { transform: scale(0.98); }
 .social-top {
@@ -592,7 +572,8 @@ button { font: inherit; color: inherit; }
     gap: 24px;
     padding: clamp(24px, 5vw, 44px);
     border-radius: 26px;
-    background: linear-gradient(120deg, rgba(167, 139, 255, 0.16), rgba(20, 10, 42, 0.78));
+    background: linear-gradient(120deg, rgba(167, 139, 255, 0.16), rgba(16, 8, 34, 0.65));
+    backdrop-filter: blur(10px);
     border: 1px solid var(--line);
     flex-wrap: wrap;
 }
@@ -615,7 +596,7 @@ button { font: inherit; color: inherit; }
     gap: 12px;
     flex-wrap: wrap;
     border-top: 1px solid rgba(177, 116, 255, 0.16);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.15), rgba(5, 2, 13, 0.9));
+    background: linear-gradient(180deg, rgba(5, 2, 13, 0.12), rgba(5, 2, 13, 0.82));
 }
 .footer b { color: var(--gold2); letter-spacing: 2px; }
 .footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
@@ -632,14 +613,14 @@ button { font: inherit; color: inherit; }
         object-fit: cover;
         object-position: 50% 42%;
         transform: none;
-        filter: brightness(0.9) contrast(1.08);
+        filter: brightness(0.92) contrast(1.08);
     }
     .bgshade {
         background: linear-gradient(180deg,
-            rgba(5, 2, 13, 0.25) 0%,
-            rgba(5, 2, 13, 0.35) 48%,
-            rgba(5, 2, 13, 0.86) 80%,
-            rgba(5, 2, 13, 0.98) 100%
+            rgba(5, 2, 13, 0.22) 0%,
+            rgba(5, 2, 13, 0.28) 48%,
+            rgba(5, 2, 13, 0.78) 80%,
+            rgba(5, 2, 13, 0.94) 100%
         );
     }
 }
@@ -647,9 +628,8 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 
-<!-- ================= VIDEO BACKGROUND + VISUAL AURA ================= -->
-<video id="bgv" class="bgvid" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-<div class="bg-aura" aria-hidden="true"></div>
+<!-- ================= VIDEO BACKGROUND (.MP4) ================= -->
+<video id="bgv" class="bgvid" src="https://pixabay.com/videos/download/video-393545_source.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div class="bgshade" aria-hidden="true"></div>
 
 <!-- ================= AUDIO ================= -->
@@ -889,7 +869,9 @@ button { font: inherit; color: inherit; }
 
 <footer class="footer">
     <div><b>HANX HUB</b> © 2026</div>
-    <div>HANX HUB Dark Purple Visual</div>
+    <div>
+        Background video by <a href="https://pixabay.com/users/u_o9w5mh9pae-59012354/?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">u_o9w5mh9pae</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=video&utm_content=393545" target="_blank" rel="noopener">Pixabay</a>
+    </div>
 </footer>
 
 <!-- ================= MUSIC BUTTON (DISEMBUNYIKAN) ================= -->
@@ -965,7 +947,7 @@ document.querySelectorAll('.copy-script').forEach(btn => {
 });
 
 function tryPlayMedia() {
-    if (bgv && bgv.querySelector('source') && bgv.paused) {
+    if (bgv && bgv.paused) {
         bgv.play().catch(() => {});
     }
     if (audio && audio.paused) {
