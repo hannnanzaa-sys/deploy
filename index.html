@@ -47,7 +47,7 @@ html, body {
 }
 
 a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
 
 /* ========= BACKGROUND VIDEO & LUXURY AURA ========= */
 .bgvid {
@@ -140,8 +140,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .report-toast-actions .btn {
-    min-height: 32px;
-    padding: 5px 10px;
+    min-height: 34px;
+    padding: 6px 10px;
     font-size: 10.5px;
     border-radius: 9px;
 }
@@ -156,7 +156,7 @@ button, input, select { font: inherit; color: inherit; }
     justify-content: space-between;
     gap: 8px;
     padding: calc(10px + env(safe-area-inset-top)) clamp(12px, 4vw, 48px) 10px;
-    background: rgba(7, 3, 17, 0.84);
+    background: rgba(7, 3, 17, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--line);
@@ -232,16 +232,17 @@ button, input, select { font: inherit; color: inherit; }
 
 .lang-btn, .user-chip, .cs-alert-chip {
     border: 1px solid var(--line);
-    background: rgba(34, 14, 72, 0.84);
+    background: rgba(34, 14, 72, 0.86);
     border-radius: 11px;
     padding: 8px 10px;
+    min-height: 36px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     font-weight: 700;
     color: var(--purple2);
     cursor: pointer;
     white-space: nowrap;
-    max-width: 165px;
+    max-width: 170px;
     overflow: hidden;
     text-overflow: ellipsis;
     transition: transform 0.22s var(--ease-smooth), border-color 0.22s, background-color 0.22s, box-shadow 0.22s;
@@ -339,7 +340,7 @@ button, input, select { font: inherit; color: inherit; }
     top: 0; right: 0; bottom: 0;
     width: min(380px, 88vw);
     z-index: 29;
-    background: rgba(9, 4, 21, 0.97);
+    background: rgba(9, 4, 21, 0.98);
     border-left: 1px solid var(--line-strong);
     box-shadow: -18px 0 48px rgba(0, 0, 0, 0.7);
     padding: calc(82px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
@@ -367,6 +368,7 @@ button, input, select { font: inherit; color: inherit; }
 .drawer nav button.menu-link {
     position: relative;
     width: 100%;
+    min-height: 52px;
     background: transparent;
     border: 0;
     text-align: left;
@@ -375,9 +377,9 @@ button, input, select { font: inherit; color: inherit; }
     grid-template-columns: 36px 1fr auto;
     align-items: center;
     gap: 8px;
-    padding: 15px 22px;
+    padding: 14px 22px;
     border-bottom: 1px solid rgba(192, 132, 252, 0.14);
-    font-size: 16.5px;
+    font-size: 16px;
     transition: background-color 0.22s var(--ease-smooth), padding-left 0.22s var(--ease-smooth);
 }
 
@@ -469,8 +471,8 @@ button, input, select { font: inherit; color: inherit; }
 
 .view-page#view-home {
     justify-content: center;
-    overflow: hidden;
-    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
 }
 
 .welcome-pill {
@@ -554,7 +556,7 @@ button, input, select { font: inherit; color: inherit; }
     font-weight: 700;
     font-size: 12.5px;
     border: 1px solid var(--line);
-    background: rgba(28, 12, 62, 0.78);
+    background: rgba(28, 12, 62, 0.8);
     backdrop-filter: blur(10px);
     cursor: pointer;
     transition: transform 0.2s var(--ease-smooth), border-color 0.2s, box-shadow 0.2s, background-color 0.2s, filter 0.2s;
@@ -578,7 +580,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .btn.ghost {
-    background: rgba(14, 7, 30, 0.82);
+    background: rgba(14, 7, 30, 0.84);
     border: 1px solid var(--line);
     color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
@@ -626,6 +628,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .auth-tab {
+    min-height: 38px;
     padding: 9px 6px;
     border-radius: 10px;
     border: 0;
@@ -698,7 +701,7 @@ button, input, select { font: inherit; color: inherit; }
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
 }
 
-.field input:disabled { opacity: 0.58; cursor: not-allowed; }
+.field input:disabled { opacity: 0.62; cursor: not-allowed; }
 .otp-row { display: flex; gap: 8px; align-items: center; }
 .otp-row input { flex: 1; }
 .otp-row .btn { padding: 11px 13px; white-space: nowrap; }
@@ -709,6 +712,7 @@ button, input, select { font: inherit; color: inherit; }
     font-size: 11.5px;
     line-height: 1.58;
     color: var(--purple2);
+    word-break: break-word;
 }
 
 .session-box {
@@ -736,38 +740,144 @@ button, input, select { font: inherit; color: inherit; }
     font-size: 11px;
     margin-top: 4px;
     line-height: 1.5;
+    word-break: break-word;
 }
 .session-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* ========= PROFILE MODAL ========= */
+/* ========= PROFILE MODAL (PREMIUM + HP FRIENDLY) ========= */
 .profile-modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(3, 1, 9, 0.84);
-    backdrop-filter: blur(8px);
+    background: rgba(3, 1, 9, 0.86);
+    backdrop-filter: blur(10px);
     display: none;
     align-items: center;
     justify-content: center;
     padding: 14px;
     overflow-y: auto;
 }
-
 .profile-modal-backdrop.open { display: flex; }
 
 .profile-modal {
-    width: min(460px, 100%);
+    width: min(470px, 100%);
     max-height: 88dvh;
     overflow-y: auto;
     scroll-behavior: smooth;
-    padding: 20px;
-    border-radius: 24px;
-    border: 1px solid var(--line-strong);
-    background: linear-gradient(160deg, rgba(24, 10, 54, 0.97), rgba(9, 4, 21, 0.99));
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.74), 0 0 36px rgba(168, 85, 247, 0.28);
+    -webkit-overflow-scrolling: touch;
+    padding: 22px;
+    border-radius: 26px;
+    border: 1px solid rgba(216, 180, 254, 0.56);
+    background:
+        radial-gradient(circle at 85% 8%, rgba(168, 85, 247, 0.24), transparent 48%),
+        linear-gradient(165deg, rgba(27, 11, 60, 0.98), rgba(8, 3, 19, 0.99));
+    box-shadow:
+        0 30px 76px rgba(0, 0, 0, 0.8),
+        0 0 42px rgba(168, 85, 247, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 14px;
+}
+
+.profile-hero-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(192, 132, 252, 0.34);
+    background: linear-gradient(130deg, rgba(76, 29, 149, 0.34), rgba(10, 4, 24, 0.88));
+}
+
+.profile-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.profile-avatar-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #ffffff;
+    border: 1px solid rgba(216, 180, 254, 0.6);
+    background: linear-gradient(145deg, #7e22ce, #2e1065);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.42);
+}
+
+.profile-hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-hero-sub {
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-plan-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(192, 132, 252, 0.5);
+    background: rgba(168, 85, 247, 0.22);
+    color: var(--purple2);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.profile-plan-pill.vip {
+    border-color: rgba(52, 211, 153, 0.6);
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+}
+
+.profile-key-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1px solid rgba(192, 132, 252, 0.24);
+    background: rgba(6, 2, 15, 0.85);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+
+.profile-key-val {
+    color: #ffffff;
+    font-weight: 700;
+    word-break: break-all;
+}
+
+.profile-key-exp {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--muted);
 }
 
 .profile-locked-badge {
@@ -776,11 +886,11 @@ button, input, select { font: inherit; color: inherit; }
     gap: 6px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    color: var(--muted);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(192, 132, 252, 0.22);
+    color: #e9d5ff;
+    background: rgba(168, 85, 247, 0.14);
+    border: 1px solid rgba(192, 132, 252, 0.28);
     border-radius: 8px;
-    padding: 4px 8px;
+    padding: 4px 9px;
     width: fit-content;
 }
 
@@ -788,13 +898,13 @@ button, input, select { font: inherit; color: inherit; }
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    padding-top: 4px;
-    border-top: 1px solid rgba(192, 132, 252, 0.18);
+    padding-top: 8px;
+    border-top: 1px solid rgba(192, 132, 252, 0.2);
 }
 
 .profile-sub-actions .btn {
     flex: 1;
-    min-height: 36px;
+    min-height: 38px;
     padding: 8px 10px;
     font-size: 11px;
 }
@@ -1142,7 +1252,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .cs-chip-btn {
-    min-height: 34px;
+    min-height: 36px;
     border: 1px solid rgba(192, 132, 252, 0.34);
     background: rgba(24, 10, 54, 0.78);
     color: var(--purple2);
@@ -1178,7 +1288,7 @@ button, input, select { font: inherit; color: inherit; }
 .cs-input-bar input {
     flex: 1;
     min-width: 0;
-    min-height: 42px;
+    min-height: 44px;
     padding: 10px 13px;
     border-radius: 12px;
     border: 1px solid rgba(192, 132, 252, 0.34);
@@ -1265,7 +1375,7 @@ button, input, select { font: inherit; color: inherit; }
 .report-ticket { color: #6ee7b7; font-weight: 700; }
 .report-time { color: var(--muted); }
 .report-text { font-size: 13px; line-height: 1.5; color: var(--text); word-break: break-word; }
-.report-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+.report-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); word-break: break-word; }
 
 .report-card-actions {
     display: flex;
@@ -1275,8 +1385,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .report-card-actions .btn {
-    min-height: 32px;
-    padding: 5px 10px;
+    min-height: 34px;
+    padding: 6px 10px;
     font-size: 10.5px;
     border-radius: 9px;
 }
@@ -1320,6 +1430,7 @@ button, input, select { font: inherit; color: inherit; }
     max-height: 88dvh;
     overflow-y: auto;
     scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
     padding: 20px;
     border-radius: 24px;
     border: 1px solid var(--line-strong);
@@ -1342,6 +1453,7 @@ button, input, select { font: inherit; color: inherit; }
 .tx-close {
     width: 36px;
     height: 36px;
+    flex-shrink: 0;
     border-radius: 11px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.06);
@@ -1590,7 +1702,7 @@ button, input, select { font: inherit; color: inherit; }
     .hx-logo { width: 34px; height: 34px; border-radius: 10px; }
     .brand .bt b { font-size: 13px; letter-spacing: 0.6px; }
     .brand .bt small { display: none; }
-    .lang-btn, .user-chip, .cs-alert-chip { padding: 7px 8px; font-size: 9.8px; border-radius: 10px; max-width: 112px; }
+    .lang-btn, .user-chip, .cs-alert-chip { padding: 7px 8px; min-height: 34px; font-size: 9.8px; border-radius: 10px; max-width: 116px; }
     .lang-btn, .cs-alert-chip { max-width: none; }
     .menu-btn { width: 35px; height: 35px; border-radius: 10px; }
 
@@ -1617,6 +1729,9 @@ button, input, select { font: inherit; color: inherit; }
     .paid-meta-grid { grid-template-columns: 1fr; }
     .paid-actions-row { grid-template-columns: 1fr; }
     .tx-modal, .profile-modal { padding: 16px; border-radius: 20px; }
+    .profile-hero-card { padding: 12px; border-radius: 15px; }
+    .profile-avatar-badge { width: 40px; height: 40px; border-radius: 12px; font-size: 14px; }
+    .profile-sub-actions { flex-direction: column; }
 
     .contact-box { padding: 13px; border-radius: 16px; }
     .cs-grid { grid-template-columns: 1fr; gap: 8px; }
@@ -1635,8 +1750,8 @@ button, input, select { font: inherit; color: inherit; }
     .cs-quick-chips::-webkit-scrollbar { display: none; }
     .cs-chip-btn { flex: 0 0 auto; padding: 6px 11px; font-size: 10.5px; }
     .cs-input-bar { padding: 10px 11px; gap: 6px; }
-    .cs-input-bar input { min-height: 42px; padding: 9px 11px; font-size: 16px; }
-    .cs-input-bar .btn { min-height: 42px; padding: 9px 12px; font-size: 11.5px; }
+    .cs-input-bar input { min-height: 44px; padding: 9px 11px; font-size: 16px; }
+    .cs-input-bar .btn { min-height: 44px; padding: 9px 12px; font-size: 11.5px; }
     .reports-inbox { padding: 12px; border-radius: 16px; }
     .reports-list { max-height: 220px; }
     .footer { font-size: 10px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
@@ -2160,9 +2275,24 @@ button, input, select { font: inherit; color: inherit; }
             <button type="button" class="tx-close" id="profileCloseBtn" aria-label="Tutup">✕</button>
         </div>
 
-        <div class="tx-summary" id="profileStatusSummary">
-            Status Paket: <span class="hi" id="profPlanSummary">FREE</span><br />
-            Key Aktif: <b id="profKeySummary">-</b>
+        <div class="profile-hero-card">
+            <div class="profile-hero-left">
+                <div class="profile-avatar-badge" id="profAvatarBadge">HX</div>
+                <div style="min-width:0;">
+                    <div class="profile-hero-title" id="profHeroName">-</div>
+                    <div class="profile-hero-sub" id="profHeroHandle">@-</div>
+                </div>
+            </div>
+            <span class="profile-plan-pill" id="profPlanSummary">FREE</span>
+        </div>
+
+        <div class="profile-key-strip">
+            <div style="min-width:0;">
+                <span style="font-size:10px;color:var(--muted);">KEY AKTIF</span>
+                <div class="profile-key-val" id="profKeySummary">-</div>
+                <span class="profile-key-exp" id="profExpSummary"></span>
+            </div>
+            <button type="button" class="btn ghost" id="profCopyKeyBtn" style="min-height:34px;padding:6px 10px;font-size:10.5px;">Salin</button>
         </div>
 
         <form id="profileEditForm" style="display:flex;flex-direction:column;gap:12px;">
@@ -2736,8 +2866,13 @@ document.querySelectorAll('.copy-script').forEach(btn => {
 const profileModalBackdrop = document.getElementById('profileModalBackdrop');
 const profileCloseBtn = document.getElementById('profileCloseBtn');
 const profileEditForm = document.getElementById('profileEditForm');
+const profHeroName = document.getElementById('profHeroName');
+const profHeroHandle = document.getElementById('profHeroHandle');
+const profAvatarBadge = document.getElementById('profAvatarBadge');
 const profPlanSummary = document.getElementById('profPlanSummary');
 const profKeySummary = document.getElementById('profKeySummary');
+const profExpSummary = document.getElementById('profExpSummary');
+const profCopyKeyBtn = document.getElementById('profCopyKeyBtn');
 const profUsername = document.getElementById('profUsername');
 const profDisplayName = document.getElementById('profDisplayName');
 const profEmail = document.getElementById('profEmail');
@@ -2763,13 +2898,32 @@ function openProfileModal() {
     profileEmailVerified = true;
     profileOtpCache = null;
 
-    if (profPlanSummary) profPlanSummary.textContent = sess.plan_label || sess.tier || 'FREE';
-    if (profKeySummary) {
-        const expInfo = sess.expires_at ? ` (${formatDateTimeIndo(sess.expires_at)})` : '';
-        profKeySummary.textContent = `${sess.key_code || '-'}${expInfo}`;
+    const displayNow = sess.display_name || sess.username;
+    const planText = sess.plan_label || sess.tier || 'FREE';
+    const isVip = String(sess.tier || '').toUpperCase() === 'VIP' || /vip/i.test(planText);
+
+    if (profHeroName) profHeroName.textContent = displayNow;
+    if (profHeroHandle) profHeroHandle.textContent = `@${sess.username} • ${originalProfileEmail || '-'}`;
+    if (profAvatarBadge) {
+        const initials = displayNow.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'HX';
+        profAvatarBadge.textContent = initials;
     }
+    if (profPlanSummary) {
+        profPlanSummary.textContent = planText;
+        profPlanSummary.classList.toggle('vip', isVip);
+    }
+    if (profKeySummary) profKeySummary.textContent = sess.key_code || '-';
+    if (profExpSummary) {
+        profExpSummary.textContent = sess.expires_at
+            ? `Berakhir: ${formatDateTimeIndo(sess.expires_at)}`
+            : 'Tidak ada key VIP aktif';
+    }
+    if (profCopyKeyBtn) {
+        profCopyKeyBtn.disabled = !sess.key_code || sess.key_code === '-';
+    }
+
     if (profUsername) profUsername.value = `@${sess.username}`;
-    if (profDisplayName) profDisplayName.value = sess.display_name || sess.username;
+    if (profDisplayName) profDisplayName.value = displayNow;
     if (profEmail) profEmail.value = originalProfileEmail;
     if (profOtpCode) profOtpCode.value = '';
     if (profOtpField) profOtpField.style.display = 'none';
@@ -2781,6 +2935,13 @@ function openProfileModal() {
 function closeProfileModal() {
     profileModalBackdrop?.classList.remove('open');
 }
+
+profCopyKeyBtn?.addEventListener('click', () => {
+    const keyVal = profKeySummary?.textContent?.trim();
+    if (keyVal && keyVal !== '-') {
+        copyText(keyVal, profCopyKeyBtn, currentLang === 'en' ? 'Copy' : 'Salin');
+    }
+});
 
 document.getElementById('openProfileFromBoxBtn')?.addEventListener('click', () => {
     forcePlayAudio();
@@ -3137,30 +3298,44 @@ async function insertReportToSupabase(reportItem) {
 }
 
 async function sendDiscordReportAlert(reportItem) {
-    if (!CS_DISCORD_WEBHOOK_URL) return;
+    if (!CS_DISCORD_WEBHOOK_URL) return false;
+    const payload = {
+        username: 'HANX HUB CS',
+        embeds: [{
+            title: '📩 Laporan Baru Masuk — HANX HUB',
+            color: 0xa855f7,
+            fields: [
+                { name: '🎫 Tiket', value: `\`${reportItem.ticket_id}\``, inline: true },
+                { name: '👤 User', value: `${reportItem.user_label}`, inline: true },
+                { name: '🧾 Order ID', value: `\`${reportItem.order_id}\``, inline: true },
+                { name: '📧 Email', value: `${reportItem.email || '-'}`, inline: true },
+                { name: '🕒 Waktu', value: `${reportItem.clock || formatClockNow()}`, inline: true },
+                { name: '📝 Alasan / Pesan Laporan', value: `\`\`\`\n${String(reportItem.message || '-').slice(0, 900)}\n\`\`\``, inline: false }
+            ],
+            footer: { text: 'HANX HUB • Customer Service System' },
+            timestamp: reportItem.created_at || new Date().toISOString()
+        }]
+    };
+
     try {
-        await fetch(CS_DISCORD_WEBHOOK_URL, {
+        const directRes = await fetch(CS_DISCORD_WEBHOOK_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                username: 'HANX HUB CS',
-                embeds: [{
-                    title: '📩 Laporan Baru Masuk — HANX HUB',
-                    color: 0xa855f7,
-                    fields: [
-                        { name: '🎫 Tiket', value: `\`${reportItem.ticket_id}\``, inline: true },
-                        { name: '👤 User', value: `${reportItem.user_label}`, inline: true },
-                        { name: '🧾 Order ID', value: `\`${reportItem.order_id}\``, inline: true },
-                        { name: '📧 Email', value: `${reportItem.email || '-'}`, inline: true },
-                        { name: '🕒 Waktu', value: `${reportItem.clock || formatClockNow()}`, inline: true },
-                        { name: '📝 Alasan / Pesan Laporan', value: `\`\`\`\n${String(reportItem.message || '-').slice(0, 900)}\n\`\`\``, inline: false }
-                    ],
-                    footer: { text: 'HANX HUB • Customer Service System' },
-                    timestamp: reportItem.created_at || new Date().toISOString()
-                }]
-            })
+            body: JSON.stringify(payload)
         });
+        if (directRes.ok) return true;
     } catch (_) {}
+
+    try {
+        const proxyRes = await fetch('/api/webhook', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ webhookUrl: CS_DISCORD_WEBHOOK_URL, payload, report: reportItem })
+        });
+        if (proxyRes.ok) return true;
+    } catch (_) {}
+
+    return false;
 }
 
 async function fetchReportsFromSupabase() {
