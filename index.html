@@ -17,10 +17,10 @@
     --text: #f8f5ff;
     --muted: #c2b8dc;
     --line: rgba(192, 132, 252, 0.28);
-    --line-strong: rgba(216, 180, 254, 0.54);
+    --line-strong: rgba(216, 180, 254, 0.56);
     --panel: rgba(14, 7, 30, 0.94);
-    --panel-elevated: rgba(22, 10, 46, 0.96);
-    --glow: rgba(168, 85, 247, 0.42);
+    --panel-elevated: rgba(24, 11, 50, 0.97);
+    --glow: rgba(168, 85, 247, 0.44);
     --danger: #fb7185;
     --ok: #34d399;
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,7 +60,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     z-index: 0;
     pointer-events: none;
     background: #05020d;
-    filter: brightness(0.72) contrast(1.12) saturate(1.15);
+    filter: brightness(0.72) contrast(1.12) saturate(1.16);
     transform: translateZ(0);
     will-change: transform;
 }
@@ -73,11 +73,11 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     z-index: 1;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 80% 55% at 78% 16%, rgba(168, 85, 247, 0.28), transparent 62%),
-        radial-gradient(ellipse 68% 52% at 15% 86%, rgba(109, 40, 217, 0.24), transparent 62%),
+        radial-gradient(ellipse 80% 55% at 78% 16%, rgba(168, 85, 247, 0.3), transparent 62%),
+        radial-gradient(ellipse 68% 52% at 15% 86%, rgba(109, 40, 217, 0.25), transparent 62%),
         linear-gradient(180deg,
             rgba(5, 2, 13, 0.62) 0%,
-            rgba(5, 2, 13, 0.38) 48%,
+            rgba(5, 2, 13, 0.36) 48%,
             rgba(5, 2, 13, 0.92) 88%,
             rgba(5, 2, 13, 0.99) 100%
         );
@@ -111,7 +111,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     display: none;
     flex-direction: column;
     gap: 8px;
-    animation: pageEnter 0.22s var(--ease-smooth) both;
+    animation: pageEnter 0.24s var(--ease-smooth) both;
 }
 
 .report-toast.show { display: flex; }
@@ -245,7 +245,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     max-width: 170px;
     overflow: hidden;
     text-overflow: ellipsis;
-    transition: transform 0.18s var(--ease-smooth), border-color 0.18s, background-color 0.18s;
+    transition: transform 0.2s var(--ease-smooth), border-color 0.2s, background-color 0.2s;
 }
 
 .lang-btn {
@@ -285,7 +285,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     background: rgba(255, 255, 255, 0.05);
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.18s var(--ease-smooth), border-color 0.18s;
+    transition: transform 0.2s var(--ease-smooth), border-color 0.2s;
 }
 
 .menu-btn:hover { border-color: var(--purple-bright); }
@@ -294,7 +294,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     height: 2px;
     border-radius: 2px;
     background: var(--purple2);
-    transition: transform 0.24s var(--ease-smooth), width 0.18s, opacity 0.18s;
+    transition: transform 0.24s var(--ease-smooth), width 0.2s, opacity 0.2s;
 }
 .menu-btn i:nth-child(2) { width: 12px; }
 .menu-btn.open i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -329,7 +329,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     z-index: 28;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s var(--ease-smooth);
+    transition: opacity 0.24s var(--ease-smooth);
 }
 .overlay.show { opacity: 1; pointer-events: auto; }
 
@@ -340,11 +340,12 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     z-index: 29;
     background: rgba(9, 4, 21, 0.99);
     border-left: 1px solid var(--line-strong);
-    box-shadow: -18px 0 48px rgba(0, 0, 0, 0.7);
+    box-shadow: -18px 0 48px rgba(0, 0, 0, 0.72);
     padding: calc(82px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
     transform: translate3d(104%, 0, 0);
-    transition: transform 0.3s var(--ease-smooth);
+    transition: transform 0.32s var(--ease-smooth);
     visibility: hidden;
+    scroll-behavior: smooth;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -380,7 +381,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 14px 22px;
     border-bottom: 1px solid rgba(192, 132, 252, 0.14);
     font-size: 16px;
-    transition: background-color 0.18s var(--ease-smooth), padding-left 0.18s var(--ease-smooth);
+    transition: background-color 0.2s var(--ease-smooth), padding-left 0.2s var(--ease-smooth);
 }
 
 .drawer nav button.menu-link em {
@@ -389,7 +390,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     font-style: normal;
 }
 .drawer nav button.menu-link b { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-.drawer nav button.menu-link span.arrow-right { color: var(--muted); transition: transform 0.18s var(--ease-smooth); }
+.drawer nav button.menu-link span.arrow-right { color: var(--muted); transition: transform 0.2s var(--ease-smooth); }
 .drawer nav button.menu-link:hover span.arrow-right { transform: translateX(3px); color: var(--purple2); }
 
 .drawer-badge {
@@ -433,7 +434,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 
 /* ========= VIEW PAGES & SMOOTH SCROLL ========= */
 @keyframes pageEnter {
-    0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+    0% { opacity: 0; transform: translate3d(0, 10px, 0); }
     100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
@@ -446,7 +447,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     height: 100dvh;
     max-width: 1140px;
     margin: 0 auto;
-    padding: calc(78px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(122px + env(safe-area-inset-bottom));
+    padding: calc(78px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(124px + env(safe-area-inset-bottom));
+    scroll-behavior: smooth;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
@@ -455,25 +457,25 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     transform: translateZ(0);
     will-change: scroll-position;
     scrollbar-width: thin;
-    scrollbar-color: rgba(192, 132, 252, 0.35) transparent;
+    scrollbar-color: rgba(192, 132, 252, 0.42) transparent;
 }
 
-.view-page::-webkit-scrollbar { width: 5px; }
+.view-page::-webkit-scrollbar { width: 6px; }
 .view-page::-webkit-scrollbar-thumb {
-    background: rgba(192, 132, 252, 0.35);
+    background: linear-gradient(180deg, rgba(216, 180, 254, 0.55), rgba(168, 85, 247, 0.35));
     border-radius: 999px;
 }
 
 .view-page.active {
     display: flex;
     flex-direction: column;
-    animation: pageEnter 0.2s var(--ease-smooth) both;
+    animation: pageEnter 0.24s var(--ease-smooth) both;
 }
 
 .view-page#view-home {
     justify-content: center;
     overflow-y: auto;
-    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
 }
 
 .welcome-pill {
@@ -558,10 +560,10 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     border: 1px solid var(--line);
     background: rgba(28, 12, 62, 0.92);
     cursor: pointer;
-    transition: transform 0.16s var(--ease-smooth), border-color 0.16s, background-color 0.16s, filter 0.16s;
+    transition: transform 0.18s var(--ease-smooth), border-color 0.18s, background-color 0.18s, filter 0.18s;
 }
 
-.btn:hover { transform: translateY(-1px); border-color: var(--purple-bright); }
+.btn:hover { transform: translateY(-1.5px); border-color: var(--purple-bright); }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
@@ -569,11 +571,11 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     background: linear-gradient(125deg, #faf5ff, #a855f7);
     color: #0d061b;
     border: 0;
-    box-shadow: 0 8px 20px rgba(168, 85, 247, 0.34);
+    box-shadow: 0 8px 22px rgba(168, 85, 247, 0.36);
     font-family: 'JetBrains Mono', monospace;
 }
 
-.btn.primary:hover { filter: brightness(1.04); }
+.btn.primary:hover { filter: brightness(1.05); }
 
 .btn.ghost {
     background: rgba(14, 7, 30, 0.94);
@@ -632,7 +634,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.18s, color 0.18s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .auth-tab.active {
@@ -686,7 +688,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     color: var(--text);
     font-size: 16px;
     outline: none;
-    transition: border-color 0.18s, box-shadow 0.18s, opacity 0.18s;
+    transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
 .field input, .field select { min-height: 44px; }
@@ -750,6 +752,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     justify-content: center;
     padding: 14px;
     overflow-y: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
 }
 .profile-modal-backdrop.open { display: flex; }
 
@@ -757,6 +761,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     width: min(470px, 100%);
     max-height: 88dvh;
     overflow-y: auto;
+    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     padding: 22px;
     border-radius: 26px;
@@ -919,16 +924,17 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--panel);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.09);
     display: flex;
     flex-direction: column;
     gap: 11px;
-    transition: transform 0.18s var(--ease-smooth), border-color 0.18s;
+    transition: transform 0.2s var(--ease-smooth), border-color 0.2s, background-color 0.2s;
 }
 
 .card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2.5px);
     border-color: var(--purple-bright);
+    background: var(--panel-elevated);
 }
 
 .card-top-badges {
@@ -981,15 +987,15 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     margin-top: 18px;
     padding: 20px;
     border-radius: 22px;
-    border: 1px solid rgba(52, 211, 153, 0.5);
-    background: linear-gradient(145deg, rgba(6, 78, 59, 0.38), rgba(14, 6, 30, 0.96));
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.42), rgba(14, 6, 30, 0.97));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     display: none;
     flex-direction: column;
     gap: 12px;
 }
 
-.delivered-box.show { display: flex; }
+.delivered-box.show { display: flex; animation: pageEnter 0.24s var(--ease-smooth) both; }
 
 .delivered-header {
     display: flex;
@@ -1172,6 +1178,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 13px;
     min-height: 200px;
     max-height: 320px;
+    scroll-behavior: smooth;
     overflow-y: auto;
     overflow-anchor: auto;
     display: flex;
@@ -1230,6 +1237,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     display: flex;
     gap: 7px;
     flex-wrap: wrap;
+    scroll-behavior: smooth;
 }
 
 .cs-chip-btn {
@@ -1242,7 +1250,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     cursor: pointer;
-    transition: background-color 0.16s, border-color 0.16s;
+    transition: background-color 0.18s, border-color 0.18s;
 }
 
 .cs-chip-btn:hover {
@@ -1324,6 +1332,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     flex-direction: column;
     gap: 10px;
     max-height: 440px;
+    scroll-behavior: smooth;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
 }
@@ -1473,7 +1482,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .modal-cs-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .modal-cs-actions .btn { flex: 1; min-height: 36px; padding: 8px 10px; font-size: 11px; }
 
-/* ========= TRANSACTION MODAL & QRIS DANA (MOBILE SCAN OPTIMIZED) ========= */
+/* ========= TRANSACTION MODAL & FULL-BLEED QRIS DANA ========= */
 .tx-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1484,6 +1493,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     justify-content: center;
     padding: 14px;
     overflow-y: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
 }
 
 .tx-modal-backdrop.open { display: flex; }
@@ -1492,6 +1503,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     width: min(460px, 100%);
     max-height: 90dvh;
     overflow-y: auto;
+    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     padding: 20px;
     border-radius: 24px;
@@ -1544,10 +1556,10 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    padding: 16px 14px;
+    padding: 14px;
     border-radius: 18px;
-    border: 1px solid rgba(216, 180, 254, 0.45);
-    background: rgba(6, 2, 15, 0.94);
+    border: 1px solid rgba(216, 180, 254, 0.5);
+    background: rgba(6, 2, 15, 0.96);
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
@@ -1555,19 +1567,35 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     width: 100%;
 }
 
-.qris-box.show { display: flex; }
+.qris-box.show { display: flex; animation: pageEnter 0.22s var(--ease-smooth) both; }
 
-.qris-box img {
-    width: 100%;
-    max-width: 310px;
-    height: auto;
+/* Bingkai penuh tanpa sisa putih background */
+.qris-frame {
+    position: relative;
+    width: min(300px, 100%);
     aspect-ratio: 1 / 1;
-    object-fit: contain;
     border-radius: 16px;
-    background: #ffffff;
-    padding: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-    image-rendering: crisp-edges;
+    overflow: hidden;
+    border: 2px solid rgba(216, 180, 254, 0.65);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(168, 85, 247, 0.28);
+    background: #090415;
+}
+
+.qris-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.02);
+}
+
+.qris-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
 }
 
 .tx-result {
@@ -1591,8 +1619,9 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 14px;
     padding: 18px;
     border-radius: 20px;
-    border: 1px solid rgba(52, 211, 153, 0.58);
-    background: linear-gradient(155deg, rgba(16, 185, 129, 0.18), rgba(14, 6, 30, 0.98));
+    border: 1px solid rgba(52, 211, 153, 0.65);
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.2), rgba(14, 6, 30, 0.98));
+    animation: pageEnter 0.24s var(--ease-smooth) both;
 }
 
 .paid-top-row {
@@ -1609,8 +1638,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 6px;
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.22);
-    border: 1px solid rgba(52, 211, 153, 0.55);
+    background: rgba(16, 185, 129, 0.24);
+    border: 1px solid rgba(52, 211, 153, 0.6);
     color: #6ee7b7;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
@@ -1781,7 +1810,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     .menu-btn { width: 35px; height: 35px; border-radius: 10px; }
 
     .view-page {
-        padding: calc(70px + env(safe-area-inset-top)) 12px calc(132px + env(safe-area-inset-bottom));
+        padding: calc(70px + env(safe-area-inset-top)) 12px calc(134px + env(safe-area-inset-bottom));
     }
 
     .view-page#view-home .actions {
@@ -1803,7 +1832,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     .paid-meta-grid { grid-template-columns: 1fr; }
     .paid-actions-row { grid-template-columns: 1fr; }
     .tx-modal, .profile-modal { padding: 16px; border-radius: 20px; }
-    .qris-box img { max-width: 100%; padding: 12px; }
+    .qris-frame { width: min(296px, 100%); }
     .profile-hero-card { padding: 12px; border-radius: 15px; }
     .profile-avatar-badge { width: 40px; height: 40px; border-radius: 12px; font-size: 14px; }
     .profile-sub-actions { flex-direction: column; }
@@ -1839,7 +1868,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 <div class="bgshade" aria-hidden="true"></div>
 <div class="grid-mesh" aria-hidden="true"></div>
 
-<!-- NOTIFIKASI LAPORAN MASUK KE KAMU -->
+<!-- NOTIFIKASI LAPORAN / DANA MASUK -->
 <div class="report-toast" id="reportToast" role="status" aria-live="polite">
     <div class="report-toast-head">
         <span id="reportToastTitle">📩 LAPORAN BARU MASUK</span>
@@ -2317,16 +2346,21 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
         <button type="button" class="btn primary" id="txCreateOrderBtn">Buat Tagihan & Tampilkan QRIS DANA</button>
 
         <div class="qris-box" id="qrisDanaBox">
-            <img
-                id="qrisDanaImg"
-                src="assets/qris-dana.png"
-                data-alt="deploy/assets/qris-dana.png"
-                alt="QRIS DANA HANX HUB"
-                onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}"
-            />
-            <div>Arahkan kamera HP ke kotak QR putih & bayar pas: <b id="qrisPayAmount">-</b></div>
-            <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING (Menunggu PAID...)</div>
-            <a id="qrisOpenLink" href="assets/qris-dana.png" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 12px;font-size:11px;">Buka Gambar QRIS DANA</a>
+            <div class="qris-frame">
+                <img
+                    id="qrisDanaImg"
+                    src="assets/qris-dana.png"
+                    data-alt="deploy/assets/qris-dana.png"
+                    alt="QRIS DANA HANX HUB"
+                    onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}"
+                />
+            </div>
+            <div>Scan QRIS DANA & bayar pas: <b id="qrisPayAmount">-</b></div>
+            <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING — Menunggu notif DANA masuk (PAID)...</div>
+            <div class="qris-actions">
+                <button type="button" class="btn primary" id="txManualCheckBtn" style="padding:8px 12px;font-size:11px;">🔄 Cek Status Sekarang</button>
+                <a id="qrisOpenLink" href="assets/qris-dana.png" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 12px;font-size:11px;">Buka Gambar QRIS</a>
+            </div>
         </div>
 
         <div class="modal-cs-note" id="modalCsBox">
@@ -2711,6 +2745,7 @@ let currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'id';
 let otpVerifiedForReg = false;
 let currentDraftOrder = null;
 let pollTimerId = null;
+let realtimeSocket = null;
 let pendingExpiredSess = null;
 let csNotifCount = 1;
 let csChatClosed = localStorage.getItem(CS_CHAT_CLOSED_STORAGE) === '1';
@@ -2720,6 +2755,10 @@ function stopPolling() {
     if (pollTimerId) {
         clearInterval(pollTimerId);
         pollTimerId = null;
+    }
+    if (realtimeSocket) {
+        try { realtimeSocket.close(); } catch (_) {}
+        realtimeSocket = null;
     }
 }
 
@@ -2888,7 +2927,7 @@ function setActiveView(viewName) {
             if (isTarget) {
                 void v.offsetWidth;
                 v.classList.add('active');
-                v.scrollTop = 0;
+                v.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
         menuLinks.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-view') === targetName));
@@ -3273,7 +3312,7 @@ audio?.addEventListener('canplay', () => {
 
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
-// ========= LAPORAN MASUK, KONFIRMASI ADMIN & NOTE KELAR =========
+// ========= LAPORAN MASUK / NOTIFIKASI DANA, KONFIRMASI ADMIN & NOTE KELAR =========
 const reportToast = document.getElementById('reportToast');
 const reportToastTitle = document.getElementById('reportToastTitle');
 const reportToastTicket = document.getElementById('reportToastTicket');
@@ -3324,7 +3363,9 @@ function syncReportBadges() {
 function showIncomingReportToast(reportItem) {
     if (!reportToast) return;
     if (reportToastTitle) {
-        reportToastTitle.textContent = currentLang === 'en' ? '📩 NEW REPORT NOTIFICATION' : '📩 NOTIFIKASI LAPORAN BARU';
+        reportToastTitle.textContent = reportItem.isPaymentAlert
+            ? (currentLang === 'en' ? '💸 DANA PAYMENT DETECTED (PAID)' : '💸 NOTIF DANA MASUK (PAID)')
+            : (currentLang === 'en' ? '📩 NEW REPORT NOTIFICATION' : '📩 NOTIFIKASI LAPORAN BARU');
     }
     if (reportToastTicket) reportToastTicket.textContent = reportItem.ticket_id;
     if (reportToastBody) {
@@ -3455,12 +3496,12 @@ async function fetchReportsFromSupabase() {
     }
 }
 
-function createOwnerReportNotification(reportContent) {
+function createOwnerReportNotification(reportContent, opts = {}) {
     const sess = getSession();
     const activeOrd = getActiveOrder() || currentDraftOrder;
-    const ticketId = 'TKT-' + Date.now().toString(36).toUpperCase();
+    const ticketId = (opts.prefix || 'TKT') + '-' + Date.now().toString(36).toUpperCase();
     const orderMatch = String(reportContent || '').match(/HXORD-[A-Z0-9]+/i);
-    const orderRef = orderMatch ? orderMatch[0].toUpperCase() : (activeOrd?.order_id || '-');
+    const orderRef = opts.orderId || (orderMatch ? orderMatch[0].toUpperCase() : (activeOrd?.order_id || '-'));
     const userLabel = sess?.username ? `@${sess.username}` : 'Guest';
 
     const reportItem = {
@@ -3475,7 +3516,8 @@ function createOwnerReportNotification(reportContent) {
         admin_reply: '',
         admin_confirmed_at: '',
         owner_note: '',
-        resolved: false
+        resolved: false,
+        isPaymentAlert: Boolean(opts.isPaymentAlert)
     };
 
     const list = getStoredReports();
@@ -3486,8 +3528,10 @@ function createOwnerReportNotification(reportContent) {
     renderReportsInbox();
     showIncomingReportToast(reportItem);
 
-    insertReportToSupabase(reportItem);
-    sendDiscordReportAlert(reportItem);
+    if (!opts.skipExternal) {
+        insertReportToSupabase(reportItem);
+        sendDiscordReportAlert(reportItem);
+    }
 
     return reportItem;
 }
@@ -3809,7 +3853,7 @@ function renderChatMessages() {
         div.innerHTML = `${escapeHtml(m.text)}<span class="chat-meta">${label} • ${escapeHtml(m.time || '')}</span>`;
         csMessagesList.appendChild(div);
     });
-    csMessagesList.scrollTop = csMessagesList.scrollHeight;
+    csMessagesList.scrollTo({ top: csMessagesList.scrollHeight, behavior: 'smooth' });
 }
 
 function ensureInitialBotGreeting(triggerNotif = true) {
@@ -4689,7 +4733,7 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     }
 });
 
-// ========= MODAL QRIS DANA & PAID CLEAN CARD =========
+// ========= MODAL QRIS DANA, DETEKSI DANA MASUK (PAID) & PAID CLEAN CARD =========
 const txBackdrop = document.getElementById('txModalBackdrop');
 const txCloseBtn = document.getElementById('txCloseBtn');
 const txSummaryBox = document.getElementById('txSummaryBox');
@@ -4701,6 +4745,7 @@ const txTotalLabel = document.getElementById('txTotalLabel');
 const txAccountLabel = document.getElementById('txAccountLabel');
 const txBuyerEmail = document.getElementById('txBuyerEmail');
 const txCreateOrderBtn = document.getElementById('txCreateOrderBtn');
+const txManualCheckBtn = document.getElementById('txManualCheckBtn');
 const qrisDanaBox = document.getElementById('qrisDanaBox');
 const qrisDanaImg = document.getElementById('qrisDanaImg');
 const qrisPayAmount = document.getElementById('qrisPayAmount');
@@ -4759,29 +4804,58 @@ activateDeliveredKeyBtn?.addEventListener('click', () => {
     setActiveView('redeem');
 });
 
+function generateFallbackVipKey(days) {
+    const rand = Math.random().toString(36).substring(2, 10).toUpperCase();
+    return `HANX-${days}D-${rand}`;
+}
+
 async function handlePaidOrderDetected(orderRow, draftInfo) {
+    if (!orderRow || orderRow._paidHandled) return;
+    orderRow._paidHandled = true;
     stopPolling();
+
     const days = Number(orderRow.days || draftInfo?.days || 1);
     const calc = calculatePricing(days);
-    const keyCode = String(orderRow.key_code).toUpperCase();
-    const activatedAt = orderRow.paid_at || new Date().toISOString();
-    const expiresAt = orderRow.expires_at || new Date(Date.now() + days * 86400000).toISOString();
+    const keyCode = String(orderRow.key_code || generateFallbackVipKey(days)).toUpperCase();
+    const activatedAt = orderRow.paid_at || orderRow.updated_at || new Date().toISOString();
+    const expiresAt = orderRow.expires_at || new Date(new Date(activatedAt).getTime() + days * 86400000).toISOString();
     const planLabel = `${days} ${currentLang === 'en' ? (days > 1 ? 'Days' : 'Day') : 'Hari'}`;
+    const orderId = orderRow.order_id || draftInfo?.order_id || '-';
+    const paidAmount = Number(orderRow.amount || draftInfo?.price || calc.finalTotal);
 
     const record = {
-        order_id: orderRow.order_id || draftInfo?.order_id,
+        order_id: orderId,
         key_code: keyCode,
         days,
         plan_label: planLabel,
         discount_percent: calc.discountPercent,
-        price: Number(orderRow.amount || draftInfo?.price || calc.finalTotal),
-        method: 'QRIS_DANA',
+        price: paidAmount,
+        method: orderRow.method || 'QRIS_DANA',
         all_vip_scripts: true,
         activated_at: activatedAt,
         expires_at: expiresAt
     };
     savePurchasedRecord(record);
     renderLastDeliveredBox();
+
+    const sess = getSession();
+    if (sess && sess.username) {
+        const updatedSess = {
+            ...sess,
+            tier: 'VIP',
+            plan_label: `VIP ${days} Hari`,
+            all_vip_scripts: true,
+            key_code: keyCode,
+            expires_at: expiresAt
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+        renderSession();
+    }
+
+    createOwnerReportNotification(
+        `Dana masuk terdeteksi (PAID) sebesar ${formatRp(paidAmount)} untuk paket ${planLabel}. Key VIP: ${keyCode}`,
+        { prefix: 'DANA', orderId, isPaymentAlert: true, skipExternal: true }
+    );
 
     const redeemInput = document.getElementById('redeemCodeInput');
     if (redeemInput) redeemInput.value = keyCode;
@@ -4846,46 +4920,129 @@ async function handlePaidOrderDetected(orderRow, draftInfo) {
     }
 }
 
+function isOrderPaidRow(row) {
+    if (!row) return false;
+    const st = String(row.status || row.payment_status || '').toUpperCase().trim();
+    return st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED' || Boolean(row.paid_at);
+}
+
 async function pollSingleOrder(orderId, draftInfo) {
+    if (!orderId) return false;
     let row = null;
+
     try {
-        row = await sbRpc('hanx_check_order_status', { p_order_id: orderId });
+        const rpcRes = await sbRpc('hanx_check_order_status', { p_order_id: orderId });
+        if (rpcRes && (isOrderPaidRow(rpcRes) || rpcRes.key_code)) {
+            row = Array.isArray(rpcRes) ? rpcRes[0] : rpcRes;
+        }
     } catch (_) {}
 
-    if (!row || !row.ok || String(row.status || '').toUpperCase() !== 'PAID') {
+    if (!row || !isOrderPaidRow(row)) {
         try {
             const res = await fetch(
                 `${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&limit=1`,
                 {
                     headers: {
                         'apikey': SUPABASE_ANON_KEY,
-                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Cache-Control': 'no-cache'
                     }
                 }
             );
             if (res.ok) {
                 const list = await res.json();
                 if (Array.isArray(list) && list[0]) {
-                    row = { ok: true, ...list[0] };
+                    row = list[0];
                 }
             }
         } catch (_) {}
     }
 
-    if (row && String(row.status || '').toUpperCase() === 'PAID' && row.key_code) {
+    if (row && isOrderPaidRow(row)) {
         setActiveOrder(null);
         await handlePaidOrderDetected(row, draftInfo || row);
+        return true;
     }
+
+    if (qrisPollStatus) {
+        qrisPollStatus.textContent = `Status: PENDING (${formatClockNow()}) — Menunggu DANA masuk / PAID...`;
+    }
+    return false;
+}
+
+function subscribeRealtimeOrder(orderId, draftInfo) {
+    if (realtimeSocket) {
+        try { realtimeSocket.close(); } catch (_) {}
+        realtimeSocket = null;
+    }
+    try {
+        const wsUrl = SUPABASE_URL.replace(/^https?:\/\//, 'wss://') +
+            `/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}&vsn=1.0.0`;
+        const ws = new WebSocket(wsUrl);
+        realtimeSocket = ws;
+
+        ws.onopen = () => {
+            ws.send(JSON.stringify({
+                topic: 'realtime:public:hanx_orders',
+                event: 'phx_join',
+                payload: {
+                    config: {
+                        postgres_changes: [{
+                            event: 'UPDATE',
+                            schema: 'public',
+                            table: 'hanx_orders',
+                            filter: `order_id=eq.${orderId}`
+                        }]
+                    }
+                },
+                ref: '1'
+            }));
+        };
+
+        ws.onmessage = (evt) => {
+            try {
+                const msg = JSON.parse(evt.data);
+                const rec = msg?.payload?.data?.record || msg?.payload?.record;
+                if (rec && String(rec.order_id || '').toUpperCase() === String(orderId).toUpperCase() && isOrderPaidRow(rec)) {
+                    setActiveOrder(null);
+                    handlePaidOrderDetected(rec, draftInfo || rec);
+                }
+            } catch (_) {}
+        };
+    } catch (_) {}
 }
 
 function startOrderPolling(orderId, draftInfo) {
     stopPolling();
     setActiveOrder({ ...(draftInfo || {}), order_id: orderId });
+    subscribeRealtimeOrder(orderId, draftInfo);
     pollSingleOrder(orderId, draftInfo).catch(() => {});
     pollTimerId = setInterval(() => {
         pollSingleOrder(orderId, draftInfo).catch(() => {});
-    }, 3000);
+    }, 2500);
 }
+
+txManualCheckBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
+    const activeOrd = currentDraftOrder || getActiveOrder();
+    if (!activeOrd?.order_id) return;
+    txManualCheckBtn.disabled = true;
+    if (qrisPollStatus) qrisPollStatus.textContent = 'Mengecek status pembayaran ke server...';
+    const paid = await pollSingleOrder(activeOrd.order_id, activeOrd).catch(() => false);
+    if (!paid && qrisPollStatus) {
+        qrisPollStatus.textContent = `Status masih PENDING (${formatClockNow()}). Jika sudah bayar pas, tunggu beberapa detik lalu klik Cek lagi.`;
+    }
+    txManualCheckBtn.disabled = false;
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        const activeOrd = currentDraftOrder || getActiveOrder();
+        if (activeOrd?.order_id) {
+            pollSingleOrder(activeOrd.order_id, activeOrd).catch(() => {});
+        }
+    }
+});
 
 function openTransactionModal(days) {
     forcePlayAudio();
@@ -4992,7 +5149,7 @@ txCreateOrderBtn?.addEventListener('click', async () => {
         qrisDanaImg.src = QRIS_DANA_URL;
     }
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(currentDraftOrder.price);
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu pembayaran PAID...';
+    if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu notif DANA masuk (PAID)...';
     if (qrisOpenLink) qrisOpenLink.href = QRIS_DANA_URL;
     qrisDanaBox?.classList.add('show');
 
@@ -5140,10 +5297,7 @@ window.addEventListener('DOMContentLoaded', () => {
     syncAndRenderReports();
     const pending = getActiveOrder();
     if (pending && pending.order_id) {
-        pollSingleOrder(pending.order_id, pending).catch(() => {});
-        pollTimerId = setInterval(() => {
-            pollSingleOrder(pending.order_id, pending).catch(() => {});
-        }, 3000);
+        startOrderPolling(pending.order_id, pending);
     }
 });
 
