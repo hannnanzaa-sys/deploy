@@ -1133,6 +1133,11 @@ button, input, select { font: inherit; color: inherit; }
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
 }
 
+.cs-input-bar input.req-alert {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.28);
+}
+
 /* ========= OWNER REPORT INBOX ========= */
 .reports-inbox {
     margin-top: 16px;
@@ -1924,7 +1929,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="contactKicker">Customer Service</span>
         <h2 id="contactHeading">Customer Service & Bantuan HANX HUB</h2>
-        <p id="contactSub">Tanya apa saja secara bebas seperti AI chat atau kirim laporan kendala pembayaran, OTP, dan key VIP.</p>
+        <p id="contactSub">Tanya apa saja secara bebas seperti AI chat atau tulis alasan kendala lalu kirim laporan pembayaran, OTP, dan key VIP.</p>
     </div>
     <div class="contact-box">
         <div>
@@ -1979,7 +1984,7 @@ button, input, select { font: inherit; color: inherit; }
             </div>
 
             <form class="cs-input-bar" id="csChatForm">
-                <input type="text" id="csChatInput" placeholder="Tanya apa saja atau kirim laporan (contoh: kirim laporan)..." autocomplete="off" required />
+                <input type="text" id="csChatInput" placeholder="Tanya apa saja atau tulis alasan laporan dulu sebelum klik Kirim Laporan..." autocomplete="off" required />
                 <button type="submit" class="btn primary" id="csSendBtn">Kirim</button>
             </form>
         </div>
@@ -2210,7 +2215,7 @@ const I18N = {
         aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Satu key VIP aktif membuka akses ke semua script & fitur VIP, dan otomatis kembali ke FREE saat masa VIP habis.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & Bantuan HANX HUB',
-        contactSub: 'Tanya apa saja secara bebas seperti AI chat atau kirim laporan kendala pembayaran, OTP, dan key VIP.',
+        contactSub: 'Tanya apa saja secara bebas seperti AI chat atau tulis alasan kendala lalu kirim laporan pembayaran, OTP, dan key VIP.',
         contactBoxTitle: 'Pusat Bantuan Customer Service',
         contactBoxDesc: 'Asisten AI siap menjawab pertanyaan apa pun, sambil tetap membaca konteks akun/order kamu bila diperlukan.',
         csBillingTitle: 'Status PENDING / QRIS DANA',
@@ -2253,7 +2258,7 @@ const I18N = {
         phPassReady: 'minimal 4 karakter',
         phForgotUser: 'username akun HANX HUB',
         phRedeem: 'HANX-3D-XXXXXXXX',
-        phCsChat: 'Tanya apa saja atau kirim laporan (contoh: kirim laporan)...'
+        phCsChat: 'Tanya apa saja atau tulis alasan laporan dulu sebelum klik Kirim Laporan...'
     },
     en: {
         langLabel: 'EN / ID',
@@ -2317,7 +2322,7 @@ const I18N = {
         aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. One active VIP key unlocks all VIP scripts & features, and automatically returns to FREE when VIP expires.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & HANX HUB Support',
-        contactSub: 'Ask anything freely like an AI chat or send a report about payments, OTP, and VIP keys.',
+        contactSub: 'Ask anything freely like an AI chat or write your reason before sending a report about payments, OTP, and VIP keys.',
         contactBoxTitle: 'Customer Service Help Desk',
         contactBoxDesc: 'The AI assistant answers any question naturally while keeping your account/order context available.',
         csBillingTitle: 'PENDING Status / DANA QRIS',
@@ -2360,7 +2365,7 @@ const I18N = {
         phPassReady: 'minimum 4 characters',
         phForgotUser: 'your HANX HUB username',
         phRedeem: 'HANX-3D-XXXXXXXX',
-        phCsChat: 'Ask anything or send a report (e.g. send report)...'
+        phCsChat: 'Ask anything or write your report reason first before clicking Send Report...'
     }
 };
 
@@ -2647,7 +2652,7 @@ audio?.addEventListener('canplay', () => {
 
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
-// ========= LAPORAN MASUK & NOTIFIKASI KE KAMU (SUPABASE + DISCORD + LOCAL) =========
+// ========= LAPORAN MASUK & NOTIFIKASI KE KAMU (SUPABASE + DISCORD EMBED + LOCAL) =========
 const reportToast = document.getElementById('reportToast');
 const reportToastTitle = document.getElementById('reportToastTitle');
 const reportToastTicket = document.getElementById('reportToastTicket');
@@ -2753,7 +2758,21 @@ async function sendDiscordReportAlert(reportItem) {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                content: `📩 **Laporan Baru HANX HUB**\n• **Tiket:** \`${reportItem.ticket_id}\`\n• **User:** ${reportItem.user_label}\n• **Order:** \`${reportItem.order_id}\`\n• **Email:** ${reportItem.email}\n• **Pesan:** ${reportItem.message}`
+                username: 'HANX HUB CS',
+                embeds: [{
+                    title: '📩 Laporan Baru Masuk — HANX HUB',
+                    color: 0xa855f7,
+                    fields: [
+                        { name: '🎫 Tiket', value: `\`${reportItem.ticket_id}\``, inline: true },
+                        { name: '👤 User', value: `${reportItem.user_label}`, inline: true },
+                        { name: '🧾 Order ID', value: `\`${reportItem.order_id}\``, inline: true },
+                        { name: '📧 Email', value: `${reportItem.email || '-'}`, inline: true },
+                        { name: '🕒 Waktu', value: `${reportItem.clock || formatClockNow()}`, inline: true },
+                        { name: '📝 Alasan / Pesan Laporan', value: `\`\`\`\n${String(reportItem.message || '-').slice(0, 900)}\n\`\`\``, inline: false }
+                    ],
+                    footer: { text: 'HANX HUB • Customer Service System' },
+                    timestamp: reportItem.created_at || new Date().toISOString()
+                }]
             })
         });
     } catch (_) {}
@@ -2798,7 +2817,7 @@ function createOwnerReportNotification(reportContent) {
         user_label: userLabel,
         email: sess?.email || txBuyerEmail?.value?.trim() || '-',
         order_id: orderRef,
-        message: String(reportContent || '').trim() || (currentLang === 'en' ? 'Customer service report submitted.' : 'Laporan customer service dikirim.'),
+        message: String(reportContent || '').trim(),
         created_at: new Date().toISOString(),
         clock: formatClockNow(),
         read: false
@@ -2927,6 +2946,21 @@ const csCloseChatBtn = document.getElementById('csCloseChatBtn');
 const csSubmitReportBtn = document.getElementById('csSubmitReportBtn');
 const csStatusDot = document.getElementById('csStatusDot');
 
+function highlightEmptyReportInput() {
+    if (!csChatInput) return;
+    csChatInput.classList.add('req-alert');
+    csChatInput.focus();
+    csChatInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => csChatInput.classList.remove('req-alert'), 1800);
+}
+
+function extractReportReason(rawText) {
+    const cleaned = String(rawText || '')
+        .replace(/^(kirim laporan|selesai lapor|laporin|send report|submit report)\s*[:\-–—]?\s*/i, '')
+        .trim();
+    return cleaned;
+}
+
 function setChatClosedState(closed) {
     csChatClosed = Boolean(closed);
     localStorage.setItem(CS_CHAT_CLOSED_STORAGE, csChatClosed ? '1' : '0');
@@ -3004,8 +3038,8 @@ function ensureInitialBotGreeting(triggerNotif = true) {
         const sess = getSession();
         const who = sess?.username ? `@${sess.username}` : (currentLang === 'en' ? 'there' : 'kak');
         const greet = currentLang === 'en'
-            ? `Halo ${who}! Ask me anything—whether general questions, coding/scripts, or HANX HUB orders, OTP, and VIP keys. Tap "Send Report" if you want to submit a report.`
-            : `Halo ${who}! Tanya apa saja secara bebas—baik pertanyaan umum, coding/script, maupun order, OTP, sandi, dan key VIP HANX HUB. Klik "Kirim Laporan" kalau mau kirim laporan.`;
+            ? `Halo ${who}! Ask me anything—whether general questions, coding/scripts, or HANX HUB orders, OTP, and VIP keys. Write your reason in the input box before tapping "Send Report" (report reason cannot be empty).`
+            : `Halo ${who}! Tanya apa saja secara bebas—baik pertanyaan umum, coding/script, maupun order, OTP, sandi, dan key VIP HANX HUB. Tulis dulu alasan kendalanya di kolom chat sebelum klik "Kirim Laporan" (alasan tidak boleh kosong).`;
         appendChatMessage('bot', greet, { notify: triggerNotif });
     } else {
         renderChatMessages();
@@ -3013,15 +3047,24 @@ function ensureInitialBotGreeting(triggerNotif = true) {
     }
 }
 
-function finalizeReportAndCloseChat(reportContent) {
-    const created = createOwnerReportNotification(reportContent);
+function finalizeReportAndCloseChat(reportReason) {
+    const cleanReason = extractReportReason(reportReason);
+    if (!cleanReason) {
+        appendChatMessage('bot', currentLang === 'en'
+            ? '⚠ Report reason cannot be empty! Type your issue/reason in the input box first, then click "Send Report".'
+            : '⚠ Alasan laporan tidak boleh kosong! Ketik dulu alasan/kendalanya di kolom chat, lalu klik "Kirim Laporan".', { notify: false });
+        highlightEmptyReportInput();
+        return false;
+    }
+
+    const created = createOwnerReportNotification(cleanReason);
     const ticketId = created.ticket_id;
     const ordRef = created.order_id;
     const userRef = created.user_label;
 
     appendChatMessage('bot', currentLang === 'en'
-        ? `✓ Report ${ticketId} sent & notification triggered (${userRef} • Order: ${ordRef}).\nThis chat is now closed. Tap "New Chat" anytime to start a fresh session.`
-        : `✓ Laporan ${ticketId} terkirim & notifikasi laporan sudah dipicu (${userRef} • Order: ${ordRef}).\nObrolan ini ditutup otomatis. Klik "Obrolan Baru" kapan saja untuk mulai lagi.`, { notify: false });
+        ? `✓ Report ${ticketId} sent to Supabase & Discord (${userRef} • Order: ${ordRef}).\nThis chat is now closed. Tap "New Chat" anytime to start a fresh session.`
+        : `✓ Laporan ${ticketId} terkirim ke Supabase & Discord (${userRef} • Order: ${ordRef}).\nObrolan ini ditutup otomatis. Klik "Obrolan Baru" kapan saja untuk mulai lagi.`, { notify: false });
 
     appendChatMessage('system', currentLang === 'en'
         ? `REPORT SENT • TICKET ${ticketId} • CHAT CLOSED`
@@ -3030,6 +3073,7 @@ function finalizeReportAndCloseChat(reportContent) {
     csNotifCount = 0;
     setChatClosedState(true);
     updateCsNotifUi();
+    return true;
 }
 
 function buildUserContextNote() {
@@ -3144,14 +3188,14 @@ function generateLocalSmartFallback(userText) {
     if (detectedOrder && /\b(cek|status|order|pending|bayar|kenapa|mana|kapan|paid)\b/i.test(q)) {
         const amtText = activeOrd?.price ? formatRp(activeOrd.price) : (currentLang === 'en' ? 'matched to plan' : 'sesuai paket');
         return currentLang === 'en'
-            ? `Untuk order ${detectedOrder} (${amtText}) milik ${userTag}: pastikan bayar pas lewat QRIS DANA lalu tunggu status otomatis jadi PAID. Kalau udah bayar pas tapi masih PENDING, klik "Send Report" aja.`
-            : `Untuk order ${detectedOrder} (${amtText}) milik ${userTag}: pastikan bayar pas lewat QRIS DANA lalu tunggu status otomatis jadi PAID. Kalau udah bayar pas tapi masih PENDING, klik "Kirim Laporan" aja.`;
+            ? `Untuk order ${detectedOrder} (${amtText}) milik ${userTag}: pastikan bayar pas lewat QRIS DANA lalu tunggu status otomatis jadi PAID. Kalau udah bayar pas tapi masih PENDING, tulis alasannya lalu klik "Send Report".`
+            : `Untuk order ${detectedOrder} (${amtText}) milik ${userTag}: pastikan bayar pas lewat QRIS DANA lalu tunggu status otomatis jadi PAID. Kalau udah bayar pas tapi masih PENDING, tulis alasannya lalu klik "Kirim Laporan".`;
     }
 
     if (/\b(pending|qris|bayar|dana|tf|transfer|tagihan|paid)\b/i.test(q)) {
         return currentLang === 'en'
-            ? `Pembayaran pakai QRIS DANA: bayar pas sesuai nominal tagihan, nanti status otomatis nge-poll ke PAID dan munculin key VIP. Kalau nyangkut, klik "Send Report".`
-            : `Pembayaran pakai QRIS DANA: bayar pas sesuai nominal tagihan, nanti status otomatis nge-poll ke PAID dan munculin key VIP. Kalau nyangkut, klik "Kirim Laporan".`;
+            ? `Pembayaran pakai QRIS DANA: bayar pas sesuai nominal tagihan, nanti status otomatis nge-poll ke PAID dan munculin key VIP. Kalau nyangkut, tulis alasannya lalu klik "Send Report".`
+            : `Pembayaran pakai QRIS DANA: bayar pas sesuai nominal tagihan, nanti status otomatis nge-poll ke PAID dan munculin key VIP. Kalau nyangkut, tulis alasannya lalu klik "Kirim Laporan".`;
     }
 
     if (/\b(otp|sandi|password|reset|login|masuk|daftar|akun|email)\b/i.test(q)) {
@@ -3181,7 +3225,7 @@ async function generateSmartAiResponse(userText) {
     const raw = (userText || '').trim();
     const q = raw.toLowerCase();
 
-    if (/\b(kirim laporan|selesai lapor|laporin|send report|submit report)\b/i.test(q)) {
+    if (/^(kirim laporan|selesai lapor|laporin|send report|submit report)\b/i.test(q)) {
         finalizeReportAndCloseChat(raw);
         return null;
     }
@@ -3216,10 +3260,20 @@ csChatForm?.addEventListener('submit', async (e) => {
 csSubmitReportBtn?.addEventListener('click', () => {
     forcePlayAudio();
     if (csChatClosed) return;
-    const draft = (csChatInput?.value || '').trim() || (currentLang === 'en' ? 'Send report' : 'Kirim laporan');
+    const draft = (csChatInput?.value || '').trim();
+    const reason = extractReportReason(draft);
+
+    if (!reason) {
+        appendChatMessage('bot', currentLang === 'en'
+            ? '⚠ Report reason cannot be empty! Type your issue/reason in the input box first, then click "Send Report".'
+            : '⚠ Alasan laporan tidak boleh kosong! Ketik dulu alasan/kendalanya di kolom chat, lalu klik "Kirim Laporan".', { notify: false });
+        highlightEmptyReportInput();
+        return;
+    }
+
     if (csChatInput) csChatInput.value = '';
-    appendChatMessage('user', draft, { notify: false });
-    finalizeReportAndCloseChat(draft);
+    appendChatMessage('user', currentLang === 'en' ? `Report: ${reason}` : `Laporan: ${reason}`, { notify: false });
+    finalizeReportAndCloseChat(reason);
 });
 
 csCloseChatBtn?.addEventListener('click', () => {
