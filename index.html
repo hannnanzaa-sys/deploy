@@ -3,21 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#05020d" />
 <title>HANX HUB | Premium Script Hub</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 :root {
     --bg: #05020d;
-    --gold: #a86cff;
-    --gold2: #f0e4ff;
-    --text: #f5f2ea;
-    --muted: #b5b0c4;
-    --line: rgba(177, 116, 255, 0.28);
-    --glass: rgba(40, 16, 80, 0.38);
-    --accent: #a86cff;
-    --accent-glow: rgba(168, 108, 255, 0.5);
+    --purple: #9f5cff;
+    --purple2: #efe6ff;
+    --text: #f7f4ff;
+    --muted: #bcb5d1;
+    --line: rgba(177, 116, 255, 0.34);
+    --panel: rgba(15, 7, 32, 0.76);
+    --glow: rgba(159, 92, 255, 0.45);
 }
 
 * { box-sizing: border-box; }
@@ -36,7 +35,7 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; }
 
-/* ========= VIDEO BACKGROUND (.MP4) ========= */
+/* ========= BACKGROUND VIDEO ========= */
 .bgvid {
     position: fixed;
     inset: 0;
@@ -47,7 +46,7 @@ button, input { font: inherit; color: inherit; }
     z-index: 0;
     pointer-events: none;
     background: #05020d;
-    filter: brightness(0.88) contrast(1.08);
+    filter: brightness(0.84) contrast(1.08);
 }
 .bgshade {
     position: fixed;
@@ -56,12 +55,14 @@ button, input { font: inherit; color: inherit; }
     height: 100vh;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(180deg,
-        rgba(5, 2, 13, 0.38) 0%,
-        rgba(5, 2, 13, 0.10) 45%,
-        rgba(5, 2, 13, 0.72) 85%,
-        rgba(5, 2, 13, 0.92) 100%
-    );
+    background:
+        radial-gradient(circle at 75% 25%, rgba(159, 92, 255, 0.22), transparent 45%),
+        linear-gradient(180deg,
+            rgba(5, 2, 13, 0.45) 0%,
+            rgba(5, 2, 13, 0.22) 50%,
+            rgba(5, 2, 13, 0.86) 88%,
+            rgba(5, 2, 13, 0.96) 100%
+        );
 }
 
 /* ========= NAVBAR ========= */
@@ -72,93 +73,96 @@ button, input { font: inherit; color: inherit; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: calc(16px + env(safe-area-inset-top)) clamp(18px, 5vw, 70px) 16px;
-    background: rgba(4, 2, 12, 0.52);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    padding: calc(14px + env(safe-area-inset-top)) clamp(16px, 4vw, 56px) 14px;
+    background: rgba(8, 4, 18, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand .hx {
-    width: 42px; height: 42px;
-    display: grid; place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: linear-gradient(145deg, #2a1250, #0b0715);
-    color: var(--gold2);
+.brand { display: flex; align-items: center; gap: 11px; }
+.hx-logo {
+    position: relative;
+    width: 44px; height: 44px;
+    border-radius: 13px;
+    border: 1px solid rgba(212, 178, 255, 0.45);
+    background: linear-gradient(145deg, #3a1670, #0d061c);
+    box-shadow: 0 0 20px var(--glow);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+.hx-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.hx-logo span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 15px;
-    box-shadow: 0 0 22px rgba(157, 76, 255, 0.28);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s;
-}
-.brand:hover .hx {
-    transform: scale(1.06) rotate(-3deg);
-    box-shadow: 0 0 28px rgba(168, 108, 255, 0.55);
+    letter-spacing: 0.5px;
+    color: var(--purple2);
+    background: rgba(18, 7, 38, 0.55);
 }
 .brand .bt b {
     display: block;
+    font-family: 'Space Grotesk', sans-serif;
     font-size: 17px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     white-space: nowrap;
 }
 .brand .bt small {
     display: block;
-    margin-top: 4px;
+    margin-top: 3px;
     font: 500 9px/1 'JetBrains Mono', monospace;
-    letter-spacing: 2.5px;
-    color: var(--gold);
+    letter-spacing: 2.2px;
+    color: var(--purple);
     white-space: nowrap;
 }
 
-.top-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
+.top-right { display: flex; align-items: center; gap: 10px; }
 .user-chip {
     border: 1px solid var(--line);
-    background: rgba(24, 10, 52, 0.65);
+    background: rgba(34, 15, 72, 0.75);
     border-radius: 12px;
     padding: 9px 13px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
-    color: var(--gold2);
+    color: var(--purple2);
     cursor: pointer;
     white-space: nowrap;
     transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
 }
-.user-chip:hover {
-    border-color: var(--gold);
-    background: rgba(168, 108, 255, 0.14);
-    transform: translateY(-1px);
-}
+.user-chip:hover { border-color: var(--purple); background: rgba(159, 92, 255, 0.2); transform: translateY(-1px); }
 
 .menu-btn {
-    width: 46px; height: 46px;
+    width: 44px; height: 44px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-end;
     gap: 5px;
-    padding: 0 12px;
-    border-radius: 14px;
+    padding: 0 11px;
+    border-radius: 13px;
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.04);
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, background-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s;
 }
-.menu-btn:hover { border-color: var(--gold); background: rgba(168, 108, 255, 0.08); }
-.menu-btn:active { transform: scale(0.92); }
+.menu-btn:hover { border-color: var(--purple); }
 .menu-btn i {
-    width: 22px; height: 2px;
+    width: 21px; height: 2px;
     border-radius: 2px;
-    background: var(--gold2);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s, opacity 0.2s;
+    background: var(--purple2);
+    transition: transform 0.25s, width 0.2s, opacity 0.2s;
 }
-.menu-btn i:nth-child(2) { width: 15px; }
-.menu-btn:hover i:nth-child(2) { width: 22px; }
+.menu-btn i:nth-child(2) { width: 14px; }
 .menu-btn.open i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-btn.open i:nth-child(2) { opacity: 0; width: 0; }
 .menu-btn.open i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -166,7 +170,7 @@ button, input { font: inherit; color: inherit; }
 /* ========= DRAWER ========= */
 .overlay {
     position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.62);
     z-index: 28;
     opacity: 0;
     pointer-events: none;
@@ -177,38 +181,28 @@ button, input { font: inherit; color: inherit; }
 .drawer {
     position: fixed;
     top: 0; right: 0; bottom: 0;
-    width: min(400px, 88vw);
+    width: min(390px, 88vw);
     z-index: 29;
-    background: rgba(7, 3, 16, 0.97);
+    background: rgba(8, 4, 18, 0.97);
     border-left: 1px solid var(--line);
-    padding: calc(92px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
+    padding: calc(90px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
     transform: translate3d(104%, 0, 0);
-    will-change: transform;
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     visibility: hidden;
     overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
 }
 .drawer.show { transform: translate3d(0, 0, 0); visibility: visible; }
-.drawer:before {
-    content: "";
-    position: absolute;
-    left: -1px; top: 0; bottom: 0;
-    width: 1px;
-    background: linear-gradient(transparent, var(--gold), transparent);
-    opacity: 0.65;
-}
 .d-top {
     display: flex;
     justify-content: space-between;
-    padding: 0 26px 16px;
+    padding: 0 24px 14px;
     font: 500 11px 'JetBrains Mono', monospace;
     letter-spacing: 3px;
     color: var(--muted);
 }
-.drawer nav { display: block; border-top: 1px solid rgba(167, 139, 255, 0.12); }
+.drawer nav { display: block; border-top: 1px solid rgba(167, 139, 255, 0.14); }
 .drawer nav button.menu-link {
     position: relative;
     width: 100%;
@@ -219,81 +213,45 @@ button, input { font: inherit; color: inherit; }
     display: grid;
     grid-template-columns: 36px 1fr auto;
     align-items: center;
-    padding: 16px 26px;
-    border-bottom: 1px solid rgba(167, 139, 255, 0.12);
-    font-size: 20px;
-    opacity: 0;
-    transform: translateX(22px);
-    transition: opacity 0.32s calc(0.04s * var(--i)), transform 0.32s calc(0.04s * var(--i)), background-color 0.2s, padding-left 0.2s;
-    -webkit-tap-highlight-color: transparent;
+    padding: 15px 24px;
+    border-bottom: 1px solid rgba(167, 139, 255, 0.14);
+    font-size: 19px;
+    transition: background-color 0.2s, padding-left 0.2s;
 }
-.drawer.show nav button.menu-link { opacity: 1; transform: translateX(0); }
 .drawer nav button.menu-link em {
     font: 500 11px 'JetBrains Mono', monospace;
-    color: var(--gold);
+    color: var(--purple);
     font-style: normal;
-    letter-spacing: 1px;
 }
-.drawer nav button.menu-link b {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-}
-.drawer nav button.menu-link span { color: var(--muted); transition: transform 0.2s, color 0.2s; }
+.drawer nav button.menu-link b { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+.drawer nav button.menu-link span { color: var(--muted); }
 .drawer nav button.menu-link:hover,
 .drawer nav button.menu-link.active {
-    background: rgba(167, 139, 255, 0.09);
-    padding-left: 30px;
+    background: rgba(159, 92, 255, 0.14);
+    padding-left: 28px;
 }
-.drawer nav button.menu-link:hover b,
-.drawer nav button.menu-link.active b { color: var(--gold2); }
-.drawer nav button.menu-link:hover span,
-.drawer nav button.menu-link.active span { transform: translateX(5px); color: var(--gold); }
 .drawer nav button.menu-link.active:before {
     content: "";
     position: absolute;
     left: 0; top: 0; bottom: 0;
     width: 3px;
-    background: linear-gradient(180deg, var(--gold2), var(--gold));
+    background: linear-gradient(180deg, var(--purple2), var(--purple));
 }
-.d-cta { padding: 20px 26px 0; }
+.d-cta { padding: 20px 24px 0; }
 .d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
-.d-soc {
-    display: flex;
-    gap: 10px;
-    padding: 16px 26px 0;
-    flex-wrap: wrap;
-}
-.d-soc a {
-    width: 44px; height: 44px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    color: var(--gold2);
-    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
-}
-.d-soc a:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(167, 139, 255, 0.1); }
-.d-soc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .d-foot {
     margin-top: auto;
-    padding: 20px 26px 0;
+    padding: 20px 24px 0;
     font: 400 10px 'JetBrains Mono', monospace;
     letter-spacing: 2px;
     color: var(--muted);
 }
 
-/* ========= HALAMAN TERPISAH + ANIMASI MASUK ========= */
+/* ========= VIEW PAGES ========= */
 @keyframes pageEnter {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 18px, 0) scale(0.99);
-    }
-    100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
+    0% { opacity: 0; transform: translate3d(0, 16px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-
 .view-page {
     display: none;
     position: relative;
@@ -301,299 +259,271 @@ button, input { font: inherit; color: inherit; }
     background: transparent;
     width: 100%;
     height: 100dvh;
-    max-width: 1180px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: calc(96px + env(safe-area-inset-top)) clamp(18px, 5vw, 48px) calc(82px + env(safe-area-inset-bottom));
+    padding: calc(92px + env(safe-area-inset-top)) clamp(16px, 4vw, 44px) calc(82px + env(safe-area-inset-bottom));
     overflow-y: auto;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
 .view-page.active {
     display: flex;
     flex-direction: column;
-    animation: pageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
 .view-page#view-home {
     justify-content: center;
     overflow: hidden;
 }
 
-.hero-content { max-width: 660px; position: relative; z-index: 2; }
 .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     border: 1px solid var(--line);
-    border-radius: 100px;
-    padding: 8px 14px;
-    color: #e6def8;
-    font-size: 12px;
+    border-radius: 999px;
+    padding: 7px 14px;
+    color: var(--purple2);
+    font-size: 11.5px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    background: var(--glass);
+    background: rgba(24, 10, 54, 0.65);
     backdrop-filter: blur(8px);
 }
 .dot {
     width: 7px; height: 7px;
-    background: var(--gold);
+    background: var(--purple);
     border-radius: 50%;
-    box-shadow: 0 0 12px var(--gold);
+    box-shadow: 0 0 12px var(--purple);
 }
 .logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(56px, 13vw, 138px);
+    font-size: clamp(54px, 12.5vw, 132px);
     line-height: 0.92;
-    letter-spacing: -0.06em;
-    margin: 24px 0 20px;
-    font-weight: 600;
+    letter-spacing: -0.05em;
+    margin: 22px 0 18px;
+    font-weight: 700;
 }
 .logo span {
-    background: linear-gradient(100deg, #fff 5%, #d4b4ff 45%, #8b42ff 80%);
+    background: linear-gradient(100deg, #fff 10%, #dcbfff 50%, #964cff 85%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 25px rgba(139, 66, 255, 0.5));
+    filter: drop-shadow(0 0 24px rgba(150, 76, 255, 0.5));
 }
 .hero-content p {
     max-width: 560px;
-    font-size: clamp(15px, 2vw, 18.5px);
-    line-height: 1.8;
-    color: #e4dff2;
-    margin: 0 0 28px;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.75;
+    color: #e6e0f5;
+    margin: 0 0 26px;
 }
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-.page-head { margin-bottom: 24px; padding-top: 6px; }
+.page-head { margin-bottom: 20px; }
 .kicker {
     font-family: 'JetBrains Mono', monospace;
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 3px;
+    color: var(--purple);
+    font-size: 11.5px;
+    letter-spacing: 2.8px;
     text-transform: uppercase;
 }
 .page-head h2 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 6vw, 54px);
+    font-size: clamp(30px, 5.5vw, 50px);
     letter-spacing: -0.04em;
-    margin: 8px 0 0;
+    margin: 6px 0 0;
 }
 .page-head p {
     max-width: 580px;
     color: var(--muted);
-    line-height: 1.7;
-    margin: 12px 0 0;
+    line-height: 1.65;
+    margin: 10px 0 0;
 }
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    padding: 13px 18px;
-    border-radius: 14px;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 13px;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 13px;
     border: 1px solid var(--line);
-    background: var(--glass);
+    background: rgba(28, 12, 62, 0.65);
     backdrop-filter: blur(8px);
     cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
-.btn:hover { transform: translateY(-3px); border-color: var(--gold); }
-.btn:active { transform: scale(0.95); }
+.btn:hover { transform: translateY(-2px); border-color: var(--purple); }
+.btn:active { transform: scale(0.96); }
 .btn.primary {
-    background: linear-gradient(120deg, var(--gold2), var(--gold));
-    color: #0d0818;
+    background: linear-gradient(125deg, #f3eaff, #9f5cff);
+    color: #0d061b;
     border: 0;
-    box-shadow: 0 10px 30px rgba(167, 139, 255, 0.25);
+    box-shadow: 0 10px 28px rgba(159, 92, 255, 0.35);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
 }
-.btn.primary:hover {
-    box-shadow: 0 14px 36px rgba(143, 65, 255, 0.55);
-    filter: brightness(1.08);
-}
+.btn.primary:hover { box-shadow: 0 14px 34px rgba(159, 92, 255, 0.58); filter: brightness(1.05); }
 .btn.ghost {
-    background: rgba(12, 6, 26, 0.45);
-    border: 1px solid rgba(167, 139, 255, 0.34);
-    color: #e6deff;
+    background: rgba(13, 6, 28, 0.62);
+    border: 1px solid rgba(177, 116, 255, 0.38);
+    color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
 }
-.btn.ghost:hover {
-    background: rgba(167, 139, 255, 0.14);
-    border-color: rgba(167, 139, 255, 0.8);
-}
+.btn.ghost:hover { background: rgba(159, 92, 255, 0.16); border-color: var(--purple); }
 
-/* ========= AUTH (LOGIN & REGISTER) ========= */
-.auth-wrap {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 18px;
-    max-width: 880px;
-}
-.auth-card {
+/* ========= AUTH TABS & CARD ========= */
+.auth-panel {
+    max-width: 560px;
     padding: 24px;
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    background: rgba(16, 8, 34, 0.68);
-    backdrop-filter: blur(12px);
-    display: flex;
+    border-radius: 24px;
+    border: 1px solid rgba(196, 154, 255, 0.38);
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
+}
+.auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 5px;
+    border-radius: 15px;
+    background: rgba(7, 3, 16, 0.72);
+    border: 1px solid rgba(177, 116, 255, 0.2);
+}
+.auth-tab {
+    padding: 10px 8px;
+    border-radius: 11px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.auth-tab.active {
+    background: linear-gradient(125deg, rgba(239, 230, 255, 0.95), rgba(159, 92, 255, 0.9));
+    color: #0d061b;
+}
+.auth-form {
+    display: none;
     flex-direction: column;
     gap: 14px;
 }
-.auth-card h3 {
-    margin: 0;
+.auth-form.active { display: flex; }
+.auth-form h3 {
+    margin: 0 0 2px;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 22px;
 }
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
+.field { display: flex; flex-direction: column; gap: 6px; }
 .field label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    letter-spacing: 1.5px;
-    color: var(--gold2);
+    letter-spacing: 1.3px;
+    color: var(--purple2);
 }
 .field input {
     width: 100%;
     padding: 12px 14px;
     border-radius: 12px;
-    border: 1px solid var(--line);
-    background: rgba(7, 3, 18, 0.78);
+    border: 1px solid rgba(177, 116, 255, 0.3);
+    background: rgba(6, 2, 15, 0.85);
     color: var(--text);
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 .field input:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(168, 108, 255, 0.18);
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(159, 92, 255, 0.22);
 }
+.otp-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.otp-row input { flex: 1; }
+.otp-row .btn { padding: 12px 14px; white-space: nowrap; }
+
 .auth-msg {
     min-height: 20px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-    color: var(--gold2);
+    line-height: 1.5;
+    color: var(--purple2);
 }
 .session-box {
-    max-width: 880px;
-    margin-bottom: 18px;
-    padding: 18px 22px;
+    max-width: 560px;
+    margin-bottom: 16px;
+    padding: 16px 20px;
     border-radius: 18px;
-    border: 1px solid var(--line);
-    background: rgba(34, 14, 72, 0.58);
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(196, 154, 255, 0.4);
+    background: rgba(33, 14, 72, 0.72);
+    backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
 }
-.session-box b { color: var(--gold2); font-family: 'Space Grotesk', sans-serif; font-size: 17px; }
-.session-box small { display: block; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; margin-top: 4px; }
+.session-box b { color: var(--purple2); font-family: 'Space Grotesk', sans-serif; font-size: 17px; }
+.session-box small { display: block; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 3px; }
 .session-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* ========= CARDS ========= */
+/* ========= GRID & CARDS ========= */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
     gap: 16px;
 }
 .card {
-    padding: 24px;
-    border: 1px solid rgba(205, 180, 255, 0.24);
-    border-radius: 22px;
-    background: rgba(16, 8, 34, 0.58);
-    backdrop-filter: blur(10px);
+    padding: 22px;
+    border: 1px solid rgba(196, 154, 255, 0.28);
+    border-radius: 20px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s, box-shadow 0.24s;
+    gap: 12px;
+    transition: transform 0.22s, border-color 0.22s;
 }
-.card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(167, 139, 255, 0.65);
-    box-shadow: 0 18px 38px rgba(100, 50, 200, 0.22);
-}
-.card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin: 0; }
-.card p { color: var(--muted); line-height: 1.65; margin: 0; font-size: 14.5px; }
+.card:hover { transform: translateY(-4px); border-color: var(--purple); }
+.card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .status {
     align-self: flex-start;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 5px 10px;
-    border-radius: 100px;
-    border: 1px solid var(--line);
-    color: var(--gold2);
     font-family: 'JetBrains Mono', monospace;
-}
-.status:before {
-    content: "";
-    display: inline-block;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    margin-right: 7px;
-    background: var(--gold);
-    box-shadow: 0 0 8px var(--gold);
-}
-.card .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-.card .btn { padding: 10px 14px; font-size: 13px; border-radius: 12px; flex: 1; }
-
-.social-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px;
-}
-.social-card {
-    min-height: 150px;
-    padding: 22px;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
     border: 1px solid var(--line);
-    border-radius: 20px;
-    background: rgba(16, 8, 34, 0.58);
-    backdrop-filter: blur(10px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s;
+    color: var(--purple2);
 }
-.social-card:hover { transform: translateY(-5px); border-color: rgba(167, 139, 255, 0.65); }
-.social-icon {
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    border-radius: 13px;
-    background: rgba(167, 139, 255, 0.15);
-    color: var(--gold2);
-}
-.social-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.social-card strong { font-family: 'Space Grotesk', sans-serif; font-size: 20px; display: block; }
-.social-card small { color: var(--muted); }
+.card .row { display: flex; gap: 8px; margin-top: auto; }
+.card .row .btn { flex: 1; padding: 10px 12px; }
 
 .about-card, .contact-box {
-    padding: clamp(24px, 5vw, 44px);
+    padding: 24px;
+    border-radius: 22px;
     border: 1px solid var(--line);
-    border-radius: 26px;
-    background: rgba(16, 8, 34, 0.58);
-    backdrop-filter: blur(10px);
+    background: var(--panel);
+    backdrop-filter: blur(12px);
 }
-.about-card p, .contact-box p { color: var(--muted); line-height: 1.75; margin: 10px 0 0; }
+.about-card p, .contact-box p { color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
 
+/* ========= FOOTER & MUSIC BUTTON ========= */
 .footer {
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 10;
-    max-width: 1180px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 14px clamp(18px, 5vw, 48px) calc(16px + env(safe-area-inset-bottom));
+    padding: 12px clamp(16px, 4vw, 44px) calc(14px + env(safe-area-inset-bottom));
     color: var(--muted);
     font-size: 12px;
     display: flex;
@@ -601,98 +531,89 @@ button, input { font: inherit; color: inherit; }
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    border-top: 1px solid rgba(177, 116, 255, 0.16);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.12), rgba(5, 2, 13, 0.82));
+    border-top: 1px solid rgba(177, 116, 255, 0.18);
+    background: linear-gradient(180deg, rgba(5, 2, 13, 0.2), rgba(5, 2, 13, 0.88));
 }
-.footer b { color: var(--gold2); letter-spacing: 2px; }
-.footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
+.footer b { color: var(--purple2); letter-spacing: 1.5px; }
+.footer a { color: var(--purple2); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ========= MUSIC BUTTON (DISEMBUNYIKAN) ========= */
-.musicbtn { display: none !important; }
+.musicbtn {
+    position: fixed;
+    right: clamp(16px, 4vw, 36px);
+    bottom: calc(54px + env(safe-area-inset-bottom));
+    z-index: 25;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 178, 255, 0.45);
+    background: linear-gradient(145deg, rgba(56, 20, 108, 0.88), rgba(14, 6, 30, 0.92));
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(159, 92, 255, 0.35);
+    color: var(--purple2);
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.musicbtn:hover { transform: translateY(-2px); border-color: #fff; }
+.musicbtn.playing { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 24px rgba(159, 92, 255, 0.72); }
 
 @media (max-width: 760px) {
-    .bgvid {
-        width: 100vw;
-        height: 100vh;
-        object-fit: cover;
-        object-position: 50% 42%;
-        transform: none;
-        filter: brightness(0.92) contrast(1.08);
-    }
-    .bgshade {
-        background: linear-gradient(180deg,
-            rgba(5, 2, 13, 0.22) 0%,
-            rgba(5, 2, 13, 0.28) 48%,
-            rgba(5, 2, 13, 0.78) 80%,
-            rgba(5, 2, 13, 0.94) 100%
-        );
-    }
     .user-chip { padding: 8px 10px; font-size: 10.5px; }
+    .auth-panel { padding: 18px; border-radius: 20px; }
+    .otp-row { flex-direction: column; align-items: stretch; }
 }
 </style>
 </head>
 <body>
 
-<!-- ================= VIDEO BACKGROUND (.MP4) ================= -->
 <video id="bgv" class="bgvid" src="https://pixabay.com/videos/download/video-393545_source.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div class="bgshade" aria-hidden="true"></div>
 
-<!-- ================= AUDIO ================= -->
-<audio id="hanxAudio" autoplay loop preload="auto" src="deploy/assets/music.mp3"></audio>
+<audio id="hanxAudio" loop preload="auto" src="deploy/assets/music.mp3"></audio>
 
-<!-- ================= NAVBAR ================= -->
 <header class="topbar" id="topbar">
     <a href="#home" data-view="home" class="brand">
-        <div class="hx">HX</div>
+        <div class="hx-logo">
+            <img id="brandImg" src="https://tr.rbxcdn.com/180DAY-122823093583910/150/150/Image/Png/noFilter" alt="HANX HUB Logo" onerror="this.style.display='none'" />
+            <span>HX</span>
+        </div>
         <div class="bt">
             <b>HANX HUB</b>
             <small>ROBLOX SCRIPT HUB</small>
         </div>
     </a>
     <div class="top-right">
-        <button type="button" class="user-chip" id="navAuthBtn" data-view="account">Login / Register</button>
+        <button type="button" class="user-chip" id="navAuthBtn" data-view="account">Login / Buat Akun</button>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">
             <i></i><i></i><i></i>
         </button>
     </div>
 </header>
 
-<!-- ================= OVERLAY ================= -->
 <div class="overlay" id="overlay"></div>
 
-<!-- ================= DRAWER MENU ================= -->
 <aside class="drawer" id="drawer">
     <div class="d-top">
         <span>MENU</span>
-        <span>01 / 07</span>
+        <span>01 / 06</span>
     </div>
     <nav>
-        <button type="button" class="menu-link active" data-view="home" style="--i:1"><em>01</em><b>Home</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="account" style="--i:2"><em>02</em><b>Login / Register</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="projects" style="--i:3"><em>03</em><b>Projects</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="buy" style="--i:4"><em>04</em><b>Buy Key</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="social" style="--i:5"><em>05</em><b>Social Media</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="about" style="--i:6"><em>06</em><b>About</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="contact" style="--i:7"><em>07</em><b>Contact</b><span>→</span></button>
+        <button type="button" class="menu-link active" data-view="home"><em>01</em><b>Home</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="account"><em>02</em><b>Login / Buat Akun</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="projects"><em>03</em><b>Projects</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="buy"><em>04</em><b>Buy Key</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="about"><em>05</em><b>About</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="contact"><em>06</em><b>Contact</b><span>→</span></button>
     </nav>
     <div class="d-cta">
-        <button type="button" class="btn primary" data-view="account">LOGIN / REGISTER</button>
-    </div>
-    <div class="d-soc">
-        <a href="#" title="YouTube">
-            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.16 1 12 1 12s0 3.84.46 5.58a2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.84 23 12 23 12s0-3.84-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg>
-        </a>
-        <a href="#" title="Discord">
-            <svg viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05a19.74 19.74 0 0 0-4.93 1.52A20.26 20.26 0 0 0 .1 19.06a19.9 19.9 0 0 0 6.07 3.06 14.42 14.42 0 0 0 1.3-2.11 12.88 12.88 0 0 1-2.05-.99c.17-.12.34-.25.5-.38a14.12 14.12 0 0 0 12.16 0c.17.13.33.26.5.38a12.86 12.86 0 0 1-2.05.99 14.1 14.1 0 0 0 1.3 2.11 19.84 19.84 0 0 0 6.07-3.06 20.18 20.18 0 0 0-2.88-14.69z"/></svg>
-        </a>
-        <a href="#" title="TikTok">
-            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.66a8.16 8.16 0 0 0 4.77 1.52V6.69z"/></svg>
-        </a>
+        <button type="button" class="btn primary" data-view="account">LOGIN / BUAT AKUN</button>
     </div>
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
 
-<!-- 1. HOME (TERKUNCI TANPA SCROLL) -->
+<!-- 1. HOME -->
 <section class="view-page active" id="view-home">
     <div class="hero-content">
         <div class="eyebrow">
@@ -700,21 +621,21 @@ button, input { font: inherit; color: inherit; }
             <span>PREMIUM SCRIPT HUB</span>
         </div>
         <h1 class="logo">HANX <span>HUB.</span></h1>
-        <p>Welcome to my corner of the internet. Tempat buat kenalan, berbagi script premium, dan terhubung dengan orang-orang yang punya energi positif.</p>
+        <p>Buat akun terverifikasi email atau nomor HP, kelola key HANX HUB di Supabase, dan salin loadstring untuk mobile maupun PC.</p>
         <div class="actions">
-            <button type="button" class="btn primary" data-view="account">Login / Register →</button>
-            <button type="button" class="btn ghost" data-view="projects">Daftar Script HANX HUB</button>
+            <button type="button" class="btn primary" data-view="account">Login / Buat Akun →</button>
+            <button type="button" class="btn ghost" data-view="projects">Daftar Script</button>
             <button type="button" class="btn ghost" id="copyBtn">📋 Salin Loadstring</button>
         </div>
     </div>
 </section>
 
-<!-- 2. LOGIN & REGISTER (SUPABASE) -->
+<!-- 2. LOGIN, BUAT AKUN & LUPA SANDI -->
 <section class="view-page" id="view-account">
     <div class="page-head">
-        <span class="kicker">Supabase Auth</span>
-        <h2>Login & Register</h2>
-        <p>Buat akun baru atau masuk untuk mengecek tier serta key HANX HUB yang tersimpan di Supabase.</p>
+        <span class="kicker">HANX HUB ACCOUNT</span>
+        <h2>Akun & Verifikasi</h2>
+        <p>Masuk, buat akun baru dengan verifikasi email/nomor HP, atau reset sandi yang lupa.</p>
     </div>
 
     <div class="session-box" id="sessionBox" style="display:none;">
@@ -728,54 +649,97 @@ button, input { font: inherit; color: inherit; }
         </div>
     </div>
 
-    <div class="auth-wrap">
-        <form class="auth-card" id="loginForm">
-            <span class="kicker">Member</span>
-            <h3>Login Akun</h3>
+    <div class="auth-panel">
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
+            <button type="button" class="auth-tab" data-auth-tab="register">Buat Akun</button>
+            <button type="button" class="auth-tab" data-auth-tab="forgot">Lupa Sandi</button>
+        </div>
+
+        <!-- TAB LOGIN -->
+        <form class="auth-form active" id="loginForm">
+            <h3>Masuk ke HANX HUB</h3>
             <div class="field">
                 <label for="loginUser">USERNAME</label>
                 <input type="text" id="loginUser" placeholder="contoh: hanx_user" required autocomplete="username" />
             </div>
             <div class="field">
-                <label for="loginPass">PASSWORD</label>
+                <label for="loginPass">SANDI</label>
                 <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" />
             </div>
-            <button type="submit" class="btn primary" id="loginSubmit">Masuk ke HANX HUB</button>
+            <button type="submit" class="btn primary">Login Sekarang</button>
             <div class="auth-msg" id="loginMsg"></div>
         </form>
 
-        <form class="auth-card" id="registerForm">
-            <span class="kicker">New User</span>
-            <h3>Register Akun</h3>
+        <!-- TAB BUAT AKUN (WAJIB VERIF EMAIL / NOMOR HP) -->
+        <form class="auth-form" id="registerForm">
+            <h3>Buat Akun Baru</h3>
             <div class="field">
-                <label for="regUser">USERNAME BARU</label>
+                <label for="regUser">USERNAME</label>
                 <input type="text" id="regUser" placeholder="3-24 huruf kecil / angka / _" required autocomplete="username" />
             </div>
             <div class="field">
-                <label for="regPass">PASSWORD BARU</label>
+                <label for="regContact">EMAIL ATAU NOMOR HP (WAJIB)</label>
+                <div class="otp-row">
+                    <input type="text" id="regContact" placeholder="nama@email.com atau 08xxxxxxxxxx" required />
+                    <button type="button" class="btn ghost" id="sendRegOtpBtn">Kirim Kode</button>
+                </div>
+            </div>
+            <div class="field">
+                <label for="regOtp">KODE VERIFIKASI (6 DIGIT)</label>
+                <input type="text" id="regOtp" maxlength="6" placeholder="Masukkan kode verifikasi" required />
+            </div>
+            <div class="field">
+                <label for="regPass">SANDI BARU</label>
                 <input type="password" id="regPass" placeholder="minimal 4 karakter" required autocomplete="new-password" />
             </div>
-            <button type="submit" class="btn ghost" id="registerSubmit">Daftar Akun Baru</button>
+            <button type="submit" class="btn primary">Verifikasi & Buat Akun</button>
             <div class="auth-msg" id="regMsg"></div>
+        </form>
+
+        <!-- TAB LUPA SANDI (WAJIB VERIF EMAIL / NOMOR HP) -->
+        <form class="auth-form" id="forgotForm">
+            <h3>Lupa Sandi</h3>
+            <div class="field">
+                <label for="forgotUser">USERNAME</label>
+                <input type="text" id="forgotUser" placeholder="username akun kamu" required />
+            </div>
+            <div class="field">
+                <label for="forgotContact">EMAIL ATAU NOMOR HP TERDAFTAR (WAJIB)</label>
+                <div class="otp-row">
+                    <input type="text" id="forgotContact" placeholder="nama@email.com atau 08xxxxxxxxxx" required />
+                    <button type="button" class="btn ghost" id="sendForgotOtpBtn">Kirim Kode</button>
+                </div>
+            </div>
+            <div class="field">
+                <label for="forgotOtp">KODE VERIFIKASI (6 DIGIT)</label>
+                <input type="text" id="forgotOtp" maxlength="6" placeholder="Masukkan kode verifikasi" required />
+            </div>
+            <div class="field">
+                <label for="newPass">SANDI BARU</label>
+                <input type="password" id="newPass" placeholder="minimal 4 karakter" required />
+            </div>
+            <button type="submit" class="btn primary">Verifikasi & Ganti Sandi</button>
+            <div class="auth-msg" id="forgotMsg"></div>
         </form>
     </div>
 </section>
 
-<!-- 3. PROJECTS SAJA -->
+<!-- 3. PROJECTS -->
 <section class="view-page" id="view-projects">
     <div class="page-head">
         <span class="kicker">Projects</span>
         <h2>Scripts & Tools</h2>
-        <p>Kumpulan script premium yang sudah teruji dan aman digunakan.</p>
+        <p>Kumpulan script HANX HUB untuk mobile dan PC.</p>
     </div>
     <div class="grid">
         <div class="card">
             <span class="status">ACTIVE</span>
             <h3>HANX Hub V5</h3>
-            <p>Script hub premium dengan UI dark purple dan optimasi untuk mobile & PC.</p>
+            <p>Script hub utama dengan UI dark purple dan optimasi mobile & PC.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()'>Copy</button>
-                <button type="button" class="btn primary" data-view="buy">Detail</button>
+                <button type="button" class="btn primary" data-view="buy">Key</button>
             </div>
         </div>
         <div class="card">
@@ -784,7 +748,7 @@ button, input { font: inherit; color: inherit; }
             <p>Auto parry responsif dengan dukungan gameplay dan deteksi serangan akurat.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()'>Copy</button>
-                <button type="button" class="btn primary" data-view="buy">Detail</button>
+                <button type="button" class="btn primary" data-view="buy">Key</button>
             </div>
         </div>
         <div class="card">
@@ -793,32 +757,32 @@ button, input { font: inherit; color: inherit; }
             <p>Skillcheck otomatis dengan mode instant, normal, dan perfect.</p>
             <div class="row">
                 <button type="button" class="btn ghost copy-script" data-script='loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'>Copy</button>
-                <button type="button" class="btn primary" data-view="buy">Detail</button>
+                <button type="button" class="btn primary" data-view="buy">Key</button>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 4. BUY KEY SAJA -->
+<!-- 4. BUY KEY -->
 <section class="view-page" id="view-buy">
     <div class="page-head">
         <span class="kicker">Pricing</span>
         <h2>Buy VIP Key</h2>
-        <p>Upgrade ke VIP dan dapatkan akses ke semua fitur premium HANX HUB.</p>
+        <p>Pilih tier akses untuk akun HANX HUB kamu.</p>
     </div>
     <div class="grid">
         <div class="card">
             <span class="status">FREE</span>
             <h3>Free Tier</h3>
-            <p>Akses fitur dasar dan visual ringan untuk mencoba performa skrip.</p>
+            <p>Otomatis didapat setelah verifikasi email atau nomor HP saat buat akun.</p>
             <div class="row">
-                <button type="button" class="btn primary" data-view="projects">Gunakan Sekarang</button>
+                <button type="button" class="btn primary" data-view="account">Cek Key</button>
             </div>
         </div>
         <div class="card">
             <span class="status">VIP</span>
             <h3>VIP 30 Hari</h3>
-            <p>Semua fitur Free + modul VIP, otomatisasi lanjutan, dan prioritas support.</p>
+            <p>Akses penuh modul VIP, otomatisasi lanjutan, dan prioritas update.</p>
             <div class="row">
                 <button type="button" class="btn primary" data-view="contact">Beli Rp 30.000</button>
             </div>
@@ -826,7 +790,7 @@ button, input { font: inherit; color: inherit; }
         <div class="card">
             <span class="status">VIP+</span>
             <h3>VIP Lifetime</h3>
-            <p>Akses semua fitur VIP selamanya + update terbaru tanpa batas waktu.</p>
+            <p>Akses VIP permanen tanpa batas waktu beserta update fitur terbaru.</p>
             <div class="row">
                 <button type="button" class="btn primary" data-view="contact">Beli Rp 150.000</button>
             </div>
@@ -834,71 +798,33 @@ button, input { font: inherit; color: inherit; }
     </div>
 </section>
 
-<!-- 5. SOCIAL MEDIA SAJA -->
-<section class="view-page" id="view-social">
-    <div class="page-head">
-        <span class="kicker">Social</span>
-        <h2>Connect With Us</h2>
-        <p>Gabung komunitas dan ikuti update terbaru dari HANX HUB.</p>
-    </div>
-    <div class="social-grid">
-        <a href="#" class="social-card">
-            <div class="social-icon">
-                <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.16 1 12 1 12s0 3.84.46 5.58a2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.84 23 12 23 12s0-3.84-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg>
-            </div>
-            <div>
-                <strong>YouTube</strong>
-                <small>Showcase & Update Script</small>
-            </div>
-        </a>
-        <a href="#" class="social-card">
-            <div class="social-icon">
-                <svg viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05a19.74 19.74 0 0 0-4.93 1.52A20.26 20.26 0 0 0 .1 19.06a19.9 19.9 0 0 0 6.07 3.06 14.42 14.42 0 0 0 1.3-2.11 12.88 12.88 0 0 1-2.05-.99c.17-.12.34-.25.5-.38a14.12 14.12 0 0 0 12.16 0c.17.13.33.26.5.38a12.86 12.86 0 0 1-2.05.99 14.1 14.1 0 0 0 1.3 2.11 19.84 19.84 0 0 0 6.07-3.06 20.18 20.18 0 0 0-2.88-14.69z"/></svg>
-            </div>
-            <div>
-                <strong>Discord</strong>
-                <small>Komunitas & Support</small>
-            </div>
-        </a>
-        <a href="#" class="social-card">
-            <div class="social-icon">
-                <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.66a8.16 8.16 0 0 0 4.77 1.52V6.69z"/></svg>
-            </div>
-            <div>
-                <strong>TikTok</strong>
-                <small>Clips & Info Terbaru</small>
-            </div>
-        </a>
-    </div>
-</section>
-
-<!-- 6. ABOUT SAJA -->
+<!-- 5. ABOUT -->
 <section class="view-page" id="view-about">
     <div class="page-head">
         <span class="kicker">About</span>
         <h2>Tentang HANX HUB</h2>
-        <p>Dikembangkan dengan fokus pada performa mobile, antarmuka dark purple, dan update berkala.</p>
+        <p>Dirancang dengan antarmuka dark purple, manajemen key berbasis Supabase, dan performa ringan.</p>
     </div>
     <div class="about-card">
-        <p>HANX HUB dirancang agar pengguna bisa menjalankan skrip dengan ringan, rapi, dan konsisten baik di perangkat mobile maupun desktop.</p>
+        <p>Setiap akun yang mendaftar wajib memverifikasi email atau nomor HP agar status akun dan key tetap terkelola dengan rapi.</p>
     </div>
 </section>
 
-<!-- 7. CONTACT SAJA -->
+<!-- 6. CONTACT -->
 <section class="view-page" id="view-contact">
     <div class="page-head">
         <span class="kicker">Contact</span>
-        <h2>Butuh Bantuan atau Key VIP?</h2>
-        <p>Hubungi saluran resmi komunitas HANX HUB untuk pembelian key, laporan bug, atau saran fitur.</p>
+        <h2>Bantuan & Aktivasi VIP</h2>
+        <p>Hubungi admin HANX HUB untuk aktivasi paket VIP atau bantuan akun.</p>
     </div>
     <div class="contact-box">
         <div>
             <span class="kicker">Support</span>
-            <h2>Aktifkan Key & Konsultasi</h2>
-            <p>Pilih paket key yang sesuai atau buka kanal sosial resmi untuk koordinasi langsung.</p>
+            <h2>Aktivasi Key VIP</h2>
+            <p>Sertakan username akun HANX HUB kamu saat melakukan konfirmasi paket VIP.</p>
         </div>
         <div class="actions">
-            <button type="button" class="btn primary" data-view="buy">Lihat Paket Key →</button>
+            <button type="button" class="btn primary" data-view="account">Buka Akun</button>
         </div>
     </div>
 </section>
@@ -910,11 +836,9 @@ button, input { font: inherit; color: inherit; }
     </div>
 </footer>
 
-<!-- ================= MUSIC BUTTON (DISEMBUNYIKAN) ================= -->
-<button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio" hidden>♪</button>
+<button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio">♪</button>
 
 <script>
-// ========= KONFIGURASI SUPABASE =========
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
 const SESSION_KEY = 'hanx_supabase_session';
@@ -925,16 +849,13 @@ const overlay = document.getElementById('overlay');
 const copyBtn = document.getElementById('copyBtn');
 const bgv = document.getElementById('bgv');
 const audio = document.getElementById('hanxAudio');
+const musicBtn = document.getElementById('musicBtn');
 const navAuthBtn = document.getElementById('navAuthBtn');
 const sessionBox = document.getElementById('sessionBox');
 const sessionUser = document.getElementById('sessionUser');
 const sessionMeta = document.getElementById('sessionMeta');
 const copyKeyBtn = document.getElementById('copyKeyBtn');
 const logoutBtn = document.getElementById('logoutBtn');
-const loginForm = document.getElementById('loginForm');
-const registerForm = document.getElementById('registerForm');
-const loginMsg = document.getElementById('loginMsg');
-const regMsg = document.getElementById('regMsg');
 const views = Array.from(document.querySelectorAll('.view-page'));
 const menuLinks = Array.from(document.querySelectorAll('.drawer nav .menu-link'));
 
@@ -992,39 +913,85 @@ copyBtn?.addEventListener('click', () => {
 
 document.querySelectorAll('.copy-script').forEach(btn => {
     btn.addEventListener('click', () => {
-        const raw = btn.getAttribute('data-script') || '';
-        copyText(raw, btn, 'Copy');
+        copyText(btn.getAttribute('data-script') || '', btn, 'Copy');
     });
 });
 
-// Auto-play video & audio saat pertama kali dibuka atau disentuh/digeser (responsif di HP)
+// ========= AUDIO & VIDEO =========
+let userMutedMusic = false;
+function syncMusicUi() {
+    if (!musicBtn || !audio) return;
+    const playing = !audio.paused;
+    musicBtn.classList.toggle('playing', playing);
+    musicBtn.textContent = playing ? '♪' : '🔇';
+}
+
 const unlockEvents = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
 function detachUnlockEvents() {
     unlockEvents.forEach(evt => window.removeEventListener(evt, tryPlayMedia));
 }
+
 function tryPlayMedia() {
     if (bgv && bgv.paused) bgv.play().catch(() => {});
-    if (audio) {
-        if (!audio.paused) {
-            detachUnlockEvents();
-            return;
-        }
+    if (audio && !userMutedMusic && audio.paused) {
         audio.play().then(() => {
+            syncMusicUi();
             detachUnlockEvents();
         }).catch(() => {});
     }
 }
 
-window.addEventListener('DOMContentLoaded', tryPlayMedia);
-unlockEvents.forEach(evt => {
-    window.addEventListener(evt, tryPlayMedia, { passive: true });
+musicBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!audio) return;
+    if (audio.paused) {
+        userMutedMusic = false;
+        audio.play().then(syncMusicUi).catch(() => {});
+    } else {
+        userMutedMusic = true;
+        audio.pause();
+        syncMusicUi();
+    }
 });
 
-// ========= HASH PASSWORD & SUPABASE RPC =========
+audio?.addEventListener('play', syncMusicUi);
+audio?.addEventListener('pause', syncMusicUi);
+window.addEventListener('DOMContentLoaded', () => {
+    syncMusicUi();
+    tryPlayMedia();
+});
+unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
+
+// ========= AUTH TABS (LOGIN / BUAT AKUN / LUPA SANDI) =========
+const authTabs = Array.from(document.querySelectorAll('.auth-tab'));
+const authForms = {
+    login: document.getElementById('loginForm'),
+    register: document.getElementById('registerForm'),
+    forgot: document.getElementById('forgotForm')
+};
+
+function switchAuthTab(tabName) {
+    authTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-auth-tab') === tabName));
+    Object.entries(authForms).forEach(([key, form]) => {
+        form?.classList.toggle('active', key === tabName);
+    });
+}
+
+authTabs.forEach(tab => {
+    tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
+});
+
 async function sha256Hex(input) {
     const data = new TextEncoder().encode(input);
     const buf = await crypto.subtle.digest('SHA-256', data);
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function isValidContact(val) {
+    const v = val.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const isPhone = /^\+?[0-9]{8,15}$/.test(v.replace(/[\s-]/g, ''));
+    return isEmail || isPhone;
 }
 
 async function sbRpc(fnName, payload) {
@@ -1037,9 +1004,7 @@ async function sbRpc(fnName, payload) {
         body: JSON.stringify(payload)
     });
     const data = await res.json();
-    if (!res.ok) {
-        throw new Error(data?.message || `HTTP ${res.status}`);
-    }
+    if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
     return data;
 }
 
@@ -1058,7 +1023,7 @@ function renderSession() {
             sessionMeta.textContent = `Tier: ${sess.tier || 'FREE'} | Key: ${sess.key_code || '-'}${exp}`;
         }
     } else {
-        if (navAuthBtn) navAuthBtn.textContent = 'Login / Register';
+        if (navAuthBtn) navAuthBtn.textContent = 'Login / Buat Akun';
         if (sessionBox) sessionBox.style.display = 'none';
     }
 }
@@ -1068,65 +1033,192 @@ copyKeyBtn?.addEventListener('click', () => {
     if (sess?.key_code) copyText(sess.key_code, copyKeyBtn, 'Salin Key');
 });
 
-registerForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
+// 1. BUAT AKUN + KIRIM KODE VERIFIKASI + VERIFIKASI
+const sendRegOtpBtn = document.getElementById('sendRegOtpBtn');
+const regMsg = document.getElementById('regMsg');
+let pendingReg = null;
+
+sendRegOtpBtn?.addEventListener('click', async () => {
     const username = document.getElementById('regUser').value.trim().toLowerCase();
+    const contact = document.getElementById('regContact').value.trim().toLowerCase();
     const password = document.getElementById('regPass').value;
-    if (username.length < 3 || password.length < 4) {
-        regMsg.textContent = 'Username min 3 huruf & password min 4 karakter.';
+
+    if (username.length < 3) {
+        regMsg.textContent = 'Isi username minimal 3 karakter dulu.';
         return;
     }
-    regMsg.textContent = 'Mendaftarkan ke Supabase...';
+    if (!isValidContact(contact)) {
+        regMsg.textContent = 'Wajib isi email valid atau nomor HP (8-15 digit).';
+        return;
+    }
+    if (password.length < 4) {
+        regMsg.textContent = 'Isi sandi minimal 4 karakter dulu.';
+        return;
+    }
+
+    regMsg.textContent = 'Mengirim kode verifikasi...';
     try {
         const password_hash = await sha256Hex(`${username}:${password}`);
-        const result = await sbRpc('hanx_register', {
+        const res = await sbRpc('hanx_register', {
             p_username: username,
+            p_contact: contact,
             p_password_hash: password_hash
         });
-        if (!result?.ok) {
-            regMsg.textContent = result?.error || 'Gagal register.';
+        if (!res?.ok) {
+            regMsg.textContent = res?.error || 'Gagal mengirim kode verifikasi.';
             return;
         }
-        localStorage.setItem(SESSION_KEY, JSON.stringify({
-            username: result.username,
-            tier: result.tier,
-            key_code: result.key_code,
-            expires_at: result.expires_at
-        }));
-        renderSession();
-        registerForm.reset();
-        regMsg.textContent = `✓ Register berhasil! Key kamu: ${result.key_code}`;
+        pendingReg = {
+            username: res.username,
+            contact: res.contact,
+            tier: res.tier,
+            key_code: res.key_code
+        };
+        document.getElementById('regOtp').value = res.otp_code || '';
+        regMsg.textContent = `Kode verifikasi dikirim ke ${res.contact}: ${res.otp_code} (otomatis terisi, klik Verifikasi & Buat Akun).`;
     } catch (err) {
-        regMsg.textContent = `Gagal register: ${err.message}`;
+        regMsg.textContent = `Error: ${err.message}`;
     }
 });
 
-loginForm?.addEventListener('submit', async (e) => {
+document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('regUser').value.trim().toLowerCase();
+    const contact = document.getElementById('regContact').value.trim().toLowerCase();
+    const otp = document.getElementById('regOtp').value.trim();
+
+    if (!isValidContact(contact)) {
+        regMsg.textContent = 'Wajib verifikasi email atau nomor HP yang valid.';
+        return;
+    }
+    if (!/^[0-9]{6}$/.test(otp)) {
+        regMsg.textContent = 'Masukkan 6 digit kode verifikasi terlebih dahulu.';
+        return;
+    }
+
+    regMsg.textContent = 'Memverifikasi kode...';
+    try {
+        const res = await sbRpc('hanx_verify_contact', {
+            p_username: pendingReg?.username || username,
+            p_contact: pendingReg?.contact || contact,
+            p_otp_code: otp
+        });
+        if (!res?.ok) {
+            regMsg.textContent = res?.error || 'Verifikasi gagal.';
+            return;
+        }
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+            username: res.username,
+            tier: res.tier,
+            key_code: res.key_code,
+            expires_at: res.expires_at
+        }));
+        renderSession();
+        pendingReg = null;
+        e.target.reset();
+        regMsg.textContent = `✓ Akun @${res.username} terverifikasi! Key: ${res.key_code}`;
+    } catch (err) {
+        regMsg.textContent = `Error: ${err.message}`;
+    }
+});
+
+// 2. LOGIN
+const loginMsg = document.getElementById('loginMsg');
+document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const username = document.getElementById('loginUser').value.trim().toLowerCase();
     const password = document.getElementById('loginPass').value;
     loginMsg.textContent = 'Memeriksa akun...';
     try {
         const password_hash = await sha256Hex(`${username}:${password}`);
-        const result = await sbRpc('hanx_login', {
+        const res = await sbRpc('hanx_login', {
             p_username: username,
             p_password_hash: password_hash
         });
-        if (!result?.ok) {
-            loginMsg.textContent = result?.error || 'Username atau password salah.';
+        if (!res?.ok) {
+            loginMsg.textContent = res?.error || 'Username atau sandi salah.';
             return;
         }
         localStorage.setItem(SESSION_KEY, JSON.stringify({
-            username: result.username,
-            tier: result.tier,
-            key_code: result.key_code,
-            expires_at: result.expires_at
+            username: res.username,
+            tier: res.tier,
+            key_code: res.key_code,
+            expires_at: res.expires_at
         }));
         renderSession();
-        loginForm.reset();
-        loginMsg.textContent = `✓ Selamat datang kembali, @${result.username}!`;
+        e.target.reset();
+        loginMsg.textContent = `✓ Berhasil login sebagai @${res.username}!`;
     } catch (err) {
-        loginMsg.textContent = `Gagal login: ${err.message}`;
+        loginMsg.textContent = `Error: ${err.message}`;
+    }
+});
+
+// 3. LUPA SANDI (WAJIB VERIFIKASI EMAIL / NOMOR HP)
+const sendForgotOtpBtn = document.getElementById('sendForgotOtpBtn');
+const forgotMsg = document.getElementById('forgotMsg');
+
+sendForgotOtpBtn?.addEventListener('click', async () => {
+    const username = document.getElementById('forgotUser').value.trim().toLowerCase();
+    const contact = document.getElementById('forgotContact').value.trim().toLowerCase();
+    if (!username || !isValidContact(contact)) {
+        forgotMsg.textContent = 'Isi username serta email atau nomor HP terdaftar yang valid.';
+        return;
+    }
+    forgotMsg.textContent = 'Mengirim kode reset sandi...';
+    try {
+        const res = await sbRpc('hanx_request_reset', {
+            p_username: username,
+            p_contact: contact
+        });
+        if (!res?.ok) {
+            forgotMsg.textContent = res?.error || 'Gagal mengirim kode reset.';
+            return;
+        }
+        document.getElementById('forgotOtp').value = res.otp_code || '';
+        forgotMsg.textContent = `Kode reset dikirim ke ${contact}: ${res.otp_code}`;
+    } catch (err) {
+        forgotMsg.textContent = `Error: ${err.message}`;
+    }
+});
+
+document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('forgotUser').value.trim().toLowerCase();
+    const contact = document.getElementById('forgotContact').value.trim().toLowerCase();
+    const otp = document.getElementById('forgotOtp').value.trim();
+    const newPassword = document.getElementById('newPass').value;
+
+    if (!isValidContact(contact)) {
+        forgotMsg.textContent = 'Wajib verifikasi email atau nomor HP yang valid.';
+        return;
+    }
+    if (!/^[0-9]{6}$/.test(otp)) {
+        forgotMsg.textContent = 'Masukkan 6 digit kode verifikasi.';
+        return;
+    }
+    if (newPassword.length < 4) {
+        forgotMsg.textContent = 'Sandi baru minimal 4 karakter.';
+        return;
+    }
+
+    forgotMsg.textContent = 'Mengganti sandi...';
+    try {
+        const new_password_hash = await sha256Hex(`${username}:${newPassword}`);
+        const res = await sbRpc('hanx_reset_password', {
+            p_username: username,
+            p_contact: contact,
+            p_otp_code: otp,
+            p_new_password_hash: new_password_hash
+        });
+        if (!res?.ok) {
+            forgotMsg.textContent = res?.error || 'Gagal ganti sandi.';
+            return;
+        }
+        e.target.reset();
+        forgotMsg.textContent = `✓ Sandi @${res.username} berhasil diperbarui! Silakan login.`;
+        switchAuthTab('login');
+    } catch (err) {
+        forgotMsg.textContent = `Error: ${err.message}`;
     }
 });
 
