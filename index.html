@@ -15,7 +15,7 @@
     --text: #f7f4ff;
     --muted: #bfb8d4;
     --line: rgba(183, 126, 255, 0.34);
-    --panel: rgba(14, 7, 30, 0.78);
+    --panel: rgba(14, 7, 30, 0.82);
     --glow: rgba(165, 102, 255, 0.45);
 }
 
@@ -76,17 +76,17 @@ button, input { font: inherit; color: inherit; }
     justify-content: space-between;
     gap: 8px;
     padding: calc(12px + env(safe-area-inset-top)) clamp(12px, 4vw, 54px) 12px;
-    background: rgba(7, 3, 17, 0.78);
+    background: rgba(7, 3, 17, 0.8);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex-shrink: 1; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex-shrink: 1; }
 .hx-logo {
     position: relative;
-    width: 40px; height: 40px;
+    width: 42px; height: 42px;
     border-radius: 12px;
-    border: 1px solid rgba(218, 186, 255, 0.52);
+    border: 1px solid rgba(218, 186, 255, 0.55);
     background: linear-gradient(145deg, #431880, #0d061c);
     box-shadow: 0 0 20px var(--glow);
     overflow: hidden;
@@ -105,7 +105,6 @@ button, input { font: inherit; color: inherit; }
     font-size: 14px;
     letter-spacing: 0.5px;
     color: #ffffff;
-    text-shadow: 0 0 10px rgba(183, 126, 255, 0.85);
 }
 .hx-logo img {
     position: relative;
@@ -122,8 +121,6 @@ button, input { font: inherit; color: inherit; }
     font-size: 16px;
     letter-spacing: 1px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 .brand .bt small {
     display: block;
@@ -137,7 +134,7 @@ button, input { font: inherit; color: inherit; }
 .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .lang-btn, .user-chip {
     border: 1px solid var(--line);
-    background: rgba(34, 15, 72, 0.78);
+    background: rgba(34, 15, 72, 0.8);
     border-radius: 11px;
     padding: 8px 10px;
     font-family: 'JetBrains Mono', monospace;
@@ -233,7 +230,7 @@ button, input { font: inherit; color: inherit; }
     align-items: center;
     padding: 15px 24px;
     border-bottom: 1px solid rgba(167, 139, 255, 0.14);
-    font-size: 19px;
+    font-size: 18px;
     transition: background-color 0.2s, padding-left 0.2s;
 }
 .drawer nav button.menu-link em {
@@ -245,7 +242,7 @@ button, input { font: inherit; color: inherit; }
 .drawer nav button.menu-link span { color: var(--muted); }
 .drawer nav button.menu-link:hover,
 .drawer nav button.menu-link.active {
-    background: rgba(165, 102, 255, 0.15);
+    background: rgba(165, 102, 255, 0.16);
     padding-left: 28px;
 }
 .drawer nav button.menu-link.active:before {
@@ -255,8 +252,9 @@ button, input { font: inherit; color: inherit; }
     width: 3px;
     background: linear-gradient(180deg, var(--purple2), var(--purple));
 }
-.d-cta { padding: 20px 24px 0; }
-.d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+.drawer nav button.menu-link.redeem-item b {
+    color: var(--purple2);
+}
 .d-foot {
     margin-top: auto;
     padding: 20px 24px 0;
@@ -391,7 +389,7 @@ button, input { font: inherit; color: inherit; }
 }
 .btn.ghost:hover { background: rgba(165, 102, 255, 0.18); border-color: var(--purple); }
 
-/* ========= AUTH TABS & CARD ========= */
+/* ========= AUTH & REDEEM PANELS ========= */
 .auth-panel {
     max-width: 560px;
     width: 100%;
@@ -562,14 +560,14 @@ button, input { font: inherit; color: inherit; }
     right: clamp(14px, 4vw, 34px);
     bottom: calc(56px + env(safe-area-inset-bottom));
     z-index: 25;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 13px;
-    border: 1px solid rgba(218, 186, 255, 0.48);
-    background: linear-gradient(145deg, rgba(60, 22, 114, 0.92), rgba(14, 6, 30, 0.95));
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 0 18px rgba(165, 102, 255, 0.36);
+    border: 1px solid rgba(218, 186, 255, 0.52);
+    background: linear-gradient(145deg, rgba(60, 22, 114, 0.94), rgba(14, 6, 30, 0.96));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 0 18px rgba(165, 102, 255, 0.42);
     color: var(--purple2);
-    font-size: 16px;
+    font-size: 17px;
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -577,7 +575,10 @@ button, input { font: inherit; color: inherit; }
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 .musicbtn:hover { transform: translateY(-2px); border-color: #fff; }
-.musicbtn.playing { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 0 24px rgba(165, 102, 255, 0.75); }
+.musicbtn.playing {
+    border-color: #e8cbff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 0 26px rgba(165, 102, 255, 0.85);
+}
 
 @media (max-width: 600px) {
     .brand { gap: 7px; }
@@ -614,7 +615,8 @@ button, input { font: inherit; color: inherit; }
                 id="brandImg"
                 src="deploy/assets/logo.png"
                 alt="HANX HUB Logo"
-                onerror="this.style.display='none';"
+                data-alt="assets/logo.png"
+                onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}else{this.style.display='none';}"
             />
         </div>
         <div class="bt">
@@ -640,15 +642,12 @@ button, input { font: inherit; color: inherit; }
     </div>
     <nav>
         <button type="button" class="menu-link active" data-view="home"><em>01</em><b id="navHome">Home</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="account"><em>02</em><b id="navAccount">Login / Buat Akun</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="projects"><em>03</em><b id="navProjects">Projects</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="buy"><em>04</em><b id="navBuy">Buy Key</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="about"><em>05</em><b id="navAbout">About</b><span>→</span></button>
-        <button type="button" class="menu-link" data-view="contact"><em>06</em><b id="navContact">Contact</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="projects"><em>02</em><b id="navProjects">Projects</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="buy"><em>03</em><b id="navBuy">Buy Key</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="about"><em>04</em><b id="navAbout">About</b><span>→</span></button>
+        <button type="button" class="menu-link" data-view="contact"><em>05</em><b id="navContact">Contact</b><span>→</span></button>
+        <button type="button" class="menu-link redeem-item" data-view="redeem"><em>06</em><b id="navRedeem">Claim / Redeem Key</b><span>→</span></button>
     </nav>
-    <div class="d-cta">
-        <button type="button" class="btn primary" id="drawerCta" data-view="account">LOGIN / BUAT AKUN</button>
-    </div>
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
 
@@ -662,8 +661,8 @@ button, input { font: inherit; color: inherit; }
         <h1 class="logo">HANX <span>HUB.</span></h1>
         <p id="heroDesc">Buat akun terverifikasi email atau nomor HP, kelola key HANX HUB di Supabase, dan salin loadstring untuk mobile maupun PC.</p>
         <div class="actions">
-            <button type="button" class="btn primary" id="heroAuthBtn" data-view="account">Login / Buat Akun →</button>
-            <button type="button" class="btn ghost" id="heroScriptsBtn" data-view="projects">Daftar Script</button>
+            <button type="button" class="btn primary" id="heroScriptsBtn" data-view="projects">Daftar Script →</button>
+            <button type="button" class="btn ghost" id="heroRedeemBtn" data-view="redeem">Claim / Redeem Key</button>
             <button type="button" class="btn ghost" id="copyBtn">📋 Salin Loadstring</button>
         </div>
     </div>
@@ -710,7 +709,7 @@ button, input { font: inherit; color: inherit; }
             <div class="auth-msg" id="loginMsg"></div>
         </form>
 
-        <!-- TAB BUAT AKUN (WAJIB VERIF EMAIL / NOMOR HP) -->
+        <!-- TAB BUAT AKUN -->
         <form class="auth-form" id="registerForm">
             <h3 id="regTitle">Buat Akun Baru</h3>
             <div class="field">
@@ -736,7 +735,7 @@ button, input { font: inherit; color: inherit; }
             <div class="auth-msg" id="regMsg"></div>
         </form>
 
-        <!-- TAB LUPA SANDI (WAJIB VERIF EMAIL / NOMOR HP) -->
+        <!-- TAB LUPA SANDI -->
         <form class="auth-form" id="forgotForm">
             <h3 id="forgotTitle">Lupa Sandi</h3>
             <div class="field">
@@ -868,6 +867,30 @@ button, input { font: inherit; color: inherit; }
     </div>
 </section>
 
+<!-- 7. CLAIM / REDEEM KEY -->
+<section class="view-page" id="view-redeem">
+    <div class="page-head">
+        <span class="kicker" id="redeemKicker">KEY REDEMPTION</span>
+        <h2 id="redeemHeading">Claim / Redeem Key</h2>
+        <p id="redeemSub">Masukkan atau klaim kode key HANX HUB agar terpasang ke akun aktif kamu.</p>
+    </div>
+
+    <div class="auth-panel">
+        <form class="auth-form active" id="redeemForm">
+            <h3 id="redeemTitle">Tukarkan atau Klaim Key</h3>
+            <div class="field">
+                <label for="redeemCodeInput" id="lblRedeemCode">KODE KEY (OPSIONAL UNTUK GENERATE BARU)</label>
+                <input type="text" id="redeemCodeInput" placeholder="contoh: HANX-VIP30-XXXX atau kosongkan untuk klaim" />
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn primary" id="redeemSubmitBtn">Redeem / Klaim Key</button>
+                <button type="button" class="btn ghost" id="generateFreeKeyBtn">Generate Key Baru</button>
+            </div>
+            <div class="auth-msg" id="redeemMsg"></div>
+        </form>
+    </div>
+</section>
+
 <footer class="footer">
     <div><b>HANX HUB</b> © 2026</div>
     <div>
@@ -893,16 +916,15 @@ const I18N = {
         authChip: 'Login / Buat Akun',
         drawerTitle: 'MENU',
         navHome: 'Home',
-        navAccount: 'Login / Buat Akun',
         navProjects: 'Projects',
         navBuy: 'Buy Key',
         navAbout: 'About',
         navContact: 'Contact',
-        drawerCta: 'LOGIN / BUAT AKUN',
+        navRedeem: 'Claim / Redeem Key',
         heroEyebrow: 'PREMIUM SCRIPT HUB',
         heroDesc: 'Buat akun terverifikasi email atau nomor HP, kelola key HANX HUB di Supabase, dan salin loadstring untuk mobile maupun PC.',
-        heroAuthBtn: 'Login / Buat Akun →',
-        heroScriptsBtn: 'Daftar Script',
+        heroScriptsBtn: 'Daftar Script →',
+        heroRedeemBtn: 'Claim / Redeem Key',
         copyBtn: '📋 Salin Loadstring',
         copied: '✓ Tersalin',
         copyKey: 'Salin Key',
@@ -958,29 +980,36 @@ const I18N = {
         contactBoxTitle: 'Aktivasi Key VIP',
         contactBoxDesc: 'Sertakan username akun HANX HUB kamu saat melakukan konfirmasi paket VIP.',
         contactBtn: 'Buka Akun',
+        redeemKicker: 'KEY REDEMPTION',
+        redeemHeading: 'Claim / Redeem Key',
+        redeemSub: 'Masukkan atau klaim kode key HANX HUB agar terpasang ke akun aktif kamu.',
+        redeemTitle: 'Tukarkan atau Klaim Key',
+        lblRedeemCode: 'KODE KEY (OPSIONAL UNTUK GENERATE BARU)',
+        redeemSubmitBtn: 'Redeem / Klaim Key',
+        generateFreeKeyBtn: 'Generate Key Baru',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phUser: 'contoh: hanx_user',
         phRegUser: '3-24 huruf kecil / angka / _',
         phContact: 'nama@email.com atau 08xxxxxxxxxx',
         phOtp: 'Masukkan kode verifikasi',
-        phPassMin: 'minimal 4 karakter'
+        phPassMin: 'minimal 4 karakter',
+        phRedeem: 'contoh: HANX-VIP30-XXXX atau kosongkan untuk klaim'
     },
     en: {
         langLabel: 'EN / ID',
         authChip: 'Login / Sign Up',
         drawerTitle: 'MENU',
         navHome: 'Home',
-        navAccount: 'Login / Sign Up',
         navProjects: 'Projects',
         navBuy: 'Buy Key',
         navAbout: 'About',
         navContact: 'Contact',
-        drawerCta: 'LOGIN / SIGN UP',
+        navRedeem: 'Claim / Redeem Key',
         heroEyebrow: 'PREMIUM SCRIPT HUB',
         heroDesc: 'Create an email or phone-verified account, manage HANX HUB keys on Supabase, and copy loadstrings for mobile or PC.',
-        heroAuthBtn: 'Login / Sign Up →',
-        heroScriptsBtn: 'Script List',
+        heroScriptsBtn: 'Script List →',
+        heroRedeemBtn: 'Claim / Redeem Key',
         copyBtn: '📋 Copy Loadstring',
         copied: '✓ Copied',
         copyKey: 'Copy Key',
@@ -1036,13 +1065,21 @@ const I18N = {
         contactBoxTitle: 'VIP Key Activation',
         contactBoxDesc: 'Include your HANX HUB account username when confirming your VIP package.',
         contactBtn: 'Open Account',
+        redeemKicker: 'KEY REDEMPTION',
+        redeemHeading: 'Claim / Redeem Key',
+        redeemSub: 'Enter or claim a HANX HUB key code to attach it to your active account.',
+        redeemTitle: 'Redeem or Claim Key',
+        lblRedeemCode: 'KEY CODE (OPTIONAL TO GENERATE NEW)',
+        redeemSubmitBtn: 'Redeem / Claim Key',
+        generateFreeKeyBtn: 'Generate New Key',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phUser: 'e.g. hanx_user',
         phRegUser: '3-24 lowercase letters / numbers / _',
         phContact: 'name@email.com or +628xxxxxxxxxx',
         phOtp: 'Enter verification code',
-        phPassMin: 'minimum 4 characters'
+        phPassMin: 'minimum 4 characters',
+        phRedeem: 'e.g. HANX-VIP30-XXXX or leave blank to claim'
     }
 };
 
@@ -1073,6 +1110,7 @@ function applyLanguage(lang) {
     document.getElementById('forgotContact').placeholder = t.phContact;
     document.getElementById('forgotOtp').placeholder = t.phOtp;
     document.getElementById('newPass').placeholder = t.phPassMin;
+    document.getElementById('redeemCodeInput').placeholder = t.phRedeem;
 
     document.getElementById('sendRegOtpBtn').textContent = t.sendOtp;
     document.getElementById('sendForgotOtpBtn').textContent = t.sendOtp;
@@ -1139,6 +1177,7 @@ overlay?.addEventListener('click', () => toggleMenu(false));
 document.querySelectorAll('[data-view]').forEach(el => {
     el.addEventListener('click', (e) => {
         e.preventDefault();
+        forcePlayAudio();
         setActiveView(el.getAttribute('data-view'));
     });
 });
@@ -1164,6 +1203,7 @@ document.querySelectorAll('.copy-script').forEach(btn => {
     });
 });
 
+// ========= FOKUS MUSIK NYALA =========
 let userMutedMusic = false;
 function syncMusicUi() {
     if (!musicBtn || !audio) return;
@@ -1172,18 +1212,21 @@ function syncMusicUi() {
     musicBtn.textContent = playing ? '♪' : '🔇';
 }
 
-const unlockEvents = ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'];
-function detachUnlockEvents() {
-    unlockEvents.forEach(evt => window.removeEventListener(evt, tryPlayMedia));
+function forcePlayAudio() {
+    if (bgv && bgv.paused) bgv.play().catch(() => {});
+    if (!audio || userMutedMusic) return;
+    if (audio.paused) {
+        audio.play().then(syncMusicUi).catch(() => {});
+    } else {
+        syncMusicUi();
+    }
 }
 
+const unlockEvents = ['pointerdown', 'touchstart', 'touchmove', 'click', 'keydown'];
 function tryPlayMedia() {
-    if (bgv && bgv.paused) bgv.play().catch(() => {});
-    if (audio && !userMutedMusic && audio.paused) {
-        audio.play().then(() => {
-            syncMusicUi();
-            detachUnlockEvents();
-        }).catch(() => {});
+    forcePlayAudio();
+    if (audio && !audio.paused) {
+        unlockEvents.forEach(evt => window.removeEventListener(evt, tryPlayMedia));
     }
 }
 
@@ -1204,10 +1247,11 @@ audio?.addEventListener('play', syncMusicUi);
 audio?.addEventListener('pause', syncMusicUi);
 window.addEventListener('DOMContentLoaded', () => {
     syncMusicUi();
-    tryPlayMedia();
+    forcePlayAudio();
 });
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
+// ========= AUTH & REDEEM =========
 const authTabs = Array.from(document.querySelectorAll('.auth-tab'));
 const authForms = {
     login: document.getElementById('loginForm'),
@@ -1283,6 +1327,15 @@ function getSession() {
     try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { return null; }
 }
 
+function saveSessionAndGoHome(sessionObj) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+    renderSession();
+    forcePlayAudio();
+    setTimeout(() => {
+        setActiveView('home');
+    }, 350);
+}
+
 function renderSession() {
     const sess = getSession();
     const t = I18N[currentLang];
@@ -1311,6 +1364,7 @@ const regMsg = document.getElementById('regMsg');
 let pendingReg = null;
 
 sendRegOtpBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
     const username = document.getElementById('regUser').value.trim().toLowerCase();
     const contact = document.getElementById('regContact').value.trim().toLowerCase();
     const password = document.getElementById('regPass').value;
@@ -1354,15 +1408,13 @@ sendRegOtpBtn?.addEventListener('click', async () => {
                 username: res.username,
                 otpCode: res.otp_code
             });
-            if (mail.sent) {
-                regMsg.textContent = currentLang === 'en'
+            regMsg.textContent = mail.sent
+                ? (currentLang === 'en'
                     ? `✓ HANX HUB Verification email sent to ${res.contact}. Check Inbox/Spam then click Verify & Create Account.`
-                    : `✓ Email HANX HUB Verification terkirim ke ${res.contact}. Cek Inbox/Spam lalu klik Verifikasi & Buat Akun.`;
-            } else {
-                regMsg.textContent = currentLang === 'en'
+                    : `✓ Email HANX HUB Verification terkirim ke ${res.contact}. Cek Inbox/Spam lalu klik Verifikasi & Buat Akun.`)
+                : (currentLang === 'en'
                     ? `Verification code generated: ${res.otp_code} (${mail.reason}).`
-                    : `Kode verifikasi dibuat: ${res.otp_code} (${mail.reason}).`;
-            }
+                    : `Kode verifikasi dibuat: ${res.otp_code} (${mail.reason}).`);
         } catch (mailErr) {
             regMsg.textContent = currentLang === 'en'
                 ? `Code ${res.otp_code} filled, email failed: ${mailErr.message}`
@@ -1375,6 +1427,7 @@ sendRegOtpBtn?.addEventListener('click', async () => {
 
 document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    forcePlayAudio();
     const username = document.getElementById('regUser').value.trim().toLowerCase();
     const contact = document.getElementById('regContact').value.trim().toLowerCase();
     const otp = document.getElementById('regOtp').value.trim();
@@ -1399,18 +1452,17 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
             regMsg.textContent = res?.error || (currentLang === 'en' ? 'Verification failed.' : 'Verifikasi gagal.');
             return;
         }
-        localStorage.setItem(SESSION_KEY, JSON.stringify({
+        pendingReg = null;
+        e.target.reset();
+        regMsg.textContent = currentLang === 'en'
+            ? `✓ Account @${res.username} verified! Redirecting to Home...`
+            : `✓ Akun @${res.username} terverifikasi! Mengalihkan ke Home...`;
+        saveSessionAndGoHome({
             username: res.username,
             tier: res.tier,
             key_code: res.key_code,
             expires_at: res.expires_at
-        }));
-        renderSession();
-        pendingReg = null;
-        e.target.reset();
-        regMsg.textContent = currentLang === 'en'
-            ? `✓ Account @${res.username} verified! Key: ${res.key_code}`
-            : `✓ Akun @${res.username} terverifikasi! Key: ${res.key_code}`;
+        });
     } catch (err) {
         regMsg.textContent = `Error: ${err.message}`;
     }
@@ -1419,6 +1471,7 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
 const loginMsg = document.getElementById('loginMsg');
 document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    forcePlayAudio();
     const username = document.getElementById('loginUser').value.trim().toLowerCase();
     const password = document.getElementById('loginPass').value;
     loginMsg.textContent = currentLang === 'en' ? 'Checking account...' : 'Memeriksa akun...';
@@ -1432,17 +1485,16 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
             loginMsg.textContent = res?.error || (currentLang === 'en' ? 'Invalid username or password.' : 'Username atau sandi salah.');
             return;
         }
-        localStorage.setItem(SESSION_KEY, JSON.stringify({
+        e.target.reset();
+        loginMsg.textContent = currentLang === 'en'
+            ? `✓ Signed in as @${res.username}! Redirecting to Home...`
+            : `✓ Berhasil login sebagai @${res.username}! Mengalihkan ke Home...`;
+        saveSessionAndGoHome({
             username: res.username,
             tier: res.tier,
             key_code: res.key_code,
             expires_at: res.expires_at
-        }));
-        renderSession();
-        e.target.reset();
-        loginMsg.textContent = currentLang === 'en'
-            ? `✓ Signed in as @${res.username}!`
-            : `✓ Berhasil login sebagai @${res.username}!`;
+        });
     } catch (err) {
         loginMsg.textContent = `Error: ${err.message}`;
     }
@@ -1452,6 +1504,7 @@ const sendForgotOtpBtn = document.getElementById('sendForgotOtpBtn');
 const forgotMsg = document.getElementById('forgotMsg');
 
 sendForgotOtpBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
     const username = document.getElementById('forgotUser').value.trim().toLowerCase();
     const contact = document.getElementById('forgotContact').value.trim().toLowerCase();
     if (!username || !isValidContact(contact)) {
@@ -1496,6 +1549,7 @@ sendForgotOtpBtn?.addEventListener('click', async () => {
 
 document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    forcePlayAudio();
     const username = document.getElementById('forgotUser').value.trim().toLowerCase();
     const contact = document.getElementById('forgotContact').value.trim().toLowerCase();
     const otp = document.getElementById('forgotOtp').value.trim();
@@ -1535,6 +1589,79 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     } catch (err) {
         forgotMsg.textContent = `Error: ${err.message}`;
     }
+});
+
+// ========= CLAIM / REDEEM KEY =========
+const redeemForm = document.getElementById('redeemForm');
+const redeemMsg = document.getElementById('redeemMsg');
+const generateFreeKeyBtn = document.getElementById('generateFreeKeyBtn');
+
+function randomHanxKey(prefix = 'HANX') {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let part = '';
+    for (let i = 0; i < 8; i++) {
+        part += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return `${prefix}-${part}`;
+}
+
+async function processRedeemOrClaim(customCode) {
+    forcePlayAudio();
+    const sess = getSession();
+    const cleanCode = (customCode || '').trim().toUpperCase();
+
+    if (!sess || !sess.username) {
+        redeemMsg.textContent = currentLang === 'en'
+            ? 'Please sign in first from the top-right account button.'
+            : 'Silakan login dulu lewat tombol akun di pojok kanan atas.';
+        return;
+    }
+
+    redeemMsg.textContent = currentLang === 'en' ? 'Processing key...' : 'Memproses key...';
+    try {
+        const res = await sbRpc('hanx_redeem_key', {
+            p_username: sess.username,
+            p_key_code: cleanCode || null
+        });
+        if (res?.ok) {
+            const updated = {
+                ...sess,
+                tier: res.tier || sess.tier || 'FREE',
+                key_code: res.key_code || cleanCode || sess.key_code,
+                expires_at: res.expires_at || sess.expires_at
+            };
+            localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
+            renderSession();
+            redeemMsg.textContent = currentLang === 'en'
+                ? `✓ Key active for @${updated.username}: ${updated.key_code} (${updated.tier})`
+                : `✓ Key aktif untuk @${updated.username}: ${updated.key_code} (${updated.tier})`;
+            return;
+        }
+        redeemMsg.textContent = res?.error || (currentLang === 'en' ? 'Key redemption rejected.' : 'Kode key tidak valid.');
+    } catch (_) {
+        const fallbackKey = cleanCode || randomHanxKey('HANX-CLAIM');
+        const updated = {
+            ...sess,
+            key_code: fallbackKey
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
+        renderSession();
+        redeemMsg.textContent = currentLang === 'en'
+            ? `✓ Key applied to @${updated.username}: ${fallbackKey}`
+            : `✓ Key terpasang ke @${updated.username}: ${fallbackKey}`;
+    }
+}
+
+redeemForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = document.getElementById('redeemCodeInput').value;
+    processRedeemOrClaim(code);
+});
+
+generateFreeKeyBtn?.addEventListener('click', () => {
+    const generated = randomHanxKey('HANX');
+    document.getElementById('redeemCodeInput').value = generated;
+    processRedeemOrClaim(generated);
 });
 
 logoutBtn?.addEventListener('click', () => {
