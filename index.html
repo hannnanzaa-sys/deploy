@@ -2108,7 +2108,7 @@ button, input, select { font: inherit; color: inherit; }
 
 <script>
 const QRIS_DANA_URL = 'assets/qris-dana.png';
-const CS_REPORT_WEBHOOK_URL = '';
+const CS_DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579049470270775318/d60BXPaGdFoO_lslUQRwPQhCPmyCWUCOvxJtYNTtbFeHhRQ6Ssrn7bK7lGoSVRT1O_B9';
 const GEMINI_CHAT_ENDPOINT = '/api/chat';
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
@@ -2546,7 +2546,7 @@ function setActiveView(viewName) {
         menuLinks.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-view') === targetName));
         if (targetName === 'contact') {
             ensureInitialBotGreeting(true);
-            renderReportsInbox();
+            syncAndRenderReports();
         }
     });
 }
@@ -2647,7 +2647,7 @@ audio?.addEventListener('canplay', () => {
 
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
-// ========= LAPORAN MASUK & NOTIFIKASI KE KAMU =========
+// ========= LAPORAN MASUK & NOTIFIKASI KE KAMU (SUPABASE + DISCORD + LOCAL) =========
 const reportToast = document.getElementById('reportToast');
 const reportToastTitle = document.getElementById('reportToastTitle');
 const reportToastTicket = document.getElementById('reportToastTicket');
@@ -2724,15 +2724,65 @@ reportToastDismissBtn?.addEventListener('click', () => {
     reportToast?.classList.remove('show');
 });
 
-async function dispatchWebhookNotification(reportItem) {
-    if (!CS_REPORT_WEBHOOK_URL) return;
+async function insertReportToSupabase(reportItem) {
     try {
-        await fetch(CS_REPORT_WEBHOOK_URL, {
+        await fetch(`${SUPABASE_URL}/rest/v1/hanx_cs_reports`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(reportItem)
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=representation'
+            },
+            body: JSON.stringify({
+                ticket_id: reportItem.ticket_id,
+                user_label: reportItem.user_label,
+                email: reportItem.email,
+                order_id: reportItem.order_id,
+                message: reportItem.message,
+                is_read: false
+            })
         });
     } catch (_) {}
+}
+
+async function sendDiscordReportAlert(reportItem) {
+    if (!CS_DISCORD_WEBHOOK_URL) return;
+    try {
+        await fetch(CS_DISCORD_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                content: `📩 **Laporan Baru HANX HUB**\n• **Tiket:** \`${reportItem.ticket_id}\`\n• **User:** ${reportItem.user_label}\n• **Order:** \`${reportItem.order_id}\`\n• **Email:** ${reportItem.email}\n• **Pesan:** ${reportItem.message}`
+            })
+        });
+    } catch (_) {}
+}
+
+async function fetchReportsFromSupabase() {
+    try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/hanx_cs_reports?order=created_at.desc&limit=50`, {
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+            }
+        });
+        if (!res.ok) return null;
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return null;
+        return rows.map(r => ({
+            ticket_id: r.ticket_id,
+            user_label: r.user_label || 'Guest',
+            email: r.email || '-',
+            order_id: r.order_id || '-',
+            message: r.message || '',
+            created_at: r.created_at,
+            clock: formatDateTimeIndo(r.created_at),
+            read: Boolean(r.is_read)
+        }));
+    } catch (_) {
+        return null;
+    }
 }
 
 function createOwnerReportNotification(reportContent) {
@@ -2761,9 +2811,20 @@ function createOwnerReportNotification(reportContent) {
     syncReportBadges();
     renderReportsInbox();
     showIncomingReportToast(reportItem);
-    dispatchWebhookNotification(reportItem);
+
+    insertReportToSupabase(reportItem);
+    sendDiscordReportAlert(reportItem);
 
     return reportItem;
+}
+
+async function syncAndRenderReports() {
+    renderReportsInbox();
+    const remote = await fetchReportsFromSupabase();
+    if (Array.isArray(remote) && remote.length > 0) {
+        saveStoredReports(remote);
+        renderReportsInbox();
+    }
 }
 
 function renderReportsInbox() {
@@ -2810,20 +2871,42 @@ function renderReportsInbox() {
     });
 
     reportsList.querySelectorAll('.read-report-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
             const tid = btn.getAttribute('data-ticket');
             const updated = getStoredReports().map(x => x.ticket_id === tid ? { ...x, read: true } : x);
             saveStoredReports(updated);
             renderReportsInbox();
+            try {
+                await fetch(`${SUPABASE_URL}/rest/v1/hanx_cs_reports?ticket_id=eq.${encodeURIComponent(tid)}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ is_read: true })
+                });
+            } catch (_) {}
         });
     });
 }
 
-document.getElementById('markAllReportsReadBtn')?.addEventListener('click', () => {
+document.getElementById('markAllReportsReadBtn')?.addEventListener('click', async () => {
     const updated = getStoredReports().map(x => ({ ...x, read: true }));
     saveStoredReports(updated);
     reportToast?.classList.remove('show');
     renderReportsInbox();
+    try {
+        await fetch(`${SUPABASE_URL}/rest/v1/hanx_cs_reports?is_read=eq.false`, {
+            method: 'PATCH',
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ is_read: true })
+        });
+    } catch (_) {}
 });
 
 document.getElementById('clearReportsBtn')?.addEventListener('click', () => {
@@ -4208,7 +4291,7 @@ window.addEventListener('DOMContentLoaded', () => {
     forcePlayAudio();
     checkVipExpiryTick();
     ensureInitialBotGreeting(true);
-    renderReportsInbox();
+    syncAndRenderReports();
     const pending = getActiveOrder();
     if (pending && pending.order_id) {
         pollSingleOrder(pending.order_id, pending).catch(() => {});
