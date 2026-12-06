@@ -77,16 +77,17 @@ button { font: inherit; color: inherit; }
     border-color: var(--line);
     background: rgba(4, 2, 12, 0.92);
 }
-.brand { display: flex; align-items: center; gap: 11px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand .hx {
     width: 42px; height: 42px;
+    flex-shrink: 0;
     display: grid; place-items: center;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: linear-gradient(145deg, #2a1250, #0b0715);
     box-shadow: 0 0 22px rgba(157, 76, 255, 0.25);
     overflow: hidden;
-    padding: 4px;
+    padding: 5px;
 }
 .brand .hx img {
     width: 100%;
@@ -111,6 +112,7 @@ button { font: inherit; color: inherit; }
 
 .menu-btn {
     width: 46px; height: 46px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -289,109 +291,6 @@ button { font: inherit; color: inherit; }
 }
 .d-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 
-.d-cta { padding: 20px 26px 0; }
-.d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
-.d-soc {
-    display: flex;
-    gap: 10px;
-    padding: 16px 26px 0;
-    flex-wrap: wrap;
-}
-.d-soc a {
-    width: 44px; height: 44px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    color: var(--gold2);
-    transition: 0.2s;
-}
-.d-soc a:hover { border-color: var(--gold); background: rgba(167, 139, 255, 0.08); }
-.d-soc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.d-foot {
-    margin-top: auto;
-    padding: 24px 26px 0;
-    font: 400 10px 'JetBrains Mono', monospace;
-    letter-spacing: 2px;
-    color: var(--muted);
-}
-
-/* ========= LAYOUT & HERO ========= */
-main {
-    max-width: 1180px;
-    margin: auto;
-    padding: 0 clamp(18px, 4vw, 26px);
-}
-.hero {
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    padding: 130px 0 80px;
-}
-.hero-content { max-width: 660px; position: relative; z-index: 2; }
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid var(--line);
-    border-radius: 100px;
-    padding: 8px 14px;
-    color: #e6def8;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    background: var(--glass);
-    backdrop-filter: blur(10px);
-}
-.dot {
-    width: 7px; height: 7px;
-    background: var(--gold);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--gold);
-}
-.logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(56px, 13vw, 138px);
-    line-height: 0.92;
-    letter-spacing: -0.06em;
-    margin: 26px 0 20px;
-    font-weight: 600;
-}
-.logo span {
-    background: linear-gradient(100deg, #fff 5%, #d4b4ff 45%, #8b42ff 80%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 25px rgba(139, 66, 255, 0.5));
-}
-.hero p {
-    max-width: 540px;
-    font-size: clamp(15px, 2vw, 18px);
-    line-height: 1.8;
-    color: var(--muted);
-    margin: 0 0 28px;
-}
-.intro-highlights {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-}
-.intro-pill {
-    padding: 9px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(177, 116, 255, 0.24);
-    background: rgba(14, 6, 30, 0.58);
-    backdrop-filter: blur(10px);
-    font: 500 12px/1.2 'JetBrains Mono', monospace;
-    color: var(--gold2);
-}
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
 .btn {
     display: inline-flex;
     align-items: center;
@@ -435,6 +334,90 @@ main {
 .btn.ghost:hover {
     background: rgba(167, 139, 255, 0.14);
     border-color: rgba(167, 139, 255, 0.8);
+}
+
+.d-cta { padding: 20px 26px 0; }
+.d-cta .btn { width: 100%; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+.d-soc {
+    display: flex;
+    gap: 10px;
+    padding: 16px 26px 0;
+    flex-wrap: wrap;
+}
+.d-soc a {
+    width: 44px; height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--gold2);
+    transition: 0.2s;
+}
+.d-soc a:hover { border-color: var(--gold); background: rgba(167, 139, 255, 0.08); }
+.d-soc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.d-foot {
+    margin-top: auto;
+    padding: 24px 26px 0;
+    font: 400 10px 'JetBrains Mono', monospace;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* ========= LAYOUT & HERO (FOKUS TEKS SAJA) ========= */
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 clamp(18px, 4vw, 26px);
+}
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 130px 0 80px;
+}
+.hero-content { max-width: 660px; position: relative; z-index: 2; }
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 8px 14px;
+    color: #e6def8;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+}
+.dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--gold);
+}
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(56px, 13vw, 138px);
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+    margin: 26px 0 22px;
+    font-weight: 600;
+}
+.logo span {
+    background: linear-gradient(100deg, #fff 5%, #d4b4ff 45%, #8b42ff 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 25px rgba(139, 66, 255, 0.5));
+}
+.hero p {
+    max-width: 560px;
+    font-size: clamp(16px, 2.1vw, 19px);
+    line-height: 1.85;
+    color: var(--muted);
+    margin: 0;
 }
 
 /* ========= FOOTER ========= */
@@ -513,7 +496,7 @@ main {
 <!-- ================= NAVBAR ================= -->
 <header class="topbar" id="topbar">
     <a href="#home" class="brand">
-        <div class="hx"><img src="asssets/logo.png" alt="HANX HUB Logo" /></div>
+        <div class="hx"><img src="assets/logo.png" alt="HANX HUB Logo" /></div>
         <div class="bt">
             <b>HANX HUB</b>
             <small>ROBLOX SCRIPT HUB</small>
@@ -542,7 +525,6 @@ main {
         <button type="button" class="nav-item" data-panel="contact" style="--i:6"><em>06</em><b>Contact</b><span>→</span></button>
     </nav>
 
-    <!-- PANEL KONTEN DI DALAM DRAWER -->
     <div class="d-panel" id="panel-projects">
         <div class="d-panel-head">
             <strong>Scripts & Tools</strong>
@@ -665,7 +647,7 @@ main {
     <div class="d-foot">HANX HUB © 2026</div>
 </aside>
 
-<!-- ================= MAIN (FOKUS PERKENALAN) ================= -->
+<!-- ================= MAIN (FOKUS DETAIL TEKS SAJA) ================= -->
 <main>
     <section class="hero" id="home">
         <div class="hero-content">
@@ -674,16 +656,7 @@ main {
                 <span>PREMIUM SCRIPT HUB</span>
             </div>
             <h1 class="logo">HANX <span>HUB.</span></h1>
-            <p>Ruang utama HANX HUB untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas. Semua daftar script, paket key, dan kanal info bisa kamu buka langsung dari menu tiga garis di pojok kanan atas.</p>
-            <div class="intro-highlights">
-                <span class="intro-pill">Mobile & Desktop Ready</span>
-                <span class="intro-pill">Dark Purple UI</span>
-                <span class="intro-pill">Active Updates</span>
-            </div>
-            <div class="actions">
-                <button type="button" class="btn primary" id="openScriptsBtn">Buka Menu Script & Key →</button>
-                <button type="button" class="btn ghost" id="copyBtn">📋 Salin Loadstring</button>
-            </div>
+            <p>HANX HUB adalah ruang utama untuk kenalan, berbagi script yang diracik rapi, dan terhubung dengan komunitas dengan alur yang ringan dan terfokus. Untuk melihat daftar script, paket key, media sosial, tentang kami, maupun kontak, buka menu tiga garis di pojok kanan atas.</p>
         </div>
     </section>
 
@@ -703,8 +676,6 @@ const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const topbar = document.getElementById('topbar');
-const copyBtn = document.getElementById('copyBtn');
-const openScriptsBtn = document.getElementById('openScriptsBtn');
 const drawerBuyBtn = document.getElementById('drawerBuyBtn');
 const musicBtn = document.getElementById('musicBtn');
 const audio = document.getElementById('hanxAudio');
@@ -734,7 +705,6 @@ function toggleMenu(force, panelToOpen = null) {
 
 menuBtn?.addEventListener('click', () => toggleMenu());
 overlay?.addEventListener('click', () => toggleMenu(false));
-openScriptsBtn?.addEventListener('click', () => toggleMenu(true, 'projects'));
 drawerBuyBtn?.addEventListener('click', () => showPanel('buy'));
 
 navItems.forEach(btn => {
@@ -770,10 +740,6 @@ async function copyText(text, btnEl, defaultLabel) {
         }
     } catch (_) {}
 }
-
-copyBtn?.addEventListener('click', () => {
-    copyText('loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()', copyBtn, '📋 Salin Loadstring');
-});
 
 document.querySelectorAll('.copy-script').forEach(btn => {
     btn.addEventListener('click', () => {
