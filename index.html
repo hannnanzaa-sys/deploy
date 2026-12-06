@@ -23,7 +23,7 @@
     --ok: #34d399;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html, body {
     margin: 0;
     padding: 0;
@@ -697,6 +697,89 @@ button, input, select { font: inherit; color: inherit; }
 }
 .tx-result.show { display: block; }
 
+/* ========= PAID SUCCESS FULL CARD & EXPIRED MODAL ========= */
+.paid-success-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(52, 211, 153, 0.58);
+    background: linear-gradient(155deg, rgba(6, 78, 59, 0.42), rgba(14, 6, 30, 0.96));
+    box-shadow: 0 0 32px rgba(52, 211, 153, 0.22);
+}
+.paid-badge-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.22);
+    border: 1px solid rgba(52, 211, 153, 0.6);
+    color: #6ee7b7;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+}
+.paid-key-hero {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(192, 132, 252, 0.48);
+    background: rgba(5, 2, 13, 0.92);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: #ffffff;
+    text-align: center;
+    word-break: break-all;
+    user-select: all;
+}
+.paid-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+.paid-meta-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(6, 2, 15, 0.78);
+    border: 1px solid rgba(192, 132, 252, 0.24);
+}
+.paid-meta-item.full { grid-column: 1 / -1; }
+.paid-meta-item span { display: block; color: var(--muted); font-size: 10px; margin-bottom: 3px; }
+.paid-meta-item b { color: #f8f5ff; font-size: 11.5px; }
+
+.exp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(3, 1, 9, 0.86);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.exp-modal-backdrop.open { display: flex; }
+.exp-modal {
+    width: min(410px, 100%);
+    padding: 22px;
+    border-radius: 22px;
+    border: 1px solid rgba(251, 113, 133, 0.6);
+    background: linear-gradient(160deg, rgba(54, 10, 28, 0.96), rgba(11, 4, 22, 0.98));
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 32px rgba(251, 113, 133, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+}
+.exp-modal h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #fecdd3; }
+.exp-modal p { margin: 0; font-size: 12px; line-height: 1.6; color: #ffe4e6; }
+
 /* ========= FOOTER & MUSIC BUTTON ========= */
 .footer {
     position: fixed;
@@ -754,6 +837,7 @@ button, input, select { font: inherit; color: inherit; }
     .view-page#view-home .actions #copyBtn { grid-column: 1 / -1; }
     .auth-panel { padding: 16px; border-radius: 18px; }
     .otp-row { flex-direction: column; align-items: stretch; }
+    .paid-meta-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -933,7 +1017,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="projKicker">Projects</span>
         <h2 id="projHeading">HANX HUB Scripts</h2>
-        <p id="projSub">Daftar script HANX HUB untuk mobile dan PC.</p>
+        <p id="projSub">Daftar script HANX HUB untuk mobile dan PC (1 key berlaku khusus untuk 1 script yang di-redeem).</p>
     </div>
     <div class="grid">
         <div class="card">
@@ -1069,7 +1153,7 @@ button, input, select { font: inherit; color: inherit; }
         <p id="aboutSub">Hub script dan manajemen key harian HANX HUB.</p>
     </div>
     <div class="about-card">
-        <p id="aboutBody">HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Key diterbitkan setelah status order PAID di database.</p>
+        <p id="aboutBody">HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. 1 key hanya berlaku untuk 1 script yang di-redeem, dan otomatis kembali ke FREE saat masa VIP habis.</p>
     </div>
 </section>
 
@@ -1098,12 +1182,20 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="redeemKicker">HANX HUB KEY</span>
         <h2 id="redeemHeading">Redeem & Deteksi Key</h2>
-        <p id="redeemSub">Masukkan kode key yang terbit setelah status PAID untuk mendeteksi paket hari & mengaktifkannya ke akun kamu.</p>
+        <p id="redeemSub">Pilih script tujuan (1 key = 1 script) lalu masukkan kode key untuk mengaktifkannya ke akun kamu.</p>
     </div>
 
     <div class="auth-panel">
         <form class="auth-form active" id="redeemForm">
             <h3 id="redeemTitle">Redeem Kode Key HANX HUB</h3>
+            <div class="field">
+                <label for="redeemScriptSelect">SCRIPT TUJUAN (1 KEY = 1 SCRIPT)</label>
+                <select id="redeemScriptSelect">
+                    <option value="HANX Hub V5">HANX Hub V5</option>
+                    <option value="Auto Parry Pro">Auto Parry Pro</option>
+                    <option value="Auto Skillcheck">Auto Skillcheck</option>
+                </select>
+            </div>
             <div class="field">
                 <label for="redeemCodeInput" id="lblRedeemCode">KODE KEY</label>
                 <input type="text" id="redeemCodeInput" placeholder="HANX-3D-XXXXXXXX" required />
@@ -1155,6 +1247,17 @@ button, input, select { font: inherit; color: inherit; }
     </div>
 </div>
 
+<!-- MODAL NOTIF VIP EXPIRED -> KLIK LANJUTKAN / OKE JADI FREE -->
+<div class="exp-modal-backdrop" id="expModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div class="exp-modal">
+        <h3 id="expModalTitle">VIP Expired</h3>
+        <p id="expModalDesc">Masa aktif VIP key kamu sudah habis. Klik Lanjutkan / Oke untuk mengubah status akun ke FREE.</p>
+        <div class="actions" style="margin-top:6px;">
+            <button type="button" class="btn primary" id="expConfirmBtn" style="width:100%;">Lanjutkan / Oke</button>
+        </div>
+    </div>
+</div>
+
 <footer class="footer">
     <div><b>HANX HUB</b> © 2026</div>
     <div>
@@ -1173,8 +1276,15 @@ const SESSION_KEY = 'hanx_supabase_session';
 const PURCHASED_KEYS_STORAGE = 'hanx_purchased_keys';
 const LAST_DELIVERED_STORAGE = 'hanx_last_delivered_key';
 const ACTIVE_ORDER_STORAGE = 'hanx_active_order';
+const BOUND_KEYS_STORAGE = 'hanx_bound_script_keys';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
+
+const SCRIPT_LOADERS = {
+    'HANX Hub V5': 'loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()',
+    'Auto Parry Pro': 'loadstring(game:HttpGet("https://paste.gg/p/hanxhub/autoparry/raw/"))()',
+    'Auto Skillcheck': 'loadstring(game:HttpGet("https://paste.gg/p/hanxhub/skillcheck/raw/"))()'
+};
 
 const EMAILJS_PUBLIC_KEY = 'mz3CcPz209Rk1eXX_';
 const EMAILJS_SERVICE_ID = 'service_ce9iq1y';
@@ -1240,7 +1350,7 @@ const I18N = {
         forgotSubmitBtn: 'Verifikasi & Ganti Sandi',
         projKicker: 'Projects',
         projHeading: 'HANX HUB Scripts',
-        projSub: 'Daftar script HANX HUB untuk mobile dan PC.',
+        projSub: 'Daftar script HANX HUB untuk mobile dan PC (1 key berlaku khusus untuk 1 script yang di-redeem).',
         p1Desc: 'Loader utama HANX HUB dengan antarmuka dark purple untuk mobile & PC.',
         p2Desc: 'Modul auto parry HANX HUB dengan deteksi serangan cepat dan stabil.',
         p3Desc: 'Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.',
@@ -1253,7 +1363,7 @@ const I18N = {
         aboutKicker: 'About',
         aboutHeading: 'Tentang HANX HUB',
         aboutSub: 'Hub script dan manajemen key harian HANX HUB.',
-        aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Key diterbitkan setelah status order PAID di database.',
+        aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. 1 key hanya berlaku untuk 1 script yang di-redeem, dan otomatis kembali ke FREE saat masa VIP habis.',
         contactKicker: 'Contact',
         contactHeading: 'Transaksi & Bantuan HANX HUB',
         contactSub: 'Buka menu Beli Key untuk membuat tagihan QRIS DANA atau cek key di Redeem Key.',
@@ -1261,7 +1371,7 @@ const I18N = {
         contactBoxDesc: 'Pilih durasi hari di menu Beli Key; nominal dihitung otomatis tanpa input nominal sendiri.',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem & Deteksi Key',
-        redeemSub: 'Masukkan kode key yang terbit setelah status PAID untuk mendeteksi paket hari & mengaktifkannya ke akun kamu.',
+        redeemSub: 'Pilih script tujuan (1 key = 1 script) lalu masukkan kode key untuk mengaktifkannya ke akun kamu.',
         redeemTitle: 'Redeem Kode Key HANX HUB',
         lblRedeemCode: 'KODE KEY',
         redeemSubmitBtn: 'Deteksi & Aktifkan Key',
@@ -1324,7 +1434,7 @@ const I18N = {
         forgotSubmitBtn: 'Verify & Reset Password',
         projKicker: 'Projects',
         projHeading: 'HANX HUB Scripts',
-        projSub: 'HANX HUB script list for mobile and PC.',
+        projSub: 'HANX HUB script list for mobile and PC (1 key binds to 1 redeemed script).',
         p1Desc: 'Main HANX HUB loader with dark purple UI for mobile & PC.',
         p2Desc: 'HANX HUB auto parry module with fast and steady attack detection.',
         p3Desc: 'HANX HUB auto skillcheck module with normal, perfect, and instant modes.',
@@ -1337,7 +1447,7 @@ const I18N = {
         aboutKicker: 'About',
         aboutHeading: 'About HANX HUB',
         aboutSub: 'Daily key & script management hub for HANX HUB.',
-        aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. Keys are issued once order status is PAID.',
+        aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. 1 key is locked to 1 redeemed script, and automatically reverts to FREE when VIP expires.',
         contactKicker: 'Contact',
         contactHeading: 'HANX HUB Billing & Support',
         contactSub: 'Open Buy Key to create a DANA QRIS bill or check keys in Redeem Key.',
@@ -1345,7 +1455,7 @@ const I18N = {
         contactBoxDesc: 'Choose days in Buy Key; total amount is calculated automatically.',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem & Detect Key',
-        redeemSub: 'Enter the key issued after PAID status to detect the purchased day plan & activate it on your account.',
+        redeemSub: 'Select target script (1 key = 1 script) then enter the key code to activate it on your account.',
         redeemTitle: 'Redeem HANX HUB Key',
         lblRedeemCode: 'KEY CODE',
         redeemSubmitBtn: 'Detect & Activate Key',
@@ -1368,6 +1478,7 @@ let currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'id';
 let otpVerifiedForReg = false;
 let currentDraftOrder = null;
 let pollTimerId = null;
+let pendingExpiredSess = null;
 
 function stopPolling() {
     if (pollTimerId) {
@@ -1389,17 +1500,50 @@ function isValidEmail(val) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((val || '').trim());
 }
 
-function calculatePricing(days) {
-    const safeDays = Math.max(1, Math.min(365, parseInt(days, 10) || 1));
-    const normalTotal = safeDays * DAILY_RATE;
-    let discountPercent = 0;
-    if (safeDays >= 14) discountPercent = 30;
-    else if (safeDays >= 7) discountPercent = 20;
-    else if (safeDays >= 3) discountPercent = 10;
+function formatDateTimeIndo(isoStr) {
+    if (!isoStr) return '-';
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return '-';
+    return d.toLocaleString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    }) + ' WIB';
+}
 
-    const discountAmount = Math.round((normalTotal * discountPercent) / 100);
-    const finalTotal = normalTotal - discountAmount;
-    return { days: safeDays, normalTotal, discountPercent, discountAmount, finalTotal };
+function getRemainingText(expiresAtIso) {
+    if (!expiresAtIso) return { expired: true, text: 'HABIS (EXPIRED)' };
+    const diff = new Date(expiresAtIso).getTime() - Date.now();
+    if (diff <= 0) return { expired: true, text: 'HABIS (EXPIRED)' };
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hrs = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const parts = [];
+    if (days > 0) parts.push(`${days}h`);
+    parts.push(`${String(hrs).padStart(2, '0')}j`);
+    parts.push(`${String(mins).padStart(2, '0')}m`);
+    parts.push(`${String(secs).padStart(2, '0')}d`);
+    return { expired: false, text: parts.join(' ') };
+}
+
+function getBoundKeysMap() {
+    try { return JSON.parse(localStorage.getItem(BOUND_KEYS_STORAGE) || '{}'); } catch (_) { return {}; }
+}
+
+function bindKeyToScript(keyCode, scriptName) {
+    const cleanKey = (keyCode || '').trim().toUpperCase();
+    const map = getBoundKeysMap();
+    if (map[cleanKey] && map[cleanKey] !== scriptName) {
+        return { ok: false, boundScript: map[cleanKey] };
+    }
+    map[cleanKey] = scriptName;
+    localStorage.setItem(BOUND_KEYS_STORAGE, JSON.stringify(map));
+    return { ok: true, boundScript: scriptName };
 }
 
 function updateCustomPreview() {
@@ -1539,7 +1683,7 @@ async function copyText(text, btnEl, defaultLabel) {
 
 copyBtn?.addEventListener('click', () => {
     forcePlayAudio();
-    copyText('loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()', copyBtn, I18N[currentLang].copyBtn);
+    copyText(SCRIPT_LOADERS['HANX Hub V5'], copyBtn, I18N[currentLang].copyBtn);
 });
 
 document.querySelectorAll('.copy-script').forEach(btn => {
@@ -1610,14 +1754,9 @@ audio?.addEventListener('canplay', () => {
     if (!userMutedMusic && audio.paused) audio.play().then(syncMusicUi).catch(syncMusicUi);
 });
 
-window.addEventListener('DOMContentLoaded', () => {
-    initAudioSource();
-    syncMusicUi();
-    forcePlayAudio();
-});
 unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive: true }));
 
-// ========= AUTH, OTP & ACCOUNT =========
+// ========= AUTH, OTP, VIP EXPIRY & ACCOUNT =========
 const authTabs = Array.from(document.querySelectorAll('.auth-tab'));
 const authForms = {
     login: document.getElementById('loginForm'),
@@ -1689,24 +1828,55 @@ function setActiveOrder(orderObj) {
     else localStorage.removeItem(ACTIVE_ORDER_STORAGE);
 }
 
-function detectPlanFromKey(code) {
-    const clean = (code || '').trim().toUpperCase();
-    const map = getPurchasedMap();
-    if (map[clean]) return map[clean];
-    const match = clean.match(/^HANX-(\d+)D-/);
-    if (match) {
-        const days = Math.max(1, parseInt(match[1], 10));
-        const calc = calculatePricing(days);
-        return {
-            key_code: clean,
-            days: calc.days,
-            plan_label: `${calc.days} Hari`,
-            discount_percent: calc.discountPercent,
-            price: calc.finalTotal
-        };
-    }
-    return null;
+const expModalBackdrop = document.getElementById('expModalBackdrop');
+const expConfirmBtn = document.getElementById('expConfirmBtn');
+
+function openExpiredNotif(sess) {
+    if (pendingExpiredSess || !sess || !sess.key_code || sess.key_code === '-') return;
+    pendingExpiredSess = sess;
+    expModalBackdrop?.classList.add('open');
 }
+
+expConfirmBtn?.addEventListener('click', () => {
+    const baseSess = pendingExpiredSess || getSession();
+    pendingExpiredSess = null;
+    expModalBackdrop?.classList.remove('open');
+    if (baseSess && baseSess.username) {
+        const freeSess = {
+            ...baseSess,
+            tier: 'FREE',
+            plan_label: 'FREE',
+            bound_script: null,
+            key_code: '-',
+            expires_at: null
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(freeSess));
+        renderSession();
+    }
+});
+
+function checkVipExpiryTick() {
+    const sess = getSession();
+    if (sess && sess.username && sess.key_code && sess.key_code !== '-' && sess.expires_at) {
+        if (new Date(sess.expires_at).getTime() <= Date.now()) {
+            openExpiredNotif(sess);
+        }
+    }
+
+    const countdownEl = document.getElementById('liveKeyCountdown');
+    const expIso = countdownEl?.getAttribute('data-expires');
+    if (countdownEl && expIso) {
+        countdownEl.textContent = getRemainingText(expIso).text;
+    }
+
+    const deliveredCountdownEl = document.getElementById('deliveredCountdown');
+    const delExpIso = deliveredCountdownEl?.getAttribute('data-expires');
+    if (deliveredCountdownEl && delExpIso) {
+        deliveredCountdownEl.textContent = getRemainingText(delExpIso).text;
+    }
+}
+
+setInterval(checkVipExpiryTick, 1000);
 
 function renderSession() {
     const sess = getSession();
@@ -1722,10 +1892,10 @@ function renderSession() {
         if (sessionBox) sessionBox.style.display = 'flex';
         if (sessionDisplay) sessionDisplay.textContent = `${nameLabel} (@${sess.username})`;
         if (sessionMeta) {
-            const locale = currentLang === 'en' ? 'en-US' : 'id-ID';
-            const exp = sess.expires_at ? ` | Exp: ${new Date(sess.expires_at).toLocaleDateString(locale)}` : '';
+            const scriptTxt = sess.bound_script ? ` | Script: ${sess.bound_script}` : '';
+            const expTxt = sess.expires_at ? ` | Berakhir: ${formatDateTimeIndo(sess.expires_at)}` : '';
             const mail = sess.email ? `Email: ${sess.email} | ` : '';
-            sessionMeta.textContent = `${mail}Paket: ${planText} | Key: ${sess.key_code || '-'}${exp}`;
+            sessionMeta.textContent = `${mail}Paket: ${planText}${scriptTxt} | Key: ${sess.key_code || '-'}${expTxt}`;
         }
     } else {
         if (navAuthBtn) navAuthBtn.textContent = t.authChip;
@@ -1743,7 +1913,7 @@ function saveSessionAndGoHome(sessionObj) {
 
 copyKeyBtn?.addEventListener('click', () => {
     const sess = getSession();
-    if (sess?.key_code) copyText(sess.key_code, copyKeyBtn, I18N[currentLang].copyKey);
+    if (sess?.key_code && sess.key_code !== '-') copyText(sess.key_code, copyKeyBtn, I18N[currentLang].copyKey);
 });
 
 // --- BUAT AKUN (FORMAT "nama: username: pass" + OTP) ---
@@ -1775,15 +1945,11 @@ function applyQuickComboFields() {
     if (!parsed) return parsed;
     if (regDisplayInput) regDisplayInput.value = parsed.displayName;
     if (regUserInput) regUserInput.value = parsed.username;
-    if (otpVerifiedForReg && regPassInput) {
-        regPassInput.value = parsed.password;
-    }
+    if (otpVerifiedForReg && regPassInput) regPassInput.value = parsed.password;
     return parsed;
 }
 
-regQuickComboInput?.addEventListener('input', () => {
-    applyQuickComboFields();
-});
+regQuickComboInput?.addEventListener('input', applyQuickComboFields);
 
 function lockPasswordStep() {
     otpVerifiedForReg = false;
@@ -1801,9 +1967,7 @@ function unlockPasswordStep() {
     if (regPassInput) {
         regPassInput.disabled = false;
         regPassInput.placeholder = I18N[currentLang].phPassReady;
-        if (parsed?.password) {
-            regPassInput.value = parsed.password;
-        }
+        if (parsed?.password) regPassInput.value = parsed.password;
         regPassInput.focus();
     }
     if (regSubmitBtn) regSubmitBtn.disabled = false;
@@ -1920,10 +2084,11 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
             display_name: res.display_name || displayName,
             username: res.username || username,
             email: res.email || email,
-            tier: res.tier || 'FREE',
-            plan_label: res.tier || 'FREE',
-            key_code: res.key_code || '-',
-            expires_at: res.expires_at || null
+            tier: 'FREE',
+            plan_label: 'FREE',
+            bound_script: null,
+            key_code: '-',
+            expires_at: null
         });
     } catch (err) {
         regMsg.textContent = `Error: ${err.message}`;
@@ -1946,14 +2111,16 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
             return;
         }
         e.target.reset();
+        const isExpired = res.expires_at && new Date(res.expires_at).getTime() <= Date.now();
         saveSessionAndGoHome({
             display_name: res.display_name || res.username || identifier,
             username: res.username || identifier,
             email: res.email || '',
-            tier: res.tier || 'FREE',
-            plan_label: res.tier || 'FREE',
-            key_code: res.key_code || '-',
-            expires_at: res.expires_at || null
+            tier: isExpired ? 'FREE' : (res.tier || 'FREE'),
+            plan_label: isExpired ? 'FREE' : (res.plan_label || res.tier || 'FREE'),
+            bound_script: isExpired ? null : (res.bound_script || null),
+            key_code: isExpired ? '-' : (res.key_code || '-'),
+            expires_at: isExpired ? null : (res.expires_at || null)
         });
     } catch (err) {
         loginMsg.textContent = `Error: ${err.message}`;
@@ -2021,9 +2188,10 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     }
 });
 
-// ========= MODAL QRIS DANA (WAJIB LOGIN / DAFTAR AKUN DULU) =========
+// ========= MODAL QRIS DANA & PAID FULL SCREEN =========
 const txBackdrop = document.getElementById('txModalBackdrop');
 const txCloseBtn = document.getElementById('txCloseBtn');
+const txSummaryBox = document.getElementById('txSummaryBox');
 const txOrderIdLabel = document.getElementById('txOrderIdLabel');
 const txPlanLabel = document.getElementById('txPlanLabel');
 const txNormalLabel = document.getElementById('txNormalLabel');
@@ -2063,11 +2231,15 @@ function renderLastDeliveredBox() {
         webDeliveredBox?.classList.remove('show');
         return;
     }
+    const rem = getRemainingText(record.expires_at);
     webDeliveredBox?.classList.add('show');
     if (deliveredKeyCode) deliveredKeyCode.textContent = record.key_code;
     if (deliveredMeta) {
-        const discTxt = record.discount_percent > 0 ? ` | Diskon ${record.discount_percent}%` : '';
-        deliveredMeta.textContent = `Order: ${record.order_id} | Paket: ${record.plan_label}${discTxt} | Bayar: ${formatRp(record.price)}`;
+        const scriptInfo = record.bound_script ? ` | Script: ${record.bound_script}` : ' | 1 Key = 1 Script (Pilih saat Redeem)';
+        deliveredMeta.innerHTML =
+            `Status: <b>${rem.expired ? 'VIP EXPIRED (FREE)' : 'VIP AKTIF'}</b> | Paket: <b>${record.plan_label}</b>${scriptInfo}<br>` +
+            `Aktif: ${formatDateTimeIndo(record.activated_at)} | Berakhir: ${formatDateTimeIndo(record.expires_at)}<br>` +
+            `Sisa Waktu: <b id="deliveredCountdown" data-expires="${record.expires_at}">${rem.text}</b>`;
     }
 }
 
@@ -2081,16 +2253,17 @@ activateDeliveredKeyBtn?.addEventListener('click', () => {
     const redeemInput = document.getElementById('redeemCodeInput');
     if (code && redeemInput) redeemInput.value = code;
     setActiveView('redeem');
-    redeemForm?.dispatchEvent(new Event('submit', { cancelable: true }));
 });
 
-function handlePaidOrderDetected(orderRow, draftInfo) {
+async function handlePaidOrderDetected(orderRow, draftInfo) {
     stopPolling();
     const days = Number(orderRow.days || draftInfo?.days || 1);
     const calc = calculatePricing(days);
     const keyCode = String(orderRow.key_code).toUpperCase();
+    const activatedAt = orderRow.paid_at || new Date().toISOString();
     const expiresAt = orderRow.expires_at || new Date(Date.now() + days * 86400000).toISOString();
     const planLabel = `${days} ${currentLang === 'en' ? (days > 1 ? 'Days' : 'Day') : 'Hari'}`;
+    const rem = getRemainingText(expiresAt);
 
     const record = {
         order_id: orderRow.order_id || draftInfo?.order_id,
@@ -2100,6 +2273,7 @@ function handlePaidOrderDetected(orderRow, draftInfo) {
         discount_percent: calc.discountPercent,
         price: Number(orderRow.amount || draftInfo?.price || calc.finalTotal),
         method: 'QRIS_DANA',
+        activated_at: activatedAt,
         expires_at: expiresAt
     };
     savePurchasedRecord(record);
@@ -2108,33 +2282,51 @@ function handlePaidOrderDetected(orderRow, draftInfo) {
     const redeemInput = document.getElementById('redeemCodeInput');
     if (redeemInput) redeemInput.value = keyCode;
 
-    const sess = getSession();
-    if (sess && sess.username) {
-        const updatedSess = {
-            ...sess,
-            tier: `${days}D`,
-            plan_label: planLabel,
-            key_code: keyCode,
-            expires_at: expiresAt
-        };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
-        renderSession();
-    }
+    if (qrisDanaBox) qrisDanaBox.classList.remove('show');
+    if (txCreateOrderBtn) txCreateOrderBtn.style.display = 'none';
+    if (txBuyerEmail?.parentElement) txBuyerEmail.parentElement.style.display = 'none';
+    if (txSummaryBox) txSummaryBox.style.display = 'none';
 
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PAID ✓';
     if (txResultBox) {
         txResultBox.classList.add('show');
-        txResultBox.innerHTML = currentLang === 'en'
-            ? `✓ Status <b>PAID</b> Detected! Key Issued:<br /><span class="hi">${keyCode}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Copy Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Activate Key →</button></div>`
-            : `✓ Status <b>PAID</b> Terdeteksi! Key Terbit:<br /><span class="hi">${keyCode}</span><br /><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn ghost" id="modalCopyKeyBtn">Salin Key</button><button type="button" class="btn primary" id="goRedeemWithKeyBtn">Aktifkan Key →</button></div>`;
+        txResultBox.style.padding = '0';
+        txResultBox.style.border = '0';
+        txResultBox.style.background = 'transparent';
+        txResultBox.innerHTML = `
+            <div class="paid-success-card">
+                <div class="paid-badge-ok">✓ PEMBAYARAN BERHASIL • KEY SIAP DI-REDEEM (1 KEY = 1 SCRIPT)</div>
+                <div class="paid-key-hero">${keyCode}</div>
+                <div class="paid-meta-grid">
+                    <div class="paid-meta-item">
+                        <span>PAKET VIP</span>
+                        <b>${planLabel} (${formatRp(record.price)})</b>
+                    </div>
+                    <div class="paid-meta-item">
+                        <span>SISA WAKTU</span>
+                        <b id="liveKeyCountdown" data-expires="${expiresAt}">${rem.text}</b>
+                    </div>
+                    <div class="paid-meta-item">
+                        <span>AKTIF SEJAK</span>
+                        <b>${formatDateTimeIndo(activatedAt)}</b>
+                    </div>
+                    <div class="paid-meta-item">
+                        <span>BERAKHIR PADA</span>
+                        <b>${formatDateTimeIndo(expiresAt)}</b>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn ghost" id="modalCopyKeyBtn" style="flex:1;">📋 Salin Key</button>
+                    <button type="button" class="btn primary" id="goRedeemSelectScriptBtn" style="flex:1;">Pilih Script & Redeem →</button>
+                </div>
+            </div>
+        `;
 
         document.getElementById('modalCopyKeyBtn')?.addEventListener('click', (ev) => {
-            copyText(keyCode, ev.currentTarget, I18N[currentLang].copyKey);
+            copyText(keyCode, ev.currentTarget, '📋 Salin Key');
         });
-        document.getElementById('goRedeemWithKeyBtn')?.addEventListener('click', () => {
+        document.getElementById('goRedeemSelectScriptBtn')?.addEventListener('click', () => {
             closeTransactionModal();
             setActiveView('redeem');
-            redeemForm?.dispatchEvent(new Event('submit', { cancelable: true }));
         });
     }
 }
@@ -2143,7 +2335,7 @@ async function pollSingleOrder(orderId, draftInfo) {
     const row = await sbRpc('hanx_check_order_status', { p_order_id: orderId });
     if (row && row.ok && String(row.status).toUpperCase() === 'PAID' && row.key_code) {
         setActiveOrder(null);
-        handlePaidOrderDetected(row, draftInfo || row);
+        await handlePaidOrderDetected(row, draftInfo || row);
     }
 }
 
@@ -2188,11 +2380,16 @@ function openTransactionModal(days) {
     if (txBuyerEmail) txBuyerEmail.value = sess.email || '';
 
     if (qrisDanaBox) qrisDanaBox.classList.remove('show');
+    if (txCreateOrderBtn) { txCreateOrderBtn.style.display = ''; txCreateOrderBtn.disabled = false; }
+    if (txBuyerEmail?.parentElement) txBuyerEmail.parentElement.style.display = '';
+    if (txSummaryBox) txSummaryBox.style.display = '';
     if (txResultBox) {
         txResultBox.classList.remove('show');
         txResultBox.innerHTML = '';
+        txResultBox.style.padding = '';
+        txResultBox.style.border = '';
+        txResultBox.style.background = '';
     }
-    if (txCreateOrderBtn) txCreateOrderBtn.disabled = false;
     txBackdrop?.classList.add('open');
 }
 
@@ -2263,8 +2460,9 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     startOrderPolling(currentDraftOrder.order_id, currentDraftOrder);
 });
 
-// --- REDEEM & DETEKSI KEY ---
+// --- REDEEM KEY (1 KEY = 1 SCRIPT) ---
 const redeemForm = document.getElementById('redeemForm');
+const redeemScriptSelect = document.getElementById('redeemScriptSelect');
 const redeemMsg = document.getElementById('redeemMsg');
 
 redeemForm?.addEventListener('submit', async (e) => {
@@ -2272,6 +2470,7 @@ redeemForm?.addEventListener('submit', async (e) => {
     forcePlayAudio();
     const sess = getSession();
     const code = document.getElementById('redeemCodeInput').value.trim().toUpperCase();
+    const selectedScript = redeemScriptSelect?.value || 'HANX Hub V5';
 
     if (!sess || !sess.username) {
         redeemMsg.textContent = currentLang === 'en' ? 'Sign in first to redeem a key.' : 'Login dulu untuk redeem key.';
@@ -2282,46 +2481,52 @@ redeemForm?.addEventListener('submit', async (e) => {
         return;
     }
 
+    const bindCheck = bindKeyToScript(code, selectedScript);
+    if (!bindCheck.ok) {
+        redeemMsg.textContent = `✕ 1 key hanya untuk 1 script. Key ${code} sudah terikat ke script "${bindCheck.boundScript}".`;
+        return;
+    }
+
     redeemMsg.textContent = currentLang === 'en' ? 'Detecting & activating key...' : 'Mendeteksi & mengaktifkan key...';
-    const detected = detectPlanFromKey(code);
 
     try {
-        const res = await sbRpc('hanx_redeem_key', { p_username: sess.username, p_key_code: code });
-        if (res?.ok) {
-            const days = res.days || detected?.days || 1;
-            const planLabel = res.plan_label || detected?.plan_label || `${days} Hari`;
-            const updated = {
-                ...sess,
-                tier: `${days}D`,
-                plan_label: planLabel,
-                key_code: res.key_code || code,
-                expires_at: res.expires_at || new Date(Date.now() + days * 86400000).toISOString()
-            };
-            localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
-            renderSession();
-            redeemMsg.textContent = `✓ Terdeteksi Paket ${planLabel} | Key Aktif: ${updated.key_code}`;
+        const check = await sbRpc('hanx_validate_key', { p_key_code: code });
+        if (check?.expired) {
+            openExpiredNotif(sess);
+            redeemMsg.textContent = `✕ Key ${code} sudah habis (VIP Expired).`;
             return;
         }
-    } catch (_) {}
+        if (check?.valid === false) {
+            redeemMsg.textContent = `✕ ${check.error || 'Key tidak valid atau belum PAID.'}`;
+            return;
+        }
+        const res = await sbRpc('hanx_redeem_key', { p_username: sess.username, p_key_code: code });
+        const days = res?.days || check?.days || 1;
+        const expiresAt = res?.expires_at || check?.expires_at || new Date(Date.now() + days * 86400000).toISOString();
+        const planLabel = `VIP ${days} Hari`;
 
-    if (detected) {
-        const expiresAt = detected.expires_at || new Date(Date.now() + detected.days * 86400000).toISOString();
         const updated = {
             ...sess,
-            tier: `${detected.days}D`,
-            plan_label: detected.plan_label,
+            tier: 'VIP',
+            plan_label: planLabel,
+            bound_script: selectedScript,
             key_code: code,
             expires_at: expiresAt
         };
         localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
         renderSession();
-        redeemMsg.textContent = currentLang === 'en'
-            ? `✓ Detected Plan: ${detected.plan_label} (${formatRp(detected.price)}) | Key Active: ${code}`
-            : `✓ Terdeteksi Paket: ${detected.plan_label} (${formatRp(detected.price)}) | Key Aktif: ${code}`;
-    } else {
-        redeemMsg.textContent = currentLang === 'en'
-            ? 'Key not found or order not PAID yet.'
-            : 'Key tidak ditemukan atau status order belum PAID.';
+
+        let lastDel = null;
+        try { lastDel = JSON.parse(localStorage.getItem(LAST_DELIVERED_STORAGE) || 'null'); } catch (_) {}
+        if (lastDel && lastDel.key_code === code) {
+            lastDel.bound_script = selectedScript;
+            localStorage.setItem(LAST_DELIVERED_STORAGE, JSON.stringify(lastDel));
+            renderLastDeliveredBox();
+        }
+
+        redeemMsg.textContent = `✓ Aktif (${planLabel}) untuk script "${selectedScript}" | Berakhir: ${formatDateTimeIndo(expiresAt)}`;
+    } catch (err) {
+        redeemMsg.textContent = `Error: ${err.message}`;
     }
 });
 
@@ -2386,6 +2591,7 @@ window.addEventListener('DOMContentLoaded', () => {
     initAudioSource();
     syncMusicUi();
     forcePlayAudio();
+    checkVipExpiryTick();
     const pending = getActiveOrder();
     if (pending && pending.order_id) {
         pollSingleOrder(pending.order_id, pending).catch(() => {});
