@@ -2109,7 +2109,6 @@ button, input, select { font: inherit; color: inherit; }
 <script>
 const QRIS_DANA_URL = 'assets/qris-dana.png';
 const CS_REPORT_WEBHOOK_URL = '';
-// AI chat memanggil endpoint serverless /api/chat (GEMINI_API_KEY disimpan di Vercel Environment Variables)
 const GEMINI_CHAT_ENDPOINT = '/api/chat';
 const GEMINI_MODEL = 'gemini-2.5-flash';
 
@@ -2955,22 +2954,35 @@ function buildUserContextNote() {
     const activeOrd = getActiveOrder() || currentDraftOrder;
     const userTag = sess?.username ? `@${sess.username}` : 'Guest';
     const planTag = sess?.plan_label || sess?.tier || 'FREE';
-    const ordTag = activeOrd?.order_id ? `${activeOrd.order_id} (${activeOrd.price ? formatRp(activeOrd.price) : 'order'})` : 'none';
-    return `Context HANX HUB: User=${userTag}, Plan=${planTag}, ActiveOrder=${ordTag}, Pricing=Rp 3.000/day (3-6d: 10% off, 7-13d: 20% off, 14+d: 30% off, 1 VIP key unlocks all VIP scripts). Language=${currentLang === 'en' ? 'English' : 'Indonesian'}.`;
+    const keyTag = sess?.key_code && sess.key_code !== '-' ? sess.key_code : 'none';
+    const expTag = sess?.expires_at ? formatDateTimeIndo(sess.expires_at) : 'none';
+    const ordTag = activeOrd?.order_id
+        ? `${activeOrd.order_id} (${activeOrd.plan_label || ''}, ${activeOrd.price ? formatRp(activeOrd.price) : 'nominal sesuai paket'})`
+        : 'none';
+
+    return [
+        `User: ${userTag}`,
+        `Plan/Tier: ${planTag}`,
+        `Active VIP Key: ${keyTag} (Expires: ${expTag})`,
+        `Active/Latest Order: ${ordTag}`,
+        `HANX HUB Info: Rp 3.000/day via QRIS DANA; automatic discounts: 3-6 days = 10% off, 7-13 days = 20% off, 14+ days = 30% off; 1 active VIP key unlocks all VIP scripts & features (HANX Hub V5, Auto Parry Pro, Auto Skillcheck) and reverts to FREE upon expiry; 1 email = 1 account with OTP verification.`,
+        `Preferred Language: ${currentLang === 'en' ? 'English' : 'Indonesian'}`
+    ].join('\n');
 }
 
 async function callGeminiChat(userText) {
     const history = getChatHistory()
-        .filter(m => m.sender === 'user' || m.sender === 'bot')
-        .slice(-10)
+        .filter(m => m && (m.sender === 'user' || m.sender === 'bot'))
+        .slice(-12)
         .map(m => ({
             role: m.sender === 'user' ? 'user' : 'model',
-            parts: [{ text: String(m.text || '') }]
-        }));
+            parts: [{ text: String(m.text || '').trim() }]
+        }))
+        .filter(item => item.parts[0].text.length > 0);
 
     history.push({
         role: 'user',
-        parts: [{ text: userText }]
+        parts: [{ text: String(userText || '').trim() }]
     });
 
     const res = await fetch(GEMINI_CHAT_ENDPOINT, {
@@ -2980,16 +2992,37 @@ async function callGeminiChat(userText) {
             model: GEMINI_MODEL,
             systemInstruction: {
                 parts: [{
-                    text: `Kamu adalah asisten AI yang ramah, jelas, dan langsung menjawab apa yang ditanyakan pengguna. Jawablah pertanyaan apa pun (umum, teknis, coding, obrolan, maupun HANX HUB). Jika relevan dengan HANX HUB, gunakan info berikut:\n${buildUserContextNote()}`
+                    text: [
+                        'Kamu adalah asisten AI pintar di HANX HUB.',
+                        'Jawab pertanyaan apa pun dengan jelas, langsung ke inti, akurat, dan tidak bertele-tele.',
+                        'Sesuaikan gaya bahasa dengan user: jika user memakai bahasa santai/gaul Indonesia ("gw", "lu", "p", "gimana"), balas dengan santai tapi tetap jelas dan membantu; jika user memakai bahasa Inggris, balas dengan bahasa Inggris.',
+                        'Gunakan informasi konteks HANX HUB di bawah ini hanya jika relevan dengan pertanyaan user:',
+                        buildUserContextNote()
+                    ].join('\n')
                 }]
             },
             contents: history
         })
     });
 
-    if (!res.ok) throw new Error(`API chat HTTP ${res.status}`);
-    const data = await res.json();
-    return (data?.reply || '').trim() || null;
+    let data = null;
+    try {
+        data = await res.json();
+    } catch (_) {
+        data = null;
+    }
+
+    if (!res.ok) {
+        const errMsg = data?.error || data?.message || `HTTP ${res.status}`;
+        throw new Error(errMsg);
+    }
+
+    const reply = (data?.reply || '').trim();
+    if (!reply) {
+        throw new Error('Respons Gemini kosong.');
+    }
+
+    return reply;
 }
 
 function generateLocalSmartFallback(userText) {
@@ -3071,11 +3104,12 @@ async function generateSmartAiResponse(userText) {
     }
 
     try {
-        const aiReply = await callGeminiChat(raw);
-        if (aiReply) return aiReply;
-    } catch (_) {}
-
-    return generateLocalSmartFallback(raw);
+        return await callGeminiChat(raw);
+    } catch (err) {
+        const errDetail = err?.message || 'Unknown error';
+        const fallbackText = generateLocalSmartFallback(raw);
+        return `[Info koneksi /api/chat: ${errDetail}]\n\n${fallbackText}`;
+    }
 }
 
 csChatForm?.addEventListener('submit', async (e) => {
