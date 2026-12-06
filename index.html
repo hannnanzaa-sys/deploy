@@ -12,18 +12,27 @@
     --bg: #05020d;
     --purple: #a855f7;
     --purple-bright: #c084fc;
+    --purple-deep: #4c1d95;
     --purple2: #f5eeff;
     --text: #f8f5ff;
     --muted: #c2b8dc;
-    --line: rgba(192, 132, 252, 0.32);
-    --line-strong: rgba(216, 180, 254, 0.56);
-    --panel: rgba(13, 6, 28, 0.78);
-    --glow: rgba(168, 85, 247, 0.45);
+    --line: rgba(192, 132, 252, 0.28);
+    --line-strong: rgba(216, 180, 254, 0.54);
+    --panel: rgba(14, 7, 30, 0.82);
+    --panel-elevated: rgba(22, 10, 46, 0.9);
+    --glow: rgba(168, 85, 247, 0.42);
     --danger: #fb7185;
     --ok: #34d399;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
 html, body {
     margin: 0;
     padding: 0;
@@ -34,8 +43,9 @@ html, body {
     height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
-    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
 }
+
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
 
@@ -50,8 +60,10 @@ button, input, select { font: inherit; color: inherit; }
     z-index: 0;
     pointer-events: none;
     background: #05020d;
-    filter: brightness(0.78) contrast(1.1) saturate(1.12);
+    filter: brightness(0.72) contrast(1.12) saturate(1.15);
+    transform: translateZ(0);
 }
+
 .bgshade {
     position: fixed;
     inset: 0;
@@ -60,26 +72,27 @@ button, input, select { font: inherit; color: inherit; }
     z-index: 1;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 75% 55% at 78% 18%, rgba(168, 85, 247, 0.28), transparent 60%),
-        radial-gradient(ellipse 65% 50% at 15% 85%, rgba(109, 40, 217, 0.22), transparent 60%),
+        radial-gradient(ellipse 80% 55% at 78% 16%, rgba(168, 85, 247, 0.28), transparent 62%),
+        radial-gradient(ellipse 68% 52% at 15% 86%, rgba(109, 40, 217, 0.24), transparent 62%),
         linear-gradient(180deg,
-            rgba(5, 2, 13, 0.54) 0%,
-            rgba(5, 2, 13, 0.34) 48%,
-            rgba(5, 2, 13, 0.9) 88%,
-            rgba(5, 2, 13, 0.98) 100%
+            rgba(5, 2, 13, 0.62) 0%,
+            rgba(5, 2, 13, 0.38) 48%,
+            rgba(5, 2, 13, 0.92) 88%,
+            rgba(5, 2, 13, 0.99) 100%
         );
 }
+
 .grid-mesh {
     position: fixed;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    opacity: 0.16;
+    opacity: 0.14;
     background-image:
-        linear-gradient(to right, rgba(192, 132, 252, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(192, 132, 252, 0.16) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
+        linear-gradient(to right, rgba(192, 132, 252, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(192, 132, 252, 0.18) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(circle at 50% 45%, black 32%, transparent 86%);
 }
 
 /* ========= NAVBAR ========= */
@@ -91,25 +104,35 @@ button, input, select { font: inherit; color: inherit; }
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: calc(12px + env(safe-area-inset-top)) clamp(12px, 4vw, 54px) 12px;
-    background: rgba(7, 3, 17, 0.78);
+    padding: calc(11px + env(safe-area-inset-top)) clamp(12px, 4vw, 48px) 11px;
+    background: rgba(7, 3, 17, 0.82);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex-shrink: 1; }
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex-shrink: 1;
+}
+
 .hx-logo {
     position: relative;
-    width: 42px; height: 42px;
-    border-radius: 13px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(145deg, #4c1d95, #0e061e 75%);
-    box-shadow: 0 0 24px var(--glow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    background: linear-gradient(145deg, var(--purple-deep), #0e061e 75%);
+    box-shadow: 0 0 22px var(--glow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     overflow: hidden;
     display: grid;
     place-items: center;
     flex-shrink: 0;
 }
+
 .hx-logo .hx-fallback {
     position: absolute;
     inset: 0;
@@ -118,10 +141,11 @@ button, input, select { font: inherit; color: inherit; }
     place-items: center;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13.5px;
     letter-spacing: 0.6px;
     color: #ffffff;
 }
+
 .hx-logo img {
     position: relative;
     z-index: 2;
@@ -130,27 +154,34 @@ button, input, select { font: inherit; color: inherit; }
     object-fit: cover;
     display: block;
 }
+
 .brand .bt { min-width: 0; }
 .brand .bt b {
     display: block;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 16px;
-    letter-spacing: 1.1px;
+    font-size: 15.5px;
+    letter-spacing: 1px;
     white-space: nowrap;
 }
 .brand .bt small {
     display: block;
     margin-top: 2px;
     font: 500 8.5px/1 'JetBrains Mono', monospace;
-    letter-spacing: 1.9px;
+    letter-spacing: 1.8px;
     color: var(--purple-bright);
     white-space: nowrap;
 }
 
-.top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
 .lang-btn, .user-chip {
     border: 1px solid var(--line);
-    background: rgba(36, 15, 76, 0.78);
+    background: rgba(34, 14, 72, 0.82);
     border-radius: 11px;
     padding: 8px 10px;
     font-family: 'JetBrains Mono', monospace;
@@ -159,12 +190,18 @@ button, input, select { font: inherit; color: inherit; }
     color: var(--purple2);
     cursor: pointer;
     white-space: nowrap;
-    transition: transform 0.2s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    max-width: 155px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 0.22s var(--ease-smooth), border-color 0.22s, background-color 0.22s, box-shadow 0.22s;
 }
+
 .lang-btn {
     background: rgba(168, 85, 247, 0.16);
     border-color: var(--line-strong);
+    max-width: none;
 }
+
 .lang-btn:hover, .user-chip:hover {
     border-color: var(--purple-bright);
     background: rgba(168, 85, 247, 0.28);
@@ -173,70 +210,78 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .menu-btn {
-    width: 40px; height: 40px;
+    width: 39px;
+    height: 39px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-end;
     gap: 5px;
     padding: 0 9px;
-    border-radius: 12px;
+    border-radius: 11px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.04);
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.22s var(--ease-smooth), border-color 0.22s;
 }
+
 .menu-btn:hover { border-color: var(--purple-bright); }
 .menu-btn i {
-    width: 20px; height: 2px;
+    width: 19px;
+    height: 2px;
     border-radius: 2px;
     background: var(--purple2);
-    transition: transform 0.25s, width 0.2s, opacity 0.2s;
+    transition: transform 0.26s var(--ease-smooth), width 0.2s, opacity 0.2s;
 }
-.menu-btn i:nth-child(2) { width: 13px; }
+.menu-btn i:nth-child(2) { width: 12px; }
 .menu-btn.open i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-btn.open i:nth-child(2) { opacity: 0; width: 0; }
 .menu-btn.open i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ========= DRAWER ========= */
 .overlay {
-    position: fixed; inset: 0;
+    position: fixed;
+    inset: 0;
     background: rgba(0, 0, 0, 0.68);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(5px);
     z-index: 28;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.25s var(--ease-smooth);
 }
 .overlay.show { opacity: 1; pointer-events: auto; }
 
 .drawer {
     position: fixed;
     top: 0; right: 0; bottom: 0;
-    width: min(390px, 88vw);
+    width: min(380px, 88vw);
     z-index: 29;
-    background: rgba(8, 3, 19, 0.97);
+    background: rgba(9, 4, 21, 0.97);
     border-left: 1px solid var(--line-strong);
-    box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
-    padding: calc(88px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
+    box-shadow: -18px 0 48px rgba(0, 0, 0, 0.7);
+    padding: calc(86px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
     transform: translate3d(104%, 0, 0);
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.34s var(--ease-smooth);
     visibility: hidden;
     overflow-y: auto;
+    scroll-behavior: smooth;
     display: flex;
     flex-direction: column;
 }
 .drawer.show { transform: translate3d(0, 0, 0); visibility: visible; }
+
 .d-top {
     display: flex;
     justify-content: space-between;
-    padding: 0 24px 14px;
+    padding: 0 22px 14px;
     font: 500 11px 'JetBrains Mono', monospace;
     letter-spacing: 3px;
     color: var(--muted);
 }
+
 .drawer nav { display: block; border-top: 1px solid rgba(192, 132, 252, 0.16); }
+
 .drawer nav button.menu-link {
     position: relative;
     width: 100%;
@@ -247,23 +292,27 @@ button, input, select { font: inherit; color: inherit; }
     display: grid;
     grid-template-columns: 36px 1fr auto;
     align-items: center;
-    padding: 15px 24px;
+    padding: 15px 22px;
     border-bottom: 1px solid rgba(192, 132, 252, 0.14);
-    font-size: 17.5px;
-    transition: background-color 0.2s, padding-left 0.2s;
+    font-size: 17px;
+    transition: background-color 0.22s var(--ease-smooth), padding-left 0.22s var(--ease-smooth);
 }
+
 .drawer nav button.menu-link em {
     font: 600 11px 'JetBrains Mono', monospace;
     color: var(--purple-bright);
     font-style: normal;
 }
 .drawer nav button.menu-link b { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-.drawer nav button.menu-link span { color: var(--muted); }
+.drawer nav button.menu-link span { color: var(--muted); transition: transform 0.22s var(--ease-smooth); }
+.drawer nav button.menu-link:hover span { transform: translateX(3px); color: var(--purple2); }
+
 .drawer nav button.menu-link:hover,
 .drawer nav button.menu-link.active {
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.05));
-    padding-left: 28px;
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.22), rgba(168, 85, 247, 0.05));
+    padding-left: 26px;
 }
+
 .drawer nav button.menu-link.active:before {
     content: "";
     position: absolute;
@@ -272,21 +321,24 @@ button, input, select { font: inherit; color: inherit; }
     background: linear-gradient(180deg, #fff, var(--purple));
     box-shadow: 0 0 12px var(--purple);
 }
-.drawer nav button.menu-link.redeem-item { background: rgba(168, 85, 247, 0.09); }
+
+.drawer nav button.menu-link.redeem-item { background: rgba(168, 85, 247, 0.1); }
 .drawer nav button.menu-link.redeem-item b { color: var(--purple2); }
+
 .d-foot {
     margin-top: auto;
-    padding: 20px 24px 0;
+    padding: 20px 22px 0;
     font: 400 10px 'JetBrains Mono', monospace;
     letter-spacing: 2.2px;
     color: var(--muted);
 }
 
-/* ========= VIEW PAGES ========= */
+/* ========= VIEW PAGES & SMOOTH SCROLL ========= */
 @keyframes pageEnter {
-    0% { opacity: 0; transform: translate3d(0, 16px, 0); }
+    0% { opacity: 0; transform: translate3d(0, 14px, 0); }
     100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
+
 .view-page {
     display: none;
     position: relative;
@@ -296,43 +348,61 @@ button, input, select { font: inherit; color: inherit; }
     height: 100dvh;
     max-width: 1140px;
     margin: 0 auto;
-    padding: calc(86px + env(safe-area-inset-top)) clamp(16px, 4vw, 44px) calc(84px + env(safe-area-inset-bottom));
+    padding: calc(82px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) calc(84px + env(safe-area-inset-bottom));
     overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(192, 132, 252, 0.35) transparent;
 }
+
+.view-page::-webkit-scrollbar { width: 5px; }
+.view-page::-webkit-scrollbar-thumb {
+    background: rgba(192, 132, 252, 0.35);
+    border-radius: 999px;
+}
+
 .view-page.active {
     display: flex;
     flex-direction: column;
-    animation: pageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageEnter 0.32s var(--ease-smooth) both;
 }
-.view-page#view-home { justify-content: center; overflow: hidden; }
+
+.view-page#view-home {
+    justify-content: center;
+    overflow: hidden;
+}
 
 .welcome-pill {
     display: none;
     align-items: center;
     gap: 8px;
     margin-bottom: 14px;
-    padding: 7px 15px;
+    padding: 7px 14px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(45, 16, 94, 0.6));
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(45, 16, 94, 0.65));
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--purple2);
-    box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.26);
     width: fit-content;
 }
 .welcome-pill.show { display: inline-flex; }
 
 .logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(50px, 12vw, 134px);
+    font-size: clamp(48px, 12vw, 132px);
     line-height: 0.94;
     letter-spacing: -0.05em;
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     font-weight: 700;
 }
+
 .logo span {
     background: linear-gradient(105deg, #ffffff 8%, #e9d5ff 48%, #a855f7 88%);
     -webkit-background-clip: text;
@@ -340,84 +410,113 @@ button, input, select { font: inherit; color: inherit; }
     color: transparent;
     filter: drop-shadow(0 0 28px rgba(168, 85, 247, 0.55));
 }
+
 .hero-content p {
     max-width: 575px;
-    font-size: clamp(14.5px, 2vw, 18px);
-    line-height: 1.72;
+    font-size: clamp(14px, 2vw, 17.5px);
+    line-height: 1.7;
     color: #ede6ff;
-    margin: 0 0 24px;
+    margin: 0 0 22px;
 }
+
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-.page-head { margin-bottom: 18px; }
+.page-head { margin-bottom: 16px; }
 .kicker {
     font-family: 'JetBrains Mono', monospace;
     color: var(--purple-bright);
-    font-size: 11px;
-    letter-spacing: 2.6px;
+    font-size: 10.5px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
 }
+
 .page-head h2 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(28px, 5.5vw, 50px);
+    font-size: clamp(26px, 5.5vw, 48px);
     letter-spacing: -0.04em;
-    margin: 6px 0 0;
+    margin: 5px 0 0;
+    line-height: 1.08;
 }
-.page-head p { max-width: 640px; color: var(--muted); line-height: 1.65; margin: 8px 0 0; }
+
+.page-head p {
+    max-width: 640px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin: 8px 0 0;
+    font-size: 14px;
+}
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 16px;
+    min-height: 42px;
+    padding: 11px 16px;
     border-radius: 13px;
     font-weight: 700;
     font-size: 12.5px;
     border: 1px solid var(--line);
-    background: rgba(28, 12, 62, 0.75);
+    background: rgba(28, 12, 62, 0.78);
     backdrop-filter: blur(10px);
     cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    transition: transform 0.2s var(--ease-smooth), border-color 0.2s, box-shadow 0.2s, background-color 0.2s, filter 0.2s;
 }
+
 .btn:hover { transform: translateY(-2px); border-color: var(--purple-bright); }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
 .btn.primary {
     background: linear-gradient(125deg, #faf5ff, #a855f7);
     color: #0d061b;
     border: 0;
-    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.4);
+    box-shadow: 0 10px 26px rgba(168, 85, 247, 0.38);
     font-family: 'JetBrains Mono', monospace;
 }
-.btn.primary:hover { box-shadow: 0 14px 36px rgba(168, 85, 247, 0.65); filter: brightness(1.04); }
+
+.btn.primary:hover {
+    box-shadow: 0 14px 34px rgba(168, 85, 247, 0.6);
+    filter: brightness(1.04);
+}
+
 .btn.ghost {
-    background: rgba(13, 6, 28, 0.76);
+    background: rgba(14, 7, 30, 0.8);
     border: 1px solid var(--line);
     color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
 }
-.btn.ghost:hover { background: rgba(168, 85, 247, 0.2); border-color: var(--purple-bright); }
+
+.btn.ghost:hover {
+    background: rgba(168, 85, 247, 0.2);
+    border-color: var(--purple-bright);
+}
+
 .btn.danger {
-    background: rgba(190, 18, 60, 0.2);
+    background: rgba(190, 18, 60, 0.22);
     border: 1px solid rgba(251, 113, 133, 0.5);
     color: #fecdd3;
     font-family: 'JetBrains Mono', monospace;
 }
-.btn.danger:hover { background: rgba(225, 29, 72, 0.34); border-color: var(--danger); }
+
+.btn.danger:hover {
+    background: rgba(225, 29, 72, 0.35);
+    border-color: var(--danger);
+}
 
 /* ========= AUTH & REDEEM PANELS ========= */
 .auth-panel {
-    max-width: 580px;
+    max-width: 560px;
     width: 100%;
-    padding: 24px;
-    border-radius: 24px;
+    padding: 22px;
+    border-radius: 22px;
     border: 1px solid var(--line-strong);
     background: var(--panel);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 36px rgba(138, 66, 245, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56), 0 0 34px rgba(138, 66, 245, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
+
 .auth-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -425,9 +524,10 @@ button, input, select { font: inherit; color: inherit; }
     margin-bottom: 18px;
     padding: 5px;
     border-radius: 14px;
-    background: rgba(6, 2, 15, 0.84);
+    background: rgba(6, 2, 15, 0.86);
     border: 1px solid rgba(192, 132, 252, 0.24);
 }
+
 .auth-tab {
     padding: 9px 6px;
     border-radius: 10px;
@@ -440,44 +540,66 @@ button, input, select { font: inherit; color: inherit; }
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
 }
+
 .auth-tab.active {
     background: linear-gradient(125deg, rgba(250, 245, 255, 0.98), rgba(168, 85, 247, 0.94));
     color: #0d061b;
 }
+
 .auth-form { display: none; flex-direction: column; gap: 13px; }
 .auth-form.active { display: flex; }
-.auth-form h3 { margin: 0 0 2px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; }
+.auth-form h3 { margin: 0 0 2px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
+
 .step-badge {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     color: var(--purple-bright);
     background: rgba(168, 85, 247, 0.14);
     border: 1px solid rgba(192, 132, 252, 0.32);
-    border-radius: 8px;
-    padding: 6px 10px;
-    line-height: 1.45;
+    border-radius: 10px;
+    padding: 8px 11px;
+    line-height: 1.5;
 }
+
+.vip-perk-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.36);
+    background: rgba(16, 185, 129, 0.1);
+    color: #a7f3d0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.1px;
     color: var(--purple2);
 }
+
 .field input, .field select {
     width: 100%;
-    padding: 11px 13px;
+    min-height: 44px;
+    padding: 11px 14px;
     border-radius: 12px;
     border: 1px solid rgba(192, 132, 252, 0.34);
-    background: rgba(6, 2, 15, 0.9);
+    background: rgba(6, 2, 15, 0.92);
     color: var(--text);
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
+
 .field input:focus, .field select:focus {
     border-color: var(--purple-bright);
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
 }
+
 .field input:disabled { opacity: 0.55; cursor: not-allowed; }
 .otp-row { display: flex; gap: 8px; align-items: center; }
 .otp-row input { flex: 1; }
@@ -487,17 +609,18 @@ button, input, select { font: inherit; color: inherit; }
     min-height: 20px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
-    line-height: 1.55;
+    line-height: 1.58;
     color: var(--purple2);
 }
+
 .session-box {
-    max-width: 580px;
+    max-width: 560px;
     width: 100%;
     margin-bottom: 14px;
-    padding: 16px 20px;
+    padding: 16px 18px;
     border-radius: 20px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(135deg, rgba(42, 16, 92, 0.84), rgba(14, 6, 30, 0.9));
+    background: linear-gradient(135deg, rgba(42, 16, 92, 0.86), rgba(14, 6, 30, 0.92));
     backdrop-filter: blur(14px);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(168, 85, 247, 0.2);
     display: flex;
@@ -506,46 +629,66 @@ button, input, select { font: inherit; color: inherit; }
     gap: 12px;
     flex-wrap: wrap;
 }
-.session-box b { color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 17px; }
-.session-box small { display: block; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 4px; line-height: 1.45; }
+
+.session-box b { color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; }
+.session-box small {
+    display: block;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.5;
+}
 .session-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* ========= GRID, DISCOUNT & CARDS ========= */
 .discount-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .disc-pill {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid rgba(52, 211, 153, 0.42);
     background: rgba(16, 185, 129, 0.14);
     color: #a7f3d0;
 }
+
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    gap: 14px;
 }
+
 .card {
-    padding: 22px;
+    padding: 20px;
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 20px;
     background: var(--panel);
     backdrop-filter: blur(14px);
     box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
     gap: 11px;
-    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    transition: transform 0.22s var(--ease-smooth), border-color 0.22s, box-shadow 0.22s;
 }
+
 .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--purple-bright);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 24px rgba(168, 85, 247, 0.22);
 }
-.card-top-badges { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-.card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
-.card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.62; }
+
+.card-top-badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19.5px; }
+.card p { margin: 0; color: var(--muted); font-size: 13.8px; line-height: 1.62; }
+
 .price-block { display: flex; flex-direction: column; gap: 2px; }
 .price-old {
     font-family: 'JetBrains Mono', monospace;
@@ -555,6 +698,7 @@ button, input, select { font: inherit; color: inherit; }
     opacity: 0.78;
 }
 .price-tag { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #ffffff; }
+
 .status {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
@@ -564,6 +708,7 @@ button, input, select { font: inherit; color: inherit; }
     background: rgba(168, 85, 247, 0.14);
     color: var(--purple2);
 }
+
 .disc-badge {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -574,42 +719,83 @@ button, input, select { font: inherit; color: inherit; }
     background: rgba(16, 185, 129, 0.16);
     color: #a7f3d0;
 }
+
 .card .row { display: flex; gap: 8px; margin-top: auto; }
 .card .row .btn { flex: 1; padding: 10px 12px; }
 
+/* ========= DELIVERED KEY BOX ON BUY PAGE ========= */
 .delivered-box {
     margin-top: 18px;
     padding: 20px;
     border-radius: 22px;
-    border: 1px solid rgba(52, 211, 153, 0.52);
-    background: linear-gradient(135deg, rgba(6, 78, 59, 0.34), rgba(14, 6, 30, 0.92));
-    backdrop-filter: blur(14px);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), 0 0 26px rgba(52, 211, 153, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.34), rgba(14, 6, 30, 0.94));
+    backdrop-filter: blur(16px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), 0 0 26px rgba(52, 211, 153, 0.16);
     display: none;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
+
 .delivered-box.show { display: flex; }
-.delivered-box h4 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #ecfdf5; }
-.delivered-key-line {
-    padding: 11px 14px;
-    border-radius: 13px;
-    border: 1px solid rgba(192, 132, 252, 0.4);
-    background: rgba(5, 2, 13, 0.88);
+
+.delivered-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.delivered-box h4 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17.5px;
+    color: #ecfdf5;
+}
+
+.delivered-pill {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #6ee7b7;
+}
+
+.delivered-key-line {
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(192, 132, 252, 0.44);
+    background: rgba(5, 2, 13, 0.92);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
     color: #ffffff;
+    text-align: center;
     word-break: break-all;
+    user-select: all;
+}
+
+.delivered-meta-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #b7f7dc;
 }
 
 .about-card, .contact-box {
-    padding: 24px;
-    border-radius: 22px;
+    padding: 22px;
+    border-radius: 20px;
     border: 1px solid var(--line);
     background: var(--panel);
     backdrop-filter: blur(14px);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
 }
+
 .about-card p, .contact-box p { color: var(--muted); line-height: 1.72; margin: 8px 0 0; }
 
 /* ========= TRANSACTION MODAL & QRIS DANA ========= */
@@ -617,46 +803,63 @@ button, input, select { font: inherit; color: inherit; }
     position: fixed;
     inset: 0;
     z-index: 45;
-    background: rgba(3, 1, 9, 0.82);
+    background: rgba(3, 1, 9, 0.84);
     backdrop-filter: blur(8px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-}
-.tx-modal-backdrop.open { display: flex; }
-.tx-modal {
-    width: min(460px, 100%);
-    max-height: 90dvh;
+    padding: 14px;
     overflow-y: auto;
-    padding: 22px;
+}
+
+.tx-modal-backdrop.open { display: flex; }
+
+.tx-modal {
+    width: min(450px, 100%);
+    max-height: 88dvh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding: 20px;
     border-radius: 24px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(160deg, rgba(24, 10, 54, 0.96), rgba(9, 4, 21, 0.98));
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 36px rgba(168, 85, 247, 0.28);
+    background: linear-gradient(160deg, rgba(24, 10, 54, 0.97), rgba(9, 4, 21, 0.99));
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.74), 0 0 36px rgba(168, 85, 247, 0.28);
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
-.tx-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.tx-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
+
+.tx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tx-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; }
+
 .tx-close {
-    width: 34px; height: 34px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     cursor: pointer;
     font-weight: 700;
+    display: grid;
+    place-items: center;
 }
+
 .tx-summary {
     padding: 14px;
     border-radius: 16px;
     border: 1px solid rgba(192, 132, 252, 0.28);
-    background: rgba(6, 2, 15, 0.72);
+    background: rgba(6, 2, 15, 0.76);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
-    line-height: 1.68;
+    line-height: 1.72;
 }
+
 .tx-summary b { color: #ffffff; }
 .tx-summary span.hi { color: var(--purple-bright); font-weight: 700; }
 .tx-summary span.disc { color: #6ee7b7; font-weight: 700; }
@@ -665,21 +868,24 @@ button, input, select { font: inherit; color: inherit; }
     display: none;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 14px;
+    gap: 9px;
+    padding: 16px 14px;
     border-radius: 16px;
     border: 1px dashed var(--line-strong);
-    background: rgba(6, 2, 15, 0.8);
+    background: rgba(6, 2, 15, 0.82);
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
+    line-height: 1.5;
 }
+
 .qris-box.show { display: flex; }
+
 .qris-box img {
-    width: 196px;
-    height: 196px;
+    width: 184px;
+    height: 184px;
     object-fit: contain;
-    border-radius: 12px;
+    border-radius: 14px;
     background: #ffffff;
     padding: 8px;
 }
@@ -695,47 +901,83 @@ button, input, select { font: inherit; color: inherit; }
     line-height: 1.6;
     display: none;
 }
+
 .tx-result.show { display: block; }
 
-/* ========= PAID SUCCESS FULL CARD & EXPIRED MODAL ========= */
+/* ========= PAID SUCCESS CLEAN CARD ========= */
 .paid-success-card {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     padding: 18px;
-    border-radius: 18px;
+    border-radius: 20px;
     border: 1px solid rgba(52, 211, 153, 0.58);
-    background: linear-gradient(155deg, rgba(6, 78, 59, 0.42), rgba(14, 6, 30, 0.96));
-    box-shadow: 0 0 32px rgba(52, 211, 153, 0.22);
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.16), rgba(14, 6, 30, 0.96));
+    box-shadow: 0 0 32px rgba(52, 211, 153, 0.18);
 }
+
+.paid-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .paid-badge-ok {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    width: fit-content;
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.22);
-    border: 1px solid rgba(52, 211, 153, 0.6);
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.55);
     color: #6ee7b7;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
 }
-.paid-key-hero {
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(192, 132, 252, 0.48);
-    background: rgba(5, 2, 13, 0.92);
+
+.paid-all-vip-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: var(--purple2);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 15.5px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.7px;
-    color: #ffffff;
+}
+
+.paid-key-box {
+    padding: 15px 14px;
+    border-radius: 15px;
+    border: 1px solid rgba(192, 132, 252, 0.46);
+    background: rgba(5, 2, 13, 0.92);
     text-align: center;
+}
+
+.paid-key-caption {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.paid-key-hero {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #ffffff;
     word-break: break-all;
     user-select: all;
 }
+
 .paid-meta-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -743,16 +985,25 @@ button, input, select { font: inherit; color: inherit; }
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
 }
-.paid-meta-item {
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(6, 2, 15, 0.78);
-    border: 1px solid rgba(192, 132, 252, 0.24);
-}
-.paid-meta-item.full { grid-column: 1 / -1; }
-.paid-meta-item span { display: block; color: var(--muted); font-size: 10px; margin-bottom: 3px; }
-.paid-meta-item b { color: #f8f5ff; font-size: 11.5px; }
 
+.paid-meta-item {
+    padding: 11px 12px;
+    border-radius: 13px;
+    background: rgba(6, 2, 15, 0.78);
+    border: 1px solid rgba(192, 132, 252, 0.22);
+}
+
+.paid-meta-item.full { grid-column: 1 / -1; }
+.paid-meta-item span { display: block; color: var(--muted); font-size: 10px; margin-bottom: 4px; }
+.paid-meta-item b { color: #f8f5ff; font-size: 11.5px; line-height: 1.45; display: block; }
+
+.paid-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* ========= EXPIRED MODAL ========= */
 .exp-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -764,9 +1015,11 @@ button, input, select { font: inherit; color: inherit; }
     justify-content: center;
     padding: 16px;
 }
+
 .exp-modal-backdrop.open { display: flex; }
+
 .exp-modal {
-    width: min(410px, 100%);
+    width: min(400px, 100%);
     padding: 22px;
     border-radius: 22px;
     border: 1px solid rgba(251, 113, 133, 0.6);
@@ -777,8 +1030,9 @@ button, input, select { font: inherit; color: inherit; }
     gap: 12px;
     font-family: 'JetBrains Mono', monospace;
 }
-.exp-modal h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #fecdd3; }
-.exp-modal p { margin: 0; font-size: 12px; line-height: 1.6; color: #ffe4e6; }
+
+.exp-modal h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #fecdd3; }
+.exp-modal p { margin: 0; font-size: 12px; line-height: 1.62; color: #ffe4e6; }
 
 /* ========= FOOTER & MUSIC BUTTON ========= */
 .footer {
@@ -796,8 +1050,9 @@ button, input, select { font: inherit; color: inherit; }
     gap: 8px;
     flex-wrap: wrap;
     border-top: 1px solid rgba(192, 132, 252, 0.22);
-    background: linear-gradient(180deg, rgba(5, 2, 13, 0.35), rgba(5, 2, 13, 0.94));
+    background: linear-gradient(180deg, rgba(5, 2, 13, 0.45), rgba(5, 2, 13, 0.95));
 }
+
 .footer b { color: var(--purple2); letter-spacing: 1.2px; }
 .footer a { color: var(--purple2); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -806,38 +1061,60 @@ button, input, select { font: inherit; color: inherit; }
     right: clamp(14px, 4vw, 34px);
     bottom: calc(56px + env(safe-area-inset-bottom));
     z-index: 25;
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
     border: 1px solid var(--line-strong);
     background: linear-gradient(145deg, rgba(76, 29, 149, 0.92), rgba(14, 6, 30, 0.96));
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(168, 85, 247, 0.42);
     color: var(--purple2);
-    font-size: 17px;
+    font-size: 16px;
     display: grid;
     place-items: center;
     cursor: pointer;
     backdrop-filter: blur(10px);
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
+
 .musicbtn:hover { transform: translateY(-2px); border-color: #fff; }
 .musicbtn.playing {
     border-color: #f3e8ff;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 28px rgba(168, 85, 247, 0.88);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 26px rgba(168, 85, 247, 0.85);
 }
 
+/* ========= MOBILE REFINEMENTS ========= */
 @media (max-width: 600px) {
     .brand { gap: 7px; }
-    .hx-logo { width: 36px; height: 36px; border-radius: 10px; }
-    .brand .bt b { font-size: 14px; letter-spacing: 0.6px; }
+    .hx-logo { width: 35px; height: 35px; border-radius: 10px; }
+    .brand .bt b { font-size: 13.5px; letter-spacing: 0.6px; }
     .brand .bt small { display: none; }
-    .lang-btn, .user-chip { padding: 7px 8px; font-size: 10px; border-radius: 10px; }
-    .menu-btn { width: 36px; height: 36px; border-radius: 10px; }
-    .view-page#view-home .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lang-btn, .user-chip { padding: 7px 8px; font-size: 10px; border-radius: 10px; max-width: 118px; }
+    .lang-btn { max-width: none; }
+    .menu-btn { width: 35px; height: 35px; border-radius: 10px; }
+
+    .view-page {
+        padding: calc(74px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .view-page#view-home .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
     .view-page#view-home .actions #copyBtn { grid-column: 1 / -1; }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card { padding: 17px; border-radius: 18px; }
     .auth-panel { padding: 16px; border-radius: 18px; }
+    .session-box { padding: 14px; border-radius: 16px; }
     .otp-row { flex-direction: column; align-items: stretch; }
     .paid-meta-grid { grid-template-columns: 1fr; }
+    .paid-actions-row { grid-template-columns: 1fr; }
+    .tx-modal { padding: 16px; border-radius: 20px; }
 }
 </style>
 </head>
@@ -898,7 +1175,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="hero-content">
         <div class="welcome-pill" id="welcomeBanner">✨ <span id="welcomeText">Welcome!</span></div>
         <h1 class="logo">HANX <span>HUB.</span></h1>
-        <p id="heroDesc">HANX HUB script loader, akun terverifikasi OTP, key harian mulai Rp 3.000/hari dengan diskon mulai 3 hari, dan pengiriman key otomatis setelah status PAID.</p>
+        <p id="heroDesc">HANX HUB script loader, akun terverifikasi OTP, key VIP harian mulai Rp 3.000/hari dengan diskon mulai 3 hari, dan 1 key bisa akses semua script & fitur VIP.</p>
         <div class="actions">
             <button type="button" class="btn primary" id="heroScriptsBtn" data-view="projects">Daftar Script →</button>
             <button type="button" class="btn ghost" id="heroBuyBtn" data-view="buy">Beli Key</button>
@@ -1017,11 +1294,11 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="projKicker">Projects</span>
         <h2 id="projHeading">HANX HUB Scripts</h2>
-        <p id="projSub">Daftar script HANX HUB untuk mobile dan PC (1 key berlaku khusus untuk 1 script yang di-redeem).</p>
+        <p id="projSub">Daftar script HANX HUB untuk mobile dan PC — 1 key VIP aktif membuka akses ke semua script & fitur VIP.</p>
     </div>
     <div class="grid">
         <div class="card">
-            <span class="status">ACTIVE</span>
+            <span class="status">ACTIVE • ALL VIP</span>
             <h3>HANX Hub V5</h3>
             <p id="p1Desc">Loader utama HANX HUB dengan antarmuka dark purple untuk mobile & PC.</p>
             <div class="row">
@@ -1030,7 +1307,7 @@ button, input, select { font: inherit; color: inherit; }
             </div>
         </div>
         <div class="card">
-            <span class="status">ACTIVE</span>
+            <span class="status">ACTIVE • ALL VIP</span>
             <h3>Auto Parry Pro</h3>
             <p id="p2Desc">Modul auto parry HANX HUB dengan deteksi serangan cepat dan stabil.</p>
             <div class="row">
@@ -1039,7 +1316,7 @@ button, input, select { font: inherit; color: inherit; }
             </div>
         </div>
         <div class="card">
-            <span class="status">ACTIVE</span>
+            <span class="status">ACTIVE • ALL VIP</span>
             <h3>Auto Skillcheck</h3>
             <p id="p3Desc">Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.</p>
             <div class="row">
@@ -1055,7 +1332,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="buyKicker">Buy Key</span>
         <h2 id="buyHeading">Beli Key HANX HUB</h2>
-        <p id="buySub">Wajib punya & login akun dulu sebelum beli key. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari.</p>
+        <p id="buySub">Wajib punya & login akun dulu sebelum beli key. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari — 1 key untuk semua script VIP.</p>
     </div>
 
     <div class="discount-strip">
@@ -1072,7 +1349,7 @@ button, input, select { font: inherit; color: inherit; }
             </div>
             <h3>Key 1 Hari</h3>
             <div class="price-block"><div class="price-tag">Rp 3.000</div></div>
-            <p id="d1Desc">Akses penuh HANX HUB selama 1 hari (24 jam). Key terbit setelah pembayaran PAID.</p>
+            <p id="d1Desc">Akses semua script & fitur VIP HANX HUB selama 1 hari (24 jam) setelah pembayaran PAID.</p>
             <div class="row">
                 <button type="button" class="btn primary open-tx-btn" data-days="1">Beli Rp 3.000</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
@@ -1089,7 +1366,7 @@ button, input, select { font: inherit; color: inherit; }
                 <span class="price-old">Rp 9.000</span>
                 <div class="price-tag">Rp 8.100</div>
             </div>
-            <p id="d3Desc">Hemat 10% untuk 3 hari. Nominal otomatis terkunci saat buka QRIS DANA.</p>
+            <p id="d3Desc">Hemat 10% untuk 3 hari akses semua script VIP. Nominal otomatis terkunci saat buka QRIS DANA.</p>
             <div class="row">
                 <button type="button" class="btn primary open-tx-btn" data-days="3">Beli Rp 8.100</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
@@ -1106,7 +1383,7 @@ button, input, select { font: inherit; color: inherit; }
                 <span class="price-old">Rp 21.000</span>
                 <div class="price-tag">Rp 16.800</div>
             </div>
-            <p id="d7Desc">Hemat 20% untuk 7 hari. Key terdeteksi & muncul di web setelah PAID.</p>
+            <p id="d7Desc">Hemat 20% untuk 7 hari akses semua script VIP. Key muncul di web setelah PAID.</p>
             <div class="row">
                 <button type="button" class="btn primary open-tx-btn" data-days="7">Beli Rp 16.800</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
@@ -1135,12 +1412,15 @@ button, input, select { font: inherit; color: inherit; }
     </div>
 
     <div class="delivered-box" id="webDeliveredBox">
-        <h4 id="deliveredTitle">✓ Pembayaran PAID Terdeteksi — Key Terkirim di Web</h4>
-        <div id="deliveredMeta" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#a7f3d0;"></div>
+        <div class="delivered-header">
+            <h4 id="deliveredTitle">✓ Pembayaran PAID Terdeteksi — Key VIP Siap</h4>
+            <span class="delivered-pill">ALL VIP SCRIPTS</span>
+        </div>
         <div class="delivered-key-line" id="deliveredKeyCode">-</div>
+        <div class="delivered-meta-text" id="deliveredMeta"></div>
         <div class="actions">
             <button type="button" class="btn primary" id="copyDeliveredKeyBtn">Salin Key</button>
-            <button type="button" class="btn ghost" id="activateDeliveredKeyBtn">Aktifkan Sekarang ke Akun</button>
+            <button type="button" class="btn ghost" id="activateDeliveredKeyBtn">Redeem Key Sekarang</button>
         </div>
     </div>
 </section>
@@ -1153,7 +1433,7 @@ button, input, select { font: inherit; color: inherit; }
         <p id="aboutSub">Hub script dan manajemen key harian HANX HUB.</p>
     </div>
     <div class="about-card">
-        <p id="aboutBody">HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. 1 key hanya berlaku untuk 1 script yang di-redeem, dan otomatis kembali ke FREE saat masa VIP habis.</p>
+        <p id="aboutBody">HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Satu key VIP aktif membuka akses ke semua script & fitur VIP, dan otomatis kembali ke FREE saat masa VIP habis.</p>
     </div>
 </section>
 
@@ -1162,7 +1442,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="page-head">
         <span class="kicker" id="contactKicker">Contact</span>
         <h2 id="contactHeading">Transaksi & Bantuan HANX HUB</h2>
-        <p id="contactSub">Buka menu Beli Key untuk membuat tagihan QRIS DANA atau cek key di Redeem Key.</p>
+        <p id="contactSub">Buka menu Beli Key untuk membuat tagihan QRIS DANA atau aktifkan key di Redeem Key.</p>
     </div>
     <div class="contact-box">
         <div>
@@ -1177,30 +1457,26 @@ button, input, select { font: inherit; color: inherit; }
     </div>
 </section>
 
-<!-- 7. REDEEM KEY -->
+<!-- 7. REDEEM KEY (FOKUS REDEEM KODE, 1 KEY = SEMUA SCRIPT VIP) -->
 <section class="view-page" id="view-redeem">
     <div class="page-head">
         <span class="kicker" id="redeemKicker">HANX HUB KEY</span>
-        <h2 id="redeemHeading">Redeem & Deteksi Key</h2>
-        <p id="redeemSub">Pilih script tujuan (1 key = 1 script) lalu masukkan kode key untuk mengaktifkannya ke akun kamu.</p>
+        <h2 id="redeemHeading">Redeem Kode VIP</h2>
+        <p id="redeemSub">Masukkan kode key untuk mengaktifkan akses VIP ke semua script & fitur HANX HUB.</p>
     </div>
 
     <div class="auth-panel">
         <form class="auth-form active" id="redeemForm">
             <h3 id="redeemTitle">Redeem Kode Key HANX HUB</h3>
-            <div class="field">
-                <label for="redeemScriptSelect">SCRIPT TUJUAN (1 KEY = 1 SCRIPT)</label>
-                <select id="redeemScriptSelect">
-                    <option value="HANX Hub V5">HANX Hub V5</option>
-                    <option value="Auto Parry Pro">Auto Parry Pro</option>
-                    <option value="Auto Skillcheck">Auto Skillcheck</option>
-                </select>
+            <div class="vip-perk-note" id="redeemPerkNote">
+                <span>✦</span>
+                <span>1 Key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB.</span>
             </div>
             <div class="field">
                 <label for="redeemCodeInput" id="lblRedeemCode">KODE KEY</label>
-                <input type="text" id="redeemCodeInput" placeholder="HANX-3D-XXXXXXXX" required />
+                <input type="text" id="redeemCodeInput" placeholder="HANX-3D-XXXXXXXX" autocomplete="off" spellcheck="false" required />
             </div>
-            <button type="submit" class="btn primary" id="redeemSubmitBtn">Deteksi & Aktifkan Key</button>
+            <button type="submit" class="btn primary" id="redeemSubmitBtn">Aktifkan Key VIP</button>
             <div class="auth-msg" id="redeemMsg"></div>
         </form>
     </div>
@@ -1217,6 +1493,7 @@ button, input, select { font: inherit; color: inherit; }
         <div class="tx-summary" id="txSummaryBox">
             Order ID: <b id="txOrderIdLabel">-</b><br />
             Paket: <span class="hi" id="txPlanLabel">3 Hari</span><br />
+            Akses: <span class="disc">Semua Script & Fitur VIP</span><br />
             Harga Normal: <b id="txNormalLabel">Rp 9.000</b><br />
             Diskon: <span class="disc" id="txDiscountLabel">10% (-Rp 900)</span><br />
             Total Tagihan: <span class="hi" id="txTotalLabel">Rp 8.100</span><br />
@@ -1276,7 +1553,6 @@ const SESSION_KEY = 'hanx_supabase_session';
 const PURCHASED_KEYS_STORAGE = 'hanx_purchased_keys';
 const LAST_DELIVERED_STORAGE = 'hanx_last_delivered_key';
 const ACTIVE_ORDER_STORAGE = 'hanx_active_order';
-const BOUND_KEYS_STORAGE = 'hanx_bound_script_keys';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
 
@@ -1314,7 +1590,7 @@ const I18N = {
         navAbout: 'About',
         navContact: 'Contact',
         navRedeem: 'Redeem Key',
-        heroDesc: 'HANX HUB script loader, akun terverifikasi OTP, key harian mulai Rp 3.000/hari dengan diskon mulai 3 hari, dan pengiriman key otomatis setelah status PAID.',
+        heroDesc: 'HANX HUB script loader, akun terverifikasi OTP, key VIP harian mulai Rp 3.000/hari dengan diskon mulai 3 hari, dan 1 key bisa akses semua script & fitur VIP.',
         heroScriptsBtn: 'Daftar Script →',
         heroBuyBtn: 'Beli Key',
         copyBtn: '📋 Salin Loadstring',
@@ -1350,31 +1626,31 @@ const I18N = {
         forgotSubmitBtn: 'Verifikasi & Ganti Sandi',
         projKicker: 'Projects',
         projHeading: 'HANX HUB Scripts',
-        projSub: 'Daftar script HANX HUB untuk mobile dan PC (1 key berlaku khusus untuk 1 script yang di-redeem).',
+        projSub: 'Daftar script HANX HUB untuk mobile dan PC — 1 key VIP aktif membuka akses ke semua script & fitur VIP.',
         p1Desc: 'Loader utama HANX HUB dengan antarmuka dark purple untuk mobile & PC.',
         p2Desc: 'Modul auto parry HANX HUB dengan deteksi serangan cepat dan stabil.',
         p3Desc: 'Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.',
         buyKicker: 'Buy Key',
         buyHeading: 'Beli Key HANX HUB',
-        buySub: 'Wajib punya & login akun dulu sebelum beli key. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari.',
-        d1Desc: 'Akses penuh HANX HUB selama 1 hari (24 jam). Key terbit setelah pembayaran PAID.',
-        d3Desc: 'Hemat 10% untuk 3 hari. Nominal otomatis terkunci saat buka QRIS DANA.',
-        d7Desc: 'Hemat 20% untuk 7 hari. Key terdeteksi & muncul di web setelah PAID.',
+        buySub: 'Wajib punya & login akun dulu sebelum beli key. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari — 1 key untuk semua script VIP.',
+        d1Desc: 'Akses semua script & fitur VIP HANX HUB selama 1 hari (24 jam) setelah pembayaran PAID.',
+        d3Desc: 'Hemat 10% untuk 3 hari akses semua script VIP. Nominal otomatis terkunci saat buka QRIS DANA.',
+        d7Desc: 'Hemat 20% untuk 7 hari akses semua script VIP. Key muncul di web setelah PAID.',
         aboutKicker: 'About',
         aboutHeading: 'Tentang HANX HUB',
         aboutSub: 'Hub script dan manajemen key harian HANX HUB.',
-        aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. 1 key hanya berlaku untuk 1 script yang di-redeem, dan otomatis kembali ke FREE saat masa VIP habis.',
+        aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Satu key VIP aktif membuka akses ke semua script & fitur VIP, dan otomatis kembali ke FREE saat masa VIP habis.',
         contactKicker: 'Contact',
         contactHeading: 'Transaksi & Bantuan HANX HUB',
-        contactSub: 'Buka menu Beli Key untuk membuat tagihan QRIS DANA atau cek key di Redeem Key.',
+        contactSub: 'Buka menu Beli Key untuk membuat tagihan QRIS DANA atau aktifkan key di Redeem Key.',
         contactBoxTitle: 'Transaksi Key Harian HANX HUB',
         contactBoxDesc: 'Pilih durasi hari di menu Beli Key; nominal dihitung otomatis tanpa input nominal sendiri.',
         redeemKicker: 'HANX HUB KEY',
-        redeemHeading: 'Redeem & Deteksi Key',
-        redeemSub: 'Pilih script tujuan (1 key = 1 script) lalu masukkan kode key untuk mengaktifkannya ke akun kamu.',
+        redeemHeading: 'Redeem Kode VIP',
+        redeemSub: 'Masukkan kode key untuk mengaktifkan akses VIP ke semua script & fitur HANX HUB.',
         redeemTitle: 'Redeem Kode Key HANX HUB',
         lblRedeemCode: 'KODE KEY',
-        redeemSubmitBtn: 'Deteksi & Aktifkan Key',
+        redeemSubmitBtn: 'Aktifkan Key VIP',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phLogin: 'username atau nama@email.com',
@@ -1398,7 +1674,7 @@ const I18N = {
         navAbout: 'About',
         navContact: 'Contact',
         navRedeem: 'Redeem Key',
-        heroDesc: 'HANX HUB script loader, OTP-verified accounts, daily keys starting Rp 3.000/day with discounts from 3 days, and automatic key delivery after PAID status.',
+        heroDesc: 'HANX HUB script loader, OTP-verified accounts, daily VIP keys starting Rp 3.000/day with discounts from 3 days, and 1 key unlocks all VIP scripts & features.',
         heroScriptsBtn: 'Script List →',
         heroBuyBtn: 'Buy Key',
         copyBtn: '📋 Copy Loadstring',
@@ -1434,31 +1710,31 @@ const I18N = {
         forgotSubmitBtn: 'Verify & Reset Password',
         projKicker: 'Projects',
         projHeading: 'HANX HUB Scripts',
-        projSub: 'HANX HUB script list for mobile and PC (1 key binds to 1 redeemed script).',
+        projSub: 'HANX HUB script list for mobile and PC — 1 active VIP key unlocks all VIP scripts & features.',
         p1Desc: 'Main HANX HUB loader with dark purple UI for mobile & PC.',
         p2Desc: 'HANX HUB auto parry module with fast and steady attack detection.',
         p3Desc: 'HANX HUB auto skillcheck module with normal, perfect, and instant modes.',
         buyKicker: 'Buy Key',
         buyHeading: 'Buy HANX HUB Key',
-        buySub: 'Account registration & login required before buying a key. Rp 3.000/day with automatic discounts from 3 days.',
-        d1Desc: 'Full HANX HUB access for 1 day (24h). Key issued after PAID status.',
-        d3Desc: 'Save 10% for 3 days. Amount auto-calculated on DANA QRIS.',
-        d7Desc: 'Save 20% for 7 days. Key detected & shown on web after PAID.',
+        buySub: 'Account registration & login required before buying a key. Rp 3.000/day with automatic discounts from 3 days — 1 key for all VIP scripts.',
+        d1Desc: 'Access all HANX HUB VIP scripts & features for 1 day (24h) after PAID status.',
+        d3Desc: 'Save 10% for 3 days of all-VIP access. Total auto-calculated on DANA QRIS.',
+        d7Desc: 'Save 20% for 7 days of all-VIP access. Key appears on web after PAID.',
         aboutKicker: 'About',
         aboutHeading: 'About HANX HUB',
         aboutSub: 'Daily key & script management hub for HANX HUB.',
-        aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. 1 key is locked to 1 redeemed script, and automatically reverts to FREE when VIP expires.',
+        aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. One active VIP key unlocks all VIP scripts & features, and automatically returns to FREE when VIP expires.',
         contactKicker: 'Contact',
         contactHeading: 'HANX HUB Billing & Support',
-        contactSub: 'Open Buy Key to create a DANA QRIS bill or check keys in Redeem Key.',
+        contactSub: 'Open Buy Key to create a DANA QRIS bill or activate your key in Redeem Key.',
         contactBoxTitle: 'HANX HUB Daily Key Checkout',
         contactBoxDesc: 'Choose days in Buy Key; total amount is calculated automatically.',
         redeemKicker: 'HANX HUB KEY',
-        redeemHeading: 'Redeem & Detect Key',
-        redeemSub: 'Select target script (1 key = 1 script) then enter the key code to activate it on your account.',
+        redeemHeading: 'Redeem VIP Code',
+        redeemSub: 'Enter your key code to activate VIP access across all HANX HUB scripts & features.',
         redeemTitle: 'Redeem HANX HUB Key',
         lblRedeemCode: 'KEY CODE',
-        redeemSubmitBtn: 'Detect & Activate Key',
+        redeemSubmitBtn: 'Activate VIP Key',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phLogin: 'username or name@email.com',
@@ -1509,41 +1785,13 @@ function formatDateTimeIndo(isoStr) {
         month: 'short',
         year: 'numeric',
         hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
+        minute: '2-digit'
     }) + ' WIB';
 }
 
-function getRemainingText(expiresAtIso) {
-    if (!expiresAtIso) return { expired: true, text: 'HABIS (EXPIRED)' };
-    const diff = new Date(expiresAtIso).getTime() - Date.now();
-    if (diff <= 0) return { expired: true, text: 'HABIS (EXPIRED)' };
-    const totalSec = Math.floor(diff / 1000);
-    const days = Math.floor(totalSec / 86400);
-    const hrs = Math.floor((totalSec % 86400) / 3600);
-    const mins = Math.floor((totalSec % 3600) / 60);
-    const secs = totalSec % 60;
-    const parts = [];
-    if (days > 0) parts.push(`${days}h`);
-    parts.push(`${String(hrs).padStart(2, '0')}j`);
-    parts.push(`${String(mins).padStart(2, '0')}m`);
-    parts.push(`${String(secs).padStart(2, '0')}d`);
-    return { expired: false, text: parts.join(' ') };
-}
-
-function getBoundKeysMap() {
-    try { return JSON.parse(localStorage.getItem(BOUND_KEYS_STORAGE) || '{}'); } catch (_) { return {}; }
-}
-
-function bindKeyToScript(keyCode, scriptName) {
-    const cleanKey = (keyCode || '').trim().toUpperCase();
-    const map = getBoundKeysMap();
-    if (map[cleanKey] && map[cleanKey] !== scriptName) {
-        return { ok: false, boundScript: map[cleanKey] };
-    }
-    map[cleanKey] = scriptName;
-    localStorage.setItem(BOUND_KEYS_STORAGE, JSON.stringify(map));
-    return { ok: true, boundScript: scriptName };
+function isExpiredIso(expiresAtIso) {
+    if (!expiresAtIso) return true;
+    return new Date(expiresAtIso).getTime() <= Date.now();
 }
 
 function updateCustomPreview() {
@@ -1584,6 +1832,10 @@ function applyLanguage(lang) {
         if (key.startsWith('ph')) return;
         setText(key, val);
     });
+
+    setText('redeemPerkNote', currentLang === 'en'
+        ? '✦ 1 active VIP key unlocks access to all HANX HUB VIP scripts & features.'
+        : '✦ 1 Key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB.');
 
     document.getElementById('loginUser').placeholder = t.phLogin;
     document.getElementById('regQuickCombo').placeholder = t.phQuickCombo;
@@ -1846,7 +2098,7 @@ expConfirmBtn?.addEventListener('click', () => {
             ...baseSess,
             tier: 'FREE',
             plan_label: 'FREE',
-            bound_script: null,
+            all_vip_scripts: false,
             key_code: '-',
             expires_at: null
         };
@@ -1858,25 +2110,13 @@ expConfirmBtn?.addEventListener('click', () => {
 function checkVipExpiryTick() {
     const sess = getSession();
     if (sess && sess.username && sess.key_code && sess.key_code !== '-' && sess.expires_at) {
-        if (new Date(sess.expires_at).getTime() <= Date.now()) {
+        if (isExpiredIso(sess.expires_at)) {
             openExpiredNotif(sess);
         }
     }
-
-    const countdownEl = document.getElementById('liveKeyCountdown');
-    const expIso = countdownEl?.getAttribute('data-expires');
-    if (countdownEl && expIso) {
-        countdownEl.textContent = getRemainingText(expIso).text;
-    }
-
-    const deliveredCountdownEl = document.getElementById('deliveredCountdown');
-    const delExpIso = deliveredCountdownEl?.getAttribute('data-expires');
-    if (deliveredCountdownEl && delExpIso) {
-        deliveredCountdownEl.textContent = getRemainingText(delExpIso).text;
-    }
 }
 
-setInterval(checkVipExpiryTick, 1000);
+setInterval(checkVipExpiryTick, 5000);
 
 function renderSession() {
     const sess = getSession();
@@ -1892,10 +2132,10 @@ function renderSession() {
         if (sessionBox) sessionBox.style.display = 'flex';
         if (sessionDisplay) sessionDisplay.textContent = `${nameLabel} (@${sess.username})`;
         if (sessionMeta) {
-            const scriptTxt = sess.bound_script ? ` | Script: ${sess.bound_script}` : '';
+            const accessTxt = (sess.tier === 'VIP' || sess.all_vip_scripts) ? ' | Akses: Semua Script VIP' : '';
             const expTxt = sess.expires_at ? ` | Berakhir: ${formatDateTimeIndo(sess.expires_at)}` : '';
             const mail = sess.email ? `Email: ${sess.email} | ` : '';
-            sessionMeta.textContent = `${mail}Paket: ${planText}${scriptTxt} | Key: ${sess.key_code || '-'}${expTxt}`;
+            sessionMeta.textContent = `${mail}Paket: ${planText}${accessTxt} | Key: ${sess.key_code || '-'}${expTxt}`;
         }
     } else {
         if (navAuthBtn) navAuthBtn.textContent = t.authChip;
@@ -1908,7 +2148,7 @@ function saveSessionAndGoHome(sessionObj) {
     localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
     renderSession();
     forcePlayAudio();
-    setTimeout(() => setActiveView('home'), 300);
+    setTimeout(() => setActiveView('home'), 260);
 }
 
 copyKeyBtn?.addEventListener('click', () => {
@@ -2086,7 +2326,7 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
             email: res.email || email,
             tier: 'FREE',
             plan_label: 'FREE',
-            bound_script: null,
+            all_vip_scripts: false,
             key_code: '-',
             expires_at: null
         });
@@ -2111,16 +2351,17 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
             return;
         }
         e.target.reset();
-        const isExpired = res.expires_at && new Date(res.expires_at).getTime() <= Date.now();
+        const expired = res.expires_at && isExpiredIso(res.expires_at);
+        const tierVal = expired ? 'FREE' : (res.tier || 'FREE');
         saveSessionAndGoHome({
             display_name: res.display_name || res.username || identifier,
             username: res.username || identifier,
             email: res.email || '',
-            tier: isExpired ? 'FREE' : (res.tier || 'FREE'),
-            plan_label: isExpired ? 'FREE' : (res.plan_label || res.tier || 'FREE'),
-            bound_script: isExpired ? null : (res.bound_script || null),
-            key_code: isExpired ? '-' : (res.key_code || '-'),
-            expires_at: isExpired ? null : (res.expires_at || null)
+            tier: tierVal,
+            plan_label: expired ? 'FREE' : (res.plan_label || tierVal),
+            all_vip_scripts: !expired && tierVal === 'VIP',
+            key_code: expired ? '-' : (res.key_code || '-'),
+            expires_at: expired ? null : (res.expires_at || null)
         });
     } catch (err) {
         loginMsg.textContent = `Error: ${err.message}`;
@@ -2188,7 +2429,7 @@ document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
     }
 });
 
-// ========= MODAL QRIS DANA & PAID FULL SCREEN =========
+// ========= MODAL QRIS DANA & PAID CLEAN CARD =========
 const txBackdrop = document.getElementById('txModalBackdrop');
 const txCloseBtn = document.getElementById('txCloseBtn');
 const txSummaryBox = document.getElementById('txSummaryBox');
@@ -2231,15 +2472,18 @@ function renderLastDeliveredBox() {
         webDeliveredBox?.classList.remove('show');
         return;
     }
-    const rem = getRemainingText(record.expires_at);
+    const expired = isExpiredIso(record.expires_at);
     webDeliveredBox?.classList.add('show');
     if (deliveredKeyCode) deliveredKeyCode.textContent = record.key_code;
     if (deliveredMeta) {
-        const scriptInfo = record.bound_script ? ` | Script: ${record.bound_script}` : ' | 1 Key = 1 Script (Pilih saat Redeem)';
+        const statusTxt = expired
+            ? (currentLang === 'en' ? 'EXPIRED (FREE)' : 'EXPIRED (FREE)')
+            : (currentLang === 'en' ? 'VIP ACTIVE • ALL VIP SCRIPTS' : 'VIP AKTIF • SEMUA SCRIPT VIP');
+        const expLabel = currentLang === 'en' ? 'Expires' : 'Berakhir';
+        const actLabel = currentLang === 'en' ? 'Activated' : 'Aktif';
         deliveredMeta.innerHTML =
-            `Status: <b>${rem.expired ? 'VIP EXPIRED (FREE)' : 'VIP AKTIF'}</b> | Paket: <b>${record.plan_label}</b>${scriptInfo}<br>` +
-            `Aktif: ${formatDateTimeIndo(record.activated_at)} | Berakhir: ${formatDateTimeIndo(record.expires_at)}<br>` +
-            `Sisa Waktu: <b id="deliveredCountdown" data-expires="${record.expires_at}">${rem.text}</b>`;
+            `Status: <b>${statusTxt}</b> • Paket: <b>${record.plan_label}</b><br>` +
+            `${actLabel}: <b>${formatDateTimeIndo(record.activated_at)}</b> • ${expLabel}: <b>${formatDateTimeIndo(record.expires_at)}</b>`;
     }
 }
 
@@ -2263,7 +2507,6 @@ async function handlePaidOrderDetected(orderRow, draftInfo) {
     const activatedAt = orderRow.paid_at || new Date().toISOString();
     const expiresAt = orderRow.expires_at || new Date(Date.now() + days * 86400000).toISOString();
     const planLabel = `${days} ${currentLang === 'en' ? (days > 1 ? 'Days' : 'Day') : 'Hari'}`;
-    const rem = getRemainingText(expiresAt);
 
     const record = {
         order_id: orderRow.order_id || draftInfo?.order_id,
@@ -2273,6 +2516,7 @@ async function handlePaidOrderDetected(orderRow, draftInfo) {
         discount_percent: calc.discountPercent,
         price: Number(orderRow.amount || draftInfo?.price || calc.finalTotal),
         method: 'QRIS_DANA',
+        all_vip_scripts: true,
         activated_at: activatedAt,
         expires_at: expiresAt
     };
@@ -2287,6 +2531,15 @@ async function handlePaidOrderDetected(orderRow, draftInfo) {
     if (txBuyerEmail?.parentElement) txBuyerEmail.parentElement.style.display = 'none';
     if (txSummaryBox) txSummaryBox.style.display = 'none';
 
+    const badgeTxt = currentLang === 'en' ? '✓ PAYMENT SUCCESS (PAID)' : '✓ PEMBAYARAN BERHASIL (PAID)';
+    const allVipTxt = currentLang === 'en' ? 'ALL VIP SCRIPTS' : 'SEMUA SCRIPT VIP';
+    const keyCapTxt = currentLang === 'en' ? 'YOUR VIP KEY CODE' : 'KODE KEY VIP KAMU';
+    const pkgLbl = currentLang === 'en' ? 'VIP PACKAGE' : 'PAKET VIP';
+    const accLbl = currentLang === 'en' ? 'ACCESS SCOPE' : 'HAK AKSES';
+    const expLbl = currentLang === 'en' ? 'VALID UNTIL' : 'BERLAKU SAMPAI';
+    const copyBtnTxt = currentLang === 'en' ? '📋 Copy Key' : '📋 Salin Key';
+    const redeemNowTxt = currentLang === 'en' ? 'Redeem Key →' : 'Redeem Key →';
+
     if (txResultBox) {
         txResultBox.classList.add('show');
         txResultBox.style.padding = '0';
@@ -2294,37 +2547,39 @@ async function handlePaidOrderDetected(orderRow, draftInfo) {
         txResultBox.style.background = 'transparent';
         txResultBox.innerHTML = `
             <div class="paid-success-card">
-                <div class="paid-badge-ok">✓ PEMBAYARAN BERHASIL • KEY SIAP DI-REDEEM (1 KEY = 1 SCRIPT)</div>
-                <div class="paid-key-hero">${keyCode}</div>
+                <div class="paid-top-row">
+                    <div class="paid-badge-ok">${badgeTxt}</div>
+                    <div class="paid-all-vip-tag">${allVipTxt}</div>
+                </div>
+                <div class="paid-key-box">
+                    <span class="paid-key-caption">${keyCapTxt}</span>
+                    <div class="paid-key-hero">${keyCode}</div>
+                </div>
                 <div class="paid-meta-grid">
                     <div class="paid-meta-item">
-                        <span>PAKET VIP</span>
+                        <span>${pkgLbl}</span>
                         <b>${planLabel} (${formatRp(record.price)})</b>
                     </div>
                     <div class="paid-meta-item">
-                        <span>SISA WAKTU</span>
-                        <b id="liveKeyCountdown" data-expires="${expiresAt}">${rem.text}</b>
+                        <span>${accLbl}</span>
+                        <b>${allVipTxt}</b>
                     </div>
-                    <div class="paid-meta-item">
-                        <span>AKTIF SEJAK</span>
-                        <b>${formatDateTimeIndo(activatedAt)}</b>
-                    </div>
-                    <div class="paid-meta-item">
-                        <span>BERAKHIR PADA</span>
+                    <div class="paid-meta-item full">
+                        <span>${expLbl}</span>
                         <b>${formatDateTimeIndo(expiresAt)}</b>
                     </div>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="btn ghost" id="modalCopyKeyBtn" style="flex:1;">📋 Salin Key</button>
-                    <button type="button" class="btn primary" id="goRedeemSelectScriptBtn" style="flex:1;">Pilih Script & Redeem →</button>
+                <div class="paid-actions-row">
+                    <button type="button" class="btn ghost" id="modalCopyKeyBtn">${copyBtnTxt}</button>
+                    <button type="button" class="btn primary" id="goRedeemDirectBtn">${redeemNowTxt}</button>
                 </div>
             </div>
         `;
 
         document.getElementById('modalCopyKeyBtn')?.addEventListener('click', (ev) => {
-            copyText(keyCode, ev.currentTarget, '📋 Salin Key');
+            copyText(keyCode, ev.currentTarget, copyBtnTxt);
         });
-        document.getElementById('goRedeemSelectScriptBtn')?.addEventListener('click', () => {
+        document.getElementById('goRedeemDirectBtn')?.addEventListener('click', () => {
             closeTransactionModal();
             setActiveView('redeem');
         });
@@ -2460,9 +2715,8 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     startOrderPolling(currentDraftOrder.order_id, currentDraftOrder);
 });
 
-// --- REDEEM KEY (1 KEY = 1 SCRIPT) ---
+// --- REDEEM KEY (FOKUS REDEEM KODE, 1 KEY = SEMUA SCRIPT VIP) ---
 const redeemForm = document.getElementById('redeemForm');
-const redeemScriptSelect = document.getElementById('redeemScriptSelect');
 const redeemMsg = document.getElementById('redeemMsg');
 
 redeemForm?.addEventListener('submit', async (e) => {
@@ -2470,7 +2724,6 @@ redeemForm?.addEventListener('submit', async (e) => {
     forcePlayAudio();
     const sess = getSession();
     const code = document.getElementById('redeemCodeInput').value.trim().toUpperCase();
-    const selectedScript = redeemScriptSelect?.value || 'HANX Hub V5';
 
     if (!sess || !sess.username) {
         redeemMsg.textContent = currentLang === 'en' ? 'Sign in first to redeem a key.' : 'Login dulu untuk redeem key.';
@@ -2481,13 +2734,7 @@ redeemForm?.addEventListener('submit', async (e) => {
         return;
     }
 
-    const bindCheck = bindKeyToScript(code, selectedScript);
-    if (!bindCheck.ok) {
-        redeemMsg.textContent = `✕ 1 key hanya untuk 1 script. Key ${code} sudah terikat ke script "${bindCheck.boundScript}".`;
-        return;
-    }
-
-    redeemMsg.textContent = currentLang === 'en' ? 'Detecting & activating key...' : 'Mendeteksi & mengaktifkan key...';
+    redeemMsg.textContent = currentLang === 'en' ? 'Activating VIP key...' : 'Mengaktifkan key VIP...';
 
     try {
         const check = await sbRpc('hanx_validate_key', { p_key_code: code });
@@ -2501,6 +2748,11 @@ redeemForm?.addEventListener('submit', async (e) => {
             return;
         }
         const res = await sbRpc('hanx_redeem_key', { p_username: sess.username, p_key_code: code });
+        if (res && res.ok === false) {
+            redeemMsg.textContent = `✕ ${res.error || 'Gagal mengaktifkan key.'}`;
+            return;
+        }
+
         const days = res?.days || check?.days || 1;
         const expiresAt = res?.expires_at || check?.expires_at || new Date(Date.now() + days * 86400000).toISOString();
         const planLabel = `VIP ${days} Hari`;
@@ -2509,7 +2761,7 @@ redeemForm?.addEventListener('submit', async (e) => {
             ...sess,
             tier: 'VIP',
             plan_label: planLabel,
-            bound_script: selectedScript,
+            all_vip_scripts: true,
             key_code: code,
             expires_at: expiresAt
         };
@@ -2519,12 +2771,14 @@ redeemForm?.addEventListener('submit', async (e) => {
         let lastDel = null;
         try { lastDel = JSON.parse(localStorage.getItem(LAST_DELIVERED_STORAGE) || 'null'); } catch (_) {}
         if (lastDel && lastDel.key_code === code) {
-            lastDel.bound_script = selectedScript;
+            lastDel.all_vip_scripts = true;
             localStorage.setItem(LAST_DELIVERED_STORAGE, JSON.stringify(lastDel));
             renderLastDeliveredBox();
         }
 
-        redeemMsg.textContent = `✓ Aktif (${planLabel}) untuk script "${selectedScript}" | Berakhir: ${formatDateTimeIndo(expiresAt)}`;
+        redeemMsg.textContent = currentLang === 'en'
+            ? `✓ Active (${planLabel}) — All VIP scripts & features unlocked | Until: ${formatDateTimeIndo(expiresAt)}`
+            : `✓ Aktif (${planLabel}) — Akses semua script & fitur VIP terbuka | Berakhir: ${formatDateTimeIndo(expiresAt)}`;
     } catch (err) {
         redeemMsg.textContent = `Error: ${err.message}`;
     }
