@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE
+  process.env.SUPABASE_SERVICE_ROLE || process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
 export default async function handler(req, res) {
@@ -25,10 +25,12 @@ export default async function handler(req, res) {
     }
 
     const userIdStr = userId ? String(userId).trim() : '';
+    const usernameStr = username ? String(username).trim() : '';
+
     if (!userIdStr) {
       return res.status(400).json({
         valid: false,
-        message: 'UserId Roblox wajib dikirim untuk mengikat key ke 1 akun.'
+        message: 'UserId Roblox wajib dikirim.'
       });
     }
 
@@ -44,13 +46,8 @@ export default async function handler(req, res) {
       return res.status(200).json({ valid: false, message: 'Key tidak ditemukan.' });
     }
 
-    // Cek expired dulu
     if (data.expires_at && new Date(data.expires_at) <= new Date()) {
-      await supabase
-        .from('hanx_vip_keys')
-        .update({ status: 'expired' })
-        .eq('id', data.id);
-
+      await supabase.from('hanx_vip_keys').update({ status: 'expired' }).eq('id', data.id);
       return res.status(200).json({ valid: false, message: 'Key sudah expired.' });
     }
 
@@ -58,21 +55,24 @@ export default async function handler(req, res) {
       return res.status(200).json({ valid: false, message: 'Key sudah tidak aktif.' });
     }
 
-    // Kunci 1 key = 1 akun Roblox (UserId)
-    if (data.locked_to_userid && String(data.locked_to_userid) !== userIdStr) {
+    // 1. Jika key didaftarkan khusus untuk username tertentu saat beli, cek kecocokannya
+    if (
+      data.used_by_username &&
+      usernameStr &&
+      data.used_by_username.toLowerCase() !== usernameStr.toLowerCase() &&
+      (!data.locked_to_userid || String(data.locked_to_userid) !== userIdStr)
+    ) {
       return res.status(200).json({
         valid: false,
-        message: 'Key ini sudah terpakai dan terkunci ke akun Roblox lain.'
+        message: `Key ini khusus untuk username Roblox: ${data.used_by_username}.`
       });
     }
 
-    // Jika mode 1x pakai mutlak (tidak boleh re-execute walau UserId sama):
-    // set SINGLE_USE_STRICT = true di bawah ini.
-    const SINGLE_USE_STRICT = false;
-    if (SINGLE_USE_STRICT && data.locked_to_userid && String(data.locked_to_userid) === userIdStr) {
+    // 2. Kunci 1 key = 1 akun Roblox (UserId)
+    if (data.locked_to_userid && String(data.locked_to_userid) !== userIdStr) {
       return res.status(200).json({
         valid: false,
-        message: 'Key ini sudah pernah di-redeem dan tidak bisa dipakai lagi.'
+        message: 'Key ini sudah dipakai dan terkunci ke akun Roblox lain.'
       });
     }
 
@@ -81,17 +81,16 @@ export default async function handler(req, res) {
       ? data.expires_at
       : new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString();
 
-    // Update atomik bersyarat: hanya berhasil jika belum ter-lock atau sudah ter-lock ke userIdStr yang sama
     let updateQuery = supabase
       .from('hanx_vip_keys')
       .update({
         status: 'active',
-        used_by_username: username ? String(username) : (data.used_by_username || null),
+        used_by_username: usernameStr || data.used_by_username || null,
         used_by_userid: userIdStr,
         locked_to_userid: userIdStr,
         used_at: data.used_at || new Date().toISOString(),
         expires_at: expiresAt,
-        use_count: (data.use_count || 0) + 1,
+        use_count: (data.use_count || 0) + 1
       })
       .eq('id', data.id);
 
@@ -101,14 +100,11 @@ export default async function handler(req, res) {
       updateQuery = updateQuery.is('locked_to_userid', null);
     }
 
-    const { data: updated, error: updateError } = await updateQuery
-      .select()
-      .single();
-
+    const { data: updated, error: updateError } = await updateQuery.select().single();
     if (updateError || !updated) {
       return res.status(200).json({
         valid: false,
-        message: 'Key baru saja dipakai oleh akun lain atau sedang diproses.'
+        message: 'Key sudah dipakai akun lain.'
       });
     }
 
@@ -122,10 +118,8 @@ export default async function handler(req, res) {
       durationSeconds,
       expiresAt: updated.expires_at,
       durationDays,
-      lockedToUserId: updated.locked_to_userid,
-      message: `VIP aktif selama ${durationDays} hari (terkunci ke akun Roblox).`,
+      message: `VIP aktif selama ${durationDays} hari.`
     });
-
   } catch (err) {
     console.error('[verify-key] error:', err);
     return res.status(500).json({ valid: false, message: 'Server error.' });
