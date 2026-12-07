@@ -400,19 +400,6 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .drawer nav button.menu-link span.arrow-right { color: var(--muted); transition: transform 0.2s var(--ease-smooth); }
 .drawer nav button.menu-link:hover span.arrow-right { transform: translateX(3px); color: var(--purple2); }
 
-.drawer-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(245, 158, 11, 0.22);
-    border: 1px solid rgba(251, 191, 36, 0.65);
-    color: #fde68a;
-    display: none;
-}
-.drawer-badge.show { display: inline-block; }
-
 .drawer nav button.menu-link:hover,
 .drawer nav button.menu-link.active {
     background: linear-gradient(90deg, rgba(168, 85, 247, 0.22), rgba(168, 85, 247, 0.05));
@@ -561,16 +548,6 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 
 .btn.primary:hover { filter: brightness(1.06); }
 
-.btn.gold {
-    background: linear-gradient(125deg, #fef3c7, #f59e0b);
-    color: #1c1003;
-    border: 0;
-    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.btn.gold:hover { filter: brightness(1.06); }
-
 .btn.ghost {
     background: rgba(14, 7, 30, 0.94);
     border: 1px solid var(--line);
@@ -581,18 +558,6 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .btn.ghost:hover {
     background: rgba(168, 85, 247, 0.22);
     border-color: var(--purple-bright);
-}
-
-.btn.danger {
-    background: rgba(190, 18, 60, 0.25);
-    border: 1px solid rgba(251, 113, 133, 0.5);
-    color: #fecdd3;
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.btn.danger:hover {
-    background: rgba(225, 29, 72, 0.38);
-    border-color: var(--danger);
 }
 
 .robot-captcha-box {
@@ -1596,7 +1561,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 <aside class="drawer" id="drawer">
     <div class="d-top">
         <span id="drawerTitle">MENU</span>
-        <span id="drawerCountLabel">01 / 05</span>
+        <span id="drawerCountLabel">01 / 06</span>
     </div>
     <nav>
         <button type="button" class="menu-link active" data-view="home"><em>01</em><b id="navHome">Home</b><span class="arrow-right">→</span></button>
@@ -1665,7 +1630,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     <div class="page-head">
         <span class="kicker" id="buyKicker">Buy Key</span>
         <h2 id="buyHeading">Beli Key HANX HUB</h2>
-        <p id="buySub">Langsung beli key tanpa login. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari — 1 key untuk semua script VIP.</p>
+        <p id="buySub">Isi Username Roblox saat beli key — hanya username tersebut yang bisa memakai key-nya tanpa ribet login.</p>
     </div>
 
     <div class="discount-strip">
@@ -1682,7 +1647,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
             </div>
             <h3>Key 1 Hari</h3>
             <div class="price-block"><div class="price-tag">Rp 3.000</div></div>
-            <p id="d1Desc">VIP aktif 1 hari (24 jam) & otomatis tersinkron ke Roblox setelah pembayaran PAID.</p>
+            <p id="d1Desc">VIP aktif 1 hari (24 jam) & otomatis tersinkron ke Username Roblox setelah PAID.</p>
             <div class="row">
                 <button type="button" class="btn primary open-tx-btn" data-days="1">Beli Rp 3.000</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
@@ -1699,7 +1664,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
                 <span class="price-old">Rp 9.000</span>
                 <div class="price-tag">Rp 8.100</div>
             </div>
-            <p id="d3Desc">Hemat 10% untuk 3 hari VIP. Nominal otomatis terkunci saat buka QRIS DANA.</p>
+            <p id="d3Desc">Hemat 10% untuk 3 hari VIP. Terkunci untuk Username Roblox yang diisi saat beli.</p>
             <div class="row">
                 <button type="button" class="btn primary open-tx-btn" data-days="3">Beli Rp 8.100</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
@@ -1766,7 +1731,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
         <p id="aboutSub">Hub script dan manajemen key harian HANX HUB tanpa login.</p>
     </div>
     <div class="about-card">
-        <p id="aboutBody">Setelah beli key VIP lewat QRIS DANA, key langsung aktif sesuai durasi hari dan tersinkron ke script HANX HUB & Roblox tanpa perlu membuat akun atau login.</p>
+        <p id="aboutBody">Setelah beli key VIP lewat QRIS DANA dengan Username Roblox, key langsung tersambung ke username tersebut dan aktif di script HANX HUB & Roblox tanpa login.</p>
     </div>
 </section>
 
@@ -1890,6 +1855,11 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
         </div>
 
         <div class="field">
+            <label for="txBuyerRobloxUsername" id="lblTxRobloxUsername">USERNAME ROBLOX (WAJIB)</label>
+            <input type="text" id="txBuyerRobloxUsername" placeholder="Contoh: HanxPlayer123" autocomplete="off" spellcheck="false" required />
+        </div>
+
+        <div class="field">
             <label for="txBuyerEmail">EMAIL PENERIMA KEY (OPSIONAL)</label>
             <input type="email" id="txBuyerEmail" placeholder="email@kamu.com" />
         </div>
@@ -1906,6 +1876,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
                     onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}"
                 />
             </div>
+            <div>Username Roblox: <b id="qrisRobloxUsernameLabel">-</b></div>
             <div>Scan QRIS DANA & bayar pas: <b id="qrisPayAmount">-</b></div>
             <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING — Mendeteksi notif DANA masuk (PAID)...</div>
             <div class="qris-actions">
@@ -1972,6 +1943,21 @@ function calculatePricing(days) {
     return { days: safeDays, normalTotal, discountPercent, discountAmount, finalTotal };
 }
 
+function isValidRobloxUsername(name) {
+    return /^[A-Za-z0-9_]{3,20}$/.test(String(name || '').trim());
+}
+
+function maskEmailForWebhook(email) {
+    const clean = String(email || '').trim();
+    if (!clean || clean === '-') return '-';
+    const atIdx = clean.indexOf('@');
+    if (atIdx <= 0) return '***';
+    const local = clean.slice(0, atIdx);
+    const domain = clean.slice(atIdx);
+    const visible = local.slice(0, Math.min(2, local.length));
+    return `${visible}***${domain}`;
+}
+
 const I18N = {
     id: {
         langLabel: 'ID / EN',
@@ -1996,14 +1982,14 @@ const I18N = {
         p3Desc: 'Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.',
         buyKicker: 'Buy Key',
         buyHeading: 'Beli Key HANX HUB',
-        buySub: 'Langsung beli key tanpa login. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari — 1 key untuk semua script VIP.',
-        d1Desc: 'VIP aktif 1 hari (24 jam) & otomatis tersinkron ke Roblox setelah pembayaran PAID.',
-        d3Desc: 'Hemat 10% untuk 3 hari VIP. Nominal otomatis terkunci saat buka QRIS DANA.',
+        buySub: 'Isi Username Roblox saat beli key — hanya username tersebut yang bisa memakai key-nya tanpa ribet login.',
+        d1Desc: 'VIP aktif 1 hari (24 jam) & otomatis tersinkron ke Username Roblox setelah PAID.',
+        d3Desc: 'Hemat 10% untuk 3 hari VIP. Terkunci untuk Username Roblox yang diisi saat beli.',
         d7Desc: 'Hemat 20% untuk 7 hari VIP. Key muncul di web setelah PAID.',
         aboutKicker: 'About',
         aboutHeading: 'Tentang HANX HUB',
         aboutSub: 'Hub script dan manajemen key harian HANX HUB tanpa login.',
-        aboutBody: 'Setelah beli key VIP lewat QRIS DANA, key langsung aktif sesuai durasi hari dan tersinkron ke script HANX HUB & Roblox tanpa perlu membuat akun atau login.',
+        aboutBody: 'Setelah beli key VIP lewat QRIS DANA dengan Username Roblox, key langsung tersambung ke username tersebut dan aktif di script HANX HUB & Roblox tanpa login.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & Bantuan HANX HUB',
         contactSub: 'Tanya apa saja secara bebas seperti AI chat atau tulis alasan kendala lalu kirim laporan pembayaran dan key VIP ke Owner.',
@@ -2031,10 +2017,12 @@ const I18N = {
         redeemSub: 'Masukkan kode key untuk mengaktifkan akses VIP sesuai durasi ke semua script & fitur HANX HUB.',
         redeemTitle: 'Redeem Kode Key HANX HUB',
         lblRedeemCode: 'KODE KEY',
+        lblTxRobloxUsername: 'USERNAME ROBLOX (WAJIB)',
         redeemSubmitBtn: 'Aktifkan Key VIP',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phRedeem: 'HANX-3D-XXXXXXXX',
+        phRobloxUsername: 'Contoh: HanxPlayer123',
         phCsChat: 'Tanya apa saja atau tulis alasan laporan dulu sebelum klik Kirim Laporan...',
         robotText: 'Saya bukan robot'
     },
@@ -2061,14 +2049,14 @@ const I18N = {
         p3Desc: 'HANX HUB auto skillcheck module with normal, perfect, and instant modes.',
         buyKicker: 'Buy Key',
         buyHeading: 'Buy HANX HUB Key',
-        buySub: 'Buy keys directly with no login. Rp 3.000/day with automatic discounts from 3 days — 1 key for all VIP scripts.',
-        d1Desc: 'VIP active for 1 day (24h) & auto-synced to Roblox after PAID status.',
-        d3Desc: 'Save 10% for 3 days of VIP. Auto-activated & synced to Roblox after PAID.',
+        buySub: 'Enter your Roblox Username when buying — only that username can use the key with no login hassle.',
+        d1Desc: 'VIP active for 1 day (24h) & auto-synced to Roblox Username after PAID.',
+        d3Desc: 'Save 10% for 3 days of VIP. Locked to the Roblox Username entered on purchase.',
         d7Desc: 'Save 20% for 7 days of VIP. Key appears on web after PAID.',
         aboutKicker: 'About',
         aboutHeading: 'About HANX HUB',
         aboutSub: 'Daily key & script management hub for HANX HUB with no login.',
-        aboutBody: 'After buying a VIP key via DANA QRIS, your key activates for its duration and syncs to HANX HUB & Roblox without needing an account or login.',
+        aboutBody: 'After buying a VIP key via DANA QRIS with your Roblox Username, your key binds to that username and syncs to HANX HUB & Roblox without login.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & HANX HUB Support',
         contactSub: 'Ask anything freely like an AI chat or write your reason before sending a report about payments and VIP keys to the Owner.',
@@ -2096,10 +2084,12 @@ const I18N = {
         redeemSub: 'Enter your key code to activate VIP access for its duration across all HANX HUB scripts & features.',
         redeemTitle: 'Redeem HANX HUB Key',
         lblRedeemCode: 'KEY CODE',
+        lblTxRobloxUsername: 'ROBLOX USERNAME (REQUIRED)',
         redeemSubmitBtn: 'Activate VIP Key',
         creditPrefix: 'Background video by',
         creditMid: 'from',
         phRedeem: 'HANX-3D-XXXXXXXX',
+        phRobloxUsername: 'Example: HanxPlayer123',
         phCsChat: 'Ask anything or write your report reason first before clicking Send Report...',
         robotText: "I'm not a robot"
     }
@@ -2111,7 +2101,6 @@ let pollTimerId = null;
 let realtimeSocket = null;
 let csNotifCount = 1;
 let csChatClosed = localStorage.getItem(CS_CHAT_CLOSED_STORAGE) === '1';
-let toastHideTimer = null;
 let isSubmittingReport = false;
 let lastReportFingerprint = '';
 let lastReportSentAt = 0;
@@ -2186,11 +2175,13 @@ function pushKeyToHanxGui(record) {
     if (!record || !record.key_code || record.key_code === '-') return;
     const days = Math.max(1, parseInt(record.days || 1, 10) || 1);
     const expiresAt = record.expires_at || new Date(Date.now() + days * 86400000).toISOString();
+    const robloxUsername = String(record.roblox_username || '').trim();
     const payload = {
         active: true,
         tier: 'VIP',
         key: record.key_code,
         key_code: record.key_code,
+        roblox_username: robloxUsername,
         days,
         plan_label: record.plan_label || `VIP ${days} Hari`,
         expires_at: expiresAt,
@@ -2211,8 +2202,9 @@ function pushKeyToHanxGui(record) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            action: 'verify',
+            action: 'bind_username',
             key: record.key_code,
+            username: robloxUsername,
             requestedDays: days,
             expiresAt
         })
@@ -2306,6 +2298,8 @@ function applyLanguage(lang) {
         : '✦ 1 Key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB sesuai durasi yang dibeli.');
 
     document.getElementById('redeemCodeInput').placeholder = t.phRedeem;
+    const robInp = document.getElementById('txBuyerRobloxUsername');
+    if (robInp) robInp.placeholder = t.phRobloxUsername;
 
     if (!csChatClosed) {
         document.getElementById('csChatInput').placeholder = t.phCsChat;
@@ -2469,9 +2463,6 @@ unlockEvents.forEach(evt => window.addEventListener(evt, tryPlayMedia, { passive
 
 // ========= LAPORAN & BALASAN =========
 const reportToast = document.getElementById('reportToast');
-const reportToastTitle = document.getElementById('reportToastTitle');
-const reportToastTicket = document.getElementById('reportToastTicket');
-const reportToastBody = document.getElementById('reportToastBody');
 const reportToastDismissBtn = document.getElementById('reportToastDismissBtn');
 const csTopAlertBtn = document.getElementById('csTopAlertBtn');
 const menuReportBadge = document.getElementById('menuReportBadge');
@@ -2517,7 +2508,7 @@ async function saveReportToSupabase(item) {
             },
             body: JSON.stringify({
                 ticket_id: item.ticket_id,
-                user_label: item.user_label,
+                user_label: item.roblox_username || item.user_label,
                 email: item.email,
                 order_id: item.order_id,
                 message: item.message,
@@ -2563,6 +2554,7 @@ async function syncAndRenderReports() {
                     localMap.set(rr.ticket_id, {
                         ticket_id: rr.ticket_id,
                         user_label: rr.user_label || existing?.user_label || 'Pengunjung',
+                        roblox_username: rr.user_label || existing?.roblox_username || '-',
                         email: rr.email || existing?.email || '-',
                         order_id: rr.order_id || existing?.order_id || '-',
                         message: rr.message || existing?.message || '',
@@ -2689,14 +2681,14 @@ function buildSmartAiReply(rawQuestion) {
 
     if (low.includes('pending') || low.includes('bayar') || low.includes('qris') || low.includes('dana') || low.includes('order')) {
         return currentLang === 'en'
-            ? `For DANA QRIS orders${activeOrd ? ` (current Order ID: ${activeOrd.order_id}, amount: ${formatRp(activeOrd.amount)})` : ''}, make sure you pay the exact total shown. Once PAID is detected, your VIP key activates automatically. If it stays PENDING, write your reason & Order ID in the chat box and click "Send Report".`
-            : `Untuk order QRIS DANA${activeOrd ? ` (Order ID aktif: ${activeOrd.order_id}, nominal: ${formatRp(activeOrd.amount)})` : ''}, pastikan nominal transfer pas sesuai tagihan. Begitu status PAID, key VIP otomatis aktif. Kalau masih PENDING, tulis alasan & Order ID di kolom chat lalu klik "Kirim Laporan".`;
+            ? `For DANA QRIS orders${activeOrd ? ` (current Order ID: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, amount: ${formatRp(activeOrd.amount)})` : ''}, make sure you pay the exact total shown. Once PAID is detected, your VIP key activates automatically. If it stays PENDING, write your reason & Order ID in the chat box and click "Send Report".`
+            : `Untuk order QRIS DANA${activeOrd ? ` (Order ID aktif: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, nominal: ${formatRp(activeOrd.amount)})` : ''}, pastikan nominal transfer pas sesuai tagihan. Begitu status PAID, key VIP otomatis aktif. Kalau masih PENDING, tulis alasan & Order ID di kolom chat lalu klik "Kirim Laporan".`;
     }
 
     if (low.includes('vip') || low.includes('key') || low.includes('roblox') || low.includes('script') || low.includes('diskon') || low.includes('harga')) {
         return currentLang === 'en'
-            ? `VIP keys start at Rp 3.000/day with automatic discounts: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). 1 active VIP key unlocks all HANX HUB VIP scripts & syncs to Roblox${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
-            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). 1 key VIP aktif membuka semua script VIP & tersinkron ke Roblox${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
+            ? `VIP keys start at Rp 3.000/day with automatic discounts: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). Each key binds to the Roblox Username entered at purchase & unlocks all HANX HUB VIP scripts${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
+            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). Key terikat ke Username Roblox yang diisi saat beli & membuka semua script VIP${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
     }
 
     return currentLang === 'en'
@@ -2709,9 +2701,8 @@ async function askAiAssistant(userText) {
     const systemPrompt = [
         'Kamu adalah Asisten AI Customer Service resmi HANX HUB.',
         'Jawab secara ramah, jelas, padat, dan natural dalam bahasa yang sama dengan pertanyaan user (default Bahasa Indonesia).',
-        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), 1 key VIP membuka semua script VIP & tersinkron ke Roblox.',
-        'Jika user punya kendala spesifik (PENDING, key, dll), arahkan juga bahwa mereka bisa menulis alasannya lalu klik tombol "Kirim Laporan" agar diteruskan ke Owner.',
-        activeOrd ? `Order aktif: ${activeOrd.order_id} (${activeOrd.days} hari, ${formatRp(activeOrd.amount)}, status ${activeOrd.status || 'PENDING'}).` : ''
+        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), terikat ke Username Roblox pembeli & tersinkron ke Roblox.',
+        activeOrd ? `Order aktif: ${activeOrd.order_id} (${activeOrd.days} hari, Roblox ${activeOrd.roblox_username || '-'}, ${formatRp(activeOrd.amount)}, status ${activeOrd.status || 'PENDING'}).` : ''
     ].filter(Boolean).join(' ');
 
     try {
@@ -2740,8 +2731,11 @@ async function askAiAssistant(userText) {
     return buildSmartAiReply(userText);
 }
 
+// Email disensor sebelum dikirim ke webhook Discord; Username Roblox ditampilkan apa adanya
 async function sendDiscordReportWebhook(reportItem) {
     if (!CS_DISCORD_WEBHOOK_URL) return;
+    const maskedEmail = maskEmailForWebhook(reportItem.email);
+    const robloxUser = reportItem.roblox_username || '-';
     try {
         await fetch(CS_DISCORD_WEBHOOK_URL, {
             method: 'POST',
@@ -2752,8 +2746,8 @@ async function sendDiscordReportWebhook(reportItem) {
                     title: `📩 Laporan CS Baru — ${reportItem.ticket_id}`,
                     color: 0xa855f7,
                     fields: [
-                        { name: 'User', value: reportItem.user_label || 'Pengunjung', inline: true },
-                        { name: 'Email', value: reportItem.email || '-', inline: true },
+                        { name: 'Username Roblox', value: robloxUser, inline: true },
+                        { name: 'Email (Sensor)', value: maskedEmail, inline: true },
                         { name: 'Order ID', value: reportItem.order_id || '-', inline: true },
                         { name: 'Alasan / Pesan', value: String(reportItem.message || '').slice(0, 900) }
                     ],
@@ -2794,10 +2788,12 @@ async function submitReportWithReason(reasonText) {
 
     try {
         const activeOrd = getActiveOrder();
+        const robloxUsername = activeOrd?.roblox_username || '-';
         const ticketId = 'HXTK-' + Math.random().toString(36).substring(2, 7).toUpperCase();
         const reportItem = {
             ticket_id: ticketId,
-            user_label: 'Pengunjung',
+            user_label: robloxUsername !== '-' ? robloxUsername : 'Pengunjung',
+            roblox_username: robloxUsername,
             email: activeOrd?.email || '-',
             order_id: activeOrd?.order_id || '-',
             message: cleanReason,
@@ -2924,9 +2920,11 @@ const txPlanLabel = document.getElementById('txPlanLabel');
 const txNormalLabel = document.getElementById('txNormalLabel');
 const txDiscountLabel = document.getElementById('txDiscountLabel');
 const txTotalLabel = document.getElementById('txTotalLabel');
+const txBuyerRobloxUsername = document.getElementById('txBuyerRobloxUsername');
 const txBuyerEmail = document.getElementById('txBuyerEmail');
 const txCreateOrderBtn = document.getElementById('txCreateOrderBtn');
 const qrisDanaBox = document.getElementById('qrisDanaBox');
+const qrisRobloxUsernameLabel = document.getElementById('qrisRobloxUsernameLabel');
 const qrisPayAmount = document.getElementById('qrisPayAmount');
 const qrisPollStatus = document.getElementById('qrisPollStatus');
 const txManualCheckBtn = document.getElementById('txManualCheckBtn');
@@ -2977,7 +2975,8 @@ function renderLastDeliveredBox() {
         return;
     }
     codeEl.textContent = lastRec.key_code;
-    metaEl.textContent = `Order: ${lastRec.order_id} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} (ALL VIP SCRIPTS) • Exp: ${formatDateTimeIndo(lastRec.expires_at)}`;
+    const robLabel = lastRec.roblox_username ? ` • Roblox: ${lastRec.roblox_username}` : '';
+    metaEl.textContent = `Order: ${lastRec.order_id}${robLabel} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} • Exp: ${formatDateTimeIndo(lastRec.expires_at)}`;
     box.classList.add('show');
 }
 
@@ -2989,7 +2988,7 @@ function renderBuyerConfirmationBanner() {
 
     appendCsChatMessage(
         'bot',
-        `✓ Pembayaran DANA terdeteksi (PAID) untuk Order ${activeOrd.order_id}.\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) sudah aktif & tersinkron ke Roblox.`,
+        `✓ Pembayaran DANA terdeteksi (PAID) untuk Order ${activeOrd.order_id} (Roblox: ${activeOrd.roblox_username || '-'}).\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) sudah aktif & tersinkron ke username tersebut.`,
         formatClockNow()
     );
 }
@@ -2999,6 +2998,7 @@ function buildOrderSummaryText() {
     const lastKey = getLastDeliveredKey();
     return [
         `Order ID: ${activeOrd?.order_id || currentDraftOrder?.order_id || '-'}`,
+        `Roblox: ${activeOrd?.roblox_username || currentDraftOrder?.roblox_username || '-'}`,
         `Paket: ${activeOrd?.days ? activeOrd.days + ' Hari' : (currentDraftOrder ? currentDraftOrder.days + ' Hari' : '-')}`,
         `Nominal: ${activeOrd?.amount ? formatRp(activeOrd.amount) : (currentDraftOrder ? formatRp(currentDraftOrder.finalTotal) : '-')}`,
         `Status: ${activeOrd?.status || 'PENDING'}`,
@@ -3011,6 +3011,7 @@ function openTransactionModal(days) {
     stopPolling();
     const calc = calculatePricing(days);
     const orderId = generateOrderId();
+    const prevOrd = getActiveOrder();
     currentDraftOrder = {
         order_id: orderId,
         days: calc.days,
@@ -3018,6 +3019,7 @@ function openTransactionModal(days) {
         discountPercent: calc.discountPercent,
         discountAmount: calc.discountAmount,
         finalTotal: calc.finalTotal,
+        roblox_username: prevOrd?.roblox_username || '',
         email: ''
     };
 
@@ -3030,6 +3032,7 @@ function openTransactionModal(days) {
             : '0% (Rp 0)';
     }
     if (txTotalLabel) txTotalLabel.textContent = formatRp(calc.finalTotal);
+    if (txBuyerRobloxUsername) txBuyerRobloxUsername.value = currentDraftOrder.roblox_username;
     if (txBuyerEmail) txBuyerEmail.value = '';
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(calc.finalTotal);
     if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu konfirmasi pembayaran DANA masuk (PAID)...';
@@ -3088,6 +3091,7 @@ async function createDanaOrderOnBackend(orderPayload) {
             },
             body: JSON.stringify({
                 order_id: orderPayload.order_id,
+                roblox_username: orderPayload.roblox_username,
                 email: orderPayload.email || null,
                 days: orderPayload.days,
                 amount: orderPayload.finalTotal,
@@ -3128,6 +3132,7 @@ function handleOrderPaidConfirmed(orderRow) {
     const keyCode = (typeof orderRow?.key_code === 'string' && orderRow.key_code.trim() && orderRow.key_code.trim() !== '-')
         ? orderRow.key_code.trim()
         : generateFallbackVipKey(days);
+    const robloxUsername = String(orderRow?.roblox_username || currentDraftOrder.roblox_username || '').trim();
     const nowIso = new Date().toISOString();
     const expiresAt = (orderRow?.expires_at && !isExpiredIso(orderRow.expires_at))
         ? orderRow.expires_at
@@ -3137,6 +3142,7 @@ function handleOrderPaidConfirmed(orderRow) {
     const purchasedRec = {
         order_id: currentDraftOrder.order_id,
         key_code: keyCode,
+        roblox_username: robloxUsername,
         days,
         plan_label: planLabel,
         discount_percent: currentDraftOrder.discountPercent,
@@ -3152,6 +3158,7 @@ function handleOrderPaidConfirmed(orderRow) {
 
     setActiveOrder({
         order_id: currentDraftOrder.order_id,
+        roblox_username: robloxUsername,
         email: currentDraftOrder.email,
         days,
         amount: currentDraftOrder.finalTotal,
@@ -3164,7 +3171,7 @@ function handleOrderPaidConfirmed(orderRow) {
     renderBuyerConfirmationBanner();
 
     if (qrisPollStatus) {
-        qrisPollStatus.textContent = 'Status: PAID — Pembayaran DANA terkonfirmasi & VIP otomatis aktif!';
+        qrisPollStatus.textContent = 'Status: PAID — Pembayaran DANA terkonfirmasi & VIP aktif untuk Username Roblox!';
         qrisPollStatus.style.color = '#6ee7b7';
     }
 
@@ -3174,20 +3181,20 @@ function handleOrderPaidConfirmed(orderRow) {
             <div class="paid-success-card">
                 <div class="paid-top-row">
                     <span class="paid-badge-ok">✓ STATUS: PAID (TERKONFIRMASI)</span>
-                    <span class="paid-all-vip-tag">ALL VIP SCRIPTS + ROBLOX SYNC</span>
+                    <span class="paid-all-vip-tag">ROBLOX: ${escapeHtml(robloxUsername)}</span>
                 </div>
                 <div class="paid-key-box">
-                    <span class="paid-key-caption">KODE KEY VIP AKTIF (OTOMATIS KE ROBLOX)</span>
+                    <span class="paid-key-caption">KODE KEY VIP AKTIF (KHUSUS USERNAME ROBLOX)</span>
                     <div class="paid-key-hero" id="paidHeroKeyText">${escapeHtml(keyCode)}</div>
                 </div>
                 <div class="paid-meta-grid">
                     <div class="paid-meta-item">
-                        <span>DURASI AKTIF</span>
-                        <b>${days} Hari (${escapeHtml(planLabel)})</b>
+                        <span>USERNAME ROBLOX</span>
+                        <b>${escapeHtml(robloxUsername)}</b>
                     </div>
                     <div class="paid-meta-item">
-                        <span>NOMINAL DIBAYAR</span>
-                        <b>${formatRp(currentDraftOrder.finalTotal)}</b>
+                        <span>DURASI AKTIF</span>
+                        <b>${days} Hari (${escapeHtml(planLabel)})</b>
                     </div>
                     <div class="paid-meta-item full">
                         <span>BERLAKU SAMPAI</span>
@@ -3256,6 +3263,19 @@ function startRealtimeAndPolling(orderId) {
 txCreateOrderBtn?.addEventListener('click', async () => {
     forcePlayAudio();
     if (!currentDraftOrder) return;
+
+    const robloxUsername = (txBuyerRobloxUsername?.value || '').trim();
+    if (!isValidRobloxUsername(robloxUsername)) {
+        if (txResultBox) {
+            txResultBox.className = 'tx-result show';
+            txResultBox.textContent = currentLang === 'en'
+                ? 'Enter a valid Roblox Username (3–20 letters, numbers, or _).'
+                : 'Masukkan Username Roblox yang valid (3–20 huruf, angka, atau _).';
+        }
+        txBuyerRobloxUsername?.focus();
+        return;
+    }
+
     const buyerEmail = (txBuyerEmail?.value || '').trim().toLowerCase();
     if (buyerEmail && !isValidEmail(buyerEmail)) {
         if (txResultBox) {
@@ -3265,6 +3285,7 @@ txCreateOrderBtn?.addEventListener('click', async () => {
         return;
     }
 
+    currentDraftOrder.roblox_username = robloxUsername;
     currentDraftOrder.email = buyerEmail;
     txCreateOrderBtn.disabled = true;
     if (qrisPollStatus) qrisPollStatus.textContent = 'Membuat tagihan & menampilkan QRIS DANA...';
@@ -3272,12 +3293,14 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     await createDanaOrderOnBackend(currentDraftOrder);
     setActiveOrder({
         order_id: currentDraftOrder.order_id,
+        roblox_username: robloxUsername,
         email: currentDraftOrder.email,
         days: currentDraftOrder.days,
         amount: currentDraftOrder.finalTotal,
         status: 'PENDING'
     });
 
+    if (qrisRobloxUsernameLabel) qrisRobloxUsernameLabel.textContent = robloxUsername;
     if (qrisDanaBox) qrisDanaBox.classList.add('show');
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(currentDraftOrder.finalTotal);
     if (qrisPollStatus) {
@@ -3353,6 +3376,7 @@ redeemForm?.addEventListener('submit', async (e) => {
     try {
         let days = parseDaysFromKeyCode(code);
         let expiresAt = new Date(Date.now() + days * 86400000).toISOString();
+        const robloxUsername = getActiveOrder()?.roblox_username || getLastDeliveredKey()?.roblox_username || '';
 
         try {
             const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/hanx_redeem_key`, {
@@ -3362,7 +3386,7 @@ redeemForm?.addEventListener('submit', async (e) => {
                     'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ p_key_code: code })
+                body: JSON.stringify({ p_key_code: code, p_roblox_username: robloxUsername || null })
             });
             if (res.ok) {
                 const rpcRes = await res.json().catch(() => null);
@@ -3383,6 +3407,7 @@ redeemForm?.addEventListener('submit', async (e) => {
         const reg = getRedeemedRegistry();
         reg[code] = {
             days,
+            roblox_username: robloxUsername,
             redeemed_at: new Date().toISOString(),
             expires_at: expiresAt
         };
@@ -3392,6 +3417,7 @@ redeemForm?.addEventListener('submit', async (e) => {
         const rec = {
             order_id: 'REDEEM-' + Date.now().toString(36).toUpperCase(),
             key_code: code,
+            roblox_username: robloxUsername,
             days,
             plan_label: planLabel,
             all_vip_scripts: true,
