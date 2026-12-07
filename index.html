@@ -1711,14 +1711,14 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 
     <div class="delivered-box" id="webDeliveredBox">
         <div class="delivered-header">
-            <h4 id="deliveredTitle">✓ Pembayaran DANA Terdeteksi (PAID) — VIP Aktif</h4>
-            <span class="delivered-pill">ALL VIP SCRIPTS • AUTO SYNC</span>
+            <h4 id="deliveredTitle">✓ Pembayaran DANA Terdeteksi (PAID) — Key Tercatat</h4>
+            <span class="delivered-pill">SINGLE USE • GABISA REDEEM LAGI</span>
         </div>
         <div class="delivered-key-line" id="deliveredKeyCode">-</div>
         <div class="delivered-meta-text" id="deliveredMeta"></div>
         <div class="actions">
             <button type="button" class="btn primary" id="copyDeliveredKeyBtn">Salin Key</button>
-            <button type="button" class="btn ghost" id="activateDeliveredKeyBtn">Redeem Key Sekarang</button>
+            <button type="button" class="btn ghost" id="activateDeliveredKeyBtn" disabled>Sudah Di-Redeem (Terkunci)</button>
         </div>
     </div>
 </section>
@@ -1810,7 +1810,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     <div class="page-head">
         <span class="kicker" id="redeemKicker">HANX HUB KEY</span>
         <h2 id="redeemHeading">Redeem Kode VIP</h2>
-        <p id="redeemSub">Masukkan kode key untuk mengaktifkan akses VIP sesuai durasi ke semua script & fitur HANX HUB.</p>
+        <p id="redeemSub">Masukkan kode key sekali pakai untuk mengaktifkan akses VIP ke HANX HUB (key yang sudah di-redeem tidak bisa dipakai ulang).</p>
     </div>
 
     <div class="auth-panel">
@@ -1818,7 +1818,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
             <h3 id="redeemTitle">Redeem Kode Key HANX HUB</h3>
             <div class="vip-perk-note" id="redeemPerkNote">
                 <span>✦</span>
-                <span>1 Key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB sesuai durasi yang dibeli.</span>
+                <span>1 Key VIP hanya bisa di-redeem 1 kali — setelah di-redeem tidak bisa di-redeem lagi.</span>
             </div>
             <div class="field">
                 <label for="redeemCodeInput" id="lblRedeemCode">KODE KEY</label>
@@ -1914,15 +1914,55 @@ const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
-const PURCHASED_KEYS_STORAGE = 'hanx_purchased_keys';
-const LAST_DELIVERED_STORAGE = 'hanx_last_delivered_key';
-const ACTIVE_ORDER_STORAGE = 'hanx_active_order';
-const REDEEMED_REGISTRY_STORAGE = 'hanx_redeemed_keys_registry';
+
+// Keys sesi lama yang wajib dihapus supaya tidak ada bekas tersimpan
+const LEGACY_SESSION_KEYS = [
+    'hanx_purchased_keys',
+    'hanx_last_delivered_key',
+    'hanx_active_order',
+    'hanx_redeemed_keys_registry',
+    'HANX_HUB_KEY',
+    'hanx_gui_active_key',
+    'hanx_roblox_vip_state'
+];
+
 const CS_CHAT_STORAGE = 'hanx_cs_chat_history';
 const CS_CHAT_CLOSED_STORAGE = 'hanx_cs_chat_closed';
 const CS_REPORTS_STORAGE = 'hanx_cs_reports';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
+
+// Penyimpanan khusus di memori sesi ini saja (tidak bertahan antar reload kecuali baru PAID di sesi ini)
+let sessionPurchasedRecord = null;
+let sessionActiveOrder = null;
+const sessionUsedKeys = new Set();
+
+function purgeSessionTraces() {
+    LEGACY_SESSION_KEYS.forEach((k) => {
+        try { localStorage.removeItem(k); } catch (_) {}
+        try { sessionStorage.removeItem(k); } catch (_) {}
+    });
+    try {
+        delete window.HANX_HUB_KEY;
+        delete window.HANX_GUI_KEY_SYNC;
+        delete window.HANX_ROBLOX_VIP;
+    } catch (_) {}
+}
+
+function markKeyUsedInSession(code) {
+    const clean = String(code || '').trim().toUpperCase();
+    if (clean) sessionUsedKeys.add(clean);
+}
+
+function isKeyAlreadyUsedInSession(code) {
+    const clean = String(code || '').trim().toUpperCase();
+    if (!clean) return false;
+    if (sessionUsedKeys.has(clean)) return true;
+    if (sessionPurchasedRecord && String(sessionPurchasedRecord.key_code || '').toUpperCase() === clean) {
+        return true;
+    }
+    return false;
+}
 
 const SCRIPT_LOADERS = {
     'HANX Hub V5': 'loadstring(game:HttpGet("https://paste.gg/p/hanxhub/v5/raw/"))()',
@@ -2014,7 +2054,7 @@ const I18N = {
         modalOpenCsBtn: 'Customer Service',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem Kode VIP',
-        redeemSub: 'Masukkan kode key untuk mengaktifkan akses VIP sesuai durasi ke semua script & fitur HANX HUB.',
+        redeemSub: 'Masukkan kode key sekali pakai untuk mengaktifkan akses VIP ke HANX HUB (key yang sudah di-redeem tidak bisa dipakai ulang).',
         redeemTitle: 'Redeem Kode Key HANX HUB',
         lblRedeemCode: 'KODE KEY',
         lblTxRobloxUsername: 'USERNAME ROBLOX (WAJIB)',
@@ -2081,7 +2121,7 @@ const I18N = {
         modalOpenCsBtn: 'Customer Service',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem VIP Code',
-        redeemSub: 'Enter your key code to activate VIP access for its duration across all HANX HUB scripts & features.',
+        redeemSub: 'Enter a single-use key code to activate VIP access on HANX HUB (already-redeemed keys cannot be redeemed again).',
         redeemTitle: 'Redeem HANX HUB Key',
         lblRedeemCode: 'KEY CODE',
         lblTxRobloxUsername: 'ROBLOX USERNAME (REQUIRED)',
@@ -2171,46 +2211,6 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;');
 }
 
-function pushKeyToHanxGui(record) {
-    if (!record || !record.key_code || record.key_code === '-') return;
-    const days = Math.max(1, parseInt(record.days || 1, 10) || 1);
-    const expiresAt = record.expires_at || new Date(Date.now() + days * 86400000).toISOString();
-    const robloxUsername = String(record.roblox_username || '').trim();
-    const payload = {
-        active: true,
-        tier: 'VIP',
-        key: record.key_code,
-        key_code: record.key_code,
-        roblox_username: robloxUsername,
-        days,
-        plan_label: record.plan_label || `VIP ${days} Hari`,
-        expires_at: expiresAt,
-        all_vip_scripts: true,
-        updated_at: new Date().toISOString()
-    };
-    try {
-        localStorage.setItem('HANX_HUB_KEY', record.key_code);
-        localStorage.setItem('hanx_gui_active_key', JSON.stringify(payload));
-        localStorage.setItem('hanx_roblox_vip_state', JSON.stringify(payload));
-        window.HANX_HUB_KEY = record.key_code;
-        window.HANX_GUI_KEY_SYNC = payload;
-        window.HANX_ROBLOX_VIP = payload;
-        window.postMessage({ type: 'HANX_VIP_SYNC', payload }, '*');
-    } catch (_) {}
-
-    fetch('/api/hook', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            action: 'bind_username',
-            key: record.key_code,
-            username: robloxUsername,
-            requestedDays: days,
-            expiresAt
-        })
-    }).catch(() => {});
-}
-
 function bindRobotCaptcha(checkboxId, boxId) {
     const cb = document.getElementById(checkboxId);
     const box = document.getElementById(boxId);
@@ -2294,8 +2294,8 @@ function applyLanguage(lang) {
     });
 
     setText('redeemPerkNote', currentLang === 'en'
-        ? '✦ 1 active VIP key unlocks access to all HANX HUB VIP scripts & features for its purchased duration.'
-        : '✦ 1 Key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB sesuai durasi yang dibeli.');
+        ? '✦ 1 VIP key can only be redeemed once — once redeemed it cannot be redeemed again.'
+        : '✦ 1 Key VIP hanya bisa di-redeem 1 kali — setelah di-redeem tidak bisa di-redeem lagi.');
 
     document.getElementById('redeemCodeInput').placeholder = t.phRedeem;
     const robInp = document.getElementById('txBuyerRobloxUsername');
@@ -2670,8 +2670,8 @@ function ensureInitialBotGreeting(bumpNotif = false) {
 function buildSmartAiReply(rawQuestion) {
     const q = (rawQuestion || '').trim();
     const low = q.toLowerCase();
-    const activeOrd = getActiveOrder();
-    const lastKey = getLastDeliveredKey();
+    const activeOrd = sessionActiveOrder;
+    const lastKey = sessionPurchasedRecord;
 
     if (/^(halo|hai|hi|hey|pagi|siang|sore|malem|malam|assalamualaikum|permisi)\b/i.test(low)) {
         return currentLang === 'en'
@@ -2681,27 +2681,27 @@ function buildSmartAiReply(rawQuestion) {
 
     if (low.includes('pending') || low.includes('bayar') || low.includes('qris') || low.includes('dana') || low.includes('order')) {
         return currentLang === 'en'
-            ? `For DANA QRIS orders${activeOrd ? ` (current Order ID: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, amount: ${formatRp(activeOrd.amount)})` : ''}, make sure you pay the exact total shown. Once PAID is detected, your VIP key activates automatically. If it stays PENDING, write your reason & Order ID in the chat box and click "Send Report".`
-            : `Untuk order QRIS DANA${activeOrd ? ` (Order ID aktif: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, nominal: ${formatRp(activeOrd.amount)})` : ''}, pastikan nominal transfer pas sesuai tagihan. Begitu status PAID, key VIP otomatis aktif. Kalau masih PENDING, tulis alasan & Order ID di kolom chat lalu klik "Kirim Laporan".`;
+            ? `For DANA QRIS orders${activeOrd ? ` (current Order ID: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, amount: ${formatRp(activeOrd.amount)})` : ''}, make sure you pay the exact total shown. Once PAID is detected, your VIP key is delivered once & cannot be redeemed again. If it stays PENDING, write your reason & Order ID in the chat box and click "Send Report".`
+            : `Untuk order QRIS DANA${activeOrd ? ` (Order ID aktif: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, nominal: ${formatRp(activeOrd.amount)})` : ''}, pastikan nominal transfer pas sesuai tagihan. Begitu PAID, key muncul sekali & tidak bisa di-redeem lagi. Kalau masih PENDING, tulis alasan & Order ID di kolom chat lalu klik "Kirim Laporan".`;
     }
 
     if (low.includes('vip') || low.includes('key') || low.includes('roblox') || low.includes('script') || low.includes('diskon') || low.includes('harga')) {
         return currentLang === 'en'
-            ? `VIP keys start at Rp 3.000/day with automatic discounts: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). Each key binds to the Roblox Username entered at purchase & unlocks all HANX HUB VIP scripts${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
-            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). Key terikat ke Username Roblox yang diisi saat beli & membuka semua script VIP${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
+            ? `VIP keys start at Rp 3.000/day with automatic discounts: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). Each key binds to the Roblox Username entered at purchase & can only be redeemed once${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
+            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). Key terikat ke Username Roblox yang diisi saat beli & hanya bisa di-redeem sekali${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
     }
 
     return currentLang === 'en'
-        ? `Regarding "${q}": HANX HUB runs daily VIP keys (Rp 3.000/day with discounts from 3 days) and automatic VIP & key sync to Roblox without login. If you want the Owner to inspect a specific issue, write your reason clearly and click "Send Report".`
-        : `Terkait "${q}": di HANX HUB, key VIP mulai Rp 3.000/hari (diskon mulai 3 hari) serta aktivasi VIP & key otomatis ke Roblox tanpa login. Jika butuh Owner memeriksa kendala tertentu, tulis alasan kamu di kolom chat lalu klik "Kirim Laporan".`;
+        ? `Regarding "${q}": HANX HUB runs daily VIP keys (Rp 3.000/day with discounts from 3 days) and single-use keys bound to your Roblox Username with no login. If you want the Owner to inspect a specific issue, write your reason clearly and click "Send Report".`
+        : `Terkait "${q}": di HANX HUB, key VIP mulai Rp 3.000/hari (diskon mulai 3 hari) dengan key sekali pakai terikat Username Roblox tanpa login. Jika butuh Owner memeriksa kendala tertentu, tulis alasan kamu di kolom chat lalu klik "Kirim Laporan".`;
 }
 
 async function askAiAssistant(userText) {
-    const activeOrd = getActiveOrder();
+    const activeOrd = sessionActiveOrder;
     const systemPrompt = [
         'Kamu adalah Asisten AI Customer Service resmi HANX HUB.',
         'Jawab secara ramah, jelas, padat, dan natural dalam bahasa yang sama dengan pertanyaan user (default Bahasa Indonesia).',
-        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), terikat ke Username Roblox pembeli & tersinkron ke Roblox.',
+        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), key sekali pakai & terikat Username Roblox.',
         activeOrd ? `Order aktif: ${activeOrd.order_id} (${activeOrd.days} hari, Roblox ${activeOrd.roblox_username || '-'}, ${formatRp(activeOrd.amount)}, status ${activeOrd.status || 'PENDING'}).` : ''
     ].filter(Boolean).join(' ');
 
@@ -2787,7 +2787,7 @@ async function submitReportWithReason(reasonText) {
     if (csSubmitReportBtn) csSubmitReportBtn.disabled = true;
 
     try {
-        const activeOrd = getActiveOrder();
+        const activeOrd = sessionActiveOrder;
         const robloxUsername = activeOrd?.roblox_username || '-';
         const ticketId = 'HXTK-' + Math.random().toString(36).substring(2, 7).toUpperCase();
         const reportItem = {
@@ -2930,23 +2930,6 @@ const qrisPollStatus = document.getElementById('qrisPollStatus');
 const txManualCheckBtn = document.getElementById('txManualCheckBtn');
 const txResultBox = document.getElementById('txResultBox');
 
-function getPurchasedMap() {
-    try { return JSON.parse(localStorage.getItem(PURCHASED_KEYS_STORAGE) || '{}'); } catch (_) { return {}; }
-}
-
-function getLastDeliveredKey() {
-    try { return JSON.parse(localStorage.getItem(LAST_DELIVERED_STORAGE) || 'null'); } catch (_) { return null; }
-}
-
-function getActiveOrder() {
-    try { return JSON.parse(localStorage.getItem(ACTIVE_ORDER_STORAGE) || 'null'); } catch (_) { return null; }
-}
-
-function setActiveOrder(ordObj) {
-    if (!ordObj) localStorage.removeItem(ACTIVE_ORDER_STORAGE);
-    else localStorage.setItem(ACTIVE_ORDER_STORAGE, JSON.stringify(ordObj));
-}
-
 function generateOrderId() {
     return 'HXORD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
 }
@@ -2956,53 +2939,53 @@ function generateFallbackVipKey(days) {
     return `HANX-${days}D-${rand}`;
 }
 
-function savePurchasedRecord(record) {
-    const map = getPurchasedMap();
-    map[record.order_id] = record;
-    localStorage.setItem(PURCHASED_KEYS_STORAGE, JSON.stringify(map));
-    localStorage.setItem(LAST_DELIVERED_STORAGE, JSON.stringify(record));
-}
-
 function renderLastDeliveredBox() {
     const box = document.getElementById('webDeliveredBox');
     const codeEl = document.getElementById('deliveredKeyCode');
     const metaEl = document.getElementById('deliveredMeta');
+    const redeemBtn = document.getElementById('activateDeliveredKeyBtn');
     if (!box || !codeEl || !metaEl) return;
 
-    const lastRec = getLastDeliveredKey();
+    const lastRec = sessionPurchasedRecord;
     if (!lastRec || !lastRec.key_code || isExpiredIso(lastRec.expires_at)) {
         box.classList.remove('show');
         return;
     }
+
+    markKeyUsedInSession(lastRec.key_code);
     codeEl.textContent = lastRec.key_code;
     const robLabel = lastRec.roblox_username ? ` • Roblox: ${lastRec.roblox_username}` : '';
-    metaEl.textContent = `Order: ${lastRec.order_id}${robLabel} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} • Exp: ${formatDateTimeIndo(lastRec.expires_at)}`;
+    metaEl.textContent = `Order: ${lastRec.order_id}${robLabel} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} • Exp: ${formatDateTimeIndo(lastRec.expires_at)} • Status: SUDAH DI-REDEEM (GABISA REDEEM LAGI)`;
+    if (redeemBtn) {
+        redeemBtn.disabled = true;
+        redeemBtn.textContent = 'Sudah Di-Redeem (Gabisa Redeem Lagi)';
+    }
     box.classList.add('show');
 }
 
 function renderBuyerConfirmationBanner() {
-    const activeOrd = getActiveOrder();
+    const activeOrd = sessionActiveOrder;
     if (!activeOrd || activeOrd.status !== 'PAID') return;
     if (lastConfirmedDeliveredOrderId === activeOrd.order_id) return;
     lastConfirmedDeliveredOrderId = activeOrd.order_id;
 
     appendCsChatMessage(
         'bot',
-        `✓ Pembayaran DANA terdeteksi (PAID) untuk Order ${activeOrd.order_id} (Roblox: ${activeOrd.roblox_username || '-'}).\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) sudah aktif & tersinkron ke username tersebut.`,
+        `✓ Pembayaran DANA terdeteksi (PAID) untuk Order ${activeOrd.order_id} (Roblox: ${activeOrd.roblox_username || '-'}).\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) sudah tercatat & tidak bisa di-redeem lagi.`,
         formatClockNow()
     );
 }
 
 function buildOrderSummaryText() {
-    const activeOrd = getActiveOrder();
-    const lastKey = getLastDeliveredKey();
+    const activeOrd = sessionActiveOrder;
+    const lastKey = sessionPurchasedRecord;
     return [
         `Order ID: ${activeOrd?.order_id || currentDraftOrder?.order_id || '-'}`,
         `Roblox: ${activeOrd?.roblox_username || currentDraftOrder?.roblox_username || '-'}`,
         `Paket: ${activeOrd?.days ? activeOrd.days + ' Hari' : (currentDraftOrder ? currentDraftOrder.days + ' Hari' : '-')}`,
         `Nominal: ${activeOrd?.amount ? formatRp(activeOrd.amount) : (currentDraftOrder ? formatRp(currentDraftOrder.finalTotal) : '-')}`,
         `Status: ${activeOrd?.status || 'PENDING'}`,
-        `Key Aktif: ${lastKey?.key_code || '-'}`
+        `Key: ${lastKey?.key_code || '-'}`
     ].join(' | ');
 }
 
@@ -3011,7 +2994,6 @@ function openTransactionModal(days) {
     stopPolling();
     const calc = calculatePricing(days);
     const orderId = generateOrderId();
-    const prevOrd = getActiveOrder();
     currentDraftOrder = {
         order_id: orderId,
         days: calc.days,
@@ -3019,7 +3001,7 @@ function openTransactionModal(days) {
         discountPercent: calc.discountPercent,
         discountAmount: calc.discountAmount,
         finalTotal: calc.finalTotal,
-        roblox_username: prevOrd?.roblox_username || '',
+        roblox_username: '',
         email: ''
     };
 
@@ -3032,7 +3014,7 @@ function openTransactionModal(days) {
             : '0% (Rp 0)';
     }
     if (txTotalLabel) txTotalLabel.textContent = formatRp(calc.finalTotal);
-    if (txBuyerRobloxUsername) txBuyerRobloxUsername.value = currentDraftOrder.roblox_username;
+    if (txBuyerRobloxUsername) txBuyerRobloxUsername.value = '';
     if (txBuyerEmail) txBuyerEmail.value = '';
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(calc.finalTotal);
     if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu konfirmasi pembayaran DANA masuk (PAID)...';
@@ -3130,7 +3112,7 @@ function handleOrderPaidConfirmed(orderRow) {
 
     const days = Math.max(1, parseInt(orderRow?.days || currentDraftOrder.days || 1, 10) || 1);
     const keyCode = (typeof orderRow?.key_code === 'string' && orderRow.key_code.trim() && orderRow.key_code.trim() !== '-')
-        ? orderRow.key_code.trim()
+        ? orderRow.key_code.trim().toUpperCase()
         : generateFallbackVipKey(days);
     const robloxUsername = String(orderRow?.roblox_username || currentDraftOrder.roblox_username || '').trim();
     const nowIso = new Date().toISOString();
@@ -3139,7 +3121,9 @@ function handleOrderPaidConfirmed(orderRow) {
         : new Date(Date.now() + days * 86400000).toISOString();
     const planLabel = `${days} Hari`;
 
-    const purchasedRec = {
+    markKeyUsedInSession(keyCode);
+
+    sessionPurchasedRecord = {
         order_id: currentDraftOrder.order_id,
         key_code: keyCode,
         roblox_username: robloxUsername,
@@ -3148,15 +3132,12 @@ function handleOrderPaidConfirmed(orderRow) {
         discount_percent: currentDraftOrder.discountPercent,
         price: currentDraftOrder.finalTotal,
         method: 'QRIS_DANA',
-        all_vip_scripts: true,
+        already_redeemed: true,
         activated_at: nowIso,
         expires_at: expiresAt
     };
 
-    savePurchasedRecord(purchasedRec);
-    pushKeyToHanxGui(purchasedRec);
-
-    setActiveOrder({
+    sessionActiveOrder = {
         order_id: currentDraftOrder.order_id,
         roblox_username: robloxUsername,
         email: currentDraftOrder.email,
@@ -3165,13 +3146,13 @@ function handleOrderPaidConfirmed(orderRow) {
         status: 'PAID',
         key_code: keyCode,
         expires_at: expiresAt
-    });
+    };
 
     renderLastDeliveredBox();
     renderBuyerConfirmationBanner();
 
     if (qrisPollStatus) {
-        qrisPollStatus.textContent = 'Status: PAID — Pembayaran DANA terkonfirmasi & VIP aktif untuk Username Roblox!';
+        qrisPollStatus.textContent = 'Status: PAID — Pembayaran DANA terkonfirmasi & key tercatat (tidak bisa di-redeem lagi).';
         qrisPollStatus.style.color = '#6ee7b7';
     }
 
@@ -3181,10 +3162,10 @@ function handleOrderPaidConfirmed(orderRow) {
             <div class="paid-success-card">
                 <div class="paid-top-row">
                     <span class="paid-badge-ok">✓ STATUS: PAID (TERKONFIRMASI)</span>
-                    <span class="paid-all-vip-tag">ROBLOX: ${escapeHtml(robloxUsername)}</span>
+                    <span class="paid-all-vip-tag">GABISA REDEEM LAGI</span>
                 </div>
                 <div class="paid-key-box">
-                    <span class="paid-key-caption">KODE KEY VIP AKTIF (KHUSUS USERNAME ROBLOX)</span>
+                    <span class="paid-key-caption">KODE KEY VIP (KHUSUS USERNAME ROBLOX • SEKALI PAKAI)</span>
                     <div class="paid-key-hero" id="paidHeroKeyText">${escapeHtml(keyCode)}</div>
                 </div>
                 <div class="paid-meta-grid">
@@ -3291,14 +3272,14 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     if (qrisPollStatus) qrisPollStatus.textContent = 'Membuat tagihan & menampilkan QRIS DANA...';
 
     await createDanaOrderOnBackend(currentDraftOrder);
-    setActiveOrder({
+    sessionActiveOrder = {
         order_id: currentDraftOrder.order_id,
         roblox_username: robloxUsername,
         email: currentDraftOrder.email,
         days: currentDraftOrder.days,
         amount: currentDraftOrder.finalTotal,
         status: 'PENDING'
-    });
+    };
 
     if (qrisRobloxUsernameLabel) qrisRobloxUsernameLabel.textContent = robloxUsername;
     if (qrisDanaBox) qrisDanaBox.classList.add('show');
@@ -3334,26 +3315,9 @@ document.getElementById('copyDeliveredKeyBtn')?.addEventListener('click', () => 
     if (k && k !== '-') copyText(k, document.getElementById('copyDeliveredKeyBtn'), currentLang === 'en' ? 'Copy Key' : 'Salin Key');
 });
 
-document.getElementById('activateDeliveredKeyBtn')?.addEventListener('click', () => {
-    const k = document.getElementById('deliveredKeyCode')?.textContent?.trim();
-    if (k && k !== '-') {
-        const inp = document.getElementById('redeemCodeInput');
-        if (inp) inp.value = k;
-    }
-    setActiveView('redeem');
-});
-
-// ========= REDEEM KEY =========
+// ========= REDEEM KEY (SEKALI PAKAI, GABISA REDEEM LAGI) =========
 const redeemForm = document.getElementById('redeemForm');
 const redeemMsg = document.getElementById('redeemMsg');
-
-function getRedeemedRegistry() {
-    try { return JSON.parse(localStorage.getItem(REDEEMED_REGISTRY_STORAGE) || '{}'); } catch (_) { return {}; }
-}
-
-function saveRedeemedRegistry(reg) {
-    localStorage.setItem(REDEEMED_REGISTRY_STORAGE, JSON.stringify(reg));
-}
 
 function parseDaysFromKeyCode(code) {
     const m = String(code || '').toUpperCase().match(/^HANX-(\d{1,3})D-/);
@@ -3370,68 +3334,54 @@ redeemForm?.addEventListener('submit', async (e) => {
     const submitBtn = document.getElementById('redeemSubmitBtn');
     if (!code) return;
 
+    if (isKeyAlreadyUsedInSession(code)) {
+        redeemMsg.textContent = currentLang === 'en'
+            ? '⚠ This key has already been redeemed and cannot be redeemed again.'
+            : '⚠ Key ini sudah di-redeem dan tidak bisa di-redeem lagi.';
+        return;
+    }
+
     submitBtn.disabled = true;
     redeemMsg.textContent = currentLang === 'en' ? 'Activating VIP key...' : 'Mengaktifkan key VIP...';
 
     try {
         let days = parseDaysFromKeyCode(code);
         let expiresAt = new Date(Date.now() + days * 86400000).toISOString();
-        const robloxUsername = getActiveOrder()?.roblox_username || getLastDeliveredKey()?.roblox_username || '';
+        const robloxUsername = sessionActiveOrder?.roblox_username || sessionPurchasedRecord?.roblox_username || '';
 
-        try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/hanx_redeem_key`, {
-                method: 'POST',
-                headers: {
-                    'apikey': SUPABASE_ANON_KEY,
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ p_key_code: code, p_roblox_username: robloxUsername || null })
-            });
-            if (res.ok) {
-                const rpcRes = await res.json().catch(() => null);
-                if (rpcRes && rpcRes.ok === false) {
-                    throw new Error(rpcRes.error || 'Key tidak valid.');
-                }
-                if (rpcRes && (rpcRes.days || rpcRes.expires_at)) {
-                    days = Math.max(1, parseInt(rpcRes.days || days, 10) || days);
-                    expiresAt = rpcRes.expires_at || new Date(Date.now() + days * 86400000).toISOString();
-                }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/hanx_redeem_key`, {
+            method: 'POST',
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                p_key_code: code,
+                p_roblox_username: robloxUsername || null,
+                p_single_use: true
+            })
+        });
+
+        if (res.ok) {
+            const rpcRes = await res.json().catch(() => null);
+            if (rpcRes && rpcRes.ok === false) {
+                throw new Error(rpcRes.error || 'Key tidak valid atau sudah di-redeem.');
             }
-        } catch (rpcErr) {
-            if (/sudah dipakai|already used|invalid|tidak valid/i.test(rpcErr.message || '')) {
-                throw rpcErr;
+            if (rpcRes && (rpcRes.days || rpcRes.expires_at)) {
+                days = Math.max(1, parseInt(rpcRes.days || days, 10) || days);
+                expiresAt = rpcRes.expires_at || new Date(Date.now() + days * 86400000).toISOString();
             }
         }
 
-        const reg = getRedeemedRegistry();
-        reg[code] = {
-            days,
-            roblox_username: robloxUsername,
-            redeemed_at: new Date().toISOString(),
-            expires_at: expiresAt
-        };
-        saveRedeemedRegistry(reg);
-
-        const planLabel = `${days} Hari`;
-        const rec = {
-            order_id: 'REDEEM-' + Date.now().toString(36).toUpperCase(),
-            key_code: code,
-            roblox_username: robloxUsername,
-            days,
-            plan_label: planLabel,
-            all_vip_scripts: true,
-            activated_at: new Date().toISOString(),
-            expires_at: expiresAt
-        };
-        savePurchasedRecord(rec);
-        pushKeyToHanxGui(rec);
-        renderLastDeliveredBox();
+        markKeyUsedInSession(code);
+        document.getElementById('redeemCodeInput').value = '';
         resetRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
 
+        const planLabel = `${days} Hari`;
         redeemMsg.textContent = currentLang === 'en'
-            ? `✓ VIP active (${planLabel}) for all scripts until ${formatDateTimeIndo(expiresAt)}!`
-            : `✓ VIP aktif (${planLabel}) ke semua script & Roblox sampai ${formatDateTimeIndo(expiresAt)}!`;
+            ? `✓ Key redeemed once (${planLabel}) until ${formatDateTimeIndo(expiresAt)} — key is now locked and cannot be redeemed again.`
+            : `✓ Key berhasil di-redeem (${planLabel}) sampai ${formatDateTimeIndo(expiresAt)} — key sudah hangus/terkunci & tidak bisa di-redeem lagi.`;
     } catch (err) {
         redeemMsg.textContent = `Error: ${err.message}`;
     } finally {
@@ -3451,6 +3401,7 @@ document.getElementById('copyOrderInfoBtn')?.addEventListener('click', () => {
 
 bindRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
 
+purgeSessionTraces();
 initAudioSource();
 applyLanguage(currentLang);
 renderLastDeliveredBox();
