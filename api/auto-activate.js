@@ -1,146 +1,155 @@
-// /api/auto-activate.js
-// Vercel Serverless Function
-// User beli key di web → web simpan roblox_user_id ke vip_keys
-// Script Roblox poll endpoint ini pakai userId → auto aktif VIP
+-- PATCH: HANX HUB Auto-Activate v2
+-- Menyesuaikan response parser dengan format backend /api/auto-activate.js
 
-import { createClient } from "@supabase/supabase-js";
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE
-);
+-- Konfigurasi Endpoint
+local AUTO_ACTIVATE_URL = "https://hanxhub.vercel.app/api/auto-activate"
+local CACHE_FILE = "HanxHub/auto_activate_cache_v2.json"
+local CACHE_TTL = 300 -- 5 menit
 
-export default async function handler(req, res) {
-  // CORS headers
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Hanx-Hub, X-Hanx-UserId");
+-- Helper: Fungsi request kompatibel berbagai executor
+local function getRequestFunc()
+    if type(request) == "function" then return request end
+    if type(http_request) == "function" then return http_request end
+    if type(syn) == "table" and type(syn.request) == "function" then return syn.request end
+    if type(http) == "table" and type(http.request) == "function" then return http.request end
+    return nil
+end
 
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
+-- Helper: UUID untuk header tracking
+local function uuid()
+    local template = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'
+    return string.gsub(template, '[xy]', function(c)
+        local v = (c == 'x') and math.random(0, 0xf) or math.random(8, 0xb)
+        return string.format('%x', v)
+    end)
+end
 
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+-- Baca cache
+local function readCache()
+    if type(readfile) == "function" and type(isfile) == "function" then
+        local ok, raw = pcall(function()
+            if isfile(CACHE_FILE) then return readfile(CACHE_FILE) end
+        end)
+        if ok and raw then
+            local okDecode, data = pcall(function() return HttpService:JSONDecode(raw) end)
+            if okDecode and data and data.cachedAt and (os.time() - data.cachedAt < CACHE_TTL) then
+                return data
+            end
+        end
+    end
+    return nil
+end
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try { body = JSON.parse(body); } catch { body = {}; }
-  }
+-- Tulis cache
+local function writeCache(data)
+    if type(writefile) == "function" then
+        pcall(function()
+            data.cachedAt = os.time()
+            writefile(CACHE_FILE, HttpService:JSONEncode(data))
+        end)
+    end
+end
 
-  const userId = body?.userId || req.headers["x-hanx-userid"];
+-- Fungsi Utama: Auto-Activate
+local function runAutoActivate()
+    local cached = readCache()
+    if cached then
+        return cached
+    end
 
-  if (!userId) {
-    return res.status(400).json({
-      success: false,
-      activated: false,
-      message: "userId tidak ditemukan.",
-    });
-  }
+    local reqFn = getRequestFunc()
+    if not reqFn then
+        warn("[HANX] Executor tidak mendukung HTTP request.")
+        return { activated = false, message = "HTTP unsupported" }
+    end
 
-  try {
-    const now = Math.floor(Date.now() / 1000);
-
-    // Cari key aktif yang di-assign ke userId ini
-    // Key harus: status=active, roblox_user_id=userId, belum expired
-    const { data: rows, error } = await supabase
-      .from("vip_keys")
-      .select("*")
-      .eq("roblox_user_id", String(userId))
-      .eq("status", "active")
-      .order("created_at", { ascending: false })
-      .limit(1);
-
-    if (error) {
-      console.error("[auto-activate] Supabase error:", error.message);
-      return res.status(500).json({
-        success: false,
-        activated: false,
-        message: "Database error.",
-      });
+    local payload = {
+        userId = LocalPlayer.UserId
     }
 
-    if (!rows || rows.length === 0) {
-      return res.status(200).json({
-        success: true,
-        activated: false,
-        message: "Tidak ada key aktif untuk userId ini.",
-      });
-    }
+    local ok, res = pcall(reqFn, {
+        Url = AUTO_ACTIVATE_URL,
+        Method = "POST",
+        Headers = {
+            ["Content-Type"] = "application/json",
+            ["X-Hanx-Hub"] = "v5.6",
+            ["X-Hanx-UserId"] = tostring(LocalPlayer.UserId),
+            ["X-Nonce"] = uuid()
+        },
+        Body = HttpService:JSONEncode(payload)
+    })
 
-    const keyRow = rows[0];
+    if not ok or not res or not res.Body then
+        warn("[HANX] Gagal terhubung ke server auto-activate.")
+        return { activated = false, message = "Network Error" }
+    end
 
-    // Cek apakah sudah expired
-    if (keyRow.expires_at) {
-      const expTs = typeof keyRow.expires_at === "number"
-        ? keyRow.expires_at
-        : Math.floor(new Date(keyRow.expires_at).getTime() / 1000);
+    local okDecode, data = pcall(function() return HttpService:JSONDecode(res.Body) end)
+    if not okDecode or type(data) ~= "table" then
+        warn("[HANX] Response auto-activate tidak valid.")
+        return { activated = false, message = "Invalid Response" }
+    end
 
-      if (now >= expTs) {
-        // Update status jadi expired
-        await supabase
-          .from("vip_keys")
-          .update({ status: "expired" })
-          .eq("key_code", keyRow.key_code);
+    -- Simpan ke cache hanya jika activated = true atau false dengan message
+    writeCache(data)
+    return data
+end
 
-        return res.status(200).json({
-          success: true,
-          activated: false,
-          message: "Key sudah expired.",
-        });
-      }
+-- Fungsi untuk menerapkan status ke Engine GUI HANX
+local function applyLicenseToHanx(data)
+    if not data then return end
 
-      // Key masih aktif — return info VIP
-      const durationSeconds = expTs - now;
-      return res.status(200).json({
-        success: true,
-        activated: true,
-        key: keyRow.key_code,
-        durationSeconds: durationSeconds,
-        days: Math.ceil(durationSeconds / 86400),
-        expiresAt: expTs,
-        message: "VIP aktif otomatis!",
-      });
-    }
+    -- Cek field `activated` (sesuai backend Vercel)
+    if data.activated == true and data.success == true then
+        Hanx.Role = "VIP"
+        Hanx.IsVip = true
+        Hanx.VipExpiresAt = tonumber(data.expiresAt) or (os.time() + 86400)
+        Hanx.VipDurationSeconds = tonumber(data.durationSeconds) or (Hanx.VipExpiresAt - os.time())
+        Hanx.VipDays = tonumber(data.days) or (Hanx.VipDurationSeconds / 86400)
+        Hanx.VipKey = tostring(data.key or "AUTO_ACTIVATED")
+        Hanx.VipActivatedAt = os.time()
 
-    // Key tidak punya expires_at — berarti baru dibeli, belum di-activate
-    // Hitung expires_at sekarang berdasarkan duration_seconds
-    const durationSeconds = keyRow.duration_seconds || (keyRow.days || 1) * 86400;
-    const expiresAt = now + durationSeconds;
+        if type(Hanx.SaveSession) == "function" then
+            Hanx:SaveSession()
+        end
 
-    // Update row: set expires_at, used_at, used_by_user_id
-    const { error: updateErr } = await supabase
-      .from("vip_keys")
-      .update({
-        expires_at: expiresAt,
-        used_at: new Date().toISOString(),
-        used_by_user_id: String(userId),
-        // kalau single_use, langsung mark used
-        ...(keyRow.single_use ? { status: "used" } : {}),
-      })
-      .eq("key_code", keyRow.key_code);
+        print("[HANX] VIP AKTIF. Expired pada:", os.date("%Y-%m-%d %H:%M:%S", Hanx.VipExpiresAt))
+    else
+        -- Kondisi FREE / Expired / Belum Beli
+        Hanx.Role = "FREE"
+        Hanx.IsVip = false
+        Hanx.VipKey = ""
+        Hanx.VipExpiresAt = nil
+        Hanx.VipActivatedAt = nil
+        Hanx.VipDays = 0
+        Hanx.VipDurationSeconds = 0
 
-    if (updateErr) {
-      console.error("[auto-activate] Update error:", updateErr.message);
-    }
+        print("[HANX] FREE USER. Alasan:", data.message or "Belum VIP")
+    end
 
-    return res.status(200).json({
-      success: true,
-      activated: true,
-      key: keyRow.key_code,
-      durationSeconds: durationSeconds,
-      days: Math.ceil(durationSeconds / 86400),
-      expiresAt: expiresAt,
-      message: "VIP aktif otomatis!",
-    });
+    -- Update environment global
+    pcall(function()
+        local env = getSafeGenv()
+        if env then env.HanxRole = Hanx.Role end
+        _G.HanxRole = Hanx.Role
+    end)
+end
 
-  } catch (err) {
-    console.error("[auto-activate] Unexpected error:", err);
-    return res.status(500).json({
-      success: false,
-      activated: false,
-      message: "Server error.",
-    });
-  }
-}
+-- EKSEKUSI SAAT SCRIPT DIMUAT
+task.spawn(function()
+    local licenseData = runAutoActivate()
+    applyLicenseToHanx(licenseData)
+    
+    -- Notifikasi GUI
+    if type(Hanx.Notify) == "function" then
+        if Hanx.IsVip then
+            Hanx:Notify("VIP AKTIF", "Lisensi terhubung ke akun Roblox: " .. tostring(licenseData.key or "Auto"), 5)
+        elseif licenseData.message then
+            Hanx:Notify("STATUS FREE", tostring(licenseData.message), 5)
+        end
+    end
+end)
