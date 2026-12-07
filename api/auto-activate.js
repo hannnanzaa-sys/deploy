@@ -1,155 +1,206 @@
--- PATCH: HANX HUB Auto-Activate v2
--- Menyesuaikan response parser dengan format backend /api/auto-activate.js
+const { createClient } = require("@supabase/supabase-js");
+const crypto = require("crypto");
 
-local HttpService = game:GetService("HttpService")
-local Players = game:GetService("Players")
-local LocalPlayer = Players.LocalPlayer
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const ACCOUNT_LINK_SECRET = process.env.HANX_LINK_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
--- Konfigurasi Endpoint
-local AUTO_ACTIVATE_URL = "https://hanxhub.vercel.app/api/auto-activate"
-local CACHE_FILE = "HanxHub/auto_activate_cache_v2.json"
-local CACHE_TTL = 300 -- 5 menit
+function getSupabaseAdmin() {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    return null;
+  }
+  return createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+}
 
--- Helper: Fungsi request kompatibel berbagai executor
-local function getRequestFunc()
-    if type(request) == "function" then return request end
-    if type(http_request) == "function" then return http_request end
-    if type(syn) == "table" and type(syn.request) == "function" then return syn.request end
-    if type(http) == "table" and type(http.request) == "function" then return http.request end
-    return nil
-end
+function verifyLinkSignature(userId, linkToken) {
+  if (!linkToken || typeof linkToken !== "string" || !ACCOUNT_LINK_SECRET) {
+    return false;
+  }
+  const parts = linkToken.split(".");
+  if (parts.length !== 2) return false;
+  const [nonce, sig] = parts;
+  if (!nonce || !sig) return false;
+  const expected = crypto
+    .createHmac("sha256", ACCOUNT_LINK_SECRET)
+    .update(`${String(userId)}:${nonce}`)
+    .digest("hex");
+  const sigBuf = Buffer.from(sig, "utf8");
+  const expBuf = Buffer.from(expected, "utf8");
+  if (sigBuf.length !== expBuf.length) return false;
+  return crypto.timingSafeEqual(sigBuf, expBuf);
+}
 
--- Helper: UUID untuk header tracking
-local function uuid()
-    local template = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'
-    return string.gsub(template, '[xy]', function(c)
-        local v = (c == 'x') and math.random(0, 0xf) or math.random(8, 0xb)
-        return string.format('%x', v)
-    end)
-end
+function parseUnixSec(value) {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value > 1e12 ? Math.floor(value / 1000) : Math.floor(value);
+  }
+  if (typeof value === "string" && value.trim() !== "") {
+    const num = Number(value);
+    if (Number.isFinite(num)) {
+      return num > 1e12 ? Math.floor(num / 1000) : Math.floor(num);
+    }
+    const parsed = Date.parse(value);
+    if (!Number.isNaN(parsed)) {
+      return Math.floor(parsed / 1000);
+    }
+  }
+  return null;
+}
 
--- Baca cache
-local function readCache()
-    if type(readfile) == "function" and type(isfile) == "function" then
-        local ok, raw = pcall(function()
-            if isfile(CACHE_FILE) then return readfile(CACHE_FILE) end
-        end)
-        if ok and raw then
-            local okDecode, data = pcall(function() return HttpService:JSONDecode(raw) end)
-            if okDecode and data and data.cachedAt and (os.time() - data.cachedAt < CACHE_TTL) then
-                return data
-            end
-        end
-    end
-    return nil
-end
+module.exports = async function handler(req, res) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
 
--- Tulis cache
-local function writeCache(data)
-    if type(writefile) == "function" then
-        pcall(function()
-            data.cachedAt = os.time()
-            writefile(CACHE_FILE, HttpService:JSONEncode(data))
-        end)
-    end
-end
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      success: false,
+      valid: false,
+      role: "FREE",
+      isVip: false,
+      error: "METHOD_NOT_ALLOWED",
+      message: "Gunakan metode POST."
+    });
+  }
 
--- Fungsi Utama: Auto-Activate
-local function runAutoActivate()
-    local cached = readCache()
-    if cached then
-        return cached
-    end
+  let body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body);
+    } catch (_) {
+      return res.status(400).json({
+        success: false,
+        valid: false,
+        role: "FREE",
+        isVip: false,
+        error: "INVALID_JSON",
+        message: "Format JSON tidak valid."
+      });
+    }
+  }
 
-    local reqFn = getRequestFunc()
-    if not reqFn then
-        warn("[HANX] Executor tidak mendukung HTTP request.")
-        return { activated = false, message = "HTTP unsupported" }
-    end
+  const rawUserId = body && (body.userId !== undefined ? body.userId : body.robloxUserId);
+  const userIdStr = String(rawUserId || "").trim();
+  const linkToken = body && typeof body.linkToken === "string" ? body.linkToken.trim() : "";
 
-    local payload = {
-        userId = LocalPlayer.UserId
+  if (!/^\d+$/.test(userIdStr)) {
+    return res.status(400).json({
+      success: false,
+      valid: false,
+      role: "FREE",
+      isVip: false,
+      error: "INVALID_USER_ID",
+      message: "Roblox User ID wajib berupa angka yang valid."
+    });
+  }
+
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
+    return res.status(500).json({
+      success: false,
+      valid: false,
+      role: "FREE",
+      isVip: false,
+      error: "SERVER_MISCONFIGURED",
+      message: "Konfigurasi database Supabase belum lengkap di server."
+    });
+  }
+
+  try {
+    const nowSec = Math.floor(Date.now() / 1000);
+
+    // Cari lisensi yang terikat ke roblox_user_id ini
+    const { data: rows, error } = await supabase
+      .from("licenses")
+      .select("*")
+      .eq("roblox_user_id", userIdStr)
+      .order("expires_at", { ascending: false })
+      .limit(5);
+
+    if (error) {
+      return res.status(500).json({
+        success: false,
+        valid: false,
+        role: "FREE",
+        isVip: false,
+        error: "DB_QUERY_FAILED",
+        message: "Gagal memeriksa lisensi di database."
+      });
     }
 
-    local ok, res = pcall(reqFn, {
-        Url = AUTO_ACTIVATE_URL,
-        Method = "POST",
-        Headers = {
-            ["Content-Type"] = "application/json",
-            ["X-Hanx-Hub"] = "v5.6",
-            ["X-Hanx-UserId"] = tostring(LocalPlayer.UserId),
-            ["X-Nonce"] = uuid()
-        },
-        Body = HttpService:JSONEncode(payload)
-    })
+    const list = Array.isArray(rows) ? rows : [];
+    for (const lic of list) {
+      const status = String(lic.status || "active").toLowerCase();
+      if (status === "revoked" || status === "banned" || status === "disabled") {
+        continue;
+      }
 
-    if not ok or not res or not res.Body then
-        warn("[HANX] Gagal terhubung ke server auto-activate.")
-        return { activated = false, message = "Network Error" }
-    end
+      // Pastikan lisensi memang terikat ke userId yang sama
+      if (String(lic.roblox_user_id || "") !== userIdStr) {
+        continue;
+      }
 
-    local okDecode, data = pcall(function() return HttpService:JSONDecode(res.Body) end)
-    if not okDecode or type(data) ~= "table" then
-        warn("[HANX] Response auto-activate tidak valid.")
-        return { activated = false, message = "Invalid Response" }
-    end
+      // Jika kolom link_token / account_linked ada di record, verifikasi kecocokannya
+      const dbToken = typeof lic.link_token === "string" ? lic.link_token.trim() : "";
+      const hasValidSig = verifyLinkSignature(userIdStr, linkToken);
+      if (dbToken && linkToken && dbToken !== linkToken && !hasValidSig) {
+        continue;
+      }
+      if (lic.require_link_token === true && !hasValidSig && (!dbToken || dbToken !== linkToken)) {
+        continue;
+      }
 
-    -- Simpan ke cache hanya jika activated = true atau false dengan message
-    writeCache(data)
-    return data
-end
+      const expSec = parseUnixSec(lic.expires_at ?? lic.expiresAt);
+      const actSec = parseUnixSec(lic.activated_at ?? lic.activatedAt) || nowSec;
+      const durSec =
+        Number(lic.duration_seconds ?? lic.durationSeconds) ||
+        (expSec && expSec > actSec ? expSec - actSec : 0);
 
--- Fungsi untuk menerapkan status ke Engine GUI HANX
-local function applyLicenseToHanx(data)
-    if not data then return end
+      if (expSec !== null && nowSec >= expSec) {
+        await supabase
+          .from("licenses")
+          .update({ status: "expired" })
+          .eq("id", lic.id)
+          .eq("roblox_user_id", userIdStr);
+        continue;
+      }
 
-    -- Cek field `activated` (sesuai backend Vercel)
-    if data.activated == true and data.success == true then
-        Hanx.Role = "VIP"
-        Hanx.IsVip = true
-        Hanx.VipExpiresAt = tonumber(data.expiresAt) or (os.time() + 86400)
-        Hanx.VipDurationSeconds = tonumber(data.durationSeconds) or (Hanx.VipExpiresAt - os.time())
-        Hanx.VipDays = tonumber(data.days) or (Hanx.VipDurationSeconds / 86400)
-        Hanx.VipKey = tostring(data.key or "AUTO_ACTIVATED")
-        Hanx.VipActivatedAt = os.time()
+      const remainingSec = expSec !== null ? Math.max(1, expSec - nowSec) : Math.max(1, durSec || 86400);
+      const finalDuration = durSec > 0 ? durSec : remainingSec;
+      const daysVal = Number((finalDuration / 86400).toFixed(4));
 
-        if type(Hanx.SaveSession) == "function" then
-            Hanx:SaveSession()
-        end
+      return res.status(200).json({
+        success: true,
+        valid: true,
+        role: "VIP",
+        isVip: true,
+        linked: true,
+        key: String(lic.key_code || lic.key || ""),
+        days: daysVal,
+        durationSeconds: finalDuration,
+        activatedAt: actSec,
+        expiresAt: expSec || (nowSec + remainingSec),
+        linkToken: dbToken || linkToken || undefined,
+        message: "Lisensi VIP aktif untuk Roblox User ID."
+      });
+    }
 
-        print("[HANX] VIP AKTIF. Expired pada:", os.date("%Y-%m-%d %H:%M:%S", Hanx.VipExpiresAt))
-    else
-        -- Kondisi FREE / Expired / Belum Beli
-        Hanx.Role = "FREE"
-        Hanx.IsVip = false
-        Hanx.VipKey = ""
-        Hanx.VipExpiresAt = nil
-        Hanx.VipActivatedAt = nil
-        Hanx.VipDays = 0
-        Hanx.VipDurationSeconds = 0
-
-        print("[HANX] FREE USER. Alasan:", data.message or "Belum VIP")
-    end
-
-    -- Update environment global
-    pcall(function()
-        local env = getSafeGenv()
-        if env then env.HanxRole = Hanx.Role end
-        _G.HanxRole = Hanx.Role
-    end)
-end
-
--- EKSEKUSI SAAT SCRIPT DIMUAT
-task.spawn(function()
-    local licenseData = runAutoActivate()
-    applyLicenseToHanx(licenseData)
-    
-    -- Notifikasi GUI
-    if type(Hanx.Notify) == "function" then
-        if Hanx.IsVip then
-            Hanx:Notify("VIP AKTIF", "Lisensi terhubung ke akun Roblox: " .. tostring(licenseData.key or "Auto"), 5)
-        elseif licenseData.message then
-            Hanx:Notify("STATUS FREE", tostring(licenseData.message), 5)
-        end
-    end
-end)
+    return res.status(200).json({
+      success: true,
+      valid: false,
+      role: "FREE",
+      isVip: false,
+      linked: false,
+      message: "Tidak ada lisensi VIP aktif."
+    });
+  } catch (_) {
+    return res.status(500).json({
+      success: false,
+      valid: false,
+      role: "FREE",
+      isVip: false,
+      error: "INTERNAL_ERROR",
+      message: "Terjadi kesalahan internal saat auto-activate."
+    });
+  }
+};
