@@ -52,6 +52,27 @@ function extractAmount(body) {
   return 0;
 }
 
+async function registerKeyForRedeem(keyCode, days, orderRow) {
+  // Sesuaikan jika hanx_redeem_key membaca tabel/RPC tertentu di Supabase
+  const { error } = await supabase.from('hanx_keys').upsert(
+    {
+      key_code: keyCode,
+      days,
+      order_id: orderRow.order_id,
+      roblox_username: orderRow.roblox_username || orderRow.username || null,
+      is_used: false,
+      is_redeemed: false,
+      active: true,
+    },
+    { onConflict: 'key_code' }
+  );
+
+  // Jika tabel hanx_keys tidak ada di schema kamu, jangan gagalkan update hanx_orders
+  if (error) {
+    console.warn('[saweria-webhook] registerKeyForRedeem warning:', error.message);
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
@@ -78,7 +99,6 @@ export default async function handler(req, res) {
 
     let orderRow = null;
 
-    // 1. Cari langsung berdasarkan targetOrderId di seluruh tabel hanx_orders
     if (targetOrderId) {
       const { data: exactMatches, error: exactErr } = await supabase
         .from('hanx_orders')
@@ -99,7 +119,6 @@ export default async function handler(req, res) {
       }
     }
 
-    // 2. Fallback: cari order PENDING terbaru dengan nominal yang cocok
     if (!orderRow && amount > 0) {
       const { data: pendingRows, error: pendErr } = await supabase
         .from('hanx_orders')
@@ -140,14 +159,17 @@ export default async function handler(req, res) {
     }
 
     const currentStatus = String(orderRow.status || '').trim().toUpperCase();
+    const days = Math.max(1, parseInt(orderRow.days || 1, 10) || 1);
+
     if (currentStatus === 'PAID' && orderRow.key_code) {
+      await registerKeyForRedeem(orderRow.key_code, days, orderRow);
       return res.status(200).json({
         ok: true,
         matched: true,
         already_paid: true,
         order_id: orderRow.order_id,
         key_code: orderRow.key_code,
-        days: Number(orderRow.days || 1) || 1,
+        days,
       });
     }
 
@@ -159,7 +181,6 @@ export default async function handler(req, res) {
       });
     }
 
-    const days = Math.max(1, parseInt(orderRow.days || 1, 10) || 1);
     const keyCode = orderRow.key_code || generateKey(days);
     const nowIso = new Date().toISOString();
 
@@ -183,6 +204,8 @@ export default async function handler(req, res) {
         error: updErr.message,
       });
     }
+
+    await registerKeyForRedeem(keyCode, days, updated);
 
     return res.status(200).json({
       ok: true,
