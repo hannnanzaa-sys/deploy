@@ -1,152 +1,157 @@
-// HANX HUB - Vercel Serverless & Local Hook Handler (api/hook.js)
-const accounts = globalThis.__HANX_HOOK_ACCOUNTS__ || new Map();
-const keys = globalThis.__HANX_HOOK_KEYS__ || new Map();
-globalThis.__HANX_HOOK_ACCOUNTS__ = accounts;
-globalThis.__HANX_HOOK_KEYS__ = keys;
+// api/hook.js
 
-function parseBody(req) {
-  return new Promise((resolve) => {
-    if (req.body && typeof req.body === "object") {
-      resolve(req.body);
-      return;
+import { createClient } from '@supabase/supabase-js';
+
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE || process.env.SUPABASE_SERVICE_ROLE_KEY
+);
+
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') {
+    return res.status(405).json({ valid: false, isVip: false, message: 'Method not allowed' });
+  }
+
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch (_) {
+      return res.status(400).json({ valid: false, isVip: false, message: 'JSON tidak valid.' });
     }
-    if (typeof req.body === "string" && req.body.length > 0) {
-      try {
-        resolve(JSON.parse(req.body));
-        return;
-      } catch (_) {
-        resolve({});
-        return;
-      }
-    }
-    let raw = "";
-    req.on("data", (chunk) => {
-      raw += chunk.toString("utf8");
+  }
+
+  const rawUserId = body && (body.userId !== undefined ? body.userId : body.robloxUserId);
+  const userIdStr = String(rawUserId || '').trim();
+  const usernameStr = String((body && (body.username || body.robloxUsername)) || '').trim();
+  const keyCode = body && typeof body.key === 'string' ? body.key.trim().toUpperCase() : '';
+
+  if (!/^\d+$/.test(userIdStr)) {
+    return res.status(400).json({
+      valid: false,
+      isVip: false,
+      message: 'Roblox UserId wajib valid.'
     });
-    req.on("end", () => {
-      if (!raw) {
-        resolve({});
-        return;
+  }
+
+  try {
+    const now = new Date();
+    let row = null;
+
+    if (keyCode) {
+      const { data, error } = await supabase
+        .from('hanx_vip_keys')
+        .select('*')
+        .eq('key_code', keyCode)
+        .single();
+
+      if (error || !data) {
+        return res.status(200).json({ valid: false, isVip: false, message: 'Key tidak ditemukan.' });
       }
-      try {
-        resolve(JSON.parse(raw));
-      } catch (_) {
-        resolve({});
+
+      if (
+        data.used_by_username &&
+        usernameStr &&
+        data.used_by_username.toLowerCase() !== usernameStr.toLowerCase() &&
+        (!data.locked_to_userid || String(data.locked_to_userid) !== userIdStr)
+      ) {
+        return res.status(200).json({
+          valid: false,
+          isVip: false,
+          message: `Key khusus untuk username ${data.used_by_username}.`
+        });
       }
-    });
-    req.on("error", () => resolve({}));
-  });
-}
 
-function resolveDurationSeconds(key, requestedDays) {
-  if (key === "HANX-TEST10S-VIP") return 10;
-  if (key === "HANX-TEST1D-VIP") return 86400;
-  const match = key.match(/^HANX-(\d+)D-[A-Z0-9]+$/);
-  if (match) {
-    const days = Math.max(1, Number(match[1]));
-    return days * 86400;
-  }
-  const reqDays = Number(requestedDays);
-  if (Number.isFinite(reqDays) && reqDays > 0) {
-    return Math.max(1, Math.floor(reqDays)) * 86400;
-  }
-  return 0;
-}
+      if (data.locked_to_userid && String(data.locked_to_userid) !== userIdStr) {
+        return res.status(200).json({
+          valid: false,
+          isVip: false,
+          message: 'Key sudah terkunci ke akun Roblox lain.'
+        });
+      }
 
-module.exports = async (req, res) => {
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Hanx-Hub, X-Hanx-UserId");
-
-  if (req.method === "OPTIONS") {
-    res.statusCode = 204;
-    res.end();
-    return;
-  }
-
-  const url = new URL(req.url || "/", "http://localhost");
-  const body = await parseBody(req);
-  const nowSec = Math.floor(Date.now() / 1000);
-  const userId = Number(body.userId || req.headers["x-hanx-userid"] || url.searchParams.get("userId") || 0);
-  const key = String(body.key || url.searchParams.get("key") || "").trim().toUpperCase();
-  const action = String(body.action || url.searchParams.get("action") || "verify").trim().toLowerCase();
-
-  if (!userId) {
-    res.statusCode = 400;
-    res.end(JSON.stringify({ valid: false, message: "userId wajib ada" }));
-    return;
-  }
-
-  if (action === "status" || url.searchParams.get("status") === "1") {
-    const rec = accounts.get(userId);
-    res.statusCode = 200;
-    if (rec && rec.expiresAt > nowSec) {
-      const rem = Math.max(0, rec.expiresAt - nowSec);
-      res.end(JSON.stringify({
-        valid: true,
-        paid: true,
-        key: rec.key,
-        days: rec.days,
-        durationSeconds: rec.durationSeconds,
-        expiresAt: rec.expiresAt,
-        remainingSeconds: rem,
-        serverTime: nowSec
-      }));
+      row = data;
     } else {
-      res.end(JSON.stringify({
-        valid: false,
-        expired: Boolean(rec),
-        serverTime: nowSec
-      }));
+      let { data: rows } = await supabase
+        .from('hanx_vip_keys')
+        .select('*')
+        .eq('locked_to_userid', userIdStr)
+        .in('status', ['active', 'unused'])
+        .order('expires_at', { ascending: false })
+        .limit(1);
+
+      if ((!rows || rows.length === 0) && usernameStr) {
+        const byName = await supabase
+          .from('hanx_vip_keys')
+          .select('*')
+          .ilike('used_by_username', usernameStr)
+          .in('status', ['active', 'unused'])
+          .order('created_at', { ascending: false })
+          .limit(1);
+        if (Array.isArray(byName.data)) rows = byName.data;
+      }
+
+      row = Array.isArray(rows) && rows[0] ? rows[0] : null;
+      if (!row) {
+        return res.status(200).json({
+          valid: false,
+          isVip: false,
+          role: 'FREE',
+          message: 'Belum ada key VIP untuk akun ini.'
+        });
+      }
     }
-    return;
+
+    if (row.expires_at && new Date(row.expires_at) <= now) {
+      await supabase.from('hanx_vip_keys').update({ status: 'expired' }).eq('id', row.id);
+      return res.status(200).json({ valid: false, isVip: false, message: 'Key sudah expired.' });
+    }
+
+    const durationDays = Number(row.duration_days) > 0 ? Number(row.duration_days) : 1;
+    const expiresAt = row.expires_at
+      ? row.expires_at
+      : new Date(now.getTime() + durationDays * 86400000).toISOString();
+
+    const { data: updated } = await supabase
+      .from('hanx_vip_keys')
+      .update({
+        status: 'active',
+        locked_to_userid: row.locked_to_userid || userIdStr,
+        used_by_userid: userIdStr,
+        used_by_username: usernameStr || row.used_by_username || null,
+        used_at: row.used_at || now.toISOString(),
+        expires_at: expiresAt,
+        use_count: (row.use_count || 0) + 1
+      })
+      .eq('id', row.id)
+      .select()
+      .single();
+
+    const finalRow = updated || row;
+    const durationSeconds = Math.max(
+      1,
+      Math.floor((new Date(finalRow.expires_at) - now) / 1000)
+    );
+
+    return res.status(200).json({
+      success: true,
+      valid: true,
+      isVip: true,
+      role: 'VIP',
+      key: finalRow.key_code,
+      days: durationDays,
+      durationSeconds,
+      expiresAt: finalRow.expires_at,
+      message: 'VIP aktif.'
+    });
+  } catch (err) {
+    console.error('[hook] error:', err);
+    return res.status(500).json({ valid: false, isVip: false, message: 'Server error.' });
   }
-
-  const durationSeconds = resolveDurationSeconds(key, body.requestedDays || body.days);
-  if (durationSeconds <= 0) {
-    res.statusCode = 200;
-    res.end(JSON.stringify({ valid: false, message: "Format key tidak valid" }));
-    return;
-  }
-
-  const acc = accounts.get(userId);
-  if (acc && acc.expiresAt > nowSec && acc.key !== key) {
-    res.statusCode = 409;
-    res.end(JSON.stringify({
-      valid: false,
-      locked: true,
-      message: "1 Akun 1 Key: tidak boleh double key"
-    }));
-    return;
-  }
-
-  const kRec = keys.get(key);
-  if (kRec && kRec.userId !== userId && kRec.expiresAt > nowSec) {
-    res.statusCode = 409;
-    res.end(JSON.stringify({
-      valid: false,
-      alreadyUsed: true,
-      message: "Key sudah dipakai akun lain"
-    }));
-    return;
-  }
-
-  const days = Math.max(1, Math.ceil(durationSeconds / 86400));
-  const expiresAt = nowSec + durationSeconds;
-  const entry = { key, days, durationSeconds, expiresAt, userId };
-  accounts.set(userId, entry);
-  keys.set(key, entry);
-
-  res.statusCode = 200;
-  res.end(JSON.stringify({
-    valid: true,
-    paid: true,
-    key,
-    days,
-    durationSeconds,
-    expiresAt,
-    remainingSeconds: durationSeconds,
-    serverTime: nowSec
-  }));
-};
+}
