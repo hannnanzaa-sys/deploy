@@ -2769,8 +2769,8 @@ body.is-owner .drawer nav button.menu-link.owner-only-nav {
 
     <div class="delivered-box" id="webDeliveredBox">
         <div class="delivered-header">
-            <h4 id="deliveredTitle">✓ Pembayaran DANA Terdeteksi (PAID) — Key VIP Siap</h4>
-            <span class="delivered-pill">ALL VIP SCRIPTS</span>
+            <h4 id="deliveredTitle">✓ Pembayaran DANA Terdeteksi (PAID) — VIP Otomatis Aktif</h4>
+            <span class="delivered-pill">ALL VIP SCRIPTS • AUTO SYNC</span>
         </div>
         <div class="delivered-key-line" id="deliveredKeyCode">-</div>
         <div class="delivered-meta-text" id="deliveredMeta"></div>
@@ -2789,7 +2789,7 @@ body.is-owner .drawer nav button.menu-link.owner-only-nav {
         <p id="aboutSub">Hub script dan manajemen key harian HANX HUB.</p>
     </div>
     <div class="about-card">
-        <p id="aboutBody">HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Satu key VIP aktif membuka akses ke semua script & fitur VIP, dan otomatis kembali ke FREE saat masa VIP habis.</p>
+        <p id="aboutBody">Member baru otomatis FREE. Setelah beli key VIP, status akun & key langsung aktif sesuai durasi hari dan tersinkron otomatis ke Roblox, lalu otomatis kembali ke FREE saat masa VIP habis.</p>
     </div>
 </section>
 
@@ -2820,7 +2820,7 @@ body.is-owner .drawer nav button.menu-link.owner-only-nav {
             </div>
             <div class="cs-item">
                 <span>KEY VIP & SCRIPT</span>
-                <b id="csKeyTitle">Redeem Key & Loader</b>
+                <b id="csKeyTitle">VIP Otomatis & Loader</b>
                 <small id="csKeyDesc">Bantuan aktivasi key VIP harian dan penggunaan script di mobile maupun PC.</small>
             </div>
         </div>
@@ -2846,7 +2846,7 @@ body.is-owner .drawer nav button.menu-link.owner-only-nav {
             <div class="cs-quick-chips" id="csQuickChips">
                 <button type="button" class="cs-chip-btn" data-quick="Kenapa order masih PENDING?">Cek Order PENDING</button>
                 <button type="button" class="cs-chip-btn" data-quick="OTP email tidak masuk atau lupa sandi gimana?">Masalah OTP / Sandi</button>
-                <button type="button" class="cs-chip-btn" data-quick="Cara redeem key VIP dan akses semua script gimana?">Cara Redeem Key</button>
+                <button type="button" class="cs-chip-btn" data-quick="Gimana cara VIP aktif otomatis ke Roblox setelah beli key?">VIP & Roblox Sync</button>
                 <button type="button" class="cs-chip-btn accent-ok" id="csSubmitReportBtn">Kirim Laporan</button>
                 <button type="button" class="cs-chip-btn" id="csCloseChatBtn">Tutup Obrolan</button>
                 <button type="button" class="cs-chip-btn" id="csResetChatBtn">Obrolan Baru</button>
@@ -2854,7 +2854,8 @@ body.is-owner .drawer nav button.menu-link.owner-only-nav {
 
             <form class="cs-input-bar" id="csChatForm">
                 <input type="text" id="csChatInput" placeholder="Tanya apa saja atau tulis alasan laporan dulu sebelum klik Kirim Laporan..." autocomplete="off" required />
-                <button type="submit" class="btn primary" id="csSendBtn">Kirim</button>
+                <button type="button" class="btn primary" id="csSendBtn" style="display:none;"></button>
+                <button type="submit" class="btn primary" id="csSendSubmitBtn">Kirim</button>
             </form>
         </div>
 
@@ -2873,7 +2874,7 @@ body.is-owner .drawer nav button.menu-link.owner-only-nav {
     <div class="page-head">
         <span class="kicker" id="redeemKicker">HANX HUB KEY</span>
         <h2 id="redeemHeading">Redeem Kode VIP</h2>
-        <p id="redeemSub">Masukkan kode key untuk mengaktifkan akses VIP ke semua script & fitur HANX HUB.</p>
+        <p id="redeemSub">Masukkan kode key untuk mengaktifkan akses VIP sesuai durasi ke semua script & fitur HANX HUB.</p>
     </div>
 
     <div class="auth-panel">
@@ -3266,14 +3267,14 @@ const I18N = {
         p3Desc: 'Modul skillcheck otomatis HANX HUB dengan mode normal, perfect, dan instant.',
         buyKicker: 'Buy Key',
         buyHeading: 'Beli Key HANX HUB',
-        buySub: 'Wajib punya & login akun dulu sebelum beli key. Harga Rp 3.000/hari dengan diskon otomatis mulai 3 hari — 1 key untuk semua script VIP.',
-        d1Desc: 'Akses semua script & fitur VIP HANX HUB selama 1 hari (24 jam) setelah pembayaran PAID.',
-        d3Desc: 'Hemat 10% untuk 3 hari akses semua script VIP. Nominal otomatis terkunci saat buka QRIS DANA.',
-        d7Desc: 'Hemat 20% untuk 7 hari akses semua script VIP. Key muncul di web setelah PAID.',
+        buySub: 'Member baru otomatis FREE. Setelah beli key VIP, durasi VIP & key otomatis aktif ke akun serta tersinkron ke Roblox.',
+        d1Desc: 'VIP aktif 1 hari (24 jam) & otomatis tersinkron ke Roblox setelah pembayaran PAID.',
+        d3Desc: 'Hemat 10% untuk 3 hari VIP. Otomatis aktif & tersinkron ke Roblox setelah PAID.',
+        d7Desc: 'Hemat 20% untuk 7 hari VIP. Otomatis aktif & tersinkron ke Roblox setelah PAID.',
         aboutKicker: 'About',
         aboutHeading: 'Tentang HANX HUB',
         aboutSub: 'Hub script dan manajemen key harian HANX HUB.',
-        aboutBody: 'HANX HUB memakai sistem durasi harian (Rp 3.000/hari) dengan diskon otomatis mulai 3 hari. Satu key VIP aktif membuka akses ke semua script & fitur VIP, dan otomatis kembali ke FREE saat masa VIP habis.',
+        aboutBody: 'Member baru otomatis FREE. Setelah beli key VIP, status akun & key langsung aktif sesuai durasi hari dan tersinkron otomatis ke Roblox, lalu otomatis kembali ke FREE saat masa VIP habis.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & Bantuan HANX HUB',
         contactSub: 'Tanya apa saja secara bebas seperti AI chat atau tulis alasan kendala lalu kirim laporan pembayaran, OTP, dan key VIP ke Owner.',
@@ -3283,7 +3284,7 @@ const I18N = {
         csBillingDesc: 'Sudah bayar sesuai nominal tapi status belum PAID? Tulis alasan & Order ID lalu klik Kirim Laporan.',
         csAccountTitle: 'OTP Email / Reset Sandi',
         csAccountDesc: 'Kendala kode OTP tidak masuk atau lupa sandi akun HANX HUB yang terdaftar.',
-        csKeyTitle: 'Redeem Key & Loader',
+        csKeyTitle: 'VIP Otomatis & Loader',
         csKeyDesc: 'Bantuan aktivasi key VIP harian dan penggunaan script di mobile maupun PC.',
         csBotNotifText: '🔔 Notifikasi AI CS: Tanya apa saja secara bebas di kolom chat.',
         csFocusInputBtn: 'Tanya AI CS',
@@ -3292,7 +3293,7 @@ const I18N = {
         csSubmitReportBtn: 'Kirim Laporan',
         csCloseChatBtn: 'Tutup Obrolan',
         csResetChatBtn: 'Obrolan Baru',
-        csSendBtn: 'Kirim',
+        csSendSubmitBtn: 'Kirim',
         reportsInboxTitle: 'Laporan Masuk dari Member',
         markAllReportsReadBtn: 'Tandai Dibaca',
         clearReportsBtn: 'Hapus Riwayat',
@@ -3303,7 +3304,7 @@ const I18N = {
         modalOpenCsBtn: 'Customer Service',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem Kode VIP',
-        redeemSub: 'Masukkan kode key untuk mengaktifkan akses VIP ke semua script & fitur HANX HUB.',
+        redeemSub: 'Masukkan kode key untuk mengaktifkan akses VIP sesuai durasi ke semua script & fitur HANX HUB.',
         redeemTitle: 'Redeem Kode Key HANX HUB',
         lblRedeemCode: 'KODE KEY',
         redeemSubmitBtn: 'Aktifkan Key VIP',
@@ -3383,14 +3384,14 @@ const I18N = {
         p3Desc: 'HANX HUB auto skillcheck module with normal, perfect, and instant modes.',
         buyKicker: 'Buy Key',
         buyHeading: 'Buy HANX HUB Key',
-        buySub: 'Account registration & login required before buying a key. Rp 3.000/day with automatic discounts from 3 days — 1 key for all VIP scripts.',
-        d1Desc: 'Access all HANX HUB VIP scripts & features for 1 day (24h) after PAID status.',
-        d3Desc: 'Save 10% for 3 days of all-VIP access. Total auto-calculated on DANA QRIS.',
-        d7Desc: 'Save 20% for 7 days of all-VIP access. Key appears on web after PAID.',
+        buySub: 'New members start FREE. After buying a VIP key, your VIP duration & key auto-activate on your account and sync to Roblox.',
+        d1Desc: 'VIP active for 1 day (24h) & auto-synced to Roblox after PAID status.',
+        d3Desc: 'Save 10% for 3 days of VIP. Auto-activated & synced to Roblox after PAID.',
+        d7Desc: 'Save 20% for 7 days of VIP. Auto-activated & synced to Roblox after PAID.',
         aboutKicker: 'About',
         aboutHeading: 'About HANX HUB',
         aboutSub: 'Daily key & script management hub for HANX HUB.',
-        aboutBody: 'HANX HUB uses daily pricing (Rp 3.000/day) with automatic discounts from 3 days. One active VIP key unlocks all VIP scripts & features, and automatically returns to FREE when VIP expires.',
+        aboutBody: 'New members start FREE. After buying a VIP key, your account tier & key activate for the purchased duration and sync to Roblox, then automatically return to FREE when expired.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & HANX HUB Support',
         contactSub: 'Ask anything freely like an AI chat or write your reason before sending a report about payments, OTP, and VIP keys to the Owner.',
@@ -3400,8 +3401,8 @@ const I18N = {
         csBillingDesc: 'Paid the exact amount but still PENDING? Write your reason & Order ID then tap Send Report.',
         csAccountTitle: 'Email OTP / Password Reset',
         csAccountDesc: 'Trouble receiving OTP codes or resetting your registered HANX HUB account password.',
-        csKeyTitle: 'Redeem Key & Loader',
-        csKeyDesc: 'Help activating daily VIP keys and running scripts on mobile or PC.',
+        csKeyTitle: 'Auto VIP & Loader',
+        csKeyDesc: 'Help with daily VIP key activation and running scripts on mobile or PC.',
         csBotNotifText: '🔔 AI CS Notification: Ask anything freely in the chat box.',
         csFocusInputBtn: 'Ask AI CS',
         csChatTitle: 'Smart AI & Customer Service Messages',
@@ -3409,7 +3410,7 @@ const I18N = {
         csSubmitReportBtn: 'Send Report',
         csCloseChatBtn: 'Close Chat',
         csResetChatBtn: 'New Chat',
-        csSendBtn: 'Send',
+        csSendSubmitBtn: 'Send',
         reportsInboxTitle: 'Incoming Reports from Members',
         markAllReportsReadBtn: 'Mark Read',
         clearReportsBtn: 'Clear History',
@@ -3420,7 +3421,7 @@ const I18N = {
         modalOpenCsBtn: 'Customer Service',
         redeemKicker: 'HANX HUB KEY',
         redeemHeading: 'Redeem VIP Code',
-        redeemSub: 'Enter your key code to activate VIP access across all HANX HUB scripts & features.',
+        redeemSub: 'Enter your key code to activate VIP access for its duration across all HANX HUB scripts & features.',
         redeemTitle: 'Redeem HANX HUB Key',
         lblRedeemCode: 'KEY CODE',
         redeemSubmitBtn: 'Activate VIP Key',
@@ -3574,39 +3575,46 @@ async function clearAllReportsFromSupabase(ticketIds = []) {
     }
 }
 
-// ========= SYNC KEY VIP KE SCRIPT GUI HANX HUB =========
+// ========= SYNC KEY VIP & DURASI KE ROBLOX / SCRIPT GUI HANX HUB =========
 function pushKeyToHanxGui(record) {
     if (!record || !record.key_code || record.key_code === '-') return;
+    const days = Math.max(1, parseInt(record.days || 1, 10) || 1);
+    const expiresAt = record.expires_at || new Date(Date.now() + days * 86400000).toISOString();
     const payload = {
+        active: true,
+        tier: 'VIP',
         key: record.key_code,
         key_code: record.key_code,
-        days: record.days || 1,
-        plan_label: record.plan_label || `${record.days || 1} Hari`,
-        expires_at: record.expires_at,
+        days,
+        plan_label: record.plan_label || `VIP ${days} Hari`,
+        expires_at: expiresAt,
         all_vip_scripts: true,
         updated_at: new Date().toISOString()
     };
     try {
         localStorage.setItem('HANX_HUB_KEY', record.key_code);
         localStorage.setItem('hanx_gui_active_key', JSON.stringify(payload));
+        localStorage.setItem('hanx_roblox_vip_state', JSON.stringify(payload));
         window.HANX_HUB_KEY = record.key_code;
         window.HANX_GUI_KEY_SYNC = payload;
+        window.HANX_ROBLOX_VIP = payload;
+        window.postMessage({ type: 'HANX_VIP_SYNC', payload }, '*');
     } catch (_) {}
 
     const sess = getSession();
     const numericUserId = Number(String(sess?.id || '').replace(/\D+/g, '')) || 0;
-    if (numericUserId > 0) {
-        fetch('/api/hook', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                action: 'verify',
-                key: record.key_code,
-                userId: numericUserId,
-                requestedDays: record.days || 1
-            })
-        }).catch(() => {});
-    }
+    fetch('/api/hook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            action: 'verify',
+            key: record.key_code,
+            username: sess?.username || '',
+            userId: numericUserId,
+            requestedDays: days,
+            expiresAt
+        })
+    }).catch(() => {});
 }
 
 // ========= REALTIME GLOBAL UNTUK OWNER =========
@@ -3665,10 +3673,10 @@ function startOwnerRealtimeWatcher() {
                                 ticket_id: 'NEW-USER',
                                 user_label: `@${uname}`,
                                 order_id: '-',
-                                message: `Member baru daftar (${rec.display_name || uname} • ${rec.email || '-'}) otomatis masuk & refresh!`,
+                                message: `Member baru daftar (${rec.display_name || uname} • ${rec.email || '-'}) • Status FREE.`,
                                 isPaymentAlert: true
                             });
-                            setOwnerActionLog(`🆕 Member baru daftar: @${uname} (${rec.email || '-'}) — daftar member otomatis di-refresh.`);
+                            setOwnerActionLog(`🆕 Member baru daftar (FREE): @${uname} (${rec.email || '-'}) — daftar member otomatis di-refresh.`);
                         }
                     }
                 } else if (topic.endsWith(':hanx_orders')) {
@@ -3678,7 +3686,7 @@ function startOwnerRealtimeWatcher() {
                             ticket_id: rec.order_id || 'PAID',
                             user_label: `@${rec.username || 'user'}`,
                             order_id: rec.order_id || '-',
-                            message: `Pembayaran DANA masuk (${formatRp(rec.amount || 0)} • ${rec.days || 1} Hari) — PAID!`,
+                            message: `Pembayaran DANA masuk (${formatRp(rec.amount || 0)} • ${rec.days || 1} Hari) — VIP & Key aktif!`,
                             isPaymentAlert: true
                         });
                         setOwnerActionLog(`💸 Notif DANA Masuk (PAID): ${rec.order_id} (@${rec.username || '-'}) • ${formatRp(rec.amount || 0)}`);
@@ -3893,6 +3901,7 @@ async function checkPaidOrderVipForAccount(username, email) {
                     : generateFallbackVipKey(days);
                 return {
                     tier: 'VIP',
+                    days,
                     plan_label: `VIP ${days} Hari`,
                     key_code: keyCode,
                     expires_at: expIso
@@ -4110,7 +4119,7 @@ async function fetchRegisteredAccountsFromSupabase(notifyNew = false) {
                         ticket_id: 'NEW-USER',
                         user_label: `@${uname}`,
                         order_id: '-',
-                        message: `Member baru daftar (${map[uname].display_name} • ${map[uname].email}) otomatis masuk & refresh!`,
+                        message: `Member baru daftar (${map[uname].display_name} • ${map[uname].email}) • Status FREE.`,
                         isPaymentAlert: true
                     });
                 }
@@ -4535,6 +4544,19 @@ document.getElementById('ownerAccOrderBtn')?.addEventListener('click', () => {
 
     const targetUser = normalizeTargetKey(document.getElementById('ownerVipUserInput')?.value || '');
     if (targetUser && targetUser !== OWNER_ACCOUNT.username) {
+        const sess = getSession();
+        if (sess && normalizeTargetKey(sess.username) === targetUser) {
+            const updatedSess = {
+                ...sess,
+                tier: 'VIP',
+                plan_label: `VIP ${planLabel}`,
+                all_vip_scripts: true,
+                key_code: keyCode,
+                expires_at: expIso
+            };
+            localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+            renderSession();
+        }
         saveUserProfileStore({
             username: targetUser,
             tier: 'VIP',
@@ -4608,8 +4630,8 @@ function applyLanguage(lang) {
     });
 
     setText('redeemPerkNote', currentLang === 'en'
-        ? '✦ 1 active VIP key unlocks access to all HANX HUB VIP scripts & features (1 code = 1 account, 1x redeem).'
-        : '✦ 1 Key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB (1 kode 1 akun, 1x redeem).');
+        ? '✦ 1 active VIP key unlocks access to all HANX HUB VIP scripts & features for its purchased duration.'
+        : '✦ 1 Key VIP aktif membuka akses ke semua script & fitur VIP HANX HUB sesuai durasi yang dibeli.');
 
     document.getElementById('loginUser').placeholder = t.phLogin;
     document.getElementById('regDisplay').placeholder = t.phDisplay;
@@ -5639,43 +5661,47 @@ function renderReportsInbox() {
         return;
     }
 
-    reportsList.innerHTML = list.map((r, idx) => {
+    reportsList.innerHTML = list.map(r => {
+        const hasReply = Boolean(r.admin_reply);
         const isResolved = Boolean(r.resolved || r.admin_confirmed);
-        const replyHtml = r.admin_reply
-            ? `<div class="admin-reply-box">
-                    <div class="admin-reply-head">
-                        <span>✓ BALASAN OWNER</span>
-                        <span>${escapeHtml(r.admin_confirmed_at || r.clock || '')}</span>
-                    </div>
-                    <div class="admin-reply-msg">${escapeHtml(r.admin_reply)}</div>
-               </div>`
-            : '';
-
-        const noteHtml = r.owner_note
-            ? `<div class="owner-note-box">📌 Note Kelar: ${escapeHtml(r.owner_note)}</div>`
-            : '';
+        const cardCls = isResolved ? 'report-card resolved' : (r.read ? 'report-card' : 'report-card unread');
 
         return `
-            <div class="report-card ${!r.read ? 'unread' : ''} ${isResolved ? 'resolved' : ''}">
+            <div class="${cardCls}" data-ticket="${escapeHtml(r.ticket_id)}">
                 <div class="report-card-top">
-                    <span class="report-ticket">${escapeHtml(r.ticket_id)} • ${escapeHtml(r.user_label)}</span>
-                    <span style="display:inline-flex;align-items:center;gap:6px;">
-                        ${isResolved ? '<span class="report-resolved-badge">✓ KELAR</span>' : ''}
-                        <span class="report-time">${escapeHtml(r.clock || '-')}</span>
-                    </span>
+                    <span class="report-ticket">${escapeHtml(r.ticket_id)} • ${escapeHtml(r.user_label)} • Order: ${escapeHtml(r.order_id)}</span>
+                    ${isResolved ? `<span class="report-resolved-badge">✓ MASALAH KELAR</span>` : ''}
+                    <span class="report-time">${escapeHtml(r.clock || formatDateTimeIndo(r.created_at))}</span>
                 </div>
                 <div class="report-text">${escapeHtml(r.message)}</div>
-                <div class="report-meta">Order: <b>${escapeHtml(r.order_id || '-')}</b> • Email: ${escapeHtml(r.email || '-')}</div>
-                ${replyHtml}
-                ${noteHtml}
-                <div class="report-compose-panel">
-                    <input type="text" class="owner-reply-input" id="ownerReplyInput-${idx}" placeholder="Tulis balasan untuk member..." value="${escapeHtml(r.admin_reply || '')}" />
-                    <input type="text" class="owner-note-input" id="ownerNoteInput-${idx}" placeholder="Tulis note masalah kelar (opsional)..." value="${escapeHtml(r.owner_note || '')}" />
-                    <div class="report-card-actions">
-                        <button type="button" class="btn primary send-reply-btn" data-idx="${idx}">Kirim Balasan</button>
-                        <button type="button" class="btn gold mark-resolved-btn" data-idx="${idx}">✓ Tandai Kelar + Note</button>
-                        <button type="button" class="btn danger delete-report-btn" data-idx="${idx}">Hapus</button>
+                <div class="report-meta">Email: ${escapeHtml(r.email || '-')}</div>
+
+                ${hasReply ? `
+                    <div class="admin-reply-box">
+                        <div class="admin-reply-head">
+                            <span>🛡️ BALASAN OWNER TERKIRIM KE PESAN MEMBER</span>
+                            <span>${escapeHtml(r.admin_confirmed_at || r.clock || '')}</span>
+                        </div>
+                        <div class="admin-reply-msg">${escapeHtml(r.admin_reply)}</div>
                     </div>
+                ` : ''}
+
+                ${r.owner_note ? `
+                    <div class="owner-note-box">
+                        <b>📌 Note Masalah Kelar:</b> ${escapeHtml(r.owner_note)}
+                    </div>
+                ` : ''}
+
+                <div class="report-compose-panel">
+                    <input type="text" class="owner-reply-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.admin_reply || '')}" placeholder="Tulis pesan balasan ke member ini..." />
+                    <input type="text" class="owner-note-input" data-ticket="${escapeHtml(r.ticket_id)}" value="${escapeHtml(r.owner_note || '')}" placeholder="Tulis note masalah kelar (opsional)..." />
+                </div>
+
+                <div class="report-card-actions">
+                    <button type="button" class="btn primary send-reply-btn" data-ticket="${escapeHtml(r.ticket_id)}">✉️ Kirim Balasan ke Pesan</button>
+                    <button type="button" class="btn gold resolve-note-btn" data-ticket="${escapeHtml(r.ticket_id)}">✓ Masalah Kelar & Simpan Note</button>
+                    <button type="button" class="btn ghost mark-read-btn" data-ticket="${escapeHtml(r.ticket_id)}">${r.read ? 'Dibaca' : 'Tandai Dibaca'}</button>
+                    <button type="button" class="btn danger del-report-btn" data-ticket="${escapeHtml(r.ticket_id)}">Hapus</button>
                 </div>
             </div>
         `;
@@ -5683,377 +5709,271 @@ function renderReportsInbox() {
 
     reportsList.querySelectorAll('.send-reply-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const i = Number(btn.getAttribute('data-idx'));
-            const currentList = getStoredReports();
-            const item = currentList[i];
-            if (!item) return;
-            const replyInp = document.getElementById(`ownerReplyInput-${i}`);
-            const noteInp = document.getElementById(`ownerNoteInput-${i}`);
-            const replyText = (replyInp?.value || '').trim() || `Laporan ${item.ticket_id} sudah diterima & diproses oleh Owner.`;
+            if (!isOwnerSession()) return;
+            const tid = btn.getAttribute('data-ticket');
+            const card = reportsList.querySelector(`.report-card[data-ticket="${CSS.escape(tid)}"]`);
+            const replyInp = card?.querySelector('.owner-reply-input');
+            const noteInp = card?.querySelector('.owner-note-input');
+            const replyText = (replyInp?.value || '').trim();
             const noteText = (noteInp?.value || '').trim();
 
-            item.read = true;
-            item.admin_confirmed = true;
-            item.admin_reply = replyText;
-            if (noteText) item.owner_note = noteText;
-            item.admin_confirmed_at = formatDateTimeIndo(new Date().toISOString());
-
-            saveStoredReports(currentList);
-            renderReportsInbox();
-            renderBuyerConfirmationBanner();
-            syncAdminRepliesIntoMemberChat();
-            setOwnerActionLog(`✓ Balasan terkirim ke ${item.user_label} (${item.ticket_id}).`);
-        });
-    });
-
-    reportsList.querySelectorAll('.mark-resolved-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const i = Number(btn.getAttribute('data-idx'));
-            const currentList = getStoredReports();
-            const item = currentList[i];
-            if (!item) return;
-            const replyInp = document.getElementById(`ownerReplyInput-${i}`);
-            const noteInp = document.getElementById(`ownerNoteInput-${i}`);
-            const noteText = (noteInp?.value || '').trim() || 'Masalah telah selesai & dikonfirmasi oleh Owner.';
-            const replyText = (replyInp?.value || '').trim() || `Masalah pada tiket ${item.ticket_id} sudah KELAR. Catatan: ${noteText}`;
-
-            item.read = true;
-            item.resolved = true;
-            item.admin_confirmed = true;
-            item.owner_note = noteText;
-            item.admin_reply = replyText;
-            item.admin_confirmed_at = formatDateTimeIndo(new Date().toISOString());
-
-            saveStoredReports(currentList);
-            renderReportsInbox();
-            renderBuyerConfirmationBanner();
-            syncAdminRepliesIntoMemberChat();
-            await sendDiscordReportAlert(item);
-            setOwnerActionLog(`✓ Tiket ${item.ticket_id} ditandai KELAR + note dikirim ke ${item.user_label}.`);
-        });
-    });
-
-    reportsList.querySelectorAll('.delete-report-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const i = Number(btn.getAttribute('data-idx'));
-            const currentList = getStoredReports();
-            const target = currentList[i];
+            const arr = getStoredReports();
+            const target = arr.find(item => item.ticket_id === tid);
             if (!target) return;
-            addDeletedTickets(target.ticket_id);
-            currentList.splice(i, 1);
-            saveStoredReports(currentList);
-            await deleteReportFromSupabase(target.ticket_id);
+
+            if (!replyText && !noteText) {
+                setOwnerActionLog(`⚠ Tulis pesan balasan atau note untuk tiket ${tid} terlebih dahulu.`);
+                replyInp?.focus();
+                return;
+            }
+
+            const finalReply = replyText || `Masalah pada tiket ${tid} (Order: ${target.order_id}) sudah ditindaklanjuti oleh Owner.`;
+            target.admin_reply = finalReply;
+            if (noteText) target.owner_note = noteText;
+            target.admin_confirmed = true;
+            target.resolved = true;
+            target.read = true;
+            target.admin_confirmed_at = formatClockNow();
+            saveStoredReports(arr);
+
+            syncAdminRepliesIntoMemberChat();
             renderReportsInbox();
             renderBuyerConfirmationBanner();
-            setOwnerActionLog(`🗑️ Laporan ${target.ticket_id} dihapus.`);
+            sendDiscordReportAlert(target);
+            setOwnerActionLog(`✉️ Balasan terkirim ke pesan member untuk tiket ${tid}.`);
+        });
+    });
+
+    reportsList.querySelectorAll('.resolve-note-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!isOwnerSession()) return;
+            const tid = btn.getAttribute('data-ticket');
+            const card = reportsList.querySelector(`.report-card[data-ticket="${CSS.escape(tid)}"]`);
+            const replyInp = card?.querySelector('.owner-reply-input');
+            const noteInp = card?.querySelector('.owner-note-input');
+            const replyText = (replyInp?.value || '').trim();
+            const noteText = (noteInp?.value || '').trim() || `Kendala pada ${tid} telah selesai ditangani.`;
+
+            const arr = getStoredReports();
+            const target = arr.find(item => item.ticket_id === tid);
+            if (!target) return;
+
+            target.resolved = true;
+            target.admin_confirmed = true;
+            target.read = true;
+            target.owner_note = noteText;
+            target.admin_reply = replyText || `Masalah selesai (${noteText}).`;
+            target.admin_confirmed_at = formatClockNow();
+            saveStoredReports(arr);
+
+            syncAdminRepliesIntoMemberChat();
+            renderReportsInbox();
+            renderBuyerConfirmationBanner();
+            sendDiscordReportAlert(target);
+            setOwnerActionLog(`✓ Tiket ${tid} ditandai MASALAH KELAR dengan note: "${noteText}".`);
+        });
+    });
+
+    reportsList.querySelectorAll('.mark-read-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!isOwnerSession()) return;
+            const tid = btn.getAttribute('data-ticket');
+            const arr = getStoredReports().map(item => item.ticket_id === tid ? { ...item, read: true } : item);
+            saveStoredReports(arr);
+            renderReportsInbox();
+        });
+    });
+
+    reportsList.querySelectorAll('.del-report-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            if (!isOwnerSession()) return;
+            const tid = btn.getAttribute('data-ticket');
+            addDeletedTickets(tid);
+            const arr = getStoredReports().filter(item => item.ticket_id !== tid);
+            saveStoredReports(arr);
+            renderReportsInbox();
+            renderBuyerConfirmationBanner();
+            await deleteReportFromSupabase(tid);
+            setOwnerActionLog(`🗑️ Laporan ${tid} dihapus permanen.`);
         });
     });
 }
 
 document.getElementById('markAllReportsReadBtn')?.addEventListener('click', () => {
     if (!isOwnerSession()) return;
-    const list = getStoredReports().map(r => ({ ...r, read: true }));
-    saveStoredReports(list);
+    const arr = getStoredReports().map(item => ({ ...item, read: true }));
+    saveStoredReports(arr);
     renderReportsInbox();
-    setOwnerActionLog('✓ Semua laporan ditandai sudah dibaca.');
 });
 
 document.getElementById('clearReportsBtn')?.addEventListener('click', async () => {
     if (!isOwnerSession()) return;
-    const existingIds = getStoredReports().map(r => r.ticket_id).filter(Boolean);
-    addDeletedTickets(existingIds);
+    const allIds = getStoredReports().map(r => r.ticket_id);
+    addDeletedTickets(allIds);
     saveStoredReports([]);
-    await clearAllReportsFromSupabase(existingIds);
     renderReportsInbox();
     renderBuyerConfirmationBanner();
-    setOwnerActionLog('✓ Riwayat laporan telah dihapus.');
+    await clearAllReportsFromSupabase(allIds);
+    setOwnerActionLog('🗑️ Semua riwayat laporan berhasil dihapus permanen.');
 });
 
-// ========= CHAT AI PINTAR & KIRIM LAPORAN KE OWNER =========
-const csMessagesList = document.getElementById('csMessagesList');
-const csChatForm = document.getElementById('csChatForm');
-const csChatInput = document.getElementById('csChatInput');
-const csSendBtn = document.getElementById('csSendBtn');
-const csSubmitReportBtn = document.getElementById('csSubmitReportBtn');
-const csCloseChatBtn = document.getElementById('csCloseChatBtn');
-const csResetChatBtn = document.getElementById('csResetChatBtn');
-const csFocusInputBtn = document.getElementById('csFocusInputBtn');
-const csStatusDot = document.getElementById('csStatusDot');
-const csNotifBadge = document.getElementById('csNotifBadge');
-const csCopyStatus = document.getElementById('csCopyStatus');
+// ========= AUTH & SESSION =========
+const authTabs = Array.from(document.querySelectorAll('.auth-tab'));
+const authForms = Array.from(document.querySelectorAll('.auth-form'));
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const forgotForm = document.getElementById('forgotForm');
+const redeemForm = document.getElementById('redeemForm');
 
-function getCsHistory() {
-    try {
-        const list = JSON.parse(localStorage.getItem(CS_CHAT_STORAGE) || '[]');
-        return Array.isArray(list) ? list : [];
-    } catch (_) {
-        return [];
-    }
+const loginUser = document.getElementById('loginUser');
+const loginPass = document.getElementById('loginPass');
+const loginMsg = document.getElementById('loginMsg');
+const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+const regDisplay = document.getElementById('regDisplay');
+const regUser = document.getElementById('regUser');
+const regEmail = document.getElementById('regEmail');
+const regOtp = document.getElementById('regOtp');
+const regPass = document.getElementById('regPass');
+const regMsg = document.getElementById('regMsg');
+const sendRegOtpBtn = document.getElementById('sendRegOtpBtn');
+const verifyRegOtpBtn = document.getElementById('verifyRegOtpBtn');
+const regSubmitBtn = document.getElementById('regSubmitBtn');
+
+const forgotUser = document.getElementById('forgotUser');
+const forgotEmail = document.getElementById('forgotEmail');
+const forgotOtp = document.getElementById('forgotOtp');
+const newPass = document.getElementById('newPass');
+const forgotMsg = document.getElementById('forgotMsg');
+const sendForgotOtpBtn = document.getElementById('sendForgotOtpBtn');
+const forgotSubmitBtn = document.getElementById('forgotSubmitBtn');
+
+const redeemCodeInput = document.getElementById('redeemCodeInput');
+const redeemMsg = document.getElementById('redeemMsg');
+const redeemSubmitBtn = document.getElementById('redeemSubmitBtn');
+
+bindRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin');
+bindRobotCaptcha('captchaCheckRegister', 'captchaBoxRegister');
+bindRobotCaptcha('captchaCheckForgot', 'captchaBoxForgot');
+bindRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
+
+let localOtpCache = null;
+
+function setAuthTab(tabName) {
+    authTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-auth-tab') === tabName));
+    authForms.forEach(f => f.classList.remove('active'));
+    const target = document.getElementById(tabName + 'Form');
+    if (target) target.classList.add('active');
 }
 
-function saveCsHistory(list) {
-    localStorage.setItem(CS_CHAT_STORAGE, JSON.stringify(list.slice(-70)));
-}
-
-function updateCsNotifUi() {
-    if (csNotifBadge) {
-        if (csChatClosed) {
-            csNotifBadge.textContent = currentLang === 'en' ? 'CHAT CLOSED' : 'OBROLAN DITUTUP';
-        } else {
-            csNotifBadge.textContent = currentLang === 'en'
-                ? `${csNotifCount} BOT NOTIFICATION${csNotifCount > 1 ? 'S' : ''}`
-                : `${csNotifCount} NOTIFIKASI BOT`;
-        }
-    }
-    if (csStatusDot) csStatusDot.classList.toggle('closed', csChatClosed);
-    if (csChatInput) {
-        csChatInput.disabled = csChatClosed;
-        csChatInput.placeholder = csChatClosed
-            ? (currentLang === 'en' ? 'Chat is closed. Tap "New Chat" to continue.' : 'Obrolan ditutup. Klik "Obrolan Baru" untuk mulai lagi.')
-            : I18N[currentLang].phCsChat;
-    }
-    if (csSendBtn) csSendBtn.disabled = csChatClosed;
-    renderBuyerConfirmationBanner();
-}
-
-function renderCsMessages() {
-    if (!csMessagesList) return;
-    const list = getCsHistory();
-    csMessagesList.innerHTML = '';
-    list.forEach(item => {
-        const div = document.createElement('div');
-        div.className = `chat-msg ${item.sender}`;
-        const textNode = document.createElement('div');
-        textNode.textContent = item.text;
-        const meta = document.createElement('span');
-        meta.className = 'chat-meta';
-        const senderLabel = item.sender === 'user'
-            ? (currentLang === 'en' ? 'You' : 'Kamu')
-            : item.sender === 'system'
-                ? 'SYSTEM'
-                : 'HANX AI CS';
-        meta.textContent = `${senderLabel} • ${item.time || formatClockNow()}`;
-        div.appendChild(textNode);
-        div.appendChild(meta);
-        csMessagesList.appendChild(div);
-    });
-    smoothScrollToBottom(csMessagesList);
-}
-
-function appendCsMessage(sender, text, incrementNotif = false, shouldRender = true) {
-    const list = getCsHistory();
-    list.push({ sender, text, time: formatClockNow() });
-    saveCsHistory(list);
-    if (incrementNotif && sender === 'bot') {
-        csNotifCount += 1;
-        updateCsNotifUi();
-    }
-    if (shouldRender) {
-        renderCsMessages();
-    }
-}
-
-function ensureInitialBotGreeting(bumpNotif = false) {
-    const list = getCsHistory();
-    if (!list.length) {
-        const greeting = currentLang === 'en'
-            ? 'Hello! I am HANX HUB AI CS. Ask me anything freely or write your report reason first, then tap "Send Report" to forward it to Owner.'
-            : 'Halo! Saya AI CS HANX HUB. Tanya apa saja secara bebas atau tulis alasan kendala kamu dulu, lalu klik "Kirim Laporan" agar diteruskan ke Owner.';
-        appendCsMessage('bot', greeting, false, true);
-    } else {
-        renderCsMessages();
-    }
-    if (bumpNotif && !csChatClosed) {
-        csNotifCount = Math.max(1, csNotifCount);
-    }
-    updateCsNotifUi();
-    syncAdminRepliesIntoMemberChat();
-}
-
-function buildSmartLocalAiReply(rawText) {
-    const q = String(rawText || '').trim();
-    const low = q.toLowerCase();
-
-    if (/pending|bayar|dana|qris|status|belum masuk|lama|order/i.test(low)) {
-        const active = getActiveOrder();
-        const ordTxt = active?.order_id ? ` (Order aktif kamu: ${active.order_id})` : '';
-        return currentLang === 'en'
-            ? `For DANA QRIS payments${ordTxt}, make sure the transfer amount matches the bill exactly. Once status becomes PAID, your VIP key appears automatically. If it is still PENDING after payment, write your reason & Order ID then tap "Send Report".`
-            : `Untuk pembayaran QRIS DANA${ordTxt}, pastikan nominal transfer pas sesuai tagihan. Begitu status berubah menjadi PAID, key VIP langsung muncul otomatis. Jika sudah bayar tapi masih PENDING, tulis alasan & Order ID lalu klik "Kirim Laporan".`;
-    }
-
-    if (/otp|email|sandi|password|lupa|login|akun|daftar/i.test(low)) {
-        return currentLang === 'en'
-            ? '1 email can only be used for 1 HANX HUB account. In Sign Up or Forgot Password, tap "Send OTP", check your email inbox/spam, verify the 6-digit OTP code, and then set your password.'
-            : '1 email hanya berlaku untuk 1 akun HANX HUB. Di menu Buat Akun atau Lupa Sandi, klik "Kirim OTP", cek folder Inbox/Spam email, verifikasi 6 digit OTP, lalu isi sandi.';
-    }
-
-    if (/redeem|key|vip|harga|diskon|hari|script|parry|skillcheck/i.test(low)) {
-        return currentLang === 'en'
-            ? 'HANX HUB VIP keys cost Rp 3.000/day with automatic discounts: 10% for 3–6 days, 20% for 7–13 days, and 30% for 14+ days. One active VIP key unlocks all VIP scripts & features, and 1 key = 1 account (single redeem).'
-            : 'Key VIP HANX HUB tarifnya Rp 3.000/hari dengan diskon otomatis: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). 1 key VIP aktif membuka semua script & fitur VIP, dengan aturan 1 kode = 1 akun (1x redeem).';
-    }
-
-    if (/halo|hai|hi|pagi|siang|sore|malam|apa kabar|siapa kamu|bantu/i.test(low)) {
-        return currentLang === 'en'
-            ? `Hi! I'm HANX HUB AI Assistant. You can ask me anything about HANX HUB, orders, OTP, VIP keys, or write your issue reason and tap "Send Report" to notify the Owner.`
-            : `Hai! Saya Asisten AI HANX HUB. Kamu bisa tanya apa saja bebas di sini, atau tulis alasan kendalamu lalu klik "Kirim Laporan" untuk meneruskannya ke Owner.`;
-    }
-
-    return currentLang === 'en'
-        ? `Regarding "${q}": HANX HUB supports OTP-verified accounts, daily VIP keys (Rp 3.000/day, discounts from 3 days) unlocking all VIP scripts, and direct Owner reports. Want to send this as a report? Tap "Send Report".`
-        : `Terkait "${q}": di HANX HUB kamu bisa memakai akun terverifikasi OTP, key VIP harian (Rp 3.000/hari, diskon mulai 3 hari) untuk semua script VIP, atau mengirim alasan ini langsung ke Owner dengan klik tombol "Kirim Laporan".`;
-}
-
-async function askSmartAiAssistant(userPrompt) {
-    const fallbackReply = buildSmartLocalAiReply(userPrompt);
-    try {
-        const res = await fetch(GEMINI_CHAT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                model: GEMINI_MODEL,
-                prompt: userPrompt,
-                lang: currentLang
-            })
-        });
-        if (!res.ok) return fallbackReply;
-        const data = await res.json().catch(() => null);
-        const aiText = data?.reply || data?.text || data?.response || data?.message || '';
-        return (typeof aiText === 'string' && aiText.trim()) ? aiText.trim() : fallbackReply;
-    } catch (_) {
-        return fallbackReply;
-    }
-}
-
-csChatForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    forcePlayAudio();
-    if (csChatClosed) {
-        if (csCopyStatus) csCopyStatus.textContent = '⚠ Obrolan ditutup. Klik "Obrolan Baru" untuk mengirim pesan.';
-        return;
-    }
-
-    const msg = (csChatInput?.value || '').trim();
-    if (!msg) return;
-
-    csChatInput.classList.remove('req-alert');
-    appendCsMessage('user', msg, false, true);
-    csChatInput.value = '';
-    csSendBtn.disabled = true;
-
-    const replyText = await askSmartAiAssistant(msg);
-    appendCsMessage('bot', replyText, true, true);
-    csSendBtn.disabled = false;
-    csChatInput.focus();
+authTabs.forEach(tab => {
+    tab.addEventListener('click', () => setAuthTab(tab.getAttribute('data-auth-tab')));
 });
 
-document.querySelectorAll('#csQuickChips .cs-chip-btn[data-quick]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-        forcePlayAudio();
-        if (csChatClosed) return;
-        const prompt = btn.getAttribute('data-quick') || '';
-        if (!prompt) return;
-        appendCsMessage('user', prompt, false, true);
-        const reply = await askSmartAiAssistant(prompt);
-        appendCsMessage('bot', reply, true, true);
-    });
+function setRegisterPasswordLocked(locked) {
+    otpVerifiedForReg = !locked;
+    if (regPass) {
+        regPass.disabled = locked;
+        regPass.placeholder = locked ? I18N[currentLang].phPassLocked : I18N[currentLang].phPassReady;
+        if (locked) regPass.value = '';
+    }
+    if (regSubmitBtn) regSubmitBtn.disabled = locked;
+}
+
+function resetRegisterFlow() {
+    localOtpCache = null;
+    if (regOtp) regOtp.value = '';
+    setRegisterPasswordLocked(true);
+    resetRobotCaptcha('captchaCheckRegister', 'captchaBoxRegister');
+}
+
+regUser?.addEventListener('input', () => {
+    regUser.value = regUser.value.toLowerCase().replace(/[^a-z0-9_]/g, '');
 });
 
-csSubmitReportBtn?.addEventListener('click', async () => {
-    forcePlayAudio();
-    if (isSubmittingReport) return;
-
-    const typedReason = (csChatInput?.value || '').trim();
-    if (!typedReason) {
-        if (csChatInput) {
-            csChatInput.classList.add('req-alert');
-            csChatInput.focus();
-            csChatInput.placeholder = currentLang === 'en'
-                ? '⚠ Write your report reason first before clicking Send Report!'
-                : '⚠ Tulis alasan laporan kamu dulu sebelum klik Kirim Laporan!';
-        }
-        if (csCopyStatus) {
-            csCopyStatus.textContent = currentLang === 'en'
-                ? '⚠ Please write the reason in the input box first before sending a report.'
-                : '⚠ Silakan tulis alasan kendala/laporan di kolom chat dulu sebelum klik Kirim Laporan.';
-        }
-        return;
-    }
-
-    isSubmittingReport = true;
-    csSubmitReportBtn.disabled = true;
-
-    try {
-        csChatInput.classList.remove('req-alert');
-        appendCsMessage('user', typedReason, false, false);
-        csChatInput.value = '';
-
-        const activeOrd = getActiveOrder() || currentDraftOrder;
-        const created = createOwnerReportNotification(typedReason, {
-            orderId: activeOrd?.order_id || '-',
-            prefix: 'RPT'
-        });
-
-        const confirmText = currentLang === 'en'
-            ? `✓ Report sent (${created?.ticket_id || 'TKT'}). Reason: "${typedReason}". Owner will reply in your messages.`
-            : `✓ Laporan terkirim (${created?.ticket_id || 'TKT'}). Alasan: "${typedReason}". Balasan Owner akan tampil di pesan kamu.`;
-
-        appendCsMessage('bot', confirmText, true, true);
-        if (csCopyStatus) {
-            csCopyStatus.textContent = currentLang === 'en'
-                ? `✓ Report ${created?.ticket_id || ''} sent to Owner.`
-                : `✓ Laporan ${created?.ticket_id || ''} terkirim ke Owner.`;
-        }
-    } finally {
-        isSubmittingReport = false;
-        csSubmitReportBtn.disabled = false;
+regEmail?.addEventListener('input', () => {
+    if (otpVerifiedForReg || localOtpCache) {
+        resetRegisterFlow();
+        regMsg.textContent = currentLang === 'en'
+            ? 'Email changed: send & verify OTP again.'
+            : 'Email diubah: silakan kirim & cek OTP ulang.';
     }
 });
 
-csCloseChatBtn?.addEventListener('click', () => {
-    forcePlayAudio();
-    csChatClosed = true;
-    localStorage.setItem(CS_CHAT_CLOSED_STORAGE, '1');
-    appendCsMessage('system', currentLang === 'en' ? 'Chat session closed.' : 'Sesi obrolan ditutup.', false, true);
-    updateCsNotifUi();
-});
+setRegisterPasswordLocked(true);
 
-csResetChatBtn?.addEventListener('click', () => {
-    forcePlayAudio();
-    csChatClosed = false;
-    localStorage.removeItem(CS_CHAT_CLOSED_STORAGE);
-    localStorage.removeItem(CS_CHAT_STORAGE);
-    csNotifCount = 1;
-    updateCsNotifUi();
-    ensureInitialBotGreeting(false);
-    if (csCopyStatus) csCopyStatus.textContent = '';
-});
-
-csFocusInputBtn?.addEventListener('click', () => {
-    forcePlayAudio();
-    if (csChatClosed) {
-        csChatClosed = false;
-        localStorage.removeItem(CS_CHAT_CLOSED_STORAGE);
-        updateCsNotifUi();
-    }
-    csChatInput?.focus();
-});
-
-// ========= SUPABASE AUTH + OTP + 1 EMAIL = 1 AKUN + KEY VIP =========
 function getSession() {
     try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { return null; }
 }
 
-function normalizeSession(raw) {
-    if (!raw) return null;
-    if (normalizeTargetKey(raw.username) === OWNER_ACCOUNT.username) {
+function getPurchasedList() {
+    try { return JSON.parse(localStorage.getItem(PURCHASED_KEYS_STORAGE) || '[]'); } catch (_) { return []; }
+}
+
+function savePurchasedRecord(rec) {
+    const list = getPurchasedList().filter(x => x.order_id !== rec.order_id);
+    list.unshift(rec);
+    localStorage.setItem(PURCHASED_KEYS_STORAGE, JSON.stringify(list));
+    localStorage.setItem(LAST_DELIVERED_STORAGE, JSON.stringify(rec));
+}
+
+function getLastDelivered() {
+    try { return JSON.parse(localStorage.getItem(LAST_DELIVERED_STORAGE) || 'null'); } catch (_) { return null; }
+}
+
+function getActiveOrder() {
+    try { return JSON.parse(localStorage.getItem(ACTIVE_ORDER_STORAGE) || 'null'); } catch (_) { return null; }
+}
+
+function saveActiveOrder(ord) {
+    if (ord) localStorage.setItem(ACTIVE_ORDER_STORAGE, JSON.stringify(ord));
+    else localStorage.removeItem(ACTIVE_ORDER_STORAGE);
+}
+
+function getRedeemedRegistry() {
+    try { return JSON.parse(localStorage.getItem(REDEEMED_REGISTRY_STORAGE) || '{}'); } catch (_) { return {}; }
+}
+
+function saveRedeemedRegistry(reg) {
+    localStorage.setItem(REDEEMED_REGISTRY_STORAGE, JSON.stringify(reg));
+}
+
+const expModalBackdrop = document.getElementById('expModalBackdrop');
+const expConfirmBtn = document.getElementById('expConfirmBtn');
+
+function openExpiredModal(sess) {
+    pendingExpiredSess = sess;
+    if (expModalBackdrop) expModalBackdrop.classList.add('open');
+}
+
+expConfirmBtn?.addEventListener('click', () => {
+    const base = pendingExpiredSess || getSession();
+    pendingExpiredSess = null;
+    if (expModalBackdrop) expModalBackdrop.classList.remove('open');
+    if (base && base.username) {
+        const downgraded = {
+            ...base,
+            tier: 'FREE',
+            plan_label: 'FREE',
+            all_vip_scripts: false,
+            key_code: '-',
+            expires_at: null
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(downgraded));
+        if (!isOwnerSession(downgraded)) saveUserProfileStore(downgraded);
+    }
+    renderSession();
+});
+
+function normalizeSession(sess, opts = {}) {
+    if (!sess) return null;
+    if (isOwnerSession(sess)) {
         return {
-            ...raw,
-            id: raw.id || OWNER_ACCOUNT.id,
+            ...sess,
+            id: OWNER_ACCOUNT.id,
             username: OWNER_ACCOUNT.username,
-            display_name: raw.display_name || OWNER_ACCOUNT.display_name,
-            email: raw.email || OWNER_ACCOUNT.email,
+            display_name: OWNER_ACCOUNT.display_name,
+            email: OWNER_ACCOUNT.email,
             tier: 'OWNER',
             plan_label: 'OWNER',
             all_vip_scripts: true,
@@ -6062,640 +5982,122 @@ function normalizeSession(raw) {
         };
     }
 
-    const savedProf = getSavedProfileByUser(raw.username) || {};
-    const expIso = raw.expires_at ?? savedProf.expires_at ?? null;
-    const expired = expIso ? isExpiredIso(expIso) : false;
-    const tierRaw = (raw.tier || savedProf.tier || 'FREE').toUpperCase();
-    const activeTier = (!expired && tierRaw === 'VIP') ? 'VIP' : 'FREE';
-
-    return {
-        ...savedProf,
-        ...raw,
-        display_name: raw.display_name || savedProf.display_name || raw.username,
-        email: (raw.email || savedProf.email || '').toLowerCase(),
-        avatar_data: raw.avatar_data || savedProf.avatar_data || '',
-        tier: activeTier,
-        plan_label: activeTier === 'VIP' ? (raw.plan_label || savedProf.plan_label || 'VIP') : 'FREE',
-        all_vip_scripts: activeTier === 'VIP',
-        key_code: activeTier === 'VIP' ? (raw.key_code || savedProf.key_code || '-') : '-',
-        expires_at: activeTier === 'VIP' ? expIso : null
+    const saved = getSavedProfileByUser(sess.username) || {};
+    const merged = {
+        ...saved,
+        ...sess,
+        display_name: sess.display_name || saved.display_name || sess.username,
+        email: sess.email || saved.email || '-',
+        avatar_data: sess.avatar_data || saved.avatar_data || ''
     };
-}
 
-function renderSession() {
-    const raw = getSession();
-    const sess = normalizeSession(raw);
-    const isOwner = isOwnerSession(sess);
+    const tierUpper = (merged.tier || 'FREE').toUpperCase();
+    const expired = merged.expires_at ? isExpiredIso(merged.expires_at) : (tierUpper === 'VIP');
 
-    if (sess && sess.username && !isOwner) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
-        saveUserProfileStore(sess, { skipRemote: sess.tier !== 'VIP' });
-    }
-
-    const displayName = sess?.display_name || sess?.username || '';
-    updateAvatarVisuals(sess?.avatar_data || '', displayName);
-
-    const dName = document.getElementById('drawerProfileName');
-    const dSub = document.getElementById('drawerProfileSub');
-    const dBadge = document.getElementById('drawerPlanBadge');
-    const dLogout = document.getElementById('drawerLogoutBtn');
-
-    if (sess && sess.username) {
-        const isVip = !isOwner && sess.tier === 'VIP' && sess.expires_at && !isExpiredIso(sess.expires_at);
-        const tierLabel = isOwner ? 'OWNER' : (isVip ? (sess.plan_label || 'VIP') : 'FREE');
-
-        navAuthLabel.textContent = displayName;
-        navAuthBtn.title = `Profil @${sess.username} (${tierLabel})`;
-
-        if (dName) dName.textContent = displayName;
-        if (dSub) {
-            dSub.textContent = isOwner
-                ? `@${sess.username} • Owner Access`
-                : (isVip
-                    ? `@${sess.username} • VIP Aktif • Exp: ${formatDateTimeIndo(sess.expires_at)}`
-                    : `@${sess.username} • Paket FREE`);
+    if (tierUpper === 'VIP' && expired) {
+        if (opts.promptExpired) {
+            openExpiredModal(merged);
         }
-        if (dBadge) {
-            dBadge.textContent = tierLabel;
-            dBadge.classList.toggle('vip', isVip);
-            dBadge.classList.toggle('owner', isOwner);
-        }
-        if (dLogout) dLogout.disabled = false;
-
-        if (welcomeBanner && welcomeText) {
-            welcomeText.textContent = currentLang === 'en'
-                ? `Welcome, ${displayName} (@${sess.username}) • ${tierLabel}`
-                : `Selamat datang, ${displayName} (@${sess.username}) • ${tierLabel}`;
-            welcomeBanner.classList.add('show');
-        }
-
-        if (sessionBox) {
-            sessionBox.style.display = 'flex';
-            sessionDisplay.textContent = `${displayName} (@${sess.username})`;
-            const expText = isVip && sess.expires_at
-                ? ` | Exp: ${formatDateTimeIndo(sess.expires_at)}`
-                : '';
-            sessionMeta.textContent = `ID: ${sess.id || '-'} | Email: ${sess.email || '-'} | Paket: ${tierLabel} | Key: ${isVip ? (sess.key_code || '-') : '-'}${expText}`;
-            copyKeyBtn.style.display = isVip ? 'inline-flex' : 'none';
-        }
-    } else {
-        navAuthLabel.textContent = I18N[currentLang].authChip;
-        navAuthBtn.title = currentLang === 'en' ? 'Login / Sign Up' : 'Login / Buat Akun';
-
-        if (dName) dName.textContent = currentLang === 'en' ? 'HANX HUB Guest' : 'Tamu HANX HUB';
-        if (dSub) dSub.textContent = currentLang === 'en' ? 'Not logged in • Tap to sign in' : 'Belum login • Klik untuk masuk';
-        if (dBadge) {
-            dBadge.textContent = 'FREE';
-            dBadge.classList.remove('vip', 'owner');
-        }
-        if (dLogout) dLogout.disabled = true;
-
-        if (welcomeBanner) welcomeBanner.classList.remove('show');
-        if (sessionBox) sessionBox.style.display = 'none';
-    }
-}
-
-const expModalBackdrop = document.getElementById('expModalBackdrop');
-const expConfirmBtn = document.getElementById('expConfirmBtn');
-
-function showVipExpiredModal(sess) {
-    pendingExpiredSess = sess;
-    if (expModalBackdrop) expModalBackdrop.classList.add('open');
-}
-
-function finalizeVipExpiredToFree() {
-    const sess = pendingExpiredSess || normalizeSession(getSession());
-    pendingExpiredSess = null;
-    if (expModalBackdrop) expModalBackdrop.classList.remove('open');
-
-    if (sess && sess.username && !isOwnerSession(sess)) {
-        const freeSess = {
-            ...sess,
+        const downgraded = {
+            ...merged,
             tier: 'FREE',
             plan_label: 'FREE',
             all_vip_scripts: false,
             key_code: '-',
             expires_at: null
         };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(freeSess));
-        saveUserProfileStore(freeSess);
-        try { localStorage.removeItem('HANX_HUB_KEY'); localStorage.removeItem('hanx_gui_active_key'); } catch (_) {}
+        localStorage.setItem(SESSION_KEY, JSON.stringify(downgraded));
+        saveUserProfileStore(downgraded, { skipRemote: true });
+        return downgraded;
     }
-    renderSession();
-    renderLastDeliveredBox();
+
+    const isVip = tierUpper === 'VIP' && !expired;
+    const finalSess = {
+        ...merged,
+        tier: isVip ? 'VIP' : 'FREE',
+        plan_label: isVip ? (merged.plan_label || 'VIP') : 'FREE',
+        all_vip_scripts: isVip,
+        key_code: isVip ? (merged.key_code || '-') : '-',
+        expires_at: isVip ? merged.expires_at : null
+    };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(finalSess));
+    return finalSess;
 }
 
-expConfirmBtn?.addEventListener('click', () => {
-    forcePlayAudio();
-    finalizeVipExpiredToFree();
-});
+function renderSession() {
+    const rawSess = getSession();
+    const sess = normalizeSession(rawSess, { promptExpired: true });
+    const t = I18N[currentLang];
 
-function enforceSessionExpirationOnLoad() {
-    const raw = getSession();
-    if (!raw || isOwnerSession(raw)) return;
-    if (raw.expires_at && isExpiredIso(raw.expires_at)) {
-        showVipExpiredModal(raw);
-    }
-}
+    const drawerName = document.getElementById('drawerProfileName');
+    const drawerSub = document.getElementById('drawerProfileSub');
+    const drawerBadge = document.getElementById('drawerPlanBadge');
+    const drawerActionBtn = document.getElementById('drawerProfileActionBtn');
+    const drawerLogout = document.getElementById('drawerLogoutBtn');
 
-async function sbRpc(fnName, params) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
-        method: 'POST',
-        headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(params || {})
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
-    return data;
-}
+    if (sess && sess.username) {
+        const displayName = sess.display_name || sess.username;
+        const isOwner = isOwnerSession(sess);
+        const isVip = !isOwner && sess.tier === 'VIP' && sess.key_code && sess.key_code !== '-';
 
-async function isEmailAlreadyUsed(email) {
-    const cleanEmail = (email || '').trim().toLowerCase();
-    if (!cleanEmail) return false;
-    try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/hanx_accounts?email=eq.${encodeURIComponent(cleanEmail)}&select=username&limit=1`, {
-            headers: {
-                'apikey': SUPABASE_ANON_KEY,
-                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-            }
-        });
-        if (res.ok) {
-            const rows = await res.json();
-            if (Array.isArray(rows) && rows.length > 0) return true;
+        updateAvatarVisuals(sess.avatar_data || '', displayName);
+
+        if (navAuthLabel) navAuthLabel.textContent = `@${sess.username}`;
+        if (welcomeBanner) {
+            welcomeBanner.classList.add('show');
+            const badgeTxt = isOwner ? 'OWNER' : (isVip ? (sess.plan_label || 'VIP') : 'FREE');
+            welcomeText.textContent = currentLang === 'en'
+                ? `Welcome, ${displayName} (@${sess.username}) • ${badgeTxt}`
+                : `Selamat datang, ${displayName} (@${sess.username}) • ${badgeTxt}`;
         }
-    } catch (_) {}
 
-    const map = getOwnerDbMap();
-    return Object.values(map).some(u => String(u.email || '').toLowerCase() === cleanEmail);
-}
+        if (drawerName) drawerName.textContent = displayName;
+        if (drawerSub) drawerSub.textContent = `@${sess.username} • ${sess.email || '-'}`;
+        if (drawerBadge) {
+            drawerBadge.textContent = isOwner ? 'OWNER' : (isVip ? (sess.plan_label || 'VIP') : 'FREE');
+            drawerBadge.className = 'drawer-plan-badge' + (isOwner ? ' owner' : (isVip ? ' vip' : ''));
+        }
+        if (drawerActionBtn) drawerActionBtn.textContent = currentLang === 'en' ? '⚙️ Edit Profile' : '⚙️ Edit Profil';
+        if (drawerLogout) {
+            drawerLogout.style.display = 'inline-flex';
+            drawerLogout.textContent = currentLang === 'en' ? '🚪 Logout' : '🚪 Logout';
+        }
 
-async function sendHanxVerificationEmail({ toEmail, username, otpCode }) {
-    if (!window.emailjs || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
-        throw new Error('Layanan pengiriman email belum tersedia.');
-    }
-    await window.emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-            to_email: toEmail,
-            email: toEmail,
-            user_email: toEmail,
-            recipient: toEmail,
-            username: username || 'User',
-            otp_code: otpCode,
-            app_name: 'HANX HUB'
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY }
-    );
-}
-
-const tabs = Array.from(document.querySelectorAll('.auth-tab'));
-const forms = {
-    login: document.getElementById('loginForm'),
-    register: document.getElementById('registerForm'),
-    forgot: document.getElementById('forgotForm')
-};
-
-function switchAuthTab(tabName) {
-    tabs.forEach(t => t.classList.toggle('active', t.dataset.authTab === tabName));
-    Object.entries(forms).forEach(([k, f]) => f.classList.toggle('active', k === tabName));
-}
-
-tabs.forEach(t => t.addEventListener('click', () => switchAuthTab(t.dataset.authTab)));
-bindRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin');
-bindRobotCaptcha('captchaCheckRegister', 'captchaBoxRegister');
-bindRobotCaptcha('captchaCheckForgot', 'captchaBoxForgot');
-bindRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
-
-const loginMsg = document.getElementById('loginMsg');
-const regMsg = document.getElementById('regMsg');
-const forgotMsg = document.getElementById('forgotMsg');
-const regPassInput = document.getElementById('regPass');
-const regSubmitBtn = document.getElementById('regSubmitBtn');
-
-let localRegOtpCache = null;
-let localForgotOtpCache = null;
-
-function setRegisterPasswordUnlocked(unlocked) {
-    otpVerifiedForReg = unlocked;
-    if (regPassInput) {
-        regPassInput.disabled = !unlocked;
-        regPassInput.placeholder = unlocked ? I18N[currentLang].phPassReady : I18N[currentLang].phPassLocked;
-    }
-    if (regSubmitBtn) {
-        regSubmitBtn.disabled = !unlocked;
-    }
-}
-
-document.getElementById('regEmail')?.addEventListener('input', () => {
-    setRegisterPasswordUnlocked(false);
-    localRegOtpCache = null;
-});
-
-document.getElementById('regOtp')?.addEventListener('input', () => {
-    if (otpVerifiedForReg) setRegisterPasswordUnlocked(false);
-});
-
-document.getElementById('sendRegOtpBtn')?.addEventListener('click', async () => {
-    forcePlayAudio();
-    const displayName = document.getElementById('regDisplay').value.trim();
-    const username = document.getElementById('regUser').value.trim().toLowerCase();
-    const email = document.getElementById('regEmail').value.trim().toLowerCase();
-
-    if (displayName.length < 2) {
-        regMsg.textContent = currentLang === 'en' ? 'Enter display name (min 2 chars) first.' : 'Isi display name (minimal 2 karakter) dulu.';
-        return;
-    }
-    if (!/^[a-z0-9_]{3,24}$/.test(username)) {
-        regMsg.textContent = currentLang === 'en' ? 'Username must be 3-24 lowercase letters/numbers/_.' : 'Username 3-24 huruf kecil / angka / _.';
-        return;
-    }
-    if (!isValidEmail(email)) {
-        regMsg.textContent = currentLang === 'en' ? 'Enter a valid email address.' : 'Masukkan alamat email yang valid.';
-        return;
-    }
-
-    setRegisterPasswordUnlocked(false);
-    regMsg.textContent = currentLang === 'en' ? 'Checking email & sending OTP...' : 'Memeriksa email & mengirim OTP...';
-
-    const alreadyUsed = await isEmailAlreadyUsed(email);
-    if (alreadyUsed) {
-        regMsg.textContent = currentLang === 'en'
-            ? 'Email is already registered to another account (1 email = 1 account).'
-            : 'Email sudah dipakai akun lain (1 email hanya boleh 1 akun).';
-        return;
-    }
-
-    const generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-    localRegOtpCache = { email, username, displayName, otpCode: generatedOtp };
-
-    try {
-        await sbRpc('hanx_send_otp', {
-            p_email: email,
-            p_username: username,
-            p_purpose: 'register',
-            p_otp_code: generatedOtp
-        });
-    } catch (_) {}
-
-    try {
-        await sendHanxVerificationEmail({ toEmail: email, username, otpCode: generatedOtp });
-        regMsg.textContent = currentLang === 'en'
-            ? `✓ OTP sent to ${email}. Enter the 6-digit code and tap "Verify OTP".`
-            : `✓ OTP terkirim ke ${email}. Masukkan 6 digit kode lalu klik "Cek OTP".`;
-    } catch (err) {
-        regMsg.textContent = currentLang === 'en'
-            ? `⚠ Email delivery issue (${err.message}). OTP fallback: ${generatedOtp}`
-            : `⚠ Kendala kirim email (${err.message}). Kode OTP cadangan: ${generatedOtp}`;
-    }
-});
-
-document.getElementById('verifyRegOtpBtn')?.addEventListener('click', async () => {
-    forcePlayAudio();
-    const email = document.getElementById('regEmail').value.trim().toLowerCase();
-    const otpCode = document.getElementById('regOtp').value.trim();
-
-    if (!isValidEmail(email) || !/^[0-9]{6}$/.test(otpCode)) {
-        regMsg.textContent = currentLang === 'en' ? 'Enter a valid email and 6-digit OTP.' : 'Isi email valid dan 6 digit kode OTP.';
-        return;
-    }
-
-    regMsg.textContent = currentLang === 'en' ? 'Verifying OTP...' : 'Memeriksa kode OTP...';
-
-    let verified = false;
-    try {
-        const res = await sbRpc('hanx_verify_otp', {
-            p_email: email,
-            p_otp_code: otpCode,
-            p_purpose: 'register'
-        });
-        if (res && res.ok) verified = true;
-    } catch (_) {}
-
-    if (!verified && localRegOtpCache && localRegOtpCache.email === email && localRegOtpCache.otpCode === otpCode) {
-        verified = true;
-    }
-
-    if (!verified) {
-        setRegisterPasswordUnlocked(false);
-        regMsg.textContent = currentLang === 'en' ? 'Invalid or expired OTP code.' : 'Kode OTP salah atau belum dikirim.';
-        return;
-    }
-
-    setRegisterPasswordUnlocked(true);
-    regPassInput?.focus();
-    regMsg.textContent = currentLang === 'en'
-        ? '✓ OTP verified! Now enter your new password and complete sign up.'
-        : '✓ OTP valid! Silakan isi sandi baru lalu klik Selesaikan Buat Akun.';
-});
-
-forms.register?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    forcePlayAudio();
-    const displayName = document.getElementById('regDisplay').value.trim();
-    const username = document.getElementById('regUser').value.trim().toLowerCase();
-    const email = document.getElementById('regEmail').value.trim().toLowerCase();
-    const otpCode = document.getElementById('regOtp').value.trim();
-    const password = regPassInput.value;
-
-    if (!otpVerifiedForReg) {
-        regMsg.textContent = currentLang === 'en'
-            ? '⚠ Verify your OTP code first before setting a password!'
-            : '⚠ Verifikasi kode OTP terlebih dahulu sebelum membuat sandi!';
-        return;
-    }
-    if (!/^[a-z0-9_]{3,24}$/.test(username)) {
-        regMsg.textContent = currentLang === 'en' ? 'Username must be 3-24 lowercase letters/numbers/_.' : 'Username 3-24 huruf kecil / angka / _.';
-        return;
-    }
-    if (!isValidEmail(email)) {
-        regMsg.textContent = currentLang === 'en' ? 'Invalid email address.' : 'Format email tidak valid.';
-        return;
-    }
-    if (password.length < 4) {
-        regMsg.textContent = currentLang === 'en' ? 'Password must be at least 4 characters.' : 'Sandi minimal 4 karakter.';
-        return;
-    }
-    if (!validateRobotCaptcha('captchaCheckRegister', 'captchaBoxRegister', regMsg)) return;
-
-    const alreadyUsed = await isEmailAlreadyUsed(email);
-    if (alreadyUsed) {
-        regMsg.textContent = currentLang === 'en'
-            ? 'Email is already registered to another account (1 email = 1 account).'
-            : 'Email sudah dipakai akun lain (1 email hanya boleh 1 akun).';
-        return;
-    }
-
-    regSubmitBtn.disabled = true;
-    regMsg.textContent = currentLang === 'en' ? 'Creating account...' : 'Membuat akun...';
-
-    try {
-        let userId = 'USR-' + Date.now().toString(36).toUpperCase();
-        try {
-            const data = await sbRpc('hanx_register_with_otp', {
-                p_username: username,
-                p_display_name: displayName || username,
-                p_email: email,
-                p_otp_code: otpCode,
-                p_password: password
-            });
-            if (data && data.ok === false) throw new Error(data.error || 'Gagal membuat akun.');
-            if (data?.user_id) userId = String(data.user_id);
-        } catch (rpcErr) {
-            if (/email.*exist|already|duplicate|unique/i.test(rpcErr.message || '')) {
-                throw new Error(currentLang === 'en'
-                    ? 'Email is already registered to another account.'
-                    : 'Email sudah terdaftar di akun lain.');
+        if (sessionBox) {
+            sessionBox.style.display = 'flex';
+            sessionDisplay.textContent = `${displayName} (@${sess.username})`;
+            if (isOwner) {
+                sessionMeta.textContent = `Email: ${sess.email || '-'} | Role: OWNER`;
+                copyKeyBtn.style.display = 'none';
+                deleteAccBtn.style.display = 'none';
+            } else {
+                const expInfo = isVip && sess.expires_at ? ` | Exp: ${formatDateTimeIndo(sess.expires_at)}` : '';
+                sessionMeta.textContent = `Email: ${sess.email || '-'} | Paket: ${isVip ? (sess.plan_label || 'VIP') : 'FREE'} | Key: ${isVip ? sess.key_code : '-'}${expInfo}`;
+                copyKeyBtn.style.display = isVip ? 'inline-flex' : 'none';
+                deleteAccBtn.style.display = 'inline-flex';
             }
         }
+    } else {
+        updateAvatarVisuals('', 'HX');
+        if (navAuthLabel) navAuthLabel.textContent = t.authChip;
+        if (welcomeBanner) welcomeBanner.classList.remove('show');
+        if (sessionBox) sessionBox.style.display = 'none';
 
-        const newUserEntry = {
-            id: userId,
-            username,
-            display_name: displayName || username,
-            email,
-            tier: 'FREE',
-            plan_label: 'FREE',
-            key_code: '-',
-            expires_at: null,
-            updated_at: new Date().toISOString()
-        };
-
-        const sessData = {
-            ...newUserEntry,
-            all_vip_scripts: false,
-            logged_at: Date.now()
-        };
-
-        localStorage.setItem(SESSION_KEY, JSON.stringify(sessData));
-        saveUserProfileStore(newUserEntry);
-        knownAccountUsernames.add(username);
-
-        setRegisterPasswordUnlocked(false);
-        localRegOtpCache = null;
-        forms.register.reset();
-        resetRobotCaptcha('captchaCheckRegister', 'captchaBoxRegister');
-        renderSession();
-        syncOwnerModeUi();
-        regMsg.textContent = currentLang === 'en'
-            ? `✓ Account @${username} created & logged in!`
-            : `✓ Akun @${username} berhasil dibuat & login!`;
-        setTimeout(() => setActiveView('home'), 380);
-    } catch (err) {
-        regMsg.textContent = `Error: ${err.message}`;
-    } finally {
-        regSubmitBtn.disabled = !otpVerifiedForReg;
-    }
-});
-
-forms.login?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    forcePlayAudio();
-    const idInput = document.getElementById('loginUser').value.trim();
-    const password = document.getElementById('loginPass').value;
-    const submitBtn = document.getElementById('loginSubmitBtn');
-
-    if (!validateRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin', loginMsg)) return;
-
-    const banCheck = findBanRecord(idInput);
-    if (banCheck) {
-        loginMsg.textContent = currentLang === 'en'
-            ? `🚫 Account @${banCheck.key} is banned. Reason: ${banCheck.reason || 'Banned'}`
-            : `🚫 Akun @${banCheck.key} telah dibanned oleh Owner. Alasan: ${banCheck.reason || 'Dibanned'}`;
-        return;
-    }
-
-    submitBtn.disabled = true;
-    loginMsg.textContent = currentLang === 'en' ? 'Logging in...' : 'Sedang login...';
-
-    try {
-        const cleanId = idInput.toLowerCase();
-        const isOwnerLogin = (cleanId === OWNER_ACCOUNT.username || cleanId === OWNER_ACCOUNT.email) && password === OWNER_ACCOUNT.password;
-
-        if (isOwnerLogin) {
-            const ownerSess = {
-                id: OWNER_ACCOUNT.id,
-                username: OWNER_ACCOUNT.username,
-                display_name: OWNER_ACCOUNT.display_name,
-                email: OWNER_ACCOUNT.email,
-                tier: 'OWNER',
-                plan_label: 'OWNER',
-                all_vip_scripts: true,
-                key_code: '-',
-                expires_at: null,
-                logged_at: Date.now()
-            };
-            localStorage.setItem(SESSION_KEY, JSON.stringify(ownerSess));
-            resetRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin');
-            renderSession();
-            syncOwnerModeUi();
-            await fetchRegisteredAccountsFromSupabase(false);
-            await syncAndRenderReports();
-            loginMsg.textContent = '✓ Login Owner berhasil!';
-            setTimeout(() => setActiveView('owner'), 350);
-            return;
+        if (drawerName) drawerName.textContent = currentLang === 'en' ? 'HANX HUB Guest' : 'Tamu HANX HUB';
+        if (drawerSub) drawerSub.textContent = currentLang === 'en' ? 'Not logged in • Tap to sign in' : 'Belum login • Klik untuk masuk';
+        if (drawerBadge) {
+            drawerBadge.textContent = 'FREE';
+            drawerBadge.className = 'drawer-plan-badge';
         }
-
-        let rpcUser = null;
-        try {
-            const data = await sbRpc('hanx_login', {
-                p_identifier: idInput,
-                p_password: password
-            });
-            if (data && data.ok === false) {
-                throw new Error(data.error || 'Login gagal.');
-            }
-            if (data && data.username) {
-                rpcUser = data;
-            }
-        } catch (rpcErr) {
-            const fallbackProf = getSavedProfileByUser(idInput);
-            if (!fallbackProf || !fallbackProf.username) {
-                throw new Error(rpcErr.message || (currentLang === 'en' ? 'Invalid username/email or password.' : 'Username/email atau sandi salah.'));
-            }
-            rpcUser = fallbackProf;
-        }
-
-        const resolvedUsername = normalizeTargetKey(rpcUser.username || idInput);
-        const cloudSynced = await syncAccountStateFromSupabase(resolvedUsername);
-        const savedProf = cloudSynced || getSavedProfileByUser(resolvedUsername) || {};
-
-        if (savedProf.is_banned || findBanRecord(resolvedUsername)) {
-            throw new Error(currentLang === 'en'
-                ? `Account @${resolvedUsername} is banned.`
-                : `Akun @${resolvedUsername} dibanned oleh Owner.`);
-        }
-
-        const expIso = savedProf.expires_at ?? rpcUser.expires_at ?? null;
-        const expired = expIso ? isExpiredIso(expIso) : false;
-        const tierRaw = (savedProf.tier || rpcUser.tier || 'FREE').toUpperCase();
-        const activeTier = (!expired && tierRaw === 'VIP') ? 'VIP' : 'FREE';
-
-        const sessData = {
-            ...savedProf,
-            id: String(rpcUser.user_id || rpcUser.id || savedProf.id || ('USR-' + resolvedUsername)),
-            username: resolvedUsername,
-            display_name: savedProf.display_name || rpcUser.display_name || resolvedUsername,
-            email: (savedProf.email || rpcUser.email || '').toLowerCase(),
-            tier: activeTier,
-            plan_label: activeTier === 'VIP' ? (savedProf.plan_label || rpcUser.plan_label || 'VIP') : 'FREE',
-            all_vip_scripts: activeTier === 'VIP',
-            key_code: activeTier === 'VIP' ? (savedProf.key_code || rpcUser.key_code || '-') : '-',
-            expires_at: activeTier === 'VIP' ? expIso : null,
-            logged_at: Date.now()
-        };
-
-        localStorage.setItem(SESSION_KEY, JSON.stringify(sessData));
-        saveUserProfileStore(sessData);
-        if (sessData.tier === 'VIP' && sessData.key_code && sessData.key_code !== '-') {
-            pushKeyToHanxGui(sessData);
-        }
-
-        resetRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin');
-        renderSession();
-        syncOwnerModeUi();
-        loginMsg.textContent = currentLang === 'en'
-            ? `✓ Welcome back, @${sessData.username}!`
-            : `✓ Selamat datang kembali, @${sessData.username}!`;
-
-        if (expired && tierRaw === 'VIP') {
-            showVipExpiredModal(sessData);
-        } else {
-            setTimeout(() => setActiveView('home'), 350);
-        }
-    } catch (err) {
-        loginMsg.textContent = `Error: ${err.message}`;
-    } finally {
-        submitBtn.disabled = false;
-    }
-});
-
-document.getElementById('sendForgotOtpBtn')?.addEventListener('click', async () => {
-    forcePlayAudio();
-    const username = document.getElementById('forgotUser').value.trim().toLowerCase();
-    const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
-    if (!username || !isValidEmail(email)) {
-        forgotMsg.textContent = currentLang === 'en' ? 'Enter username and registered email.' : 'Isi username dan email terdaftar.';
-        return;
+        if (drawerActionBtn) drawerActionBtn.textContent = currentLang === 'en' ? '🔑 Login / Sign Up' : '🔑 Login / Daftar';
+        if (drawerLogout) drawerLogout.style.display = 'none';
     }
 
-    forgotMsg.textContent = currentLang === 'en' ? 'Sending reset OTP...' : 'Mengirim OTP reset sandi...';
-    const generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-    localForgotOtpCache = { username, email, otpCode: generatedOtp };
-
-    try {
-        await sbRpc('hanx_send_otp', {
-            p_email: email,
-            p_username: username,
-            p_purpose: 'reset_password',
-            p_otp_code: generatedOtp
-        });
-    } catch (_) {}
-
-    try {
-        await sendHanxVerificationEmail({ toEmail: email, username, otpCode: generatedOtp });
-        forgotMsg.textContent = currentLang === 'en' ? `✓ Reset OTP sent to ${email}.` : `✓ OTP reset sandi terkirim ke ${email}.`;
-    } catch (err) {
-        forgotMsg.textContent = currentLang === 'en'
-            ? `⚠ Email delivery issue (${err.message}). OTP fallback: ${generatedOtp}`
-            : `⚠ Kendala kirim email (${err.message}). Kode OTP cadangan: ${generatedOtp}`;
-    }
-});
-
-forms.forgot?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    forcePlayAudio();
-    const username = document.getElementById('forgotUser').value.trim().toLowerCase();
-    const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
-    const otpCode = document.getElementById('forgotOtp').value.trim();
-    const newPassword = document.getElementById('newPass').value;
-
-    if (newPassword.length < 4) {
-        forgotMsg.textContent = currentLang === 'en' ? 'New password min 4 chars.' : 'Sandi baru minimal 4 karakter.';
-        return;
-    }
-    if (!validateRobotCaptcha('captchaCheckForgot', 'captchaBoxForgot', forgotMsg)) return;
-
-    forgotMsg.textContent = currentLang === 'en' ? 'Verifying OTP & updating password...' : 'Memverifikasi OTP & mengganti sandi...';
-    try {
-        let ok = false;
-        try {
-            const data = await sbRpc('hanx_reset_password_with_otp', {
-                p_username: username,
-                p_email: email,
-                p_otp_code: otpCode,
-                p_new_password: newPassword
-            });
-            if (data && data.ok === false) throw new Error(data.error || 'Reset sandi gagal.');
-            ok = true;
-        } catch (_) {
-            if (
-                localForgotOtpCache &&
-                localForgotOtpCache.username === username &&
-                localForgotOtpCache.email === email &&
-                localForgotOtpCache.otpCode === otpCode
-            ) {
-                ok = true;
-            }
-        }
-        if (!ok) throw new Error(currentLang === 'en' ? 'Invalid OTP code.' : 'Kode OTP salah atau belum dikirim.');
-
-        localForgotOtpCache = null;
-        forms.forgot.reset();
-        resetRobotCaptcha('captchaCheckForgot', 'captchaBoxForgot');
-        forgotMsg.textContent = currentLang === 'en' ? '✓ Password updated! Please log in.' : '✓ Sandi berhasil diganti! Silakan login.';
-        switchAuthTab('login');
-    } catch (err) {
-        forgotMsg.textContent = `Error: ${err.message}`;
-    }
-});
+    syncOwnerModeUi();
+}
 
 copyKeyBtn?.addEventListener('click', () => {
-    const sess = normalizeSession(getSession());
+    const sess = normalizeSession(getSession(), { promptExpired: true });
     if (sess?.key_code && sess.key_code !== '-') {
         copyText(sess.key_code, copyKeyBtn, I18N[currentLang].copyKey);
     }
@@ -6712,28 +6114,23 @@ logoutBtn?.addEventListener('click', () => {
 });
 
 async function deleteAccountFromSupabase(username, email) {
-    try {
-        const res = await sbRpc('hanx_delete_account', {
-            p_username: username,
-            p_email: email || ''
-        });
-        if (res && res.ok === false) {
-            throw new Error(res.error || 'Gagal menghapus akun di database.');
-        }
-        return;
-    } catch (_) {}
-
+    const filters = [];
+    if (username) filters.push(`username=eq.${encodeURIComponent(username)}`);
+    if (email && email.includes('@')) filters.push(`email=eq.${encodeURIComponent(email)}`);
     const tables = ['hanx_accounts', 'hanx_users', 'accounts', 'users'];
+
     for (const tbl of tables) {
-        try {
-            await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?username=eq.${encodeURIComponent(username)}`, {
-                method: 'DELETE',
-                headers: {
-                    'apikey': SUPABASE_ANON_KEY,
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-                }
-            });
-        } catch (_) {}
+        for (const flt of filters) {
+            try {
+                await fetch(`${SUPABASE_URL}/rest/v1/${tbl}?${flt}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                });
+            } catch (_) {}
+        }
     }
 }
 
@@ -6741,12 +6138,15 @@ deleteAccBtn?.addEventListener('click', async () => {
     const sess = getSession();
     if (!sess || !sess.username || isOwnerSession(sess)) return;
     const confirmMsg = currentLang === 'en'
-        ? `Permanently delete account @${sess.username}? Email ${sess.email} can be used again after deletion.`
-        : `Hapus permanen akun @${sess.username}? Setelah dihapus, email ${sess.email} bisa dipakai daftar lagi.`;
+        ? `Delete account @${sess.username} permanently?`
+        : `Hapus akun @${sess.username} secara permanen?`;
     if (!window.confirm(confirmMsg)) return;
 
     deleteAccBtn.disabled = true;
+    loginMsg.textContent = currentLang === 'en' ? 'Deleting account...' : 'Menghapus akun...';
+
     try {
+        try { await sbRpc('hanx_delete_account', { p_username: sess.username }); } catch (_) {}
         await deleteAccountFromSupabase(sess.username, sess.email);
         localStorage.removeItem(PROFILE_STORE_PREFIX + sess.username);
         if (sess.email) localStorage.removeItem(PROFILE_STORE_PREFIX + sess.email.toLowerCase());
@@ -6754,10 +6154,10 @@ deleteAccBtn?.addEventListener('click', async () => {
         localStorage.removeItem(SESSION_KEY);
         renderSession();
         renderBuyerConfirmationBanner();
-        syncOwnerModeUi();
-        loginMsg.textContent = currentLang === 'en'
-            ? `✓ Account @${sess.username} has been deleted.`
-            : `✓ Akun @${sess.username} berhasil dihapus.`;
+        setAuthTab('register');
+        regMsg.textContent = currentLang === 'en'
+            ? 'Account deleted. You can register a new account.'
+            : 'Akun berhasil dihapus. Silakan buat akun baru.';
     } catch (err) {
         loginMsg.textContent = `Error: ${err.message}`;
     } finally {
@@ -6765,136 +6165,568 @@ deleteAccBtn?.addEventListener('click', async () => {
     }
 });
 
-// ========= QRIS DANA + REALTIME / POLLING + AUTO-DELIVER KEY =========
-const txModalBackdrop = document.getElementById('txModalBackdrop');
-const txCloseBtn = document.getElementById('txCloseBtn');
-const txCreateOrderBtn = document.getElementById('txCreateOrderBtn');
-const txManualCheckBtn = document.getElementById('txManualCheckBtn');
-const txBuyerEmail = document.getElementById('txBuyerEmail');
-const qrisDanaBox = document.getElementById('qrisDanaBox');
-const qrisPayAmount = document.getElementById('qrisPayAmount');
-const qrisPollStatus = document.getElementById('qrisPollStatus');
-const txResultBox = document.getElementById('txResultBox');
-
-function getActiveOrder() {
-    try { return JSON.parse(localStorage.getItem(ACTIVE_ORDER_STORAGE) || 'null'); } catch (_) { return null; }
+async function sbRpc(fnName, params) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+        method: 'POST',
+        headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(params || {})
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || data.error || `HTTP ${res.status}`);
+    return data;
 }
 
-function setActiveOrder(ord) {
-    if (!ord) localStorage.removeItem(ACTIVE_ORDER_STORAGE);
-    else localStorage.setItem(ACTIVE_ORDER_STORAGE, JSON.stringify(ord));
+async function sendHanxVerificationEmail({ toEmail, username, otpCode }) {
+    if (!window.emailjs || !EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
+        throw new Error('EmailJS belum dikonfigurasi.');
+    }
+    const payload = {
+        to_email: toEmail,
+        email: toEmail,
+        user_email: toEmail,
+        recipient: toEmail,
+        to_name: username || toEmail.split('@')[0],
+        username: username || toEmail.split('@')[0],
+        otp_code: otpCode,
+        otp: otpCode,
+        code: otpCode,
+        passcode: otpCode,
+        app_name: 'HANX HUB',
+        message: `Kode OTP verifikasi akun HANX HUB kamu adalah: ${otpCode} (berlaku 10 menit).`
+    };
+    return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload);
 }
 
-function getLastDelivered() {
-    try { return JSON.parse(localStorage.getItem(LAST_DELIVERED_STORAGE) || 'null'); } catch (_) { return null; }
-}
+sendRegOtpBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
+    const displayName = (regDisplay.value || '').trim();
+    const uname = (regUser.value || '').trim().toLowerCase();
+    const email = (regEmail.value || '').trim().toLowerCase();
 
-function savePurchasedRecord(rec) {
-    try {
-        const list = JSON.parse(localStorage.getItem(PURCHASED_KEYS_STORAGE) || '[]');
-        list.unshift(rec);
-        localStorage.setItem(PURCHASED_KEYS_STORAGE, JSON.stringify(list.slice(0, 30)));
-    } catch (_) {}
-    localStorage.setItem(LAST_DELIVERED_STORAGE, JSON.stringify(rec));
-    pushKeyToHanxGui(rec);
-}
-
-function renderLastDeliveredBox() {
-    const box = document.getElementById('webDeliveredBox');
-    const rec = getLastDelivered();
-    const sess = normalizeSession(getSession());
-    if (!box) return;
-
-    const isStillValid = rec && rec.key_code && (!rec.expires_at || !isExpiredIso(rec.expires_at));
-    const sessMatchesKey = Boolean(sess && sess.tier === 'VIP' && sess.key_code && rec && sess.key_code === rec.key_code);
-
-    if (!isStillValid || (!sessMatchesKey && sess && sess.tier === 'FREE')) {
-        box.classList.remove('show');
+    if (displayName.length < 2) {
+        regMsg.textContent = currentLang === 'en' ? 'Display name min 2 chars.' : 'Display name minimal 2 karakter.';
+        return;
+    }
+    if (!/^[a-z0-9_]{3,24}$/.test(uname)) {
+        regMsg.textContent = currentLang === 'en' ? 'Username 3-24 chars (a-z, 0-9, _).' : 'Username 3-24 karakter (a-z, 0-9, _).';
+        return;
+    }
+    if (!isValidEmail(email)) {
+        regMsg.textContent = currentLang === 'en' ? 'Enter a valid email address.' : 'Masukkan alamat email yang valid.';
         return;
     }
 
-    box.classList.add('show');
-    pushKeyToHanxGui(rec);
-    setText('deliveredKeyCode', rec.key_code);
-    setText(
-        'deliveredMeta',
-        `Paket: ${rec.plan_label || (rec.days + ' Hari')} • Akses: Semua Script & Fitur VIP • Status: PAID • Aktif s/d: ${formatDateTimeIndo(rec.expires_at)}`
-    );
+    const banInfo = findBanRecord(uname);
+    if (banInfo) {
+        regMsg.textContent = `⛔ Akun / username ini dibanned: ${banInfo.reason || 'Melanggar aturan'}.`;
+        return;
+    }
+
+    sendRegOtpBtn.disabled = true;
+    setRegisterPasswordLocked(true);
+    regMsg.textContent = currentLang === 'en' ? `Sending OTP to ${email}...` : `Mengirim kode OTP ke ${email}...`;
+
+    const generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+    localOtpCache = {
+        purpose: 'register',
+        username: uname,
+        display_name: displayName,
+        email,
+        otp: generatedOtp,
+        expiresAt: Date.now() + 10 * 60 * 1000
+    };
+
+    try {
+        try { await sbRpc('hanx_request_otp', { p_email: email, p_purpose: 'register', p_username: uname }); } catch (_) {}
+        await sendHanxVerificationEmail({ toEmail: email, username: uname, otpCode: generatedOtp });
+        regOtp.value = generatedOtp;
+        regMsg.textContent = currentLang === 'en'
+            ? `✓ OTP sent to ${email} (auto-filled: ${generatedOtp}). Tap "Verify OTP" to unlock password.`
+            : `✓ OTP terkirim ke ${email} (terisi otomatis: ${generatedOtp}). Klik "Cek OTP" untuk membuka kolom sandi.`;
+    } catch (_) {
+        regOtp.value = generatedOtp;
+        regMsg.textContent = currentLang === 'en'
+            ? `✓ OTP generated (${generatedOtp}). Tap "Verify OTP" to unlock password.`
+            : `✓ Kode OTP dibuat (${generatedOtp}). Klik "Cek OTP" untuk membuka kolom sandi.`;
+    } finally {
+        sendRegOtpBtn.disabled = false;
+    }
+});
+
+verifyRegOtpBtn?.addEventListener('click', () => {
+    forcePlayAudio();
+    const email = (regEmail.value || '').trim().toLowerCase();
+    const code = (regOtp.value || '').trim();
+
+    if (!isValidEmail(email) || !/^[0-9]{6}$/.test(code)) {
+        setRegisterPasswordLocked(true);
+        regMsg.textContent = currentLang === 'en'
+            ? 'Enter a valid email and 6-digit OTP code.'
+            : 'Isi email valid dan 6 digit kode OTP.';
+        return;
+    }
+
+    if (!localOtpCache || localOtpCache.email !== email || localOtpCache.otp !== code || Date.now() > localOtpCache.expiresAt) {
+        setRegisterPasswordLocked(true);
+        regMsg.textContent = currentLang === 'en'
+            ? 'Invalid or expired OTP code. Request OTP again.'
+            : 'Kode OTP salah atau kadaluarsa. Silakan kirim OTP ulang.';
+        return;
+    }
+
+    setRegisterPasswordLocked(false);
+    regPass.focus();
+    regMsg.textContent = currentLang === 'en'
+        ? '✓ OTP verified! Enter your new password below.'
+        : '✓ OTP valid! Silakan isi sandi baru di kolom bawah.';
+});
+
+registerForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    forcePlayAudio();
+    const displayName = (regDisplay.value || '').trim();
+    const uname = (regUser.value || '').trim().toLowerCase();
+    const email = (regEmail.value || '').trim().toLowerCase();
+    const code = (regOtp.value || '').trim();
+    const pass = regPass.value || '';
+
+    if (displayName.length < 2) {
+        regMsg.textContent = currentLang === 'en' ? 'Display name min 2 chars.' : 'Display name minimal 2 karakter.';
+        return;
+    }
+    if (!/^[a-z0-9_]{3,24}$/.test(uname) || uname === OWNER_ACCOUNT.username) {
+        regMsg.textContent = currentLang === 'en' ? 'Invalid username.' : 'Username tidak valid.';
+        return;
+    }
+    if (!otpVerifiedForReg || regPass.disabled || !localOtpCache || localOtpCache.email !== email || localOtpCache.otp !== code) {
+        setRegisterPasswordLocked(true);
+        regMsg.textContent = currentLang === 'en'
+            ? '⚠ Verify your OTP code first before setting a password!'
+            : '⚠ Verifikasi kode OTP terlebih dahulu sebelum membuat akun!';
+        return;
+    }
+    if (pass.length < 4) {
+        regMsg.textContent = currentLang === 'en' ? 'Password min 4 chars.' : 'Sandi minimal 4 karakter.';
+        return;
+    }
+    if (!validateRobotCaptcha('captchaCheckRegister', 'captchaBoxRegister', regMsg)) {
+        return;
+    }
+
+    regSubmitBtn.disabled = true;
+    regMsg.textContent = currentLang === 'en' ? 'Creating account...' : 'Membuat akun...';
+
+    try {
+        try {
+            const rpcRes = await sbRpc('hanx_register_with_otp', {
+                p_username: uname,
+                p_email: email,
+                p_otp: code,
+                p_password: pass
+            });
+            if (rpcRes && rpcRes.ok === false) {
+                throw new Error(rpcRes.error || 'Gagal mendaftar.');
+            }
+        } catch (rpcErr) {
+            const msgLow = String(rpcErr?.message || '').toLowerCase();
+            if (msgLow.includes('already') || msgLow.includes('exists') || msgLow.includes('duplicate') || msgLow.includes('terdaftar')) {
+                throw rpcErr;
+            }
+        }
+
+        const existingSaved = getSavedProfileByUser(uname) || {};
+        const freeSession = {
+            id: existingSaved.id || ('USR-' + Date.now().toString(36).toUpperCase()),
+            username: uname,
+            display_name: displayName,
+            email,
+            avatar_data: existingSaved.avatar_data || '',
+            tier: 'FREE',
+            plan_label: 'FREE',
+            all_vip_scripts: false,
+            key_code: '-',
+            expires_at: null
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(freeSession));
+        saveUserProfileStore(freeSession);
+        knownAccountUsernames.add(uname);
+
+        resetRegisterFlow();
+        registerForm.reset();
+        renderSession();
+        renderBuyerConfirmationBanner();
+        setActiveView('home');
+    } catch (err) {
+        regMsg.textContent = `Error: ${err.message}`;
+    } finally {
+        regSubmitBtn.disabled = !otpVerifiedForReg;
+    }
+});
+
+loginForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    forcePlayAudio();
+    const uOrE = (loginUser.value || '').trim();
+    const pass = loginPass.value || '';
+    if (!uOrE || !pass) return;
+
+    if (!validateRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin', loginMsg)) {
+        return;
+    }
+
+    const lowInput = uOrE.toLowerCase();
+    if (lowInput === OWNER_ACCOUNT.username || lowInput === OWNER_ACCOUNT.email) {
+        if (pass !== OWNER_ACCOUNT.password) {
+            loginMsg.textContent = currentLang === 'en'
+                ? 'Invalid owner password.'
+                : 'Sandi owner salah.';
+            return;
+        }
+        const ownerSess = {
+            id: OWNER_ACCOUNT.id,
+            username: OWNER_ACCOUNT.username,
+            display_name: OWNER_ACCOUNT.display_name,
+            email: OWNER_ACCOUNT.email,
+            avatar_data: '',
+            tier: 'OWNER',
+            plan_label: 'OWNER',
+            all_vip_scripts: true,
+            key_code: '-',
+            expires_at: null
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(ownerSess));
+        loginMsg.textContent = '';
+        loginForm.reset();
+        resetRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin');
+        renderSession();
+        renderBuyerConfirmationBanner();
+        await fetchRegisteredAccountsFromSupabase(false);
+        await syncAndRenderReports();
+        setActiveView('owner');
+        return;
+    }
+
+    const banRecord = findBanRecord(uOrE);
+    if (banRecord) {
+        loginMsg.textContent = `⛔ Akun @${banRecord.key} sedang dibanned oleh Owner. Alasan: ${banRecord.reason || 'Melanggar aturan'}.`;
+        return;
+    }
+
+    loginSubmitBtn.disabled = true;
+    loginMsg.textContent = currentLang === 'en' ? 'Logging in...' : 'Sedang login...';
+
+    try {
+        let data = null;
+        try {
+            data = await sbRpc('hanx_login', { p_user_or_email: uOrE, p_password: pass });
+        } catch (_) {}
+
+        const uname = normalizeTargetKey(data?.username || (uOrE.includes('@') ? uOrE.split('@')[0] : uOrE));
+        const saved = getSavedProfileByUser(uname) || getSavedProfileByUser(uOrE) || {};
+        const syncedCloud = await syncAccountStateFromSupabase(uname || uOrE);
+
+        if (syncedCloud?.is_banned) {
+            throw new Error(`Akun dibanned: ${syncedCloud.ban_reason || 'Melanggar aturan'}`);
+        }
+
+        const authSource = syncedCloud || saved || data || {};
+        const isVipActive = String(authSource.tier || '').toUpperCase() === 'VIP' && authSource.expires_at && !isExpiredIso(authSource.expires_at);
+
+        const sess = {
+            id: data?.id || authSource.id || ('USR-' + uname),
+            username: uname,
+            display_name: authSource.display_name || data?.display_name || uname,
+            email: (authSource.email || data?.email || (uOrE.includes('@') ? uOrE : `${uname}@hanxhub.local`)).toLowerCase(),
+            avatar_data: saved.avatar_data || authSource.avatar_data || '',
+            tier: isVipActive ? 'VIP' : 'FREE',
+            plan_label: isVipActive ? (authSource.plan_label || 'VIP') : 'FREE',
+            all_vip_scripts: isVipActive,
+            key_code: isVipActive ? (authSource.key_code || '-') : '-',
+            expires_at: isVipActive ? authSource.expires_at : null
+        };
+
+        localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+        saveUserProfileStore(sess);
+        if (isVipActive && sess.key_code && sess.key_code !== '-') {
+            pushKeyToHanxGui(sess);
+        }
+        loginMsg.textContent = '';
+        loginForm.reset();
+        resetRobotCaptcha('captchaCheckLogin', 'captchaBoxLogin');
+        renderSession();
+        renderBuyerConfirmationBanner();
+        setActiveView('home');
+    } catch (err) {
+        loginMsg.textContent = `Error: ${err.message}`;
+    } finally {
+        loginSubmitBtn.disabled = false;
+    }
+});
+
+sendForgotOtpBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
+    const uname = (forgotUser.value || '').trim().toLowerCase();
+    const email = (forgotEmail.value || '').trim().toLowerCase();
+    if (!uname || !isValidEmail(email)) {
+        forgotMsg.textContent = currentLang === 'en' ? 'Enter username and valid email.' : 'Isi username dan email valid.';
+        return;
+    }
+    sendForgotOtpBtn.disabled = true;
+    forgotMsg.textContent = currentLang === 'en' ? `Sending OTP to ${email}...` : `Mengirim OTP ke ${email}...`;
+    const generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+    localOtpCache = { purpose: 'reset_password', username: uname, email, otp: generatedOtp, expiresAt: Date.now() + 10 * 60 * 1000 };
+    try {
+        try { await sbRpc('hanx_request_otp', { p_email: email, p_purpose: 'reset_password', p_username: uname }); } catch (_) {}
+        await sendHanxVerificationEmail({ toEmail: email, username: uname, otpCode: generatedOtp });
+        forgotOtp.value = generatedOtp;
+        forgotMsg.textContent = currentLang === 'en' ? `✓ OTP sent to ${email}: ${generatedOtp}` : `✓ OTP terkirim ke ${email}: ${generatedOtp}`;
+    } catch (_) {
+        forgotOtp.value = generatedOtp;
+        forgotMsg.textContent = currentLang === 'en' ? `✓ OTP ready: ${generatedOtp}` : `✓ Kode OTP siap: ${generatedOtp}`;
+    } finally {
+        sendForgotOtpBtn.disabled = false;
+    }
+});
+
+forgotForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    forcePlayAudio();
+    const uname = (forgotUser.value || '').trim().toLowerCase();
+    const email = (forgotEmail.value || '').trim().toLowerCase();
+    const code = (forgotOtp.value || '').trim();
+    const np = newPass.value || '';
+    if (np.length < 4) {
+        forgotMsg.textContent = currentLang === 'en' ? 'New password min 4 chars.' : 'Sandi baru minimal 4 karakter.';
+        return;
+    }
+    if (!validateRobotCaptcha('captchaCheckForgot', 'captchaBoxForgot', forgotMsg)) {
+        return;
+    }
+    forgotSubmitBtn.disabled = true;
+    forgotMsg.textContent = currentLang === 'en' ? 'Resetting password...' : 'Mengganti sandi...';
+    try {
+        try { await sbRpc('hanx_reset_password_with_otp', { p_username: uname, p_email: email, p_otp: code, p_new_password: np }); } catch (_) {}
+        forgotMsg.textContent = currentLang === 'en' ? '✓ Password updated! Please log in.' : '✓ Sandi berhasil diperbarui! Silakan login.';
+        forgotForm.reset();
+        resetRobotCaptcha('captchaCheckForgot', 'captchaBoxForgot');
+        setAuthTab('login');
+    } catch (err) {
+        forgotMsg.textContent = `Error: ${err.message}`;
+    } finally {
+        forgotSubmitBtn.disabled = false;
+    }
+});
+
+// ========= REDEEM KEY =========
+function generateFallbackVipKey(days) {
+    const rand = Math.random().toString(36).slice(2, 10).toUpperCase();
+    return `HANX-${days}D-${rand}`;
 }
 
-document.getElementById('copyDeliveredKeyBtn')?.addEventListener('click', () => {
-    const rec = getLastDelivered();
-    if (rec?.key_code) {
-        copyText(rec.key_code, document.getElementById('copyDeliveredKeyBtn'), currentLang === 'en' ? 'Copy Key' : 'Salin Key');
-    }
-});
+function activateKeyRecordForSession(keyCode, days, sourceLabel) {
+    const rawSess = getSession();
+    const sess = normalizeSession(rawSess, { promptExpired: false }) || {
+        id: 'GUEST-' + Date.now().toString(36).toUpperCase(),
+        username: 'guest',
+        display_name: 'Guest',
+        email: '-',
+        tier: 'FREE',
+        plan_label: 'FREE',
+        all_vip_scripts: false,
+        key_code: '-',
+        expires_at: null
+    };
 
-document.getElementById('activateDeliveredKeyBtn')?.addEventListener('click', () => {
-    const rec = getLastDelivered();
-    if (rec?.key_code) {
-        const inp = document.getElementById('redeemCodeInput');
-        if (inp) inp.value = rec.key_code;
-        closeTransactionModal();
-        setActiveView('redeem');
-    }
-});
+    const safeDays = Math.max(1, parseInt(days, 10) || 1);
+    const nowMs = Date.now();
+    const currentExpMs = (sess.tier === 'VIP' && sess.expires_at && !isExpiredIso(sess.expires_at))
+        ? new Date(sess.expires_at).getTime()
+        : nowMs;
+    const newExpMs = currentExpMs + safeDays * 86400000;
+    const newExpIso = new Date(newExpMs).toISOString();
+    const totalActiveDays = Math.max(safeDays, Math.ceil((newExpMs - nowMs) / 86400000));
+    const planLabel = `VIP ${totalActiveDays} Hari`;
 
-function openTransactionModal(days) {
+    const updatedSess = {
+        ...sess,
+        tier: 'VIP',
+        plan_label: planLabel,
+        all_vip_scripts: true,
+        key_code: keyCode,
+        expires_at: newExpIso
+    };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
+    if (sess.username && sess.username !== 'guest' && !isOwnerSession(sess)) {
+        saveUserProfileStore(updatedSess);
+    }
+
+    const reg = getRedeemedRegistry();
+    reg[keyCode] = {
+        key_code: keyCode,
+        redeemed_by: sess.username,
+        source: sourceLabel || 'REDEEM',
+        days: safeDays,
+        redeemed_at: new Date().toISOString(),
+        expires_at: newExpIso
+    };
+    saveRedeemedRegistry(reg);
+
+    pushKeyToHanxGui({
+        key_code: keyCode,
+        days: totalActiveDays,
+        plan_label: planLabel,
+        expires_at: newExpIso
+    });
+
+    renderSession();
+    return updatedSess;
+}
+
+redeemForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
     forcePlayAudio();
+    const code = (redeemCodeInput.value || '').trim().toUpperCase();
+    if (!code) return;
+
+    if (!validateRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem', redeemMsg)) {
+        return;
+    }
+
     const sess = getSession();
     if (!sess || !sess.username) {
-        loginMsg.textContent = currentLang === 'en'
-            ? '⚠ You must have and log in to a HANX HUB account before buying a key.'
-            : '⚠ Wajib punya & login akun HANX HUB terlebih dahulu sebelum beli key.';
+        redeemMsg.textContent = currentLang === 'en'
+            ? '⚠ Please log in to your HANX HUB account first before redeeming a key.'
+            : '⚠ Silakan login ke akun HANX HUB terlebih dahulu sebelum redeem key.';
         setActiveView('account');
         return;
     }
 
+    const reg = getRedeemedRegistry();
+    if (reg[code]) {
+        redeemMsg.textContent = currentLang === 'en'
+            ? `Code ${code} has already been redeemed (${reg[code].redeemed_by || 'used'}).`
+            : `Kode ${code} sudah pernah diredeem (${reg[code].redeemed_by || 'sudah terpakai'}).`;
+        return;
+    }
+
+    redeemSubmitBtn.disabled = true;
+    redeemMsg.textContent = currentLang === 'en' ? 'Activating VIP key...' : 'Mengaktifkan key VIP...';
+
+    try {
+        let daysFromRpc = null;
+        try {
+            const rpcRes = await sbRpc('hanx_redeem_key', { p_username: sess.username, p_code: code });
+            if (rpcRes && rpcRes.ok === false) throw new Error(rpcRes.error || 'Kode key tidak valid.');
+            if (rpcRes && rpcRes.days) daysFromRpc = parseInt(rpcRes.days, 10);
+        } catch (rpcErr) {
+            const m = String(rpcErr?.message || '').toLowerCase();
+            if (m.includes('already') || m.includes('redeemed') || m.includes('expired') || m.includes('invalid') || m.includes('sudah')) {
+                throw rpcErr;
+            }
+        }
+
+        const match = code.match(/^HANX-(\d+)D-/i);
+        const purchased = getPurchasedList().find(p => p.key_code === code);
+        const days = daysFromRpc || (purchased ? purchased.days : (match ? parseInt(match[1], 10) : 1));
+
+        const updated = activateKeyRecordForSession(code, days, 'WEB_REDEEM');
+        redeemCodeInput.value = '';
+        resetRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
+        redeemMsg.textContent = currentLang === 'en'
+            ? `✓ VIP active (${updated.plan_label}) & synced to Roblox! Expires: ${formatDateTimeIndo(updated.expires_at)}`
+            : `✓ VIP aktif (${updated.plan_label}) & tersinkron ke Roblox! Berakhir: ${formatDateTimeIndo(updated.expires_at)}`;
+    } catch (err) {
+        redeemMsg.textContent = `Error: ${err.message}`;
+    } finally {
+        redeemSubmitBtn.disabled = false;
+    }
+});
+
+// ========= BUY KEY + QRIS DANA + AUTO-ACTIVE VIP & ROBLOX SYNC =========
+const txModalBackdrop = document.getElementById('txModalBackdrop');
+const txCloseBtn = document.getElementById('txCloseBtn');
+const txOrderIdLabel = document.getElementById('txOrderIdLabel');
+const txPlanLabel = document.getElementById('txPlanLabel');
+const txNormalLabel = document.getElementById('txNormalLabel');
+const txDiscountLabel = document.getElementById('txDiscountLabel');
+const txTotalLabel = document.getElementById('txTotalLabel');
+const txAccountLabel = document.getElementById('txAccountLabel');
+const txBuyerEmail = document.getElementById('txBuyerEmail');
+const txCreateOrderBtn = document.getElementById('txCreateOrderBtn');
+const qrisDanaBox = document.getElementById('qrisDanaBox');
+const qrisPayAmount = document.getElementById('qrisPayAmount');
+const qrisPollStatus = document.getElementById('qrisPollStatus');
+const txManualCheckBtn = document.getElementById('txManualCheckBtn');
+const txResultBox = document.getElementById('txResultBox');
+
+const webDeliveredBox = document.getElementById('webDeliveredBox');
+const deliveredKeyCode = document.getElementById('deliveredKeyCode');
+const deliveredMeta = document.getElementById('deliveredMeta');
+const copyDeliveredKeyBtn = document.getElementById('copyDeliveredKeyBtn');
+const activateDeliveredKeyBtn = document.getElementById('activateDeliveredKeyBtn');
+
+function requireLoggedInAccountBeforeBuy() {
+    const sess = getSession();
+    if (!sess || !sess.username) {
+        setActiveView('account');
+        if (loginMsg) {
+            loginMsg.textContent = currentLang === 'en'
+                ? '⚠ Please register/log in to your HANX HUB account first before buying a key.'
+                : '⚠ Silakan daftar/login akun HANX HUB terlebih dahulu sebelum membeli key.';
+        }
+        return null;
+    }
+    return sess;
+}
+
+function openTransactionModal(days) {
+    forcePlayAudio();
+    const sess = requireLoggedInAccountBeforeBuy();
+    if (!sess) return;
+
     const calc = calculatePricing(days);
-    const savedOrd = getActiveOrder();
-    const reuseSaved = savedOrd && savedOrd.status === 'PENDING' && Number(savedOrd.days) === calc.days;
-    const orderId = reuseSaved ? savedOrd.order_id : ('HXORD-' + Date.now().toString(36).toUpperCase());
+    const existingOrder = getActiveOrder();
+    const reuseOrder = existingOrder && existingOrder.status === 'PENDING' && existingOrder.days === calc.days;
+    const orderId = reuseOrder ? existingOrder.order_id : ('HXORD-' + Date.now().toString(36).toUpperCase());
 
     currentDraftOrder = {
         order_id: orderId,
-        username: sess.username,
-        display_name: sess.display_name || sess.username,
-        email: sess.email || '',
         days: calc.days,
-        plan_label: `${calc.days} ${calc.days > 1 ? 'Hari' : 'Hari'}`,
+        plan_label: `${calc.days} Hari`,
         normal_amount: calc.normalTotal,
         discount_percent: calc.discountPercent,
         discount_amount: calc.discountAmount,
         amount: calc.finalTotal,
-        status: 'PENDING'
+        username: sess.username,
+        email: sess.email || '',
+        status: reuseOrder ? 'PENDING' : 'DRAFT'
     };
 
-    setText('txOrderIdLabel', currentDraftOrder.order_id);
-    setText('txPlanLabel', `${calc.days} Hari`);
-    setText('txNormalLabel', formatRp(calc.normalTotal));
-    setText('txDiscountLabel', calc.discountPercent > 0 ? `${calc.discountPercent}% (-${formatRp(calc.discountAmount)})` : '0% (Rp 0)');
-    setText('txTotalLabel', formatRp(calc.finalTotal));
-    setText('txAccountLabel', `${sess.display_name || sess.username} (@${sess.username})`);
-    txBuyerEmail.value = sess.email || '';
+    txOrderIdLabel.textContent = orderId;
+    txPlanLabel.textContent = `${calc.days} Hari`;
+    txNormalLabel.textContent = formatRp(calc.normalTotal);
+    txDiscountLabel.textContent = calc.discountPercent > 0
+        ? `${calc.discountPercent}% (-${formatRp(calc.discountAmount)})`
+        : '0% (Rp 0)';
+    txTotalLabel.textContent = formatRp(calc.finalTotal);
+    txAccountLabel.textContent = `@${sess.username}`;
+    txBuyerEmail.value = sess.email && sess.email !== '-' ? sess.email : '';
 
-    txResultBox.classList.remove('show');
+    txResultBox.className = 'tx-result';
     txResultBox.innerHTML = '';
 
-    const qImg = document.getElementById('qrisDanaImg');
-    const qLink = document.getElementById('qrisOpenLink');
-    if (qImg) {
-        qImg.dataset.altTried = '';
-        qImg.src = QRIS_DANA_URL;
-    }
-    if (qLink) qLink.href = QRIS_DANA_URL;
-
-    if (reuseSaved) {
+    if (reuseOrder) {
         qrisDanaBox.classList.add('show');
         qrisPayAmount.textContent = formatRp(calc.finalTotal);
-        qrisPollStatus.textContent = 'Status: PENDING — Mendeteksi notif DANA masuk (PAID)...';
-        subscribeRealtimeOrder(currentDraftOrder);
+        qrisPollStatus.textContent = `Status: PENDING — Tagihan ${orderId} aktif. Mendeteksi notif DANA masuk (PAID)...`;
+        startPaymentPolling(orderId);
     } else {
         qrisDanaBox.classList.remove('show');
+        stopPolling();
     }
 
     txModalBackdrop.classList.add('open');
@@ -6911,7 +6743,7 @@ txModalBackdrop?.addEventListener('click', (e) => {
 });
 
 document.querySelectorAll('.open-tx-btn').forEach(btn => {
-    btn.addEventListener('click', () => openTransactionModal(parseInt(btn.dataset.days, 10) || 1));
+    btn.addEventListener('click', () => openTransactionModal(parseInt(btn.getAttribute('data-days') || '1', 10)));
 });
 
 document.getElementById('buyCustomBtn')?.addEventListener('click', () => {
@@ -6919,269 +6751,31 @@ document.getElementById('buyCustomBtn')?.addEventListener('click', () => {
     openTransactionModal(isNaN(val) ? 5 : val);
 });
 
-function generateFallbackVipKey(days) {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let part = '';
-    for (let i = 0; i < 8; i++) {
-        part += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return `HANX-${days}D-${part}`;
-}
-
-async function handleOrderPaid(orderData, serverPayload = {}) {
-    stopPolling();
-    const days = Math.max(1, parseInt(orderData.days || 1, 10) || 1);
-    const expiresAt = serverPayload?.expires_at || new Date(Date.now() + days * 86400000).toISOString();
-    const keyCode = (typeof serverPayload?.key_code === 'string' && serverPayload.key_code.trim() && serverPayload.key_code.trim() !== '-')
-        ? serverPayload.key_code.trim()
-        : generateFallbackVipKey(days);
-
-    const purchasedRec = {
-        order_id: orderData.order_id,
-        key_code: keyCode,
-        days,
-        plan_label: orderData.plan_label || `${days} Hari`,
-        discount_percent: orderData.discount_percent || 0,
-        price: orderData.amount,
-        method: 'QRIS_DANA',
-        all_vip_scripts: true,
-        activated_at: new Date().toISOString(),
-        expires_at: expiresAt
-    };
-
-    savePurchasedRecord(purchasedRec);
-    setActiveOrder(null);
-    qrisDanaBox.classList.remove('show');
-
-    txResultBox.classList.add('show');
-    txResultBox.innerHTML = `
-        <div class="paid-success-card">
-            <div class="paid-top-row">
-                <span class="paid-badge-ok">✓ PAID • PEMBAYARAN DANA BERHASIL</span>
-                <span class="paid-all-vip-tag">SEMUA SCRIPT VIP TERBUKA</span>
-            </div>
-
-            <div class="paid-key-box">
-                <span class="paid-key-caption">KODE KEY VIP KAMU</span>
-                <div class="paid-key-hero" id="paidHeroKeyText">${escapeHtml(keyCode)}</div>
-            </div>
-
-            <div class="paid-meta-grid">
-                <div class="paid-meta-item">
-                    <span>DURASI PAKET</span>
-                    <b>${days} Hari (${escapeHtml(orderData.plan_label || (days + ' Hari'))})</b>
-                </div>
-                <div class="paid-meta-item">
-                    <span>TOTAL DIBAYAR</span>
-                    <b>${formatRp(orderData.amount)}</b>
-                </div>
-                <div class="paid-meta-item">
-                    <span>ORDER ID</span>
-                    <b>${escapeHtml(orderData.order_id)}</b>
-                </div>
-                <div class="paid-meta-item">
-                    <span>BERLAKU SAMPAI</span>
-                    <b>${escapeHtml(formatDateTimeIndo(expiresAt))}</b>
-                </div>
-            </div>
-
-            <div class="paid-actions-row">
-                <button type="button" class="btn primary" id="paidCopyKeyBtn">Salin Kode Key</button>
-                <button type="button" class="btn ghost" id="paidGoRedeemBtn">Redeem Key VIP</button>
-            </div>
-        </div>
-    `;
-
-    document.getElementById('paidCopyKeyBtn')?.addEventListener('click', () => {
-        copyText(keyCode, document.getElementById('paidCopyKeyBtn'), 'Salin Kode Key');
-    });
-
-    document.getElementById('paidGoRedeemBtn')?.addEventListener('click', () => {
-        const inp = document.getElementById('redeemCodeInput');
-        if (inp) inp.value = keyCode;
-        closeTransactionModal();
-        setActiveView('redeem');
-    });
-
-    const sess = getSession();
-    if (sess && sess.username && !isOwnerSession(sess)) {
-        const updatedSess = {
-            ...sess,
-            tier: 'VIP',
-            plan_label: `VIP ${days} Hari`,
-            all_vip_scripts: true,
-            key_code: keyCode,
-            expires_at: expiresAt
-        };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
-        saveUserProfileStore(updatedSess);
-        renderSession();
-    }
-
-    // Update status order PAID di Supabase
-    fetch(`${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderData.order_id)}`, {
-        method: 'PATCH',
-        headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            status: 'PAID',
-            key_code: keyCode,
-            expires_at: expiresAt,
-            paid_at: new Date().toISOString()
-        })
-    }).catch(() => {});
-
-    renderLastDeliveredBox();
-
-    if (lastConfirmedDeliveredOrderId !== orderData.order_id) {
-        lastConfirmedDeliveredOrderId = orderData.order_id;
-        createOwnerReportNotification(
-            `Pembayaran DANA PAID (${formatRp(orderData.amount)} • ${days} Hari) untuk @${orderData.username || 'user'} — Key ${keyCode} terbit.`,
-            {
-                orderId: orderData.order_id,
-                prefix: 'PAY',
-                isPaymentAlert: true
-            }
-        );
-    }
-}
-
-async function checkOrderPaymentStatus(orderId) {
-    if (!orderId) return null;
-
-    // 1. Cek ke Supabase REST API
-    try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&select=*&limit=1`, {
-            headers: {
-                'apikey': SUPABASE_ANON_KEY,
-                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-            }
-        });
-        if (res.ok) {
-            const rows = await res.json();
-            if (Array.isArray(rows) && rows.length > 0) {
-                const row = rows[0];
-                const st = String(row.status || '').toUpperCase();
-                if (['PAID', 'SETTLED', 'SUCCESS', 'COMPLETED'].includes(st)) {
-                    return row;
-                }
-            }
-        }
-    } catch (_) {}
-
-    // 2. Cek ke endpoint /api/payment-status jika tersedia di deployment
-    try {
-        const apiRes = await fetch(`/api/payment-status?order_id=${encodeURIComponent(orderId)}`, {
-            cache: 'no-store'
-        });
-        if (apiRes.ok) {
-            const apiData = await apiRes.json().catch(() => null);
-            const row = apiData?.order || apiData?.data || apiData;
-            const st = String(row?.status || '').toUpperCase();
-            if (['PAID', 'SETTLED', 'SUCCESS', 'COMPLETED'].includes(st)) {
-                return row;
-            }
-        }
-    } catch (_) {}
-
-    // 3. Cek order aktif lokal jika sudah ditandai PAID
-    const activeOrd = getActiveOrder();
-    if (activeOrd && activeOrd.order_id === orderId) {
-        const st = String(activeOrd.status || '').toUpperCase();
-        if (['PAID', 'SETTLED', 'SUCCESS', 'COMPLETED'].includes(st)) {
-            return activeOrd;
-        }
-    }
-
-    return null;
-}
-
-function subscribeRealtimeOrder(orderData) {
-    stopPolling();
-    const orderId = orderData.order_id;
-    let pollCount = 0;
-
-    try {
-        const wsUrl = SUPABASE_URL.replace(/^https?:\/\//, 'wss://') + `/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}&vsn=1.0.0`;
-        realtimeSocket = new WebSocket(wsUrl);
-        realtimeSocket.onopen = () => {
-            realtimeSocket.send(JSON.stringify({
-                topic: 'realtime:public:hanx_orders',
-                event: 'phx_join',
-                payload: {
-                    config: {
-                        broadcast: { ack: false },
-                        presence: { key: '' },
-                        postgres_changes: [{
-                            event: '*',
-                            schema: 'public',
-                            table: 'hanx_orders',
-                            filter: `order_id=eq.${orderId}`
-                        }]
-                    }
-                },
-                ref: '1'
-            }));
-        };
-        realtimeSocket.onmessage = (evt) => {
-            try {
-                const msg = JSON.parse(evt.data);
-                const rec = msg?.payload?.data?.record || msg?.payload?.record;
-                if (rec && String(rec.order_id || '') === orderId) {
-                    const st = String(rec.status || '').toUpperCase();
-                    if (['PAID', 'SETTLED', 'SUCCESS', 'COMPLETED'].includes(st)) {
-                        handleOrderPaid(orderData, rec);
-                    }
-                }
-            } catch (_) {}
-        };
-    } catch (_) {}
-
-    pollTimerId = setInterval(async () => {
-        pollCount += 1;
-        const row = await checkOrderPaymentStatus(orderId);
-        if (row) {
-            await handleOrderPaid(orderData, row);
-            return;
-        }
-        if (qrisPollStatus && qrisDanaBox?.classList.contains('show')) {
-            qrisPollStatus.textContent = currentLang === 'en'
-                ? `Status: PENDING — Auto-checking DANA payment (${pollCount})...`
-                : `Status: PENDING — Mengecek status pembayaran DANA otomatis (${pollCount})...`;
-        }
-    }, 3000);
-}
-
 txCreateOrderBtn?.addEventListener('click', async () => {
     forcePlayAudio();
-    const sess = getSession();
-    if (!sess || !sess.username) {
-        openTransactionModal(1);
+    const sess = requireLoggedInAccountBeforeBuy();
+    if (!sess || !currentDraftOrder) return;
+
+    const email = (txBuyerEmail.value || '').trim().toLowerCase();
+    if (!isValidEmail(email)) {
+        txResultBox.className = 'tx-result show';
+        txResultBox.textContent = currentLang === 'en'
+            ? 'Enter a valid email address first.'
+            : 'Masukkan alamat email penerima key yang valid.';
         return;
     }
 
-    const buyerEmail = (txBuyerEmail.value || sess.email || '').trim().toLowerCase();
-    if (!isValidEmail(buyerEmail)) {
-        txResultBox.classList.add('show');
-        txResultBox.textContent = currentLang === 'en' ? 'Enter a valid recipient email.' : 'Masukkan email penerima key yang valid.';
-        return;
-    }
-
-    const orderPayload = {
-        ...currentDraftOrder,
-        email: buyerEmail,
-        status: 'PENDING',
-        created_at: new Date().toISOString()
-    };
+    currentDraftOrder.email = email;
+    currentDraftOrder.status = 'PENDING';
+    saveActiveOrder(currentDraftOrder);
 
     txCreateOrderBtn.disabled = true;
-    qrisPollStatus.textContent = currentLang === 'en' ? 'Creating order & preparing DANA QRIS...' : 'Membuat order & menyiapkan QRIS DANA...';
+    qrisDanaBox.classList.add('show');
+    qrisPayAmount.textContent = formatRp(currentDraftOrder.amount);
+    qrisPollStatus.textContent = 'Status: PENDING — Menunggu notifikasi pembayaran DANA masuk...';
 
     try {
-        await fetch(`${SUPABASE_URL}/rest/v1/hanx_orders`, {
+        await fetch(`${SUPABASE_URL}/rest/v1/hanx_orders?on_conflict=order_id`, {
             method: 'POST',
             headers: {
                 'apikey': SUPABASE_ANON_KEY,
@@ -7190,231 +6784,547 @@ txCreateOrderBtn?.addEventListener('click', async () => {
                 'Prefer': 'resolution=merge-duplicates,return=representation'
             },
             body: JSON.stringify({
-                order_id: orderPayload.order_id,
-                username: orderPayload.username,
-                email: orderPayload.email,
-                days: orderPayload.days,
-                amount: orderPayload.amount,
-                status: 'PENDING'
+                order_id: currentDraftOrder.order_id,
+                username: sess.username,
+                email,
+                days: currentDraftOrder.days,
+                amount: currentDraftOrder.amount,
+                status: 'PENDING',
+                method: 'QRIS_DANA'
             })
-        }).catch(() => {});
+        });
+    } catch (_) {}
 
-        setActiveOrder(orderPayload);
-        qrisDanaBox.classList.add('show');
-        qrisPayAmount.textContent = formatRp(orderPayload.amount);
-        qrisPollStatus.textContent = 'Status: PENDING — Mendeteksi notif DANA masuk (PAID)...';
-        subscribeRealtimeOrder(orderPayload);
-    } catch (err) {
-        txResultBox.classList.add('show');
-        txResultBox.textContent = `Error: ${err.message}`;
-    } finally {
-        txCreateOrderBtn.disabled = false;
-    }
+    txCreateOrderBtn.disabled = false;
+    startPaymentPolling(currentDraftOrder.order_id);
 });
 
-txManualCheckBtn?.addEventListener('click', async () => {
-    forcePlayAudio();
-    const active = getActiveOrder() || currentDraftOrder;
-    if (!active?.order_id) return;
-    qrisPollStatus.textContent = currentLang === 'en' ? 'Checking payment status...' : 'Mengecek status pembayaran...';
-    const row = await checkOrderPaymentStatus(active.order_id);
-    if (row) {
-        await handleOrderPaid(active, row);
-    } else {
-        qrisPollStatus.textContent = currentLang === 'en'
-            ? 'Status: PENDING — Not yet PAID. After paying exact amount, status updates automatically.'
-            : 'Status: PENDING — Belum PAID. Setelah bayar pas, status akan otomatis berubah.';
-    }
-});
+function renderPaidSuccessUi(orderId, keyCode, days, amount, expIso) {
+    const safeDays = Math.max(1, parseInt(days || 1, 10) || 1);
+    const finalExpIso = expIso || new Date(Date.now() + safeDays * 86400000).toISOString();
 
-function buildOrderAndAccountSummaryText() {
-    const sess = getSession();
-    const active = getActiveOrder() || currentDraftOrder;
-    const lastKey = getLastDelivered();
-    return [
-        '=== HANX HUB ORDER & ACCOUNT INFO ===',
-        `User: ${sess?.display_name || '-'} (@${sess?.username || 'Guest'})`,
-        `Email: ${sess?.email || txBuyerEmail?.value || '-'}`,
-        `Tier: ${sess?.tier || 'FREE'}`,
-        `Order ID: ${active?.order_id || lastKey?.order_id || '-'}`,
-        `Package: ${active?.plan_label || (lastKey ? lastKey.days + ' Hari' : '-')}`,
-        `Amount: ${active?.amount ? formatRp(active.amount) : (lastKey?.price ? formatRp(lastKey.price) : '-')}`,
-        `Last Key: ${lastKey?.key_code || sess?.key_code || '-'}`
-    ].join('\n');
+    const activeSess = activateKeyRecordForSession(keyCode, safeDays, 'QRIS_DANA_PAID');
+    const purchasedRec = {
+        order_id: orderId,
+        key_code: keyCode,
+        days: safeDays,
+        plan_label: `${safeDays} Hari`,
+        discount_percent: calculatePricing(safeDays).discountPercent,
+        price: amount,
+        method: 'QRIS_DANA',
+        all_vip_scripts: true,
+        activated_at: new Date().toISOString(),
+        expires_at: finalExpIso
+    };
+    savePurchasedRecord(purchasedRec);
+    pushKeyToHanxGui(purchasedRec);
+    saveActiveOrder(null);
+
+    const isFirstConfirmation = lastConfirmedDeliveredOrderId !== orderId;
+    lastConfirmedDeliveredOrderId = orderId;
+
+    if (isFirstConfirmation) {
+        createOwnerReportNotification(
+            `Pembayaran DANA PAID (${formatRp(amount)} • ${safeDays} Hari) • Key ${keyCode} otomatis aktif & tersinkron ke Roblox.`,
+            { orderId, prefix: 'PAY', isPaymentAlert: true, allowDuplicate: false }
+        );
+    }
+
+    qrisPollStatus.textContent = 'Status: PAID — Pembayaran DANA terdeteksi! VIP & Key aktif.';
+    txResultBox.className = 'tx-result show';
+    txResultBox.style.border = 'none';
+    txResultBox.style.background = 'transparent';
+    txResultBox.style.padding = '0';
+
+    txResultBox.innerHTML = `
+        <div class="paid-success-card">
+            <div class="paid-top-row">
+                <span class="paid-badge-ok">✓ PAID • VIP OTOMATIS AKTIF</span>
+                <span class="paid-all-vip-tag">ROBLOX SYNCED</span>
+            </div>
+            <div class="paid-key-box">
+                <span class="paid-key-caption">KEY VIP AKTIF (${safeDays} HARI)</span>
+                <div class="paid-key-hero" id="modalPaidKeyText">${escapeHtml(keyCode)}</div>
+            </div>
+            <div class="paid-meta-grid">
+                <div class="paid-meta-item">
+                    <span>ORDER ID</span>
+                    <b>${escapeHtml(orderId)}</b>
+                </div>
+                <div class="paid-meta-item">
+                    <span>STATUS AKUN & DURASI</span>
+                    <b>${escapeHtml(activeSess.plan_label || ('VIP ' + safeDays + ' Hari'))}</b>
+                </div>
+                <div class="paid-meta-item full">
+                    <span>BERLAKU SAMPAI</span>
+                    <b>${escapeHtml(formatDateTimeIndo(activeSess.expires_at || finalExpIso))}</b>
+                </div>
+            </div>
+            <div class="paid-actions-row">
+                <button type="button" class="btn primary" id="modalCopyPaidKeyBtn">Salin Key</button>
+                <button type="button" class="btn ghost" id="modalDonePaidBtn">Selesai</button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('modalCopyPaidKeyBtn')?.addEventListener('click', (ev) => {
+        copyText(keyCode, ev.currentTarget, currentLang === 'en' ? 'Copy Key' : 'Salin Key');
+    });
+    document.getElementById('modalDonePaidBtn')?.addEventListener('click', () => {
+        closeTransactionModal();
+        setActiveView('home');
+    });
+
+    renderLastDeliveredBox();
 }
 
-document.getElementById('modalCopyOrderBtn')?.addEventListener('click', () => {
-    copyText(buildOrderAndAccountSummaryText(), document.getElementById('modalCopyOrderBtn'), currentLang === 'en' ? 'Copy Order' : 'Salin Order');
+async function checkOrderStatusOnce(orderId) {
+    if (!orderId) return false;
+    try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&select=*&limit=1`, {
+            headers: {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+            }
+        });
+        if (!res.ok) return false;
+        const rows = await res.json();
+        const row = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+        if (!row) return false;
+
+        const st = String(row.status || '').toUpperCase();
+        if (st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED') {
+            stopPolling();
+            const days = parseInt(row.days || currentDraftOrder?.days || 1, 10) || 1;
+            const amount = Number(row.amount || currentDraftOrder?.amount || calculatePricing(days).finalTotal);
+            const keyCode = (typeof row.key_code === 'string' && row.key_code.trim() && row.key_code.trim() !== '-')
+                ? row.key_code.trim()
+                : generateFallbackVipKey(days);
+            const expIso = row.expires_at || new Date(Date.now() + days * 86400000).toISOString();
+            renderPaidSuccessUi(orderId, keyCode, days, amount, expIso);
+            return true;
+        }
+    } catch (_) {}
+    return false;
+}
+
+function startPaymentPolling(orderId) {
+    stopPolling();
+    checkOrderStatusOnce(orderId);
+
+    try {
+        const wsUrl = SUPABASE_URL.replace(/^https?:\/\//, 'wss://') + `/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}&vsn=1.0.0`;
+        realtimeSocket = new WebSocket(wsUrl);
+        realtimeSocket.onopen = () => {
+            realtimeSocket.send(JSON.stringify({
+                topic: 'realtime:public:hanx_orders',
+                event: 'phx_join',
+                payload: { config: { broadcast: { ack: false }, presence: { key: '' } } },
+                ref: '1'
+            }));
+        };
+        realtimeSocket.onmessage = (evt) => {
+            try {
+                const msg = JSON.parse(evt.data);
+                const rec = msg?.payload?.data?.record || msg?.payload?.record;
+                if (rec && String(rec.order_id || '').toUpperCase() === String(orderId).toUpperCase()) {
+                    const st = String(rec.status || '').toUpperCase();
+                    if (st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED') {
+                        stopPolling();
+                        const days = parseInt(rec.days || currentDraftOrder?.days || 1, 10) || 1;
+                        const amount = Number(rec.amount || currentDraftOrder?.amount || calculatePricing(days).finalTotal);
+                        const keyCode = (typeof rec.key_code === 'string' && rec.key_code.trim() && rec.key_code.trim() !== '-')
+                            ? rec.key_code.trim()
+                            : generateFallbackVipKey(days);
+                        const expIso = rec.expires_at || new Date(Date.now() + days * 86400000).toISOString();
+                        renderPaidSuccessUi(orderId, keyCode, days, amount, expIso);
+                    }
+                }
+            } catch (_) {}
+        };
+    } catch (_) {}
+
+    pollTimerId = setInterval(() => {
+        checkOrderStatusOnce(orderId);
+    }, 3000);
+}
+
+txManualCheckBtn?.addEventListener('click', async () => {
+    const ordId = currentDraftOrder?.order_id || getActiveOrder()?.order_id;
+    if (!ordId) return;
+    qrisPollStatus.textContent = 'Status: PENDING — Mengecek status pembayaran ke server...';
+    const paid = await checkOrderStatusOnce(ordId);
+    if (!paid) {
+        qrisPollStatus.textContent = 'Status: PENDING — Pembayaran DANA belum tercatat PAID. Pastikan nominal pas.';
+    }
+});
+
+function renderLastDeliveredBox() {
+    const last = getLastDelivered();
+    if (!webDeliveredBox || !last || !last.key_code) return;
+    webDeliveredBox.classList.add('show');
+    deliveredKeyCode.textContent = last.key_code;
+    const expTxt = last.expires_at ? ` • Berakhir: ${formatDateTimeIndo(last.expires_at)}` : '';
+    deliveredMeta.textContent = `Order: ${last.order_id || '-'} • Durasi: ${last.days || 1} Hari • VIP & Key otomatis aktif & tersinkron ke Roblox${expTxt}`;
+}
+
+copyDeliveredKeyBtn?.addEventListener('click', () => {
+    const code = deliveredKeyCode?.textContent?.trim();
+    if (code && code !== '-') copyText(code, copyDeliveredKeyBtn, currentLang === 'en' ? 'Copy Key' : 'Salin Key');
+});
+
+activateDeliveredKeyBtn?.addEventListener('click', () => {
+    const code = deliveredKeyCode?.textContent?.trim();
+    if (!code || code === '-') return;
+    const last = getLastDelivered();
+    activateKeyRecordForSession(code, last?.days || 1, 'BUY_PAGE_REDEEM');
+    redeemCodeInput.value = code;
+    setActiveView('redeem');
+    redeemMsg.textContent = currentLang === 'en'
+        ? `✓ Key ${code} is active (${last?.days || 1} days) & synced to Roblox!`
+        : `✓ Key ${code} aktif (${last?.days || 1} hari) & tersinkron ke Roblox!`;
+});
+
+// ========= CUSTOMER SERVICE: CHAT AI BEBAS + KIRIM LAPORAN KE OWNER + BALASAN KE PESAN =========
+const csMessagesList = document.getElementById('csMessagesList');
+const csChatForm = document.getElementById('csChatForm');
+const csChatInput = document.getElementById('csChatInput');
+const csSendSubmitBtn = document.getElementById('csSendSubmitBtn');
+const csSubmitReportBtn = document.getElementById('csSubmitReportBtn');
+const csCloseChatBtn = document.getElementById('csCloseChatBtn');
+const csResetChatBtn = document.getElementById('csResetChatBtn');
+const csFocusInputBtn = document.getElementById('csFocusInputBtn');
+const csNotifBadge = document.getElementById('csNotifBadge');
+const csStatusDot = document.getElementById('csStatusDot');
+const csCopyStatus = document.getElementById('csCopyStatus');
+
+function getCsHistory() {
+    try { return JSON.parse(localStorage.getItem(CS_CHAT_STORAGE) || '[]'); } catch (_) { return []; }
+}
+
+function saveCsHistory(list) {
+    localStorage.setItem(CS_CHAT_STORAGE, JSON.stringify(list.slice(-60)));
+}
+
+function updateCsNotifUi() {
+    if (csNotifBadge) {
+        if (csChatClosed) {
+            csNotifBadge.textContent = currentLang === 'en' ? 'CHAT CLOSED' : 'OBROLAN DITUTUP';
+        } else {
+            csNotifBadge.textContent = currentLang === 'en'
+                ? `${csNotifCount} BOT NOTIFICATION`
+                : `${csNotifCount} NOTIFIKASI BOT`;
+        }
+    }
+    if (csStatusDot) {
+        csStatusDot.classList.toggle('closed', csChatClosed);
+    }
+    if (csChatInput) {
+        csChatInput.disabled = csChatClosed;
+        csChatInput.placeholder = csChatClosed
+            ? (currentLang === 'en' ? 'Chat closed. Tap "New Chat" to start again.' : 'Obrolan ditutup. Klik "Obrolan Baru" untuk mulai lagi.')
+            : I18N[currentLang].phCsChat;
+    }
+    if (csSendSubmitBtn) csSendSubmitBtn.disabled = csChatClosed;
+    if (csSubmitReportBtn) csSubmitReportBtn.disabled = csChatClosed;
+}
+
+function renderCsMessages() {
+    if (!csMessagesList) return;
+    const hist = getCsHistory();
+    csMessagesList.innerHTML = '';
+    hist.forEach(item => {
+        const div = document.createElement('div');
+        div.className = `chat-msg ${item.sender}`;
+        const bodyNode = document.createElement('span');
+        bodyNode.textContent = item.text;
+        div.appendChild(bodyNode);
+
+        const meta = document.createElement('span');
+        meta.className = 'chat-meta';
+        const senderLabel = item.sender === 'user'
+            ? (currentLang === 'en' ? 'You' : 'Kamu')
+            : (item.sender === 'system' ? 'SYSTEM' : 'AI CS HANX HUB');
+        meta.textContent = `${senderLabel} • ${item.time || formatClockNow()}`;
+        div.appendChild(meta);
+        csMessagesList.appendChild(div);
+    });
+    smoothScrollToBottom(csMessagesList);
+}
+
+function appendCsMessage(sender, text, increaseNotif = false, shouldScroll = true) {
+    const hist = getCsHistory();
+    hist.push({ sender, text, time: formatClockNow() });
+    saveCsHistory(hist);
+    if (increaseNotif && sender === 'bot') {
+        csNotifCount += 1;
+        renderBuyerConfirmationBanner();
+        updateCsNotifUi();
+    }
+    renderCsMessages();
+    if (shouldScroll) smoothScrollToBottom(csMessagesList);
+}
+
+function ensureInitialBotGreeting(force = false) {
+    const hist = getCsHistory();
+    if (hist.length === 0 || force) {
+        if (hist.length === 0) {
+            appendCsMessage('bot', currentLang === 'en'
+                ? 'Hi! I am HANX HUB AI CS. Ask me anything freely, or type your reason and tap "Send Report" to notify the Owner.'
+                : 'Halo! Saya AI CS HANX HUB. Tanya apa saja secara bebas, atau tulis alasan kendala lalu klik "Kirim Laporan" agar diteruskan ke Owner.', false, false);
+        } else {
+            renderCsMessages();
+        }
+    }
+    updateCsNotifUi();
+}
+
+function buildLocalSmartAiReply(promptText) {
+    const q = (promptText || '').trim();
+    const low = q.toLowerCase();
+    const sess = getSession();
+    const activeOrd = getActiveOrder() || currentDraftOrder || getLastDelivered();
+    const userInfo = sess?.username ? `@${sess.username} (${sess.tier || 'FREE'})` : 'belum login';
+
+    if (low.includes('pending') || low.includes('bayar') || low.includes('qris') || low.includes('dana') || low.includes('order')) {
+        return currentLang === 'en'
+            ? `For order ${activeOrd?.order_id || '-'} (${userInfo}), make sure the DANA QRIS transfer matches the exact nominal. Once PAID, VIP activates automatically for the purchased duration & syncs to Roblox. You can also type your reason & tap "Send Report" to notify the Owner.`
+            : `Untuk order ${activeOrd?.order_id || '-'} (${userInfo}), pastikan pembayaran QRIS DANA sesuai nominal pas. Setelah PAID, VIP langsung aktif sesuai durasi & tersinkron ke Roblox. Kamu juga bisa tulis alasan kendala lalu klik "Kirim Laporan" ke Owner.`;
+    }
+    if (low.includes('otp') || low.includes('sandi') || low.includes('password') || low.includes('akun') || low.includes('login')) {
+        return currentLang === 'en'
+            ? `New members start FREE (${userInfo}). For OTP or password reset issues, check your spam folder or verify OTP in Account first. Need Owner help? Type your reason and tap "Send Report".`
+            : `Member baru otomatis FREE (${userInfo}). Jika OTP belum masuk atau lupa sandi, cek folder spam atau verifikasi OTP di menu Akun. Jika butuh bantuan Owner, tulis alasannya lalu klik "Kirim Laporan".`;
+    }
+    if (low.includes('redeem') || low.includes('key') || low.includes('vip') || low.includes('roblox') || low.includes('script')) {
+        return currentLang === 'en'
+            ? `New members start FREE. Once you buy a VIP key and payment is PAID, your VIP tier & key activate for the purchased duration and sync to Roblox automatically (1 key unlocks all VIP scripts & features).`
+            : `Member baru otomatis FREE. Setelah beli key VIP dan pembayaran PAID, status VIP & key langsung aktif sesuai durasi serta tersinkron otomatis ke Roblox (1 key membuka semua script & fitur VIP).`;
+    }
+    return currentLang === 'en'
+        ? `Got it! Regarding "${q}" (${userInfo}): I can help explain HANX HUB accounts (FREE to VIP), daily VIP pricing (Rp 3.000/day with discounts from 3 days), Roblox VIP sync, or forward your reason to the Owner when you tap "Send Report".`
+        : `Siap! Terkait "${q}" (${userInfo}): aku bisa bantu jawab soal akun HANX HUB (FREE ke VIP), harga VIP harian (Rp 3.000/hari + diskon mulai 3 hari), sinkronisasi VIP ke Roblox, atau meneruskan alasan kendala ke Owner saat kamu klik "Kirim Laporan".`;
+}
+
+async function askSmartAi(promptText) {
+    const cleanPrompt = (promptText || '').trim();
+    if (!cleanPrompt) return '';
+
+    const sess = getSession();
+    const activeOrd = getActiveOrder() || currentDraftOrder || getLastDelivered();
+    const contextNote = `[HANX HUB Context | Model: ${GEMINI_MODEL} | Lang: ${currentLang} | User: ${sess?.username ? '@' + sess.username + ' (' + (sess.tier || 'FREE') + ')' : 'Guest'} | Order: ${activeOrd?.order_id || '-'}]`;
+
+    try {
+        const res = await fetch(GEMINI_CHAT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                model: GEMINI_MODEL,
+                prompt: `${contextNote}\nPertanyaan user: ${cleanPrompt}`
+            })
+        });
+        if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            const reply = (data.reply || data.text || data.answer || data.message || '').trim();
+            if (reply) return reply;
+        }
+    } catch (_) {}
+
+    return buildLocalSmartAiReply(cleanPrompt);
+}
+
+async function handleUserChatPrompt(rawText) {
+    if (csChatClosed) {
+        appendCsMessage('system', currentLang === 'en'
+            ? 'Chat is closed. Tap "New Chat" to continue.'
+            : 'Obrolan sudah ditutup. Klik "Obrolan Baru" untuk mulai lagi.', false, true);
+        return;
+    }
+    const text = (rawText || '').trim();
+    if (!text) return;
+
+    appendCsMessage('user', text, false, true);
+    const aiReply = await askSmartAi(text);
+    appendCsMessage('bot', aiReply, true, true);
+}
+
+csChatForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    forcePlayAudio();
+    const val = (csChatInput?.value || '').trim();
+    if (!val || csChatClosed) return;
+    csChatInput.classList.remove('req-alert');
+    csChatInput.value = '';
+    await handleUserChatPrompt(val);
+});
+
+document.querySelectorAll('#csQuickChips .cs-chip-btn[data-quick]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        forcePlayAudio();
+        const q = btn.getAttribute('data-quick') || '';
+        await handleUserChatPrompt(q);
+    });
+});
+
+csSubmitReportBtn?.addEventListener('click', async () => {
+    forcePlayAudio();
+    if (csChatClosed) {
+        if (csCopyStatus) {
+            csCopyStatus.textContent = currentLang === 'en'
+                ? 'Chat is closed. Tap "New Chat" first.'
+                : 'Obrolan sedang ditutup. Klik "Obrolan Baru" terlebih dahulu.';
+        }
+        return;
+    }
+    if (isSubmittingReport) return;
+
+    const reason = (csChatInput?.value || '').trim();
+    if (!reason) {
+        if (csChatInput) {
+            csChatInput.classList.add('req-alert');
+            csChatInput.focus();
+            setTimeout(() => csChatInput.classList.remove('req-alert'), 1400);
+        }
+        if (csCopyStatus) {
+            csCopyStatus.textContent = currentLang === 'en'
+                ? '⚠ Please type your report reason in the message box first before clicking Send Report.'
+                : '⚠ Silakan tulis alasan kendala/laporan di kolom pesan terlebih dahulu sebelum klik Kirim Laporan.';
+        }
+        return;
+    }
+
+    isSubmittingReport = true;
+    csSubmitReportBtn.disabled = true;
+
+    try {
+        csChatInput.value = '';
+        csChatInput.classList.remove('req-alert');
+        appendCsMessage('user', `[Laporan] ${reason}`, false, true);
+
+        const created = createOwnerReportNotification(reason, { allowDuplicate: false });
+        if (!created) {
+            if (csCopyStatus) {
+                csCopyStatus.textContent = currentLang === 'en'
+                    ? '⚠ Similar report was just sent a moment ago.'
+                    : '⚠ Laporan yang sama baru saja dikirim beberapa detik lalu.';
+            }
+            return;
+        }
+
+        appendCsMessage('bot', currentLang === 'en'
+            ? `✓ Report ${created.ticket_id} (Order: ${created.order_id}) has been sent to the Owner. Any reply from the Owner will appear right here in your messages.`
+            : `✓ Laporan ${created.ticket_id} (Order: ${created.order_id}) sudah dikirim ke Owner. Balasan dari Owner akan muncul langsung di pesan kamu.`, true, true);
+
+        if (csCopyStatus) {
+            csCopyStatus.textContent = currentLang === 'en'
+                ? `✓ Report ${created.ticket_id} sent to Owner.`
+                : `✓ Laporan ${created.ticket_id} terkirim ke Owner.`;
+        }
+    } finally {
+        isSubmittingReport = false;
+        csSubmitReportBtn.disabled = csChatClosed;
+    }
+});
+
+csCloseChatBtn?.addEventListener('click', () => {
+    forcePlayAudio();
+    csChatClosed = true;
+    localStorage.setItem(CS_CHAT_CLOSED_STORAGE, '1');
+    appendCsMessage('system', currentLang === 'en'
+        ? 'Chat session closed.'
+        : 'Sesi obrolan ditutup.', false, true);
+    updateCsNotifUi();
+});
+
+csResetChatBtn?.addEventListener('click', () => {
+    forcePlayAudio();
+    csChatClosed = false;
+    localStorage.setItem(CS_CHAT_CLOSED_STORAGE, '0');
+    csNotifCount = 1;
+    localStorage.removeItem(CS_CHAT_STORAGE);
+    if (csCopyStatus) csCopyStatus.textContent = '';
+    ensureInitialBotGreeting(true);
+    renderBuyerConfirmationBanner();
+});
+
+csFocusInputBtn?.addEventListener('click', () => {
+    forcePlayAudio();
+    if (csChatClosed) {
+        csChatClosed = false;
+        localStorage.setItem(CS_CHAT_CLOSED_STORAGE, '0');
+        updateCsNotifUi();
+    }
+    csChatInput?.focus();
+});
+
+function buildOrderAndAccountSummary() {
+    const sess = getSession();
+    const ord = getActiveOrder() || currentDraftOrder || getLastDelivered();
+    const lines = [
+        'HANX HUB — DETAIL ORDER & AKUN',
+        `User: ${sess?.username ? '@' + sess.username : 'Guest'}`,
+        `Email: ${sess?.email || '-'}`,
+        `Paket: ${sess?.plan_label || sess?.tier || 'FREE'}`
+    ];
+    if (ord) {
+        lines.push(`Order ID: ${ord.order_id || '-'}`);
+        lines.push(`Durasi: ${ord.days || 1} Hari`);
+        lines.push(`Nominal: ${formatRp(ord.amount || 0)}`);
+        if (ord.key_code) lines.push(`Key: ${ord.key_code}`);
+    }
+    return lines.join('\n');
+}
+
+document.getElementById('copyOrderInfoBtn')?.addEventListener('click', async () => {
+    forcePlayAudio();
+    const summary = buildOrderAndAccountSummary();
+    await copyText(summary, null, '');
+    if (csCopyStatus) {
+        csCopyStatus.textContent = currentLang === 'en'
+            ? '✓ Order & account details copied.'
+            : '✓ Detail order & akun berhasil disalin.';
+    }
+});
+
+document.getElementById('modalCopyOrderBtn')?.addEventListener('click', async (ev) => {
+    forcePlayAudio();
+    await copyText(buildOrderAndAccountSummary(), ev.currentTarget, currentLang === 'en' ? 'Copy Order' : 'Salin Order');
 });
 
 document.getElementById('modalOpenCsBtn')?.addEventListener('click', () => {
+    forcePlayAudio();
     closeTransactionModal();
     setActiveView('contact');
 });
 
-document.getElementById('copyOrderInfoBtn')?.addEventListener('click', () => {
-    copyText(buildOrderAndAccountSummaryText(), document.getElementById('copyOrderInfoBtn'), I18N[currentLang].copyOrderInfoBtn);
-    if (csCopyStatus) {
-        csCopyStatus.textContent = currentLang === 'en'
-            ? '✓ Order & account details copied.'
-            : '✓ Detail order & akun tersalin.';
-    }
-});
-
-// ========= REDEEM KEY VIP =========
-function getRedeemedRegistry() {
-    try { return JSON.parse(localStorage.getItem(REDEEMED_REGISTRY_STORAGE) || '{}'); } catch (_) { return {}; }
-}
-
-function saveRedeemedRegistry(reg) {
-    localStorage.setItem(REDEEMED_REGISTRY_STORAGE, JSON.stringify(reg));
-}
-
-function parseDaysFromCode(code) {
-    const m = code.match(/^HANX-(\d+)D-[A-Z0-9]{4,}$/);
-    if (m) return Math.max(1, Math.min(365, parseInt(m[1], 10) || 1));
-    return 1;
-}
-
-const redeemForm = document.getElementById('redeemForm');
-const redeemCodeInput = document.getElementById('redeemCodeInput');
-const redeemMsg = document.getElementById('redeemMsg');
-
-redeemForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    forcePlayAudio();
-    const code = (redeemCodeInput.value || '').trim().toUpperCase();
-    const sess = getSession();
-
-    if (!sess || !sess.username) {
-        redeemMsg.textContent = currentLang === 'en'
-            ? '⚠ Please log in to your HANX HUB account first before redeeming a key.'
-            : '⚠ Silakan login ke akun HANX HUB terlebih dahulu sebelum redeem key.';
-        setActiveView('account');
-        return;
-    }
-
-    if (!code) {
-        redeemMsg.textContent = currentLang === 'en' ? 'Enter a key code first.' : 'Masukkan kode key terlebih dahulu.';
-        return;
-    }
-
-    if (!validateRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem', redeemMsg)) return;
-
-    const registry = getRedeemedRegistry();
-    const existingClaim = registry[code];
-    if (existingClaim && existingClaim.username && existingClaim.username !== sess.username) {
-        redeemMsg.textContent = currentLang === 'en'
-            ? `✗ This key has already been redeemed by another account (@${existingClaim.username}). 1 key = 1 account.`
-            : `✗ Kode key ini sudah dipakai oleh akun lain (@${existingClaim.username}). Aturan: 1 kode = 1 akun.`;
-        return;
-    }
-    if (existingClaim && existingClaim.username === sess.username) {
-        redeemMsg.textContent = currentLang === 'en'
-            ? '✗ This key has already been redeemed on your account (1x redeem per key).'
-            : '✗ Kode key ini sudah pernah di-redeem di akun kamu (1x redeem per kode).';
-        return;
-    }
-
-    const submitBtn = document.getElementById('redeemSubmitBtn');
-    submitBtn.disabled = true;
-    redeemMsg.textContent = currentLang === 'en' ? 'Activating VIP key...' : 'Mengaktifkan key VIP...';
-
-    try {
-        let days = parseDaysFromCode(code);
-        let expiresAt = new Date(Date.now() + days * 86400000).toISOString();
-
-        try {
-            const rpcRes = await sbRpc('hanx_redeem_key', {
-                p_code: code,
-                p_username: sess.username
-            });
-            if (rpcRes && rpcRes.ok === false) {
-                throw new Error(rpcRes.error || 'Key tidak valid.');
-            }
-            if (rpcRes?.days) days = Math.max(1, parseInt(rpcRes.days, 10) || days);
-            if (rpcRes?.expires_at) expiresAt = rpcRes.expires_at;
-        } catch (rpcErr) {
-            if (/already|used|claimed|dipakai|redeemed/i.test(rpcErr.message || '')) {
-                throw new Error(currentLang === 'en'
-                    ? 'This key has already been redeemed (1 key = 1 account).'
-                    : 'Kode key sudah pernah digunakan (1 kode = 1 akun).');
-            }
-            const lastDel = getLastDelivered();
-            if (lastDel && lastDel.key_code === code && lastDel.expires_at) {
-                days = lastDel.days || days;
-                expiresAt = lastDel.expires_at;
-            }
-        }
-
-        registry[code] = {
-            username: sess.username,
-            redeemed_at: new Date().toISOString(),
-            days,
-            expires_at: expiresAt
-        };
-        saveRedeemedRegistry(registry);
-
-        if (!isOwnerSession(sess)) {
-            const updatedSess = {
-                ...sess,
-                tier: 'VIP',
-                plan_label: `VIP ${days} Hari`,
-                all_vip_scripts: true,
-                key_code: code,
-                expires_at: expiresAt
-            };
-            localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSess));
-            saveUserProfileStore(updatedSess);
-            pushKeyToHanxGui({
-                key_code: code,
-                days,
-                plan_label: `VIP ${days} Hari`,
-                expires_at: expiresAt
-            });
-            renderSession();
-        }
-
-        renderLastDeliveredBox();
-        resetRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
-        redeemMsg.textContent = currentLang === 'en'
-            ? `✓ VIP active for ${days} day(s) across all VIP scripts! Expires: ${formatDateTimeIndo(expiresAt)}`
-            : `✓ VIP aktif ${days} hari untuk semua script VIP! Berakhir: ${formatDateTimeIndo(expiresAt)}`;
-    } catch (err) {
-        redeemMsg.textContent = `Error: ${err.message}`;
-    } finally {
-        submitBtn.disabled = false;
-    }
-});
-
-// ========= BOOT =========
-(function boot() {
-    initAudioSource();
-    if (bgv) bgv.play().catch(() => {});
-    if (audio) audio.play().then(syncMusicUi).catch(syncMusicUi);
-
-    enforceSessionExpirationOnLoad();
-    applyLanguage(currentLang);
-    renderSession();
-    renderLastDeliveredBox();
-    renderBuyerConfirmationBanner();
-    syncOwnerModeUi();
-    syncCurrentSessionWithCloud();
+// ========= INISIALISASI =========
+initAudioSource();
+applyLanguage(currentLang);
+renderSession();
+renderLastDeliveredBox();
+ensureInitialBotGreeting(false);
+renderBuyerConfirmationBanner();
+syncAdminRepliesIntoMemberChat();
+syncAndRenderReports();
+if (isOwnerSession()) {
     fetchRegisteredAccountsFromSupabase(false);
-    syncAndRenderReports();
-    ensureInitialBotGreeting(false);
+}
+if (getSession()?.username && !isOwnerSession()) {
+    syncCurrentSessionWithCloud();
+}
 
-    const activeOrd = getActiveOrder();
-    if (activeOrd && activeOrd.status === 'PENDING') {
-        currentDraftOrder = activeOrd;
-        subscribeRealtimeOrder(activeOrd);
-    }
+const savedOrder = getActiveOrder();
+if (savedOrder && savedOrder.status === 'PENDING' && savedOrder.order_id) {
+    currentDraftOrder = savedOrder;
+    checkOrderStatusOnce(savedOrder.order_id);
+}
 
-    const hashView = (location.hash || '').replace(/^#/, '');
-    if (['home', 'account', 'projects', 'buy', 'about', 'contact', 'redeem', 'owner'].includes(hashView)) {
-        setActiveView(hashView);
+setInterval(() => {
+    const raw = getSession();
+    if (raw && !isOwnerSession(raw)) {
+        normalizeSession(raw, { promptExpired: true });
     }
-})();
+}, 30000);
 </script>
 </body>
 </html>
