@@ -5,11 +5,10 @@ import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_KEY
+  process.env.SUPABASE_SERVICE_ROLE  // ← sesuai nama di Vercel kamu
 );
 
 export default async function handler(req, res) {
-  // CORS headers — biar bisa dipanggil dari executor Roblox
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -31,7 +30,6 @@ export default async function handler(req, res) {
 
     const keyCode = key.trim().toUpperCase();
 
-    // Cari key di tabel hanx_vip_keys
     const { data, error } = await supabase
       .from('hanx_vip_keys')
       .select('*')
@@ -42,16 +40,13 @@ export default async function handler(req, res) {
       return res.status(200).json({ valid: false, message: 'Key tidak ditemukan.' });
     }
 
-    // Cek status
     if (data.status !== 'active' && data.status !== 'unused') {
       return res.status(200).json({ valid: false, message: 'Key sudah tidak aktif.' });
     }
 
-    // Cek apakah sudah expired
     if (data.expires_at) {
       const expiry = new Date(data.expires_at);
       if (expiry < new Date()) {
-        // Update status jadi expired
         await supabase
           .from('hanx_vip_keys')
           .update({ status: 'expired' })
@@ -60,12 +55,10 @@ export default async function handler(req, res) {
       }
     }
 
-    // Cek max_uses
     if (data.max_uses && data.use_count >= data.max_uses) {
       return res.status(200).json({ valid: false, message: 'Key sudah mencapai batas penggunaan.' });
     }
 
-    // Hitung expires_at kalau belum ada (key baru pertama kali dipakai)
     let expiresAt = data.expires_at;
     const durationDays = data.duration_days || 1;
 
@@ -75,7 +68,6 @@ export default async function handler(req, res) {
       expiresAt = now.toISOString();
     }
 
-    // Update: catat siapa yang pakai, kapan, dan increment use_count
     await supabase
       .from('hanx_vip_keys')
       .update({
@@ -88,7 +80,6 @@ export default async function handler(req, res) {
       })
       .eq('id', data.id);
 
-    // Hitung sisa detik
     const durationSeconds = Math.max(
       0,
       Math.floor((new Date(expiresAt) - new Date()) / 1000)
