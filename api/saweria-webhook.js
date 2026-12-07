@@ -79,15 +79,16 @@ export default async function handler(req, res) {
 
     const days = Math.max(1, parseInt(orderRow.days || 1, 10) || 1);
     const keyCode = generateKey(days);
-    const expiresAt = new Date(Date.now() + days * 86400000).toISOString();
+    const nowIso = new Date().toISOString();
 
     const { data: updated, error } = await supabase
       .from('hanx_orders')
       .update({
         status: 'PAID',
         key_code: keyCode,
-        expires_at: expiresAt,
-        is_used: false
+        paid_at: nowIso,
+        expires_at: null,
+        is_redeemed: false
       })
       .eq('order_id', orderRow.order_id)
       .eq('status', 'PENDING')
@@ -103,7 +104,7 @@ export default async function handler(req, res) {
       matched: true,
       order_id: updated.order_id,
       key_code: updated.key_code,
-      expires_at: updated.expires_at
+      days
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err?.message || 'Webhook error' });
