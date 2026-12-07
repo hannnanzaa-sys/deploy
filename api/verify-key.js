@@ -1,5 +1,4 @@
 // api/verify-key.js
-
 import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(
@@ -14,16 +13,24 @@ export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') {
-    return res.status(405).json({ valid: false, message: 'Method not allowed' });
+    return res.status(200).json({ valid: false, message: 'Method not allowed.' });
   }
 
   try {
-    const { key, username } = req.body || {};
-    const cleanKey = String(key || '').trim().toUpperCase();
-    const cleanUser = String(username || '').trim();
+    let body = req.body || {};
+    if (typeof body === 'string') {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        body = {};
+      }
+    }
+
+    const cleanKey = String(body.key || '').trim().toUpperCase();
+    const cleanUser = String(body.username || '').trim();
 
     if (!cleanKey) {
-      return res.status(400).json({ valid: false, message: 'Key tidak boleh kosong.' });
+      return res.status(200).json({ valid: false, message: 'Key tidak boleh kosong.' });
     }
 
     const { data, error } = await supabase.rpc('hanx_redeem_key', {
@@ -56,6 +63,6 @@ export default async function handler(req, res) {
     });
   } catch (err) {
     console.error('[verify-key] error:', err);
-    return res.status(500).json({ valid: false, message: 'Server error.' });
+    return res.status(200).json({ valid: false, message: 'Server error.' });
   }
 }
