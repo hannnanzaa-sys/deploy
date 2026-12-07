@@ -36,37 +36,52 @@ export default async function handler(req, res) {
       ''
     );
 
-    let orderRow = null;
-
-    // 1. Prioritas utama: cari Order ID (format HXORD-...) di pesan Saweria
     const codeMatch = message.match(/HXORD-[A-Z0-9-]+/i);
-    if (codeMatch) {
-      const targetOrderId = codeMatch[0].toUpperCase();
-      const { data } = await supabase
-        .from('hanx_orders')
-        .select('*')
-        .eq('order_id', targetOrderId)
-        .eq('status', 'PENDING')
-        .limit(1);
-      orderRow = data?.[0] || null;
+    const targetOrderId = codeMatch ? codeMatch[0].toUpperCase() : null;
+
+    // Ambil 5 baris terakhir dari hanx_orders untuk cek koneksi & isi tabel asli
+    const { data: recentRows, error: recentErr } = await supabase
+      .from('hanx_orders')
+      .select('order_id, status, amount, days, key_code, is_redeemed, created_at')
+      .order('created_at', { ascending: false })
+      .limit(5);
+
+    if (recentErr) {
+      return res.status(500).json({ ok: false, stage: 'select_recent', error: recentErr.message });
     }
 
-    // 2. Fallback: cari order PENDING sesuai nominal dalam 30 menit terakhir
+    let orderRow = null;
+    if (targetOrderId) {
+      orderRow = (recentRows || []).find(
+        (r) => String(r.order_id || '').trim().toUpperCase() === targetOrderId
+      ) || null;
+    }
+
     if (!orderRow && amount > 0) {
-      const sinceIso = new Date(Date.now() - 30 * 60 * 1000).toISOString();
-      const { data } = await supabase
-        .from('hanx_orders')
-        .select('*')
-        .eq('status', 'PENDING')
-        .eq('amount', amount)
-        .gte('created_at', sinceIso)
-        .order('created_at', { ascending: false })
-        .limit(1);
-      orderRow = data?.[0] || null;
+      orderRow = (recentRows || []).find(
+        (r) => String(r.status || '').trim().toUpperCase() === 'PENDING' && Number(r.amount) === amount
+      ) || null;
     }
 
     if (!orderRow) {
-      return res.status(200).json({ ok: true, matched: false, message: 'No matching PENDING order' });
+      return res.status(200).json({
+        ok: true,
+        matched: false,
+        message: 'No matching PENDING order',
+        debug_target_order_id: targetOrderId,
+        debug_amount: amount,
+        debug_recent_orders: recentRows || []
+      });
+    }
+
+    if (String(orderRow.status || '').trim().toUpperCase() !== 'PENDING') {
+      return res.status(200).json({
+        ok: true,
+        matched: false,
+        message: `Order found but status is ${orderRow.status}`,
+        order_id: orderRow.order_id,
+        key_code: orderRow.key_code
+      });
     }
 
     if (amount > 0 && Number(orderRow.amount || 0) > 0 && amount < Number(orderRow.amount)) {
@@ -91,12 +106,11 @@ export default async function handler(req, res) {
         is_redeemed: false
       })
       .eq('order_id', orderRow.order_id)
-      .eq('status', 'PENDING')
       .select()
       .single();
 
     if (error) {
-      return res.status(500).json({ ok: false, error: error.message });
+      return res.status(500).json({ ok: false, stage: 'update_paid', error: error.message });
     }
 
     return res.status(200).json({
