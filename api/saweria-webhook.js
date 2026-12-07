@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_ROLE
 );
 
 function generateKey(days) {
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
 
     let orderRow = null;
 
-    // 1. Cari Order ID (format HXORD-...) di pesan Saweria
+    // 1. Prioritas utama: cari Order ID (format HXORD-...) di pesan Saweria
     const codeMatch = message.match(/HXORD-[A-Z0-9-]+/i);
     if (codeMatch) {
       const targetOrderId = codeMatch[0].toUpperCase();
@@ -67,6 +67,14 @@ export default async function handler(req, res) {
 
     if (!orderRow) {
       return res.status(200).json({ ok: true, matched: false, message: 'No matching PENDING order' });
+    }
+
+    if (amount > 0 && Number(orderRow.amount || 0) > 0 && amount < Number(orderRow.amount)) {
+      return res.status(200).json({
+        ok: true,
+        matched: false,
+        message: 'Paid amount is lower than order total'
+      });
     }
 
     const days = Math.max(1, parseInt(orderRow.days || 1, 10) || 1);
