@@ -1703,7 +1703,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
                 <input type="number" id="customDaysInput" min="1" max="365" value="5" />
             </div>
             <div class="row">
-                <button type="button" class="btn primary" id="buyCustomBtn">Buka QRIS DANA</button>
+                <button type="button" class="btn primary" id="buyCustomBtn">Buka Pembayaran Saweria</button>
                 <button type="button" class="btn ghost" data-view="redeem">Redeem</button>
             </div>
         </div>
@@ -1711,8 +1711,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 
     <div class="delivered-box" id="webDeliveredBox">
         <div class="delivered-header">
-            <h4 id="deliveredTitle">✓ Pembayaran DANA Terdeteksi (PAID) — Key Tercatat</h4>
-            <span class="delivered-pill">SINGLE USE • GABISA REDEEM LAGI</span>
+            <h4 id="deliveredTitle">✓ Pembayaran Saweria Terdeteksi (PAID) — Key Tercatat</h4>
+            <span class="delivered-pill">1X REDEEM • GABISA REDEEM LAGI</span>
         </div>
         <div class="delivered-key-line" id="deliveredKeyCode">-</div>
         <div class="delivered-meta-text" id="deliveredMeta"></div>
@@ -1731,7 +1731,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
         <p id="aboutSub">Hub script dan manajemen key harian HANX HUB tanpa login.</p>
     </div>
     <div class="about-card">
-        <p id="aboutBody">Setelah beli key VIP lewat QRIS DANA dengan Username Roblox, key langsung tersambung ke username tersebut dan aktif di script HANX HUB & Roblox tanpa login.</p>
+        <p id="aboutBody">Setelah beli key VIP lewat Saweria dengan Username Roblox, key langsung tersambung ke username tersebut dan aktif di script HANX HUB & Roblox tanpa login.</p>
     </div>
 </section>
 
@@ -1752,7 +1752,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
         <div class="cs-grid">
             <div class="cs-item">
                 <span>PEMBAYARAN & ORDER</span>
-                <b id="csBillingTitle">Status PENDING / QRIS DANA</b>
+                <b id="csBillingTitle">Status PENDING / Saweria</b>
                 <small id="csBillingDesc">Sudah bayar sesuai nominal tapi status belum PAID? Tulis alasan & Order ID lalu klik Kirim Laporan.</small>
             </div>
             <div class="cs-item">
@@ -1837,11 +1837,11 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     </div>
 </section>
 
-<!-- MODAL QRIS DANA -->
+<!-- MODAL PEMBAYARAN SAWERIA -->
 <div class="tx-modal-backdrop" id="txModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
     <div class="tx-modal">
         <div class="tx-head">
-            <h3 id="txModalTitle">QRIS DANA — HANX HUB</h3>
+            <h3 id="txModalTitle">Pembayaran Saweria — HANX HUB</h3>
             <button type="button" class="tx-close" id="txCloseBtn" aria-label="Tutup">✕</button>
         </div>
 
@@ -1864,24 +1864,18 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
             <input type="email" id="txBuyerEmail" placeholder="email@kamu.com" />
         </div>
 
-        <button type="button" class="btn primary" id="txCreateOrderBtn">Buat Tagihan & Tampilkan QRIS DANA</button>
+        <button type="button" class="btn primary" id="txCreateOrderBtn">Buat Tagihan & Buka Saweria</button>
 
         <div class="qris-box" id="qrisDanaBox">
-            <div class="qris-frame">
-                <img
-                    id="qrisDanaImg"
-                    src="assets/qris-dana.png"
-                    data-alt="deploy/assets/qris-dana.png"
-                    alt="QRIS DANA HANX HUB"
-                    onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src=this.dataset.alt;}"
-                />
-            </div>
+            <div>Salin Order ID di bawah & tempel di <b>Pesan/Catatan Saweria</b> saat bayar:</div>
+            <div style="padding:8px 12px;border-radius:10px;border:1px solid rgba(192,132,252,0.45);background:rgba(15,7,33,0.95);font-weight:700;color:#fff;user-select:all;" id="saweriaOrderCodeBox">-</div>
             <div>Username Roblox: <b id="qrisRobloxUsernameLabel">-</b></div>
-            <div>Scan QRIS DANA & bayar pas: <b id="qrisPayAmount">-</b></div>
-            <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING — Mendeteksi notif DANA masuk (PAID)...</div>
+            <div>Bayar pas di Saweria: <b id="qrisPayAmount">-</b></div>
+            <div id="qrisPollStatus" style="color:var(--purple-bright);">Status: PENDING — Menunggu webhook Saweria masuk (PAID)...</div>
             <div class="qris-actions">
-                <button type="button" class="btn primary" id="txManualCheckBtn" style="padding:8px 12px;font-size:11px;">🔄 Cek Status Sekarang</button>
-                <a id="qrisOpenLink" href="assets/qris-dana.png" target="_blank" rel="noopener" class="btn ghost" style="padding:8px 12px;font-size:11px;">Buka Gambar QRIS</a>
+                <button type="button" class="btn ghost" id="saweriaCopyOrderIdBtn" style="padding:8px 12px;font-size:11px;">📋 Salin Order ID</button>
+                <a id="saweriaPayLinkBtn" href="https://saweria.co/HANXHUB" target="_blank" rel="noopener" class="btn primary" style="padding:8px 12px;font-size:11px;">↗ Buka Saweria</a>
+                <button type="button" class="btn ghost" id="txManualCheckBtn" style="padding:8px 12px;font-size:11px;">🔄 Cek Status</button>
             </div>
         </div>
 
@@ -1908,14 +1902,14 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 <button type="button" class="musicbtn" id="musicBtn" aria-label="Toggle Audio" title="Audio">♪</button>
 
 <script>
-const CS_DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579049470270775318/d60BXPaGdFoO_lslUQRwPQhCPmyCWUCOvxJtYNTtbFeHhRQ6Ssrn7bK7lGoSVRT1O_B9';
+const CS_DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1565284044646645811/o5E27if9RVBf31YarmRXP-tY9s3kcA1mJ945QUtmstFt4pMuSkN8Bj8c3CZtDDF-kVmi';
+const SAWERIA_CHECKOUT_URL = 'https://saweria.co/HANXHUB';
 const GEMINI_CHAT_ENDPOINT = '/api/chat';
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const SUPABASE_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_JstVnmlpY24rkjrIjhnVNA_3Fix32uO';
 
-// Keys sesi lama yang wajib dihapus supaya tidak ada bekas tersimpan
 const LEGACY_SESSION_KEYS = [
     'hanx_purchased_keys',
     'hanx_last_delivered_key',
@@ -1932,7 +1926,6 @@ const CS_REPORTS_STORAGE = 'hanx_cs_reports';
 const LANG_KEY = 'hanx_lang';
 const DAILY_RATE = 3000;
 
-// Penyimpanan khusus di memori sesi ini saja (tidak bertahan antar reload kecuali baru PAID di sesi ini)
 let sessionPurchasedRecord = null;
 let sessionActiveOrder = null;
 const sessionUsedKeys = new Set();
@@ -2029,13 +2022,13 @@ const I18N = {
         aboutKicker: 'About',
         aboutHeading: 'Tentang HANX HUB',
         aboutSub: 'Hub script dan manajemen key harian HANX HUB tanpa login.',
-        aboutBody: 'Setelah beli key VIP lewat QRIS DANA dengan Username Roblox, key langsung tersambung ke username tersebut dan aktif di script HANX HUB & Roblox tanpa login.',
+        aboutBody: 'Setelah beli key VIP lewat Saweria dengan Username Roblox, key langsung tersambung ke username tersebut dan aktif di script HANX HUB & Roblox tanpa login.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & Bantuan HANX HUB',
         contactSub: 'Tanya apa saja secara bebas seperti AI chat atau tulis alasan kendala lalu kirim laporan pembayaran dan key VIP ke Owner.',
         contactBoxTitle: 'Pusat Bantuan Customer Service',
         contactBoxDesc: 'Asisten AI siap menjawab pertanyaan apa pun, dan laporan kamu akan diteruskan ke Owner serta balasannya tampil di pesan kamu.',
-        csBillingTitle: 'Status PENDING / QRIS DANA',
+        csBillingTitle: 'Status PENDING / Saweria',
         csBillingDesc: 'Sudah bayar sesuai nominal tapi status belum PAID? Tulis alasan & Order ID lalu klik Kirim Laporan.',
         csKeyTitle: 'VIP Otomatis & Loader',
         csKeyDesc: 'Bantuan aktivasi key VIP harian dan penggunaan script di mobile maupun PC.',
@@ -2096,13 +2089,13 @@ const I18N = {
         aboutKicker: 'About',
         aboutHeading: 'About HANX HUB',
         aboutSub: 'Daily key & script management hub for HANX HUB with no login.',
-        aboutBody: 'After buying a VIP key via DANA QRIS with your Roblox Username, your key binds to that username and syncs to HANX HUB & Roblox without login.',
+        aboutBody: 'After buying a VIP key via Saweria with your Roblox Username, your key binds to that username and syncs to HANX HUB & Roblox without login.',
         contactKicker: 'Customer Service',
         contactHeading: 'Customer Service & HANX HUB Support',
         contactSub: 'Ask anything freely like an AI chat or write your reason before sending a report about payments and VIP keys to the Owner.',
         contactBoxTitle: 'Customer Service Help Desk',
         contactBoxDesc: 'The AI assistant answers any question naturally, and your report is sent to the Owner with replies shown in your messages.',
-        csBillingTitle: 'PENDING Status / DANA QRIS',
+        csBillingTitle: 'PENDING Status / Saweria',
         csBillingDesc: 'Paid the exact amount but still PENDING? Write your reason & Order ID then tap Send Report.',
         csKeyTitle: 'Auto VIP & Loader',
         csKeyDesc: 'Help with daily VIP key activation and running scripts on mobile or PC.',
@@ -2679,10 +2672,10 @@ function buildSmartAiReply(rawQuestion) {
             : 'Halo! Ada yang bisa aku bantu seputar HANX HUB hari ini? Kamu bisa tanya apa saja atau tulis kendala kamu lalu klik "Kirim Laporan" ke Owner.';
     }
 
-    if (low.includes('pending') || low.includes('bayar') || low.includes('qris') || low.includes('dana') || low.includes('order')) {
+    if (low.includes('pending') || low.includes('bayar') || low.includes('saweria') || low.includes('order')) {
         return currentLang === 'en'
-            ? `For DANA QRIS orders${activeOrd ? ` (current Order ID: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, amount: ${formatRp(activeOrd.amount)})` : ''}, make sure you pay the exact total shown. Once PAID is detected, your VIP key is delivered once & cannot be redeemed again. If it stays PENDING, write your reason & Order ID in the chat box and click "Send Report".`
-            : `Untuk order QRIS DANA${activeOrd ? ` (Order ID aktif: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, nominal: ${formatRp(activeOrd.amount)})` : ''}, pastikan nominal transfer pas sesuai tagihan. Begitu PAID, key muncul sekali & tidak bisa di-redeem lagi. Kalau masih PENDING, tulis alasan & Order ID di kolom chat lalu klik "Kirim Laporan".`;
+            ? `For Saweria orders${activeOrd ? ` (current Order ID: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, amount: ${formatRp(activeOrd.amount)})` : ''}, paste your Order ID in the Saweria message and pay the exact total. Once PAID is detected, your VIP key is delivered once & cannot be redeemed again.`
+            : `Untuk order Saweria${activeOrd ? ` (Order ID aktif: ${activeOrd.order_id}, Roblox: ${activeOrd.roblox_username || '-'}, nominal: ${formatRp(activeOrd.amount)})` : ''}, tempel Order ID di pesan Saweria saat bayar. Begitu webhook PAID masuk, key muncul sekali & tidak bisa di-redeem lagi.`;
     }
 
     if (low.includes('vip') || low.includes('key') || low.includes('roblox') || low.includes('script') || low.includes('diskon') || low.includes('harga')) {
@@ -2731,7 +2724,6 @@ async function askAiAssistant(userText) {
     return buildSmartAiReply(userText);
 }
 
-// Email disensor sebelum dikirim ke webhook Discord; Username Roblox ditampilkan apa adanya
 async function sendDiscordReportWebhook(reportItem) {
     if (!CS_DISCORD_WEBHOOK_URL) return;
     const maskedEmail = maskEmailForWebhook(reportItem.email);
@@ -2912,7 +2904,7 @@ csFocusInputBtn?.addEventListener('click', () => {
     csChatInput?.focus();
 });
 
-// ========= BUY KEY & DANA QRIS =========
+// ========= BUY KEY & SAWERIA =========
 const txModalBackdrop = document.getElementById('txModalBackdrop');
 const txCloseBtn = document.getElementById('txCloseBtn');
 const txOrderIdLabel = document.getElementById('txOrderIdLabel');
@@ -2924,6 +2916,9 @@ const txBuyerRobloxUsername = document.getElementById('txBuyerRobloxUsername');
 const txBuyerEmail = document.getElementById('txBuyerEmail');
 const txCreateOrderBtn = document.getElementById('txCreateOrderBtn');
 const qrisDanaBox = document.getElementById('qrisDanaBox');
+const saweriaOrderCodeBox = document.getElementById('saweriaOrderCodeBox');
+const saweriaCopyOrderIdBtn = document.getElementById('saweriaCopyOrderIdBtn');
+const saweriaPayLinkBtn = document.getElementById('saweriaPayLinkBtn');
 const qrisRobloxUsernameLabel = document.getElementById('qrisRobloxUsernameLabel');
 const qrisPayAmount = document.getElementById('qrisPayAmount');
 const qrisPollStatus = document.getElementById('qrisPollStatus');
@@ -2932,11 +2927,6 @@ const txResultBox = document.getElementById('txResultBox');
 
 function generateOrderId() {
     return 'HXORD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-}
-
-function generateFallbackVipKey(days) {
-    const rand = Array.from({ length: 8 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
-    return `HANX-${days}D-${rand}`;
 }
 
 function renderLastDeliveredBox() {
@@ -2955,7 +2945,7 @@ function renderLastDeliveredBox() {
     markKeyUsedInSession(lastRec.key_code);
     codeEl.textContent = lastRec.key_code;
     const robLabel = lastRec.roblox_username ? ` • Roblox: ${lastRec.roblox_username}` : '';
-    metaEl.textContent = `Order: ${lastRec.order_id}${robLabel} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} • Exp: ${formatDateTimeIndo(lastRec.expires_at)} • Status: SUDAH DI-REDEEM (GABISA REDEEM LAGI)`;
+    metaEl.textContent = `Order: ${lastRec.order_id}${robLabel} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} • Exp: ${formatDateTimeIndo(lastRec.expires_at)} • Status: 1X REDEEM (TERKUNCI)`;
     if (redeemBtn) {
         redeemBtn.disabled = true;
         redeemBtn.textContent = 'Sudah Di-Redeem (Gabisa Redeem Lagi)';
@@ -2971,7 +2961,7 @@ function renderBuyerConfirmationBanner() {
 
     appendCsChatMessage(
         'bot',
-        `✓ Pembayaran DANA terdeteksi (PAID) untuk Order ${activeOrd.order_id} (Roblox: ${activeOrd.roblox_username || '-'}).\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) sudah tercatat & tidak bisa di-redeem lagi.`,
+        `✓ Pembayaran Saweria terdeteksi (PAID) untuk Order ${activeOrd.order_id} (Roblox: ${activeOrd.roblox_username || '-'}).\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) sudah tercatat & hanya bisa di-redeem 1x.`,
         formatClockNow()
     );
 }
@@ -3006,6 +2996,8 @@ function openTransactionModal(days) {
     };
 
     if (txOrderIdLabel) txOrderIdLabel.textContent = orderId;
+    if (saweriaOrderCodeBox) saweriaOrderCodeBox.textContent = orderId;
+    if (saweriaPayLinkBtn) saweriaPayLinkBtn.href = SAWERIA_CHECKOUT_URL;
     if (txPlanLabel) txPlanLabel.textContent = `${calc.days} Hari`;
     if (txNormalLabel) txNormalLabel.textContent = formatRp(calc.normalTotal);
     if (txDiscountLabel) {
@@ -3017,7 +3009,7 @@ function openTransactionModal(days) {
     if (txBuyerRobloxUsername) txBuyerRobloxUsername.value = '';
     if (txBuyerEmail) txBuyerEmail.value = '';
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(calc.finalTotal);
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu konfirmasi pembayaran DANA masuk (PAID)...';
+    if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Tempel Order ID di pesan Saweria & tunggu konfirmasi PAID...';
 
     qrisDanaBox?.classList.remove('show');
     if (txResultBox) {
@@ -3041,6 +3033,11 @@ txModalBackdrop?.addEventListener('click', (e) => {
     if (e.target === txModalBackdrop) closeTransactionModal();
 });
 
+saweriaCopyOrderIdBtn?.addEventListener('click', () => {
+    const oid = currentDraftOrder?.order_id || '';
+    if (oid) copyText(oid, saweriaCopyOrderIdBtn, '📋 Salin Order ID');
+});
+
 document.getElementById('modalCopyOrderBtn')?.addEventListener('click', () => {
     copyText(buildOrderSummaryText(), document.getElementById('modalCopyOrderBtn'), currentLang === 'en' ? 'Copy Order' : 'Salin Order');
 });
@@ -3061,7 +3058,7 @@ document.getElementById('buyCustomBtn')?.addEventListener('click', () => {
     openTransactionModal(isNaN(val) ? 5 : val);
 });
 
-async function createDanaOrderOnBackend(orderPayload) {
+async function createSaweriaOrderOnBackend(orderPayload) {
     try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/hanx_orders`, {
             method: 'POST',
@@ -3077,8 +3074,9 @@ async function createDanaOrderOnBackend(orderPayload) {
                 email: orderPayload.email || null,
                 days: orderPayload.days,
                 amount: orderPayload.finalTotal,
-                payment_method: 'QRIS_DANA',
-                status: 'PENDING'
+                payment_method: 'SAWERIA',
+                status: 'PENDING',
+                is_used: false
             })
         });
         if (res.ok) {
@@ -3113,15 +3111,15 @@ function handleOrderPaidConfirmed(orderRow) {
     const days = Math.max(1, parseInt(orderRow?.days || currentDraftOrder.days || 1, 10) || 1);
     const keyCode = (typeof orderRow?.key_code === 'string' && orderRow.key_code.trim() && orderRow.key_code.trim() !== '-')
         ? orderRow.key_code.trim().toUpperCase()
-        : generateFallbackVipKey(days);
+        : '';
+    if (!keyCode) return;
+
     const robloxUsername = String(orderRow?.roblox_username || currentDraftOrder.roblox_username || '').trim();
     const nowIso = new Date().toISOString();
     const expiresAt = (orderRow?.expires_at && !isExpiredIso(orderRow.expires_at))
         ? orderRow.expires_at
         : new Date(Date.now() + days * 86400000).toISOString();
     const planLabel = `${days} Hari`;
-
-    markKeyUsedInSession(keyCode);
 
     sessionPurchasedRecord = {
         order_id: currentDraftOrder.order_id,
@@ -3131,8 +3129,8 @@ function handleOrderPaidConfirmed(orderRow) {
         plan_label: planLabel,
         discount_percent: currentDraftOrder.discountPercent,
         price: currentDraftOrder.finalTotal,
-        method: 'QRIS_DANA',
-        already_redeemed: true,
+        method: 'SAWERIA',
+        already_redeemed: false,
         activated_at: nowIso,
         expires_at: expiresAt
     };
@@ -3152,7 +3150,7 @@ function handleOrderPaidConfirmed(orderRow) {
     renderBuyerConfirmationBanner();
 
     if (qrisPollStatus) {
-        qrisPollStatus.textContent = 'Status: PAID — Pembayaran DANA terkonfirmasi & key tercatat (tidak bisa di-redeem lagi).';
+        qrisPollStatus.textContent = 'Status: PAID — Pembayaran Saweria terkonfirmasi & key VIP siap dipakai 1x.';
         qrisPollStatus.style.color = '#6ee7b7';
     }
 
@@ -3161,11 +3159,11 @@ function handleOrderPaidConfirmed(orderRow) {
         txResultBox.innerHTML = `
             <div class="paid-success-card">
                 <div class="paid-top-row">
-                    <span class="paid-badge-ok">✓ STATUS: PAID (TERKONFIRMASI)</span>
-                    <span class="paid-all-vip-tag">GABISA REDEEM LAGI</span>
+                    <span class="paid-badge-ok">✓ STATUS: PAID (SAWERIA TERKONFIRMASI)</span>
+                    <span class="paid-all-vip-tag">1X REDEEM SAJA</span>
                 </div>
                 <div class="paid-key-box">
-                    <span class="paid-key-caption">KODE KEY VIP (KHUSUS USERNAME ROBLOX • SEKALI PAKAI)</span>
+                    <span class="paid-key-caption">KODE KEY VIP (KHUSUS USERNAME ROBLOX • 1X REDEEM)</span>
                     <div class="paid-key-hero" id="paidHeroKeyText">${escapeHtml(keyCode)}</div>
                 </div>
                 <div class="paid-meta-grid">
@@ -3269,9 +3267,9 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     currentDraftOrder.roblox_username = robloxUsername;
     currentDraftOrder.email = buyerEmail;
     txCreateOrderBtn.disabled = true;
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Membuat tagihan & menampilkan QRIS DANA...';
+    if (qrisPollStatus) qrisPollStatus.textContent = 'Membuat tagihan PENDING di database...';
 
-    await createDanaOrderOnBackend(currentDraftOrder);
+    await createSaweriaOrderOnBackend(currentDraftOrder);
     sessionActiveOrder = {
         order_id: currentDraftOrder.order_id,
         roblox_username: robloxUsername,
@@ -3281,11 +3279,12 @@ txCreateOrderBtn?.addEventListener('click', async () => {
         status: 'PENDING'
     };
 
+    if (saweriaOrderCodeBox) saweriaOrderCodeBox.textContent = currentDraftOrder.order_id;
     if (qrisRobloxUsernameLabel) qrisRobloxUsernameLabel.textContent = robloxUsername;
     if (qrisDanaBox) qrisDanaBox.classList.add('show');
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(currentDraftOrder.finalTotal);
     if (qrisPollStatus) {
-        qrisPollStatus.textContent = 'Status: PENDING — Mendeteksi konfirmasi pembayaran DANA masuk (PAID)...';
+        qrisPollStatus.textContent = 'Status: PENDING — Tempel Order ID di pesan Saweria & tunggu konfirmasi PAID...';
         qrisPollStatus.style.color = 'var(--purple-bright)';
     }
 
@@ -3296,7 +3295,7 @@ txCreateOrderBtn?.addEventListener('click', async () => {
 txManualCheckBtn?.addEventListener('click', async () => {
     forcePlayAudio();
     if (!currentDraftOrder?.order_id) return;
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Mengecek status pembayaran DANA...';
+    if (qrisPollStatus) qrisPollStatus.textContent = 'Mengecek status pembayaran Saweria...';
     const row = await fetchOrderStatusFromBackend(currentDraftOrder.order_id);
     if (!row) {
         if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Belum ada konfirmasi PAID masuk.';
@@ -3306,7 +3305,7 @@ txManualCheckBtn?.addEventListener('click', async () => {
     if (st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED') {
         handleOrderPaidConfirmed(row);
     } else {
-        if (qrisPollStatus) qrisPollStatus.textContent = `Status: ${st || 'PENDING'} — Menunggu pembayaran masuk.`;
+        if (qrisPollStatus) qrisPollStatus.textContent = `Status: ${st || 'PENDING'} — Menunggu webhook Saweria masuk.`;
     }
 });
 
@@ -3315,15 +3314,9 @@ document.getElementById('copyDeliveredKeyBtn')?.addEventListener('click', () => 
     if (k && k !== '-') copyText(k, document.getElementById('copyDeliveredKeyBtn'), currentLang === 'en' ? 'Copy Key' : 'Salin Key');
 });
 
-// ========= REDEEM KEY (SEKALI PAKAI, GABISA REDEEM LAGI) =========
+// ========= REDEEM KEY (1X REDEEM, GABISA REDEEM LAGI) =========
 const redeemForm = document.getElementById('redeemForm');
 const redeemMsg = document.getElementById('redeemMsg');
-
-function parseDaysFromKeyCode(code) {
-    const m = String(code || '').toUpperCase().match(/^HANX-(\d{1,3})D-/);
-    if (m) return Math.max(1, Math.min(365, parseInt(m[1], 10) || 1));
-    return 1;
-}
 
 redeemForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -3345,8 +3338,6 @@ redeemForm?.addEventListener('submit', async (e) => {
     redeemMsg.textContent = currentLang === 'en' ? 'Activating VIP key...' : 'Mengaktifkan key VIP...';
 
     try {
-        let days = parseDaysFromKeyCode(code);
-        let expiresAt = new Date(Date.now() + days * 86400000).toISOString();
         const robloxUsername = sessionActiveOrder?.roblox_username || sessionPurchasedRecord?.roblox_username || '';
 
         const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/hanx_redeem_key`, {
@@ -3363,16 +3354,17 @@ redeemForm?.addEventListener('submit', async (e) => {
             })
         });
 
-        if (res.ok) {
-            const rpcRes = await res.json().catch(() => null);
-            if (rpcRes && rpcRes.ok === false) {
-                throw new Error(rpcRes.error || 'Key tidak valid atau sudah di-redeem.');
-            }
-            if (rpcRes && (rpcRes.days || rpcRes.expires_at)) {
-                days = Math.max(1, parseInt(rpcRes.days || days, 10) || days);
-                expiresAt = rpcRes.expires_at || new Date(Date.now() + days * 86400000).toISOString();
-            }
+        if (!res.ok) {
+            throw new Error('Gagal menghubungi server validasi key.');
         }
+
+        const rpcRes = await res.json().catch(() => null);
+        if (!rpcRes || rpcRes.ok !== true) {
+            throw new Error(rpcRes?.error || 'Key tidak valid atau sudah di-redeem.');
+        }
+
+        const days = Math.max(1, parseInt(rpcRes.days || 1, 10) || 1);
+        const expiresAt = rpcRes.expires_at || new Date(Date.now() + days * 86400000).toISOString();
 
         markKeyUsedInSession(code);
         document.getElementById('redeemCodeInput').value = '';
@@ -3383,7 +3375,7 @@ redeemForm?.addEventListener('submit', async (e) => {
             ? `✓ Key redeemed once (${planLabel}) until ${formatDateTimeIndo(expiresAt)} — key is now locked and cannot be redeemed again.`
             : `✓ Key berhasil di-redeem (${planLabel}) sampai ${formatDateTimeIndo(expiresAt)} — key sudah hangus/terkunci & tidak bisa di-redeem lagi.`;
     } catch (err) {
-        redeemMsg.textContent = `Error: ${err.message}`;
+        redeemMsg.textContent = `⚠ ${err.message}`;
     } finally {
         submitBtn.disabled = false;
     }
