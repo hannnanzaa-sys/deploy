@@ -26,7 +26,6 @@
     --danger: #fb7185;
     --ok: #34d399;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 *, *::before, *::after {
@@ -1269,7 +1268,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .paid-meta-item b { color: #f8f5ff; font-size: 11.5px; }
 .paid-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-/* MOBILE BOTTOM NAV BAR */
+/* MOBILE BOTTOM NAV */
 .mobile-bottom-nav {
     display: none;
 }
@@ -1858,6 +1857,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 
 <script>
 const CS_DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1565284044646645811/o5E27if9RVBf31YarmRXP-tY9s3kcA1mJ945QUtmstFt4pMuSkN8Bj8c3CZtDDF-kVmi';
+const SAWERIA_WEBHOOK_FN_URL = 'https://hmfmhraaoowaclkjgoyo.supabase.co/functions/v1/saweria-webhook';
 const SAWERIA_CHECKOUT_URL = 'https://saweria.co/HANXHUB';
 const GEMINI_CHAT_ENDPOINT = '/api/chat';
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
@@ -2896,13 +2896,17 @@ function renderLastDeliveredBox() {
         return;
     }
 
-    markKeyUsedInSession(lastRec.key_code);
     codeEl.textContent = lastRec.key_code;
     const robLabel = lastRec.roblox_username ? ` • Roblox: ${lastRec.roblox_username}` : '';
-    metaEl.textContent = `Order: ${lastRec.order_id}${robLabel} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} • Exp: ${formatDateTimeIndo(lastRec.expires_at)} • Status: 1X REDEEM (TERKUNCI)`;
+    const statusLabel = lastRec.already_redeemed
+        ? '1X REDEEM (SUDAH DIPAKAI)'
+        : 'SIAP REDEEM DI HANX HUB (1X PAKAI)';
+    metaEl.textContent = `Order: ${lastRec.order_id}${robLabel} • Paket: ${lastRec.plan_label || (lastRec.days + ' Hari')} • Exp: ${formatDateTimeIndo(lastRec.expires_at)} • Status: ${statusLabel}`;
     if (redeemBtn) {
-        redeemBtn.disabled = true;
-        redeemBtn.textContent = 'Sudah Di-Redeem (Gabisa Redeem Lagi)';
+        redeemBtn.disabled = Boolean(lastRec.already_redeemed);
+        redeemBtn.textContent = lastRec.already_redeemed
+            ? 'Sudah Di-Redeem (Gabisa Redeem Lagi)'
+            : 'Redeem Sekarang';
     }
     box.classList.add('show');
 }
@@ -2915,7 +2919,7 @@ function renderBuyerConfirmationBanner() {
 
     appendCsChatMessage(
         'bot',
-        `✓ Pembayaran Saweria terdeteksi (PAID) untuk Order ${activeOrd.order_id} (Roblox: ${activeOrd.roblox_username || '-'}).\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) sudah tercatat & hanya bisa di-redeem 1x.`,
+        `✓ Pembayaran Saweria terdeteksi (PAID) untuk Order ${activeOrd.order_id} (Roblox: ${activeOrd.roblox_username || '-'}).\nKey VIP ${activeOrd.days} Hari (${activeOrd.key_code || '-'}) siap di-redeem 1x di HANX HUB.`,
         formatClockNow()
     );
 }
@@ -3105,7 +3109,7 @@ function handleOrderPaidConfirmed(orderRow) {
     renderBuyerConfirmationBanner();
 
     if (qrisPollStatus) {
-        qrisPollStatus.textContent = 'Status: PAID — Pembayaran Saweria terkonfirmasi & key VIP siap dipakai 1x.';
+        qrisPollStatus.textContent = 'Status: PAID — Pembayaran Saweria terkonfirmasi & key VIP siap dipakai di HANX HUB.';
         qrisPollStatus.style.color = '#6ee7b7';
     }
 
@@ -3115,7 +3119,7 @@ function handleOrderPaidConfirmed(orderRow) {
             <div class="paid-success-card">
                 <div class="paid-top-row">
                     <span class="paid-badge-ok">✓ STATUS: PAID (TERKONFIRMASI)</span>
-                    <span class="paid-all-vip-tag">1X REDEEM SAJA</span>
+                    <span class="paid-all-vip-tag">HANX HUB VIP READY</span>
                 </div>
                 <div class="paid-key-box">
                     <span class="paid-key-caption">SALIN KEY INI KE HANX HUB DI ROBLOX</span>
@@ -3269,6 +3273,15 @@ document.getElementById('copyDeliveredKeyBtn')?.addEventListener('click', () => 
     if (k && k !== '-') copyText(k, document.getElementById('copyDeliveredKeyBtn'), currentLang === 'en' ? 'Copy Key' : 'Salin Key');
 });
 
+document.getElementById('activateDeliveredKeyBtn')?.addEventListener('click', () => {
+    const k = document.getElementById('deliveredKeyCode')?.textContent?.trim();
+    if (k && k !== '-') {
+        const inp = document.getElementById('redeemCodeInput');
+        if (inp) inp.value = k;
+        setActiveView('redeem');
+    }
+});
+
 // ========= REDEEM KEY =========
 const redeemForm = document.getElementById('redeemForm');
 const redeemMsg = document.getElementById('redeemMsg');
@@ -3322,13 +3335,18 @@ redeemForm?.addEventListener('submit', async (e) => {
         const expiresAt = rpcRes.expires_at || new Date(Date.now() + days * 86400000).toISOString();
 
         markKeyUsedInSession(code);
+        if (sessionPurchasedRecord && String(sessionPurchasedRecord.key_code || '').toUpperCase() === code) {
+            sessionPurchasedRecord.already_redeemed = true;
+            renderLastDeliveredBox();
+        }
+
         document.getElementById('redeemCodeInput').value = '';
         resetRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
 
         const planLabel = `${days} Hari`;
         redeemMsg.textContent = currentLang === 'en'
-            ? `✓ Key redeemed once (${planLabel}) until ${formatDateTimeIndo(expiresAt)} — key is now locked and cannot be redeemed again.`
-            : `✓ Key berhasil di-redeem (${planLabel}) sampai ${formatDateTimeIndo(expiresAt)} — key sudah hangus/terkunci & tidak bisa di-redeem lagi.`;
+            ? `✓ Key redeemed (${planLabel}) until ${formatDateTimeIndo(expiresAt)} — HANX HUB VIP is ready for ${rpcRes.roblox_username || robloxUsername || 'your Roblox account'}.`
+            : `✓ Key berhasil di-redeem (${planLabel}) sampai ${formatDateTimeIndo(expiresAt)} — akses VIP HANX HUB siap dipakai untuk ${rpcRes.roblox_username || robloxUsername || 'akun Roblox kamu'}.`;
     } catch (err) {
         redeemMsg.textContent = `⚠ ${err.message}`;
     } finally {
