@@ -10,7 +10,7 @@ const supabase = createClient(
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Hanx-Hub, X-Hanx-UserId');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') {
@@ -18,107 +18,41 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { key, userId, username } = req.body || {};
+    const { key, username } = req.body || {};
+    const cleanKey = String(key || '').trim().toUpperCase();
+    const cleanUser = String(username || '').trim();
 
-    if (!key || typeof key !== 'string') {
+    if (!cleanKey) {
       return res.status(400).json({ valid: false, message: 'Key tidak boleh kosong.' });
     }
 
-    const userIdStr = userId ? String(userId).trim() : '';
-    const usernameStr = username ? String(username).trim() : '';
+    const { data, error } = await supabase.rpc('hanx_redeem_key', {
+      p_key_code: cleanKey,
+      p_roblox_username: cleanUser || null,
+      p_single_use: true
+    });
 
-    if (!userIdStr) {
-      return res.status(400).json({
-        valid: false,
-        message: 'UserId Roblox wajib dikirim.'
-      });
-    }
-
-    const keyCode = key.trim().toUpperCase();
-
-    const { data, error } = await supabase
-      .from('hanx_vip_keys')
-      .select('*')
-      .eq('key_code', keyCode)
-      .single();
-
-    if (error || !data) {
-      return res.status(200).json({ valid: false, message: 'Key tidak ditemukan.' });
-    }
-
-    if (data.expires_at && new Date(data.expires_at) <= new Date()) {
-      await supabase.from('hanx_vip_keys').update({ status: 'expired' }).eq('id', data.id);
-      return res.status(200).json({ valid: false, message: 'Key sudah expired.' });
-    }
-
-    if (data.status !== 'active' && data.status !== 'unused') {
-      return res.status(200).json({ valid: false, message: 'Key sudah tidak aktif.' });
-    }
-
-    // 1. Jika key didaftarkan khusus untuk username tertentu saat beli, cek kecocokannya
-    if (
-      data.used_by_username &&
-      usernameStr &&
-      data.used_by_username.toLowerCase() !== usernameStr.toLowerCase() &&
-      (!data.locked_to_userid || String(data.locked_to_userid) !== userIdStr)
-    ) {
+    if (error || !data || data.ok !== true) {
       return res.status(200).json({
         valid: false,
-        message: `Key ini khusus untuk username Roblox: ${data.used_by_username}.`
+        message: (data && data.error) || (error && error.message) || 'Key tidak valid atau sudah dipakai.'
       });
     }
 
-    // 2. Kunci 1 key = 1 akun Roblox (UserId)
-    if (data.locked_to_userid && String(data.locked_to_userid) !== userIdStr) {
-      return res.status(200).json({
-        valid: false,
-        message: 'Key ini sudah dipakai dan terkunci ke akun Roblox lain.'
-      });
+    const days = Math.max(1, parseInt(data.days || 1, 10) || 1);
+    let durationSeconds = days * 86400;
+
+    if (data.expires_at) {
+      const diff = Math.floor((new Date(data.expires_at).getTime() - Date.now()) / 1000);
+      if (diff > 0) durationSeconds = diff;
     }
-
-    const durationDays = Number(data.duration_days) > 0 ? Number(data.duration_days) : 1;
-    const expiresAt = data.expires_at
-      ? data.expires_at
-      : new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString();
-
-    let updateQuery = supabase
-      .from('hanx_vip_keys')
-      .update({
-        status: 'active',
-        used_by_username: usernameStr || data.used_by_username || null,
-        used_by_userid: userIdStr,
-        locked_to_userid: userIdStr,
-        used_at: data.used_at || new Date().toISOString(),
-        expires_at: expiresAt,
-        use_count: (data.use_count || 0) + 1
-      })
-      .eq('id', data.id);
-
-    if (data.locked_to_userid) {
-      updateQuery = updateQuery.eq('locked_to_userid', String(data.locked_to_userid));
-    } else {
-      updateQuery = updateQuery.is('locked_to_userid', null);
-    }
-
-    const { data: updated, error: updateError } = await updateQuery.select().single();
-    if (updateError || !updated) {
-      return res.status(200).json({
-        valid: false,
-        message: 'Key sudah dipakai akun lain.'
-      });
-    }
-
-    const durationSeconds = Math.max(
-      0,
-      Math.floor((new Date(updated.expires_at) - new Date()) / 1000)
-    );
 
     return res.status(200).json({
       valid: true,
       durationSeconds,
-      expiresAt: updated.expires_at,
-      durationDays,
-      message: `VIP aktif selama ${durationDays} hari.`
+      expiresAt: data.expires_at || null,
+      durationDays: days,
+      message: `VIP aktif selama ${days} hari.`
     });
   } catch (err) {
     console.error('[verify-key] error:', err);
