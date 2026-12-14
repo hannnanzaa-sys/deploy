@@ -10,9 +10,9 @@
 
 :root {
     --bg: #05020d;
-    --bg-card: rgba(15, 8, 34, 0.8);
+    --bg-card: rgba(14, 7, 32, 0.78);
     --bg-card-solid: #0f0722;
-    --bg-card-hover: rgba(27, 13, 60, 0.94);
+    --bg-card-hover: rgba(25, 12, 56, 0.92);
     --purple: #a855f7;
     --purple-bright: #c084fc;
     --purple-soft: #e9d5ff;
@@ -20,9 +20,9 @@
     --gold: #fbbf24;
     --text: #f8f5ff;
     --muted: #b9aed6;
-    --line: rgba(192, 132, 252, 0.25);
-    --line-strong: rgba(216, 180, 254, 0.58);
-    --glow: rgba(168, 85, 247, 0.4);
+    --line: rgba(192, 132, 252, 0.24);
+    --line-strong: rgba(216, 180, 254, 0.55);
+    --glow: rgba(168, 85, 247, 0.38);
     --danger: #fb7185;
     --ok: #34d399;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -175,7 +175,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     justify-content: space-between;
     gap: 10px;
     padding: calc(10px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) 10px;
-    background: rgba(7, 3, 18, 0.8);
+    background: rgba(7, 3, 18, 0.78);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
@@ -485,13 +485,12 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     align-items: center;
     gap: 8px;
     width: fit-content;
-    padding: 6px 14px;
+    padding: 6px 13px;
     margin-bottom: 14px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(90deg, rgba(76, 29, 149, 0.55), rgba(24, 10, 54, 0.85));
+    background: rgba(28, 12, 62, 0.72);
     backdrop-filter: blur(10px);
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.22);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--purple-soft);
@@ -520,7 +519,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 }
 
 .hero-content p {
-    max-width: 580px;
+    max-width: 560px;
     font-size: clamp(14.5px, 2vw, 17px);
     line-height: 1.7;
     color: #e8e0fc;
@@ -537,7 +536,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 9px 14px;
     border-radius: 13px;
     border: 1px solid var(--line);
-    background: linear-gradient(145deg, rgba(24, 11, 56, 0.82), rgba(11, 5, 26, 0.85));
+    background: rgba(14, 7, 32, 0.72);
     backdrop-filter: blur(10px);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
@@ -634,10 +633,9 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     font-size: 10.5px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(52, 211, 153, 0.48);
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(6, 78, 59, 0.24));
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    background: rgba(16, 185, 129, 0.14);
     color: #a7f3d0;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
 }
 
 .grid {
@@ -651,10 +649,10 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: 20px;
-    background: linear-gradient(165deg, rgba(22, 11, 48, 0.86), rgba(11, 6, 26, 0.88));
+    background: var(--bg-card);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
     gap: 11px;
@@ -664,13 +662,12 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     transform: translateY(-3px);
     border-color: var(--purple-bright);
     background: var(--bg-card-hover);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.24);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.22);
 }
 
 .card.featured {
-    border-color: rgba(192, 132, 252, 0.62);
-    background: linear-gradient(160deg, rgba(58, 20, 124, 0.72), rgba(14, 7, 32, 0.92));
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), 0 0 28px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    border-color: rgba(192, 132, 252, 0.55);
+    background: linear-gradient(160deg, rgba(46, 16, 101, 0.65), rgba(14, 7, 32, 0.88));
 }
 
 .card-top-badges {
@@ -680,32 +677,18 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 6px;
     flex-wrap: wrap;
 }
-.card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
+.card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19.5px; }
 .card p { margin: 0; color: var(--muted); font-size: 13.6px; line-height: 1.6; }
 
-.price-block {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 8px 11px;
-    border-radius: 13px;
-    border: 1px solid rgba(192, 132, 252, 0.16);
-    background: rgba(6, 2, 15, 0.55);
-}
+.price-block { display: flex; flex-direction: column; gap: 2px; }
 .price-old {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
     text-decoration: line-through;
     opacity: 0.78;
 }
-.price-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 17.5px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: -0.02em;
-}
+.price-tag { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #ffffff; }
 
 .status {
     font-family: 'JetBrains Mono', monospace;
@@ -722,8 +705,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     font-weight: 700;
     padding: 4px 9px;
     border-radius: 999px;
-    border: 1px solid rgba(52, 211, 153, 0.52);
-    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.48);
+    background: rgba(16, 185, 129, 0.16);
     color: #a7f3d0;
 }
 
@@ -860,9 +843,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     margin-top: 18px;
     padding: 20px;
     border-radius: 22px;
-    border: 1px solid rgba(52, 211, 153, 0.62);
-    background: linear-gradient(150deg, rgba(16, 185, 129, 0.22), rgba(14, 6, 30, 0.97));
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 0 24px rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.58);
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.42), rgba(14, 6, 30, 0.97));
     display: none;
     flex-direction: column;
     gap: 12px;
@@ -1092,8 +1074,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 20px;
     border-radius: 24px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(160deg, rgba(28, 12, 64, 0.98), rgba(9, 4, 21, 0.99));
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 32px rgba(168, 85, 247, 0.25);
+    background: linear-gradient(160deg, rgba(24, 10, 54, 0.98), rgba(9, 4, 21, 0.99));
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 28px rgba(168, 85, 247, 0.22);
     display: flex;
     flex-direction: column;
     gap: 13px;
@@ -1117,8 +1099,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .tx-summary {
     padding: 13px 14px;
     border-radius: 16px;
-    border: 1px solid rgba(192, 132, 252, 0.32);
-    background: linear-gradient(145deg, rgba(16, 7, 36, 0.95), rgba(6, 2, 15, 0.95));
+    border: 1px solid rgba(192, 132, 252, 0.28);
+    background: rgba(6, 2, 15, 0.88);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
     line-height: 1.72;
@@ -1131,19 +1113,19 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 14px;
+    padding: 13px;
     border-radius: 16px;
     border: 1px solid rgba(192, 132, 252, 0.28);
-    background: rgba(11, 5, 26, 0.88);
+    background: rgba(11, 5, 26, 0.85);
 }
 .step-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     width: fit-content;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 999px;
-    background: rgba(168, 85, 247, 0.22);
+    background: rgba(168, 85, 247, 0.2);
     border: 1px solid rgba(192, 132, 252, 0.45);
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -1157,7 +1139,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 11px;
     padding: 14px;
     border-radius: 18px;
-    border: 1px solid rgba(216, 180, 254, 0.52);
+    border: 1px solid rgba(216, 180, 254, 0.5);
     background: rgba(6, 2, 15, 0.96);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
@@ -1173,8 +1155,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 8px;
     padding: 10px 12px;
     border-radius: 12px;
-    border: 1px dashed rgba(192, 132, 252, 0.68);
-    background: rgba(24, 10, 54, 0.92);
+    border: 1px dashed rgba(192, 132, 252, 0.65);
+    background: rgba(24, 10, 54, 0.9);
     font-weight: 700;
     color: #fff;
     user-select: all;
@@ -1226,9 +1208,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 13px;
     padding: 16px;
     border-radius: 18px;
-    border: 1px solid rgba(52, 211, 153, 0.72);
-    background: linear-gradient(155deg, rgba(16, 185, 129, 0.25), rgba(24, 10, 54, 0.96) 55%, rgba(14, 6, 30, 0.99));
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(52, 211, 153, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.68);
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.22), rgba(14, 6, 30, 0.99));
     animation: fadeUp 0.24s var(--ease-out) both;
 }
 .paid-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -1256,8 +1237,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .paid-key-box {
     padding: 14px;
     border-radius: 14px;
-    border: 1px solid rgba(52, 211, 153, 0.45);
-    background: rgba(5, 2, 13, 0.96);
+    border: 1px solid rgba(192, 132, 252, 0.5);
+    background: rgba(5, 2, 13, 0.95);
     text-align: center;
 }
 .paid-key-caption {
@@ -1536,7 +1517,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
         </div>
         <div class="hero-stats">
             <div class="stat-chip">Mulai <b>Rp 3.000</b> / hari</div>
-            <div class="stat-chip">Diskon mulai <b>3 Hari</b></div>
+            <div class="stat-chip">Diskon hingga <b>30%</b></div>
             <div class="stat-chip">Sync <b>Username Roblox</b></div>
         </div>
     </div>
@@ -1898,11 +1879,15 @@ const CS_CHAT_STORAGE = 'hanx_cs_chat_history';
 const CS_CHAT_CLOSED_STORAGE = 'hanx_cs_chat_closed';
 const CS_REPORTS_STORAGE = 'hanx_cs_reports';
 const LANG_KEY = 'hanx_lang';
+const PENDING_ORDER_STORAGE = 'hanx_pending_order';
 const DAILY_RATE = 3000;
+const PAID_STATES = ['PAID', 'SETTLED', 'SUCCESS', 'COMPLETED', 'SUKSES'];
 
 let sessionPurchasedRecord = null;
 let sessionActiveOrder = null;
 const sessionUsedKeys = new Set();
+let pollTicks = 0;
+let manualReportPromptShown = false;
 
 function purgeSessionTraces() {
     LEGACY_SESSION_KEYS.forEach((k) => {
@@ -2652,8 +2637,8 @@ function buildSmartAiReply(rawQuestion) {
 
     if (low.includes('vip') || low.includes('key') || low.includes('roblox') || low.includes('script') || low.includes('diskon') || low.includes('harga')) {
         return currentLang === 'en'
-            ? `VIP keys start at Rp 3.000/day with automatic discounts from 3 days: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). Each key binds to the Roblox Username entered at purchase & can only be redeemed once${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
-            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis mulai 3 hari: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). Key terikat ke Username Roblox yang diisi saat beli & hanya bisa di-redeem sekali${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
+            ? `VIP keys start at Rp 3.000/day with automatic discounts: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). Each key binds to the Roblox Username entered at purchase & can only be redeemed once${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
+            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). Key terikat ke Username Roblox yang diisi saat beli & hanya bisa di-redeem sekali${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
     }
 
     return currentLang === 'en'
@@ -2666,7 +2651,7 @@ async function askAiAssistant(userText) {
     const systemPrompt = [
         'Kamu adalah Asisten AI Customer Service resmi HANX HUB.',
         'Jawab secara ramah, jelas, padat, dan natural dalam bahasa yang sama dengan pertanyaan user (default Bahasa Indonesia).',
-        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis mulai 3 hari: 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), key sekali pakai & terikat Username Roblox.',
+        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), key sekali pakai & terikat Username Roblox.',
         activeOrd ? `Order aktif: ${activeOrd.order_id} (${activeOrd.days} hari, Roblox ${activeOrd.roblox_username || '-'}, ${formatRp(activeOrd.amount)}, status ${activeOrd.status || 'PENDING'}).` : ''
     ].filter(Boolean).join(' ');
 
@@ -2902,6 +2887,38 @@ function generateOrderId() {
     return 'HXORD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
 }
 
+function isPaidStatus(status) {
+    return PAID_STATES.includes(String(status || '').trim().toUpperCase());
+}
+
+function setPollStatus(text, color) {
+    if (!qrisPollStatus) return;
+    qrisPollStatus.textContent = text;
+    if (color) qrisPollStatus.style.color = color;
+}
+
+function savePendingOrder(draft) {
+    try {
+        localStorage.setItem(PENDING_ORDER_STORAGE, JSON.stringify(draft));
+    } catch (_) {}
+}
+
+function clearPendingOrder() {
+    try { localStorage.removeItem(PENDING_ORDER_STORAGE); } catch (_) {}
+}
+
+function loadPendingOrder() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(PENDING_ORDER_STORAGE) || 'null');
+        if (!raw || !raw.order_id) return null;
+        const age = Date.now() - new Date(raw.created_at || 0).getTime();
+        if (age > 3 * 86400000) return null;
+        return raw;
+    } catch (_) {
+        return null;
+    }
+}
+
 function renderLastDeliveredBox() {
     const box = document.getElementById('webDeliveredBox');
     const codeEl = document.getElementById('deliveredKeyCode');
@@ -2932,7 +2949,7 @@ function renderLastDeliveredBox() {
 
 function renderBuyerConfirmationBanner() {
     const activeOrd = sessionActiveOrder;
-    if (!activeOrd || activeOrd.status !== 'PAID') return;
+    if (!activeOrd || !isPaidStatus(activeOrd.status)) return;
     if (lastConfirmedDeliveredOrderId === activeOrd.order_id) return;
     lastConfirmedDeliveredOrderId = activeOrd.order_id;
 
@@ -2956,6 +2973,16 @@ function buildOrderSummaryText() {
     ].join(' | ');
 }
 
+function buildSaweriaNote(draft) {
+    return `${draft.order_id} | Roblox: ${draft.roblox_username || '-'} | ${draft.days} Hari | ${formatRp(draft.finalTotal)}`;
+}
+
+function buildSaweriaPayUrl(draft) {
+    const base = SAWERIA_CHECKOUT_URL;
+    if (!draft || !draft.finalTotal) return base;
+    return `${base}?amount=${encodeURIComponent(String(Math.round(draft.finalTotal)))}`;
+}
+
 function openTransactionModal(days) {
     forcePlayAudio();
     stopPolling();
@@ -2969,12 +2996,13 @@ function openTransactionModal(days) {
         discountAmount: calc.discountAmount,
         finalTotal: calc.finalTotal,
         roblox_username: '',
-        email: ''
+        email: '',
+        created_at: new Date().toISOString()
     };
 
     if (txOrderIdLabel) txOrderIdLabel.textContent = orderId;
     if (saweriaOrderCodeBox) saweriaOrderCodeBox.textContent = orderId;
-    if (saweriaPayLinkBtn) saweriaPayLinkBtn.href = SAWERIA_CHECKOUT_URL;
+    if (saweriaPayLinkBtn) saweriaPayLinkBtn.href = buildSaweriaPayUrl(currentDraftOrder);
     if (txPlanLabel) txPlanLabel.textContent = `${calc.days} Hari`;
     if (txNormalLabel) txNormalLabel.textContent = formatRp(calc.normalTotal);
     if (txDiscountLabel) {
@@ -2986,7 +3014,9 @@ function openTransactionModal(days) {
     if (txBuyerRobloxUsername) txBuyerRobloxUsername.value = '';
     if (txBuyerEmail) txBuyerEmail.value = '';
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(calc.finalTotal);
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Menunggu konfirmasi PAID dari Saweria...';
+    setPollStatus('Status: PENDING — Menunggu konfirmasi PAID dari Saweria...', 'var(--purple-bright)');
+    pollTicks = 0;
+    manualReportPromptShown = false;
 
     if (step1Box) step1Box.style.display = 'flex';
     qrisDanaBox?.classList.remove('show');
@@ -3012,8 +3042,8 @@ txModalBackdrop?.addEventListener('click', (e) => {
 });
 
 saweriaCopyOrderIdBtn?.addEventListener('click', () => {
-    const oid = currentDraftOrder?.order_id || '';
-    if (oid) copyText(oid, saweriaCopyOrderIdBtn, '📋 Salin');
+    const note = currentDraftOrder ? buildSaweriaNote(currentDraftOrder) : '';
+    if (note) copyText(note, saweriaCopyOrderIdBtn, '📋 Salin');
 });
 
 document.getElementById('modalCopyOrderBtn')?.addEventListener('click', () => {
@@ -3057,94 +3087,93 @@ async function createSaweriaOrderOnBackend(orderPayload) {
                 is_used: false
             })
         });
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
         if (res.ok) {
-            const rows = await res.json().catch(() => []);
-            return Array.isArray(rows) && rows[0] ? rows[0] : null;
+            return { ok: true, row: Array.isArray(data) ? data[0] : data };
         }
-    } catch (_) {}
-    return null;
+        const reason = (data && (data.message || data.error || data.hint || data.details)) || `HTTP ${res.status}`;
+        return { ok: false, status: res.status, error: String(reason) };
+    } catch (err) {
+        return { ok: false, status: 0, error: err && err.message ? err.message : 'koneksi gagal' };
+    }
 }
 
-async function fetchOrderStatusFromBackend(orderId) {
-    if (!orderId) return null;
+async function fetchOrderRow(url) {
     try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&select=*&limit=1`, {
+        const res = await fetch(url, {
             headers: {
                 'apikey': SUPABASE_ANON_KEY,
                 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
             }
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            return { ok: false, status: res.status, row: null };
+        }
         const rows = await res.json().catch(() => []);
-        return Array.isArray(rows) && rows[0] ? rows[0] : null;
+        return { ok: true, status: res.status, row: Array.isArray(rows) && rows[0] ? rows[0] : null };
     } catch (_) {
-        return null;
+        return { ok: false, status: 0, row: null };
     }
 }
 
-function handleOrderPaidConfirmed(orderRow) {
-    if (!currentDraftOrder) return;
-    stopPolling();
+async function fetchOrderStatusFromBackend(orderId, robloxUsername) {
+    if (!orderId) return { ok: false, status: 0, row: null };
+    const byId = await fetchOrderRow(`${SUPABASE_URL}/rest/v1/hanx_orders?order_id=eq.${encodeURIComponent(orderId)}&select=*&limit=1`);
+    if (byId.row) return byId;
+    if (!byId.ok) return byId;
 
-    const days = Math.max(1, parseInt(orderRow?.days || currentDraftOrder.days || 1, 10) || 1);
-    const keyCode = (typeof orderRow?.key_code === 'string' && orderRow.key_code.trim() && orderRow.key_code.trim() !== '-')
-        ? orderRow.key_code.trim().toUpperCase()
-        : '';
-    if (!keyCode) return;
+    const name = String(robloxUsername || '').trim();
+    if (name) {
+        const byName = await fetchOrderRow(`${SUPABASE_URL}/rest/v1/hanx_orders?roblox_username=eq.${encodeURIComponent(name)}&select=*&order=created_at.desc&limit=1`);
+        if (byName.row) return byName;
+        if (!byName.ok) return byName;
+    }
+    return { ok: true, status: 200, row: null };
+}
 
-    const robloxUsername = String(orderRow?.roblox_username || currentDraftOrder.roblox_username || '').trim();
-    const nowIso = new Date().toISOString();
+function showPaidCard(orderRow, draft, keyCode) {
+    if (!txResultBox) return;
+    const days = Math.max(1, parseInt(orderRow?.days || draft.days || 1, 10) || 1);
+    const robloxUsername = String(orderRow?.roblox_username || draft.roblox_username || '').trim();
     const expiresAt = (orderRow?.expires_at && !isExpiredIso(orderRow.expires_at))
         ? orderRow.expires_at
         : new Date(Date.now() + days * 86400000).toISOString();
     const planLabel = `${days} Hari`;
+    const keyBlock = keyCode
+        ? `<div class="paid-key-box">
+                    <span class="paid-key-caption">SALIN KEY INI KE HANX HUB DI ROBLOX</span>
+                    <div class="paid-key-hero" id="paidHeroKeyText">${escapeHtml(keyCode)}</div>
+                </div>
+                <div class="paid-actions-row">
+                    <button type="button" class="btn primary" id="paidModalCopyKeyBtn">📋 Salin Key VIP</button>
+                    <button type="button" class="btn ghost" id="paidModalDoneBtn">Selesai</button>
+                </div>`
+        : `<div class="paid-key-box">
+                    <span class="paid-key-caption">KEY SEDANG DISIAPKAN</span>
+                    <div class="paid-key-hero">PAID ✓</div>
+                </div>
+                <div class="modal-cs-note" style="display:flex;">
+                    <div>Pembayaran sudah PAID, tapi key belum masuk ke order ini. Kirim Order ID ke Customer Service supaya Owner aktifkan key-nya.</div>
+                    <div class="modal-cs-actions">
+                        <button type="button" class="btn ghost" id="paidModalDoneBtn">Tutup</button>
+                        <button type="button" class="btn primary" id="paidModalReportBtn">Kirim ke CS</button>
+                    </div>
+                </div>`;
 
-    sessionPurchasedRecord = {
-        order_id: currentDraftOrder.order_id,
-        key_code: keyCode,
-        roblox_username: robloxUsername,
-        days,
-        plan_label: planLabel,
-        discount_percent: currentDraftOrder.discountPercent,
-        price: currentDraftOrder.finalTotal,
-        method: 'SAWERIA',
-        already_redeemed: false,
-        activated_at: nowIso,
-        expires_at: expiresAt
-    };
-
-    sessionActiveOrder = {
-        order_id: currentDraftOrder.order_id,
-        roblox_username: robloxUsername,
-        email: currentDraftOrder.email,
-        days,
-        amount: currentDraftOrder.finalTotal,
-        status: 'PAID',
-        key_code: keyCode,
-        expires_at: expiresAt
-    };
-
-    renderLastDeliveredBox();
-    renderBuyerConfirmationBanner();
-
-    if (qrisPollStatus) {
-        qrisPollStatus.textContent = 'Status: PAID — Pembayaran Saweria terkonfirmasi & key VIP siap dipakai di HANX HUB.';
-        qrisPollStatus.style.color = '#6ee7b7';
-    }
-
-    if (txResultBox) {
-        txResultBox.className = 'tx-result show';
-        txResultBox.innerHTML = `
+    txResultBox.className = 'tx-result show';
+    txResultBox.innerHTML = `
             <div class="paid-success-card">
                 <div class="paid-top-row">
                     <span class="paid-badge-ok">✓ STATUS: PAID (TERKONFIRMASI)</span>
                     <span class="paid-all-vip-tag">HANX HUB VIP READY</span>
                 </div>
-                <div class="paid-key-box">
-                    <span class="paid-key-caption">SALIN KEY INI KE HANX HUB DI ROBLOX</span>
-                    <div class="paid-key-hero" id="paidHeroKeyText">${escapeHtml(keyCode)}</div>
-                </div>
+                ${keyBlock}
                 <div class="paid-meta-grid">
+                    <div class="paid-meta-item">
+                        <span>ORDER ID</span>
+                        <b>${escapeHtml(draft.order_id)}</b>
+                    </div>
                     <div class="paid-meta-item">
                         <span>USERNAME ROBLOX</span>
                         <b>${escapeHtml(robloxUsername)}</b>
@@ -3158,17 +3187,138 @@ function handleOrderPaidConfirmed(orderRow) {
                         <b>${escapeHtml(formatDateTimeIndo(expiresAt))}</b>
                     </div>
                 </div>
-                <div class="paid-actions-row">
-                    <button type="button" class="btn primary" id="paidModalCopyKeyBtn">📋 Salin Key VIP</button>
-                    <button type="button" class="btn ghost" id="paidModalDoneBtn">Selesai</button>
+            </div>
+        `;
+    document.getElementById('paidModalCopyKeyBtn')?.addEventListener('click', () => {
+        copyText(keyCode, document.getElementById('paidModalCopyKeyBtn'), '📋 Salin Key VIP');
+    });
+    document.getElementById('paidModalDoneBtn')?.addEventListener('click', closeTransactionModal);
+    document.getElementById('paidModalReportBtn')?.addEventListener('click', () => {
+        const reason = `Pembayaran PAID tapi key belum keluar. Order: ${draft.order_id} | Roblox: ${robloxUsername} | ${days} Hari | ${formatRp(draft.finalTotal)}`;
+        closeTransactionModal();
+        setActiveView('contact');
+        submitReportWithReason(reason);
+    });
+}
+
+function handleOrderPaidConfirmed(orderRow, draftSource) {
+    const draft = draftSource || currentDraftOrder;
+    if (!draft) return;
+    stopPolling();
+
+    const days = Math.max(1, parseInt(orderRow?.days || draft.days || 1, 10) || 1);
+    const rawKey = String(orderRow?.key_code || '').trim();
+    const keyCode = rawKey && rawKey !== '-' ? rawKey.toUpperCase() : '';
+    const robloxUsername = String(orderRow?.roblox_username || draft.roblox_username || '').trim();
+    const nowIso = new Date().toISOString();
+    const expiresAt = (orderRow?.expires_at && !isExpiredIso(orderRow.expires_at))
+        ? orderRow.expires_at
+        : new Date(Date.now() + days * 86400000).toISOString();
+    const planLabel = `${days} Hari`;
+
+    sessionActiveOrder = {
+        order_id: draft.order_id,
+        roblox_username: robloxUsername,
+        email: draft.email,
+        days,
+        amount: draft.finalTotal,
+        status: 'PAID',
+        key_code: keyCode,
+        expires_at: expiresAt
+    };
+
+    if (keyCode) {
+        sessionPurchasedRecord = {
+            order_id: draft.order_id,
+            key_code: keyCode,
+            roblox_username: robloxUsername,
+            days,
+            plan_label: planLabel,
+            discount_percent: draft.discountPercent,
+            price: draft.finalTotal,
+            method: 'SAWERIA',
+            already_redeemed: false,
+            activated_at: nowIso,
+            expires_at: expiresAt
+        };
+        renderLastDeliveredBox();
+    }
+
+    renderBuyerConfirmationBanner();
+    clearPendingOrder();
+    setPollStatus('Status: PAID — Pembayaran Saweria terkonfirmasi & key VIP siap dipakai di HANX HUB.', '#6ee7b7');
+    showPaidCard(orderRow, draft, keyCode);
+}
+
+function askReportAfterTimeout() {
+    if (manualReportPromptShown) return;
+    manualReportPromptShown = true;
+    const draft = currentDraftOrder;
+    if (!draft) return;
+    const reason = `Pembayaran Saweria belum terdeteksi PAID. Order: ${draft.order_id} | Roblox: ${draft.roblox_username || '-'} | ${draft.days} Hari | ${formatRp(draft.finalTotal)}`;
+    setPollStatus('Status: belum terdeteksi. Tekan "Kirim ke CS" supaya Owner cek manual.', '#fde68a');
+    if (txResultBox) {
+        txResultBox.className = 'tx-result show';
+        txResultBox.innerHTML = `
+            <div class="modal-cs-note" style="display:flex;">
+                <div>Status PAID belum masuk. Kalau kamu sudah bayar, kirim Order ID ke Customer Service supaya Owner cek mutasi Saweria.</div>
+                <div class="modal-cs-actions">
+                    <button type="button" class="btn ghost" id="timeoutRetryBtn">Cek Lagi</button>
+                    <button type="button" class="btn primary" id="timeoutReportBtn">Kirim ke CS</button>
                 </div>
             </div>
         `;
-        document.getElementById('paidModalCopyKeyBtn')?.addEventListener('click', () => {
-            copyText(keyCode, document.getElementById('paidModalCopyKeyBtn'), '📋 Salin Key VIP');
+        document.getElementById('timeoutRetryBtn')?.addEventListener('click', async () => {
+            pollTicks = 0;
+            manualReportPromptShown = false;
+            if (txResultBox) { txResultBox.className = 'tx-result'; txResultBox.innerHTML = ''; }
+            setPollStatus('Mengecek status pembayaran Saweria...', 'var(--purple-bright)');
+            await checkOrderOnce();
         });
-        document.getElementById('paidModalDoneBtn')?.addEventListener('click', closeTransactionModal);
+        document.getElementById('timeoutReportBtn')?.addEventListener('click', () => {
+            closeTransactionModal();
+            setActiveView('contact');
+            submitReportWithReason(reason);
+        });
     }
+}
+
+async function checkOrderOnce() {
+    const draft = currentDraftOrder;
+    if (!draft || !draft.order_id) return;
+    const result = await fetchOrderStatusFromBackend(draft.order_id, draft.roblox_username);
+
+    if (!result.ok) {
+        if (result.status === 401 || result.status === 403) {
+            setPollStatus('Tidak bisa cek status: akses database ditolak. Kirim Order ID ke CS.', '#fb7185');
+        } else if (result.status === 404) {
+            setPollStatus('Tidak bisa cek status: tabel order tidak ditemukan. Kirim Order ID ke CS.', '#fb7185');
+        } else {
+            setPollStatus('Tidak bisa cek status: jaringan/izin bermasalah. Coba lagi.', '#fb7185');
+        }
+        return;
+    }
+
+    if (!result.row) {
+        setPollStatus('Status: PENDING — Order belum ada di server. Tunggu sebentar atau hubungi CS.', '#fde68a');
+        return;
+    }
+
+    const row = result.row;
+    const st = String(row.status || 'PENDING').toUpperCase();
+
+    if (isPaidStatus(st)) {
+        handleOrderPaidConfirmed(row, draft);
+        return;
+    }
+
+    if (st === 'FAILED' || st === 'EXPIRED' || st === 'CANCELLED' || st === 'BATAL') {
+        stopPolling();
+        setPollStatus(`Status: ${st} — pembayaran gagal/expired. Buat order baru atau hubungi CS.`, '#fb7185');
+        return;
+    }
+
+    setPollStatus(`Status: ${st} — menunggu konfirmasi PAID dari Saweria...`, 'var(--purple-bright)');
 }
 
 function startRealtimeAndPolling(orderId) {
@@ -3188,33 +3338,19 @@ function startRealtimeAndPolling(orderId) {
             try {
                 const msg = JSON.parse(evt.data);
                 const rec = msg?.payload?.data?.record || msg?.payload?.record;
-                if (rec && rec.order_id === orderId) {
-                    const st = String(rec.status || '').toUpperCase();
-                    if (st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED') {
-                        handleOrderPaidConfirmed(rec);
-                    }
+                if (rec && rec.order_id === orderId && isPaidStatus(rec.status)) {
+                    handleOrderPaidConfirmed(rec);
                 }
             } catch (_) {}
         };
     } catch (_) {}
 
-    const checkOnce = async () => {
-        const row = await fetchOrderStatusFromBackend(orderId);
-        if (!row) return;
-        const st = String(row.status || '').toUpperCase();
-        if (st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED') {
-            handleOrderPaidConfirmed(row);
-        } else if (st === 'FAILED' || st === 'EXPIRED' || st === 'CANCELLED') {
-            stopPolling();
-            if (qrisPollStatus) {
-                qrisPollStatus.textContent = `Status: ${st}`;
-                qrisPollStatus.style.color = '#fb7185';
-            }
-        }
-    };
-
-    checkOnce();
-    pollTimerId = setInterval(checkOnce, 4000);
+    checkOrderOnce();
+    pollTimerId = setInterval(async () => {
+        pollTicks += 1;
+        await checkOrderOnce();
+        if (pollTicks >= 20 && !(sessionActiveOrder && sessionActiveOrder.status === 'PAID')) askReportAfterTimeout();
+    }, 3000);
 }
 
 txCreateOrderBtn?.addEventListener('click', async () => {
@@ -3247,7 +3383,19 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     txCreateOrderBtn.disabled = true;
     if (txResultBox) txResultBox.className = 'tx-result';
 
-    await createSaweriaOrderOnBackend(currentDraftOrder);
+    const created = await createSaweriaOrderOnBackend(currentDraftOrder);
+
+    if (!created.ok) {
+        txCreateOrderBtn.disabled = false;
+        if (txResultBox) {
+            txResultBox.className = 'tx-result show';
+            txResultBox.textContent = `Order gagal disimpan ke server (${created.error}). Cek koneksi lalu coba lagi.`;
+        }
+        setPollStatus('Order gagal dibuat. Tekan tombol buat tagihan sekali lagi.', '#fb7185');
+        return;
+    }
+
+    savePendingOrder(currentDraftOrder);
     sessionActiveOrder = {
         order_id: currentDraftOrder.order_id,
         roblox_username: robloxUsername,
@@ -3260,12 +3408,10 @@ txCreateOrderBtn?.addEventListener('click', async () => {
     if (step1Box) step1Box.style.display = 'none';
     if (saweriaOrderCodeBox) saweriaOrderCodeBox.textContent = currentDraftOrder.order_id;
     if (qrisRobloxUsernameLabel) qrisRobloxUsernameLabel.textContent = robloxUsername;
+    if (saweriaPayLinkBtn) saweriaPayLinkBtn.href = buildSaweriaPayUrl(currentDraftOrder);
     if (qrisDanaBox) qrisDanaBox.classList.add('show');
     if (qrisPayAmount) qrisPayAmount.textContent = formatRp(currentDraftOrder.finalTotal);
-    if (qrisPollStatus) {
-        qrisPollStatus.textContent = 'Status: PENDING — Tempel Order ID di pesan Saweria & tunggu konfirmasi PAID...';
-        qrisPollStatus.style.color = 'var(--purple-bright)';
-    }
+    setPollStatus('Status: PENDING — Tempel Order ID di pesan Saweria & tunggu konfirmasi PAID...', 'var(--purple-bright)');
 
     startRealtimeAndPolling(currentDraftOrder.order_id);
 });
@@ -3273,18 +3419,8 @@ txCreateOrderBtn?.addEventListener('click', async () => {
 txManualCheckBtn?.addEventListener('click', async () => {
     forcePlayAudio();
     if (!currentDraftOrder?.order_id) return;
-    if (qrisPollStatus) qrisPollStatus.textContent = 'Mengecek status pembayaran Saweria...';
-    const row = await fetchOrderStatusFromBackend(currentDraftOrder.order_id);
-    if (!row) {
-        if (qrisPollStatus) qrisPollStatus.textContent = 'Status: PENDING — Belum ada konfirmasi PAID masuk.';
-        return;
-    }
-    const st = String(row.status || '').toUpperCase();
-    if (st === 'PAID' || st === 'SETTLED' || st === 'SUCCESS' || st === 'COMPLETED') {
-        handleOrderPaidConfirmed(row);
-    } else {
-        if (qrisPollStatus) qrisPollStatus.textContent = `Status: ${st || 'PENDING'} — Menunggu webhook Saweria masuk.`;
-    }
+    setPollStatus('Mengecek status pembayaran Saweria...', 'var(--purple-bright)');
+    await checkOrderOnce();
 });
 
 document.getElementById('copyDeliveredKeyBtn')?.addEventListener('click', () => {
@@ -3385,6 +3521,25 @@ document.getElementById('copyOrderInfoBtn')?.addEventListener('click', () => {
 
 bindRobotCaptcha('captchaCheckRedeem', 'captchaBoxRedeem');
 
+async function resumePendingOrder() {
+    const pending = loadPendingOrder();
+    if (!pending) return;
+    currentDraftOrder = pending;
+    const result = await fetchOrderStatusFromBackend(pending.order_id, pending.roblox_username);
+    if (!result.ok || !result.row) return;
+    if (!isPaidStatus(result.row.status)) return;
+
+    if (txResultBox) {
+        txOrderIdLabel && (txOrderIdLabel.textContent = pending.order_id);
+        txPlanLabel && (txPlanLabel.textContent = `${pending.days} Hari`);
+        txTotalLabel && (txTotalLabel.textContent = formatRp(pending.finalTotal));
+        step1Box && (step1Box.style.display = 'none');
+        qrisDanaBox?.classList.add('show');
+        txModalBackdrop?.classList.add('open');
+    }
+    handleOrderPaidConfirmed(result.row, pending);
+}
+
 purgeSessionTraces();
 initAudioSource();
 applyLanguage(currentLang);
@@ -3393,9 +3548,14 @@ renderBuyerConfirmationBanner();
 updateCustomPreview();
 ensureInitialBotGreeting(false);
 syncAndRenderReports();
+resumePendingOrder();
 window.addEventListener('focus', () => {
     forcePlayAudio();
     syncAdminRepliesIntoMemberChat();
+    if (currentDraftOrder?.order_id && pollTimerId) checkOrderOnce();
+});
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && currentDraftOrder?.order_id && pollTimerId) checkOrderOnce();
 });
 </script>
 </body>
