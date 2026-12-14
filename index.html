@@ -10,9 +10,9 @@
 
 :root {
     --bg: #05020d;
-    --bg-card: rgba(14, 7, 32, 0.78);
+    --bg-card: rgba(15, 8, 34, 0.8);
     --bg-card-solid: #0f0722;
-    --bg-card-hover: rgba(25, 12, 56, 0.92);
+    --bg-card-hover: rgba(27, 13, 60, 0.94);
     --purple: #a855f7;
     --purple-bright: #c084fc;
     --purple-soft: #e9d5ff;
@@ -20,9 +20,9 @@
     --gold: #fbbf24;
     --text: #f8f5ff;
     --muted: #b9aed6;
-    --line: rgba(192, 132, 252, 0.24);
-    --line-strong: rgba(216, 180, 254, 0.55);
-    --glow: rgba(168, 85, 247, 0.38);
+    --line: rgba(192, 132, 252, 0.25);
+    --line-strong: rgba(216, 180, 254, 0.58);
+    --glow: rgba(168, 85, 247, 0.4);
     --danger: #fb7185;
     --ok: #34d399;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -175,7 +175,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     justify-content: space-between;
     gap: 10px;
     padding: calc(10px + env(safe-area-inset-top)) clamp(14px, 4vw, 44px) 10px;
-    background: rgba(7, 3, 18, 0.78);
+    background: rgba(7, 3, 18, 0.8);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
@@ -485,12 +485,13 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     align-items: center;
     gap: 8px;
     width: fit-content;
-    padding: 6px 13px;
+    padding: 6px 14px;
     margin-bottom: 14px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
-    background: rgba(28, 12, 62, 0.72);
+    background: linear-gradient(90deg, rgba(76, 29, 149, 0.55), rgba(24, 10, 54, 0.85));
     backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.22);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--purple-soft);
@@ -519,7 +520,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 }
 
 .hero-content p {
-    max-width: 560px;
+    max-width: 580px;
     font-size: clamp(14.5px, 2vw, 17px);
     line-height: 1.7;
     color: #e8e0fc;
@@ -536,7 +537,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 9px 14px;
     border-radius: 13px;
     border: 1px solid var(--line);
-    background: rgba(14, 7, 32, 0.72);
+    background: linear-gradient(145deg, rgba(24, 11, 56, 0.82), rgba(11, 5, 26, 0.85));
     backdrop-filter: blur(10px);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
@@ -633,9 +634,10 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     font-size: 10.5px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(52, 211, 153, 0.45);
-    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.48);
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(6, 78, 59, 0.24));
     color: #a7f3d0;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
 }
 
 .grid {
@@ -649,10 +651,10 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: 20px;
-    background: var(--bg-card);
+    background: linear-gradient(165deg, rgba(22, 11, 48, 0.86), rgba(11, 6, 26, 0.88));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
     gap: 11px;
@@ -662,12 +664,13 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     transform: translateY(-3px);
     border-color: var(--purple-bright);
     background: var(--bg-card-hover);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.22);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.24);
 }
 
 .card.featured {
-    border-color: rgba(192, 132, 252, 0.55);
-    background: linear-gradient(160deg, rgba(46, 16, 101, 0.65), rgba(14, 7, 32, 0.88));
+    border-color: rgba(192, 132, 252, 0.62);
+    background: linear-gradient(160deg, rgba(58, 20, 124, 0.72), rgba(14, 7, 32, 0.92));
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), 0 0 28px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .card-top-badges {
@@ -677,18 +680,32 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 6px;
     flex-wrap: wrap;
 }
-.card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19.5px; }
+.card h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
 .card p { margin: 0; color: var(--muted); font-size: 13.6px; line-height: 1.6; }
 
-.price-block { display: flex; flex-direction: column; gap: 2px; }
+.price-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 11px;
+    border-radius: 13px;
+    border: 1px solid rgba(192, 132, 252, 0.16);
+    background: rgba(6, 2, 15, 0.55);
+}
 .price-old {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
     text-decoration: line-through;
     opacity: 0.78;
 }
-.price-tag { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #ffffff; }
+.price-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
 
 .status {
     font-family: 'JetBrains Mono', monospace;
@@ -705,8 +722,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     font-weight: 700;
     padding: 4px 9px;
     border-radius: 999px;
-    border: 1px solid rgba(52, 211, 153, 0.48);
-    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.52);
+    background: rgba(16, 185, 129, 0.18);
     color: #a7f3d0;
 }
 
@@ -843,8 +860,9 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     margin-top: 18px;
     padding: 20px;
     border-radius: 22px;
-    border: 1px solid rgba(52, 211, 153, 0.58);
-    background: linear-gradient(145deg, rgba(6, 78, 59, 0.42), rgba(14, 6, 30, 0.97));
+    border: 1px solid rgba(52, 211, 153, 0.62);
+    background: linear-gradient(150deg, rgba(16, 185, 129, 0.22), rgba(14, 6, 30, 0.97));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 0 24px rgba(52, 211, 153, 0.14);
     display: none;
     flex-direction: column;
     gap: 12px;
@@ -1074,8 +1092,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     padding: 20px;
     border-radius: 24px;
     border: 1px solid var(--line-strong);
-    background: linear-gradient(160deg, rgba(24, 10, 54, 0.98), rgba(9, 4, 21, 0.99));
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 28px rgba(168, 85, 247, 0.22);
+    background: linear-gradient(160deg, rgba(28, 12, 64, 0.98), rgba(9, 4, 21, 0.99));
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 32px rgba(168, 85, 247, 0.25);
     display: flex;
     flex-direction: column;
     gap: 13px;
@@ -1099,8 +1117,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .tx-summary {
     padding: 13px 14px;
     border-radius: 16px;
-    border: 1px solid rgba(192, 132, 252, 0.28);
-    background: rgba(6, 2, 15, 0.88);
+    border: 1px solid rgba(192, 132, 252, 0.32);
+    background: linear-gradient(145deg, rgba(16, 7, 36, 0.95), rgba(6, 2, 15, 0.95));
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
     line-height: 1.72;
@@ -1113,19 +1131,19 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 13px;
+    padding: 14px;
     border-radius: 16px;
     border: 1px solid rgba(192, 132, 252, 0.28);
-    background: rgba(11, 5, 26, 0.85);
+    background: rgba(11, 5, 26, 0.88);
 }
 .step-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     width: fit-content;
-    padding: 3px 9px;
+    padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(168, 85, 247, 0.2);
+    background: rgba(168, 85, 247, 0.22);
     border: 1px solid rgba(192, 132, 252, 0.45);
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -1139,7 +1157,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 11px;
     padding: 14px;
     border-radius: 18px;
-    border: 1px solid rgba(216, 180, 254, 0.5);
+    border: 1px solid rgba(216, 180, 254, 0.52);
     background: rgba(6, 2, 15, 0.96);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
@@ -1155,8 +1173,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 8px;
     padding: 10px 12px;
     border-radius: 12px;
-    border: 1px dashed rgba(192, 132, 252, 0.65);
-    background: rgba(24, 10, 54, 0.9);
+    border: 1px dashed rgba(192, 132, 252, 0.68);
+    background: rgba(24, 10, 54, 0.92);
     font-weight: 700;
     color: #fff;
     user-select: all;
@@ -1208,8 +1226,9 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
     gap: 13px;
     padding: 16px;
     border-radius: 18px;
-    border: 1px solid rgba(52, 211, 153, 0.68);
-    background: linear-gradient(155deg, rgba(16, 185, 129, 0.22), rgba(14, 6, 30, 0.99));
+    border: 1px solid rgba(52, 211, 153, 0.72);
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.25), rgba(24, 10, 54, 0.96) 55%, rgba(14, 6, 30, 0.99));
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(52, 211, 153, 0.2);
     animation: fadeUp 0.24s var(--ease-out) both;
 }
 .paid-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -1237,8 +1256,8 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
 .paid-key-box {
     padding: 14px;
     border-radius: 14px;
-    border: 1px solid rgba(192, 132, 252, 0.5);
-    background: rgba(5, 2, 13, 0.95);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    background: rgba(5, 2, 13, 0.96);
     text-align: center;
 }
 .paid-key-caption {
@@ -1517,7 +1536,7 @@ button, input, select, textarea { font: inherit; color: inherit; -webkit-tap-hig
         </div>
         <div class="hero-stats">
             <div class="stat-chip">Mulai <b>Rp 3.000</b> / hari</div>
-            <div class="stat-chip">Diskon hingga <b>30%</b></div>
+            <div class="stat-chip">Diskon mulai <b>3 Hari</b></div>
             <div class="stat-chip">Sync <b>Username Roblox</b></div>
         </div>
     </div>
@@ -2633,8 +2652,8 @@ function buildSmartAiReply(rawQuestion) {
 
     if (low.includes('vip') || low.includes('key') || low.includes('roblox') || low.includes('script') || low.includes('diskon') || low.includes('harga')) {
         return currentLang === 'en'
-            ? `VIP keys start at Rp 3.000/day with automatic discounts: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). Each key binds to the Roblox Username entered at purchase & can only be redeemed once${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
-            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). Key terikat ke Username Roblox yang diisi saat beli & hanya bisa di-redeem sekali${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
+            ? `VIP keys start at Rp 3.000/day with automatic discounts from 3 days: 10% (3–6 days), 20% (7–13 days), and 30% (14+ days). Each key binds to the Roblox Username entered at purchase & can only be redeemed once${lastKey?.key_code ? ` (last key: ${lastKey.key_code})` : ''}.`
+            : `Harga key VIP mulai Rp 3.000/hari dengan diskon otomatis mulai 3 hari: 10% (3–6 hari), 20% (7–13 hari), dan 30% (14+ hari). Key terikat ke Username Roblox yang diisi saat beli & hanya bisa di-redeem sekali${lastKey?.key_code ? ` (key terakhir: ${lastKey.key_code})` : ''}.`;
     }
 
     return currentLang === 'en'
@@ -2647,7 +2666,7 @@ async function askAiAssistant(userText) {
     const systemPrompt = [
         'Kamu adalah Asisten AI Customer Service resmi HANX HUB.',
         'Jawab secara ramah, jelas, padat, dan natural dalam bahasa yang sama dengan pertanyaan user (default Bahasa Indonesia).',
-        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), key sekali pakai & terikat Username Roblox.',
+        'Informasi resmi HANX HUB: tanpa login, key VIP mulai Rp 3.000/hari, diskon otomatis mulai 3 hari: 10% (3-6 hari), 20% (7-13 hari), 30% (14+ hari), key sekali pakai & terikat Username Roblox.',
         activeOrd ? `Order aktif: ${activeOrd.order_id} (${activeOrd.days} hari, Roblox ${activeOrd.roblox_username || '-'}, ${formatRp(activeOrd.amount)}, status ${activeOrd.status || 'PENDING'}).` : ''
     ].filter(Boolean).join(' ');
 
